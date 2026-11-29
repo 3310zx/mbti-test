@@ -14,6 +14,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0071E3">
+<meta name="site-meta" content="site=mbti-test; cssv=20261129.1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="dns-prefetch" href="https://fonts.gstatic.com">
 <title>MBTI 认知功能测试 - 免费16型人格测试 | 在线人格测试</title>
@@ -46,7 +47,7 @@
 <meta name="twitter:title" content="MBTI 认知功能测试 - 免费16型人格测试 | 在线人格测试">
 <meta name="twitter:description" content="免费在线 MBTI 认知功能测试：测出你的 16 型人格类型与认知功能栈，附类型解析与代表人物。无需注册，即时出结果。">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://3310zx.github.io/mbti-test/#website", "name": "MBTI 认知功能测试", "url": "https://3310zx.github.io/mbti-test/", "description": "免费在线 MBTI 认知功能测试：测出你的 16 型人格类型与认知功能栈。", "inLanguage": "zh-CN"}, {"@type": "WebPage", "@id": "https://3310zx.github.io/mbti-test/", "name": "MBTI 认知功能测试 - 免费16型人格测试", "url": "https://3310zx.github.io/mbti-test/", "description": "免费在线 MBTI 认知功能测试：测出你的 16 型人格类型与认知功能栈，附类型解析与代表人物。无需注册，即时出结果。", "inLanguage": "zh-CN", "isPartOf": {"@id": "https://3310zx.github.io/mbti-test/#website"}, "mainEntity": {"@type": "WebPageElement", "name": "MBTI 认知功能测试题", "description": "通过一组认知功能题目测出你的 16 型人格类型与认知功能栈。"}}, {"@type": "WebApplication", "@id": "https://3310zx.github.io/mbti-test/#webapplication", "name": "MBTI 认知功能测试 - 免费16型人格测试 | 在线人格测试", "url": "https://3310zx.github.io/mbti-test/", "description": "免费在线 MBTI 认知功能测试：测出你的 16 型人格类型与认知功能栈（Ni/Ne/Si/Se/Ti/Te/Fi/Fe），附类型解析与代表人物。无需注册，即时出结果。", "applicationCategory": "WebApplication", "operatingSystem": "Web", "inLanguage": "zh-CN"}]}</script>
-<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/fonts.css?cssv=20261129.1">
 <style>
   /* ============ Apple 官网风格（Apple.com 设计语言） ============
      色彩 60-30-10：60% 黑灰白中性色 + 30% 苹果蓝辅助 + 10% 强调色；
@@ -725,6 +726,179 @@
   .adhd-note { display: none; font-size: 13px; font-weight: 600; color: var(--md-primary); margin: 14px 0 0; }
   html[data-adhd="on"] .adhd-note { display: flex; }
 
+
+  /* ================= v2 分享海报：瑞士/编辑风 · 四家族动态配色 · 纯黑白人像 ================= */
+  #sharePoster{
+    --sp-ink:#111111; --sp-paper:#F7F4EC; --sp-mute:#6B6459; --sp-mute2:#2A2A2A;
+    --sp-pri:#F7D038; --sp-sec:#9B7EDE; --sp-acc:#111111;
+    --sp-on-pri:#111111; --sp-on-sec:#111111; --sp-on-acc:#FBFBF9;
+    position:fixed; left:-20000px; top:0; width:1080px; height:1620px;
+    background:var(--sp-paper); color:var(--sp-ink); overflow:hidden;
+    font-family:"PingFang SC","Hiragino Sans GB","Helvetica Neue",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; pointer-events:none; z-index:-1;
+  }
+  #sharePoster *{margin:0;padding:0;box-sizing:border-box;}
+  #sharePoster .sp-latin{font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC",sans-serif;}
+
+  /* 巨型竖排水印（accent 低透明度） */
+  #sharePoster .sp-watermark{
+    position:absolute; top:-40px; right:-56px; z-index:0;
+    writing-mode:vertical-rl; text-orientation:upright;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-weight:900; font-size:196px; line-height:.82; letter-spacing:-8px;
+    color:var(--sp-acc); opacity:.085; white-space:nowrap;
+  }
+
+  /* 顶部标头 */
+  #sharePoster .sp-topbar{
+    position:relative; z-index:2; height:86px; display:flex; align-items:center;
+    justify-content:space-between; padding:0 64px;
+    border-bottom:3px solid var(--sp-ink); background:var(--sp-paper);
+  }
+  #sharePoster .sp-topbar .l{display:flex;align-items:center;gap:14px;font-weight:800;font-size:15px;letter-spacing:.32em;}
+  #sharePoster .sp-swatch{display:flex;gap:6px;}
+  #sharePoster .sp-swatch i{width:13px;height:13px;display:block;}
+  #sharePoster .sp-topbar .r{font-size:15px;font-weight:700;letter-spacing:.26em;}
+
+  /* 标题区（primary 色块） */
+  #sharePoster .sp-hero{
+    position:relative; z-index:2; background:var(--sp-pri); color:var(--sp-on-pri);
+    padding:18px 64px 20px; overflow:hidden; border-bottom:3px solid var(--sp-ink);
+  }
+  #sharePoster .sp-hero .sp-dots{
+    position:absolute; right:-30px; top:-30px; width:430px; height:300px; opacity:.42;
+    background-image:radial-gradient(var(--sp-acc) 2.4px, transparent 2.6px);
+    background-size:17px 17px;
+  }
+  #sharePoster .sp-hero .sp-stripes{
+    position:absolute; left:0; bottom:0; width:132px; height:52px; opacity:.85;
+    background-image:repeating-linear-gradient(45deg, var(--sp-acc) 0 9px, transparent 9px 18px);
+  }
+  #sharePoster .sp-kicker{
+    position:relative; display:inline-flex; align-items:center; gap:12px;
+    background:var(--sp-acc); color:var(--sp-on-acc); padding:7px 15px 8px;
+    font-size:14px; font-weight:800; letter-spacing:.2em; margin-bottom:6px;
+  }
+  #sharePoster .sp-kicker b{color:var(--sp-pri);font-weight:800;}
+  #sharePoster .sp-code-row{position:relative; display:flex; align-items:flex-start; gap:10px;}
+  #sharePoster .sp-code{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-weight:900;
+    font-size:222px; line-height:.86; letter-spacing:-14px; color:var(--sp-on-pri);
+  }
+  #sharePoster .sp-variant{
+    margin-top:16px; background:var(--sp-sec); color:var(--sp-on-sec); font-weight:900;
+    font-size:37px; line-height:1; padding:9px 13px 11px; letter-spacing:-1px;
+    box-shadow:7px 7px 0 var(--sp-acc);
+  }
+  #sharePoster .sp-variant small{display:block;font-size:12px;letter-spacing:.22em;font-weight:800;margin-top:5px;}
+  #sharePoster .sp-cn-row{position:relative; display:flex; align-items:flex-end; gap:18px; margin-top:2px;}
+  #sharePoster .sp-cn{font-size:72px; font-weight:900; letter-spacing:2px; line-height:1;}
+  #sharePoster .sp-cn-en{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:23px;font-weight:800;
+    letter-spacing:.2em;padding-bottom:9px;opacity:.82;
+  }
+  #sharePoster .sp-family{
+    margin-left:auto; margin-bottom:6px; border:3px solid var(--sp-ink); padding:6px 13px;
+    font-size:17px; font-weight:800; letter-spacing:.12em; background:var(--sp-paper); color:var(--sp-ink);
+  }
+  #sharePoster .sp-desc{
+    position:relative; margin-top:13px; font-size:22px; line-height:1.55; font-weight:600;
+    max-width:920px; letter-spacing:.2px;
+  }
+  #sharePoster .sp-desc::before{
+    content:""; display:block; width:64px; height:6px; background:var(--sp-acc); margin-bottom:10px;
+  }
+
+  /* 人像（纯黑白）+ 代表人物 */
+  #sharePoster .sp-portrait-sec{
+    position:relative; z-index:2; display:flex; align-items:center; gap:34px; padding:22px 64px 18px;
+  }
+  #sharePoster .sp-pwrap{position:relative; width:252px; height:252px; flex:0 0 252px;}
+  #sharePoster .sp-ring{position:absolute; inset:-14px; border-radius:50%; border:3px solid var(--sp-ink); z-index:0;}
+  #sharePoster .sp-duo{
+    position:absolute; inset:0; border-radius:50%; overflow:hidden;
+    background:var(--sp-sec); z-index:2;
+  }
+  #sharePoster .sp-duo img{
+    position:absolute; left:50%; top:50%; width:100%; height:132%;
+    transform:translate(-50%,-50%); object-fit:cover;
+    filter:grayscale(1) contrast(1.16) brightness(1.03);
+  }
+  #sharePoster .sp-duo .sp-initial{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-size:96px; font-weight:900; color:#FBFBF9;
+  }
+  #sharePoster .sp-disc{
+    position:absolute; right:-10px; bottom:-10px; width:96px; height:96px; border-radius:50%;
+    background:var(--sp-pri); color:var(--sp-on-pri); z-index:3;
+    display:flex; align-items:center; justify-content:center;
+    font-family:"Helvetica Neue",Arial,sans-serif; font-weight:900; font-size:26px;
+    border:3px solid var(--sp-ink); letter-spacing:-1px;
+  }
+  #sharePoster .sp-pinfo{flex:1 1 auto; min-width:0;}
+  #sharePoster .sp-pinfo .lbl{font-size:13px;font-weight:800;letter-spacing:.3em;color:var(--sp-mute);margin-bottom:10px;}
+  #sharePoster .sp-pinfo .pname{font-size:46px;font-weight:900;line-height:1.06;letter-spacing:1px;}
+  #sharePoster .sp-pinfo .pname-en{
+    font-family:"Helvetica Neue",Arial,sans-serif;font-size:18px;font-weight:700;
+    letter-spacing:.16em;color:var(--sp-mute);margin-top:9px;
+  }
+  #sharePoster .sp-pinfo .prole{margin-top:11px;font-size:19px;line-height:1.55;font-weight:600;color:var(--sp-mute2);}
+
+  /* 名言引用（黑白高对比） */
+  #sharePoster .sp-quote{
+    position:relative; z-index:2; margin:0 64px; background:var(--sp-ink); color:var(--sp-paper);
+    padding:22px 30px 24px 44px; border-left:12px solid var(--sp-pri);
+  }
+  #sharePoster .sp-quote .qm{
+    position:absolute; left:14px; top:-2px; font-family:Georgia,serif; font-size:96px;
+    line-height:1; color:var(--sp-pri); opacity:.9;
+  }
+  #sharePoster .sp-quote p{font-size:23px;line-height:1.62;font-weight:600;letter-spacing:.2px;}
+  #sharePoster .sp-quote .sig{margin-top:14px;font-size:13px;letter-spacing:.28em;font-weight:800;color:#B9B3A6;}
+
+  /* 四认知功能宫格：主导=primary / 辅助=secondary / 第三=accent / 劣势=中性描边 */
+  #sharePoster .sp-func-sec{position:relative;z-index:2;padding:18px 64px 0;}
+  #sharePoster .sp-func-head{display:flex;align-items:baseline;gap:14px;margin-bottom:13px;}
+  #sharePoster .sp-func-head h3{font-size:22px;font-weight:900;letter-spacing:.14em;}
+  #sharePoster .sp-func-head span{
+    font-family:"Helvetica Neue",Arial,sans-serif;font-size:14px;font-weight:700;
+    letter-spacing:.26em;color:var(--sp-mute);
+  }
+  #sharePoster .sp-func-head .rule{flex:1;height:3px;background:var(--sp-ink);opacity:.9;}
+  #sharePoster .sp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  #sharePoster .sp-card{padding:13px 17px 14px;position:relative;overflow:hidden;}
+  #sharePoster .sp-card .crow{display:flex;align-items:flex-start;justify-content:space-between;}
+  #sharePoster .sp-card .role{font-size:12px;font-weight:800;letter-spacing:.24em;opacity:.9;padding-top:6px;}
+  #sharePoster .sp-card .fn{
+    font-family:"Helvetica Neue",Arial,sans-serif;font-weight:900;font-size:62px;line-height:.88;
+    letter-spacing:-3px;
+  }
+  #sharePoster .sp-card .nm{font-size:19px;font-weight:900;margin-top:1px;letter-spacing:.4px;}
+  #sharePoster .sp-card .ds{font-size:15px;line-height:1.44;font-weight:600;margin-top:6px;opacity:.94;}
+  #sharePoster .sp-card .idx{
+    position:absolute;right:14px;bottom:8px;font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:44px;font-weight:900;opacity:.13;line-height:1;
+  }
+
+  /* 底部二维码 */
+  #sharePoster .sp-footer{
+    position:absolute; left:0; right:0; bottom:0; z-index:3; height:154px;
+    background:var(--sp-ink); color:var(--sp-paper);
+    display:flex; align-items:center; gap:22px; padding:0 64px;
+  }
+  #sharePoster .sp-qrtile{width:106px;height:106px;background:#fff;padding:7px;flex:0 0 106px;}
+  #sharePoster .sp-qrtile img{width:100%;height:100%;display:block;image-rendering:pixelated;}
+  #sharePoster .sp-fmain{flex:1 1 auto;}
+  #sharePoster .sp-fcta{font-size:28px;font-weight:900;letter-spacing:.5px;}
+  #sharePoster .sp-furl{
+    font-family:"Helvetica Neue",Arial,sans-serif;font-size:15px;font-weight:700;
+    letter-spacing:.1em;color:#C9C3B6;margin-top:7px;
+  }
+  #sharePoster .sp-fidx{
+    text-align:right;font-family:"Helvetica Neue",Arial,sans-serif;font-weight:900;
+    font-size:34px;letter-spacing:-1px;color:var(--sp-pri);line-height:1;
+  }
+  #sharePoster .sp-fidx small{display:block;font-size:11px;letter-spacing:.22em;color:#8C8779;margin-top:7px;font-weight:700;}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
      crossorigin="anonymous"></script>
@@ -1799,7 +1973,7 @@ function showToast(msg){
  */
 var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,(function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1}))},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}((function(){return qrcode}));
 //# sourceMappingURL=/sm/26b4b0d0b1e283d6b3ec9857ac597d7a60c76ac17be1ef4c965f03086de426bb.map
-/* ---------------- 分享结果：复用结果页 DOM+CSS 截图（html2canvas），系统分享优先，否则下载 ---------------- */
+/* ---------------- 分享结果：独立 1080×1620 瑞士/编辑风海报（四家族动态配色 + 纯黑白人像），系统分享优先，否则下载 ---------------- */
 
 var SHARE_QR_URL = 'https://3310zx.github.io/mbti-test/';
 
@@ -1815,15 +1989,200 @@ function buildShareQRImg(qrUrl, size){
   return qc.toDataURL('image/png');
 }
 
+/* ===== 海报配色：按 MBTI 四大家族动态取 primary / secondary / accent ===== */
+var SP_ORDER = ['INTJ','INTP','ENTJ','ENTP','INFJ','INFP','ENFJ','ENFP','ISTJ','ISFJ','ESTJ','ESFJ','ISTP','ISFP','ESTP','ESFP'];
+var SP_PALETTES = {
+  NT: { name:'分析家', pri:'#F7D038', sec:'#9B7EDE', acc:'#111111' },
+  NF: { name:'外交家', pri:'#38C172', sec:'#FF8FA3', acc:'#1D3557' },
+  SJ: { name:'守护者', pri:'#58B8F0', sec:'#F7D038', acc:'#D92B2B' },
+  SP: { name:'探险家', pri:'#FF6B35', sec:'#4ECDC4', acc:'#111111' }
+};
+
+function spFamily(type){
+  var t = String(type || '');
+  if(t.charAt(1) === 'N'){ return t.charAt(2) === 'T' ? 'NT' : 'NF'; }
+  return t.charAt(3) === 'J' ? 'SJ' : 'SP';
+}
+function spStripTags(html){
+  var d = document.createElement('div');
+  d.innerHTML = html == null ? '' : String(html);
+  return (d.textContent || '').replace(/\s+/g, ' ').trim();
+}
+function spChannel(c){
+  c = c / 255;
+  return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+}
+function spLum(hex){
+  var h = String(hex || '#000').replace('#', '');
+  if(h.length === 3){ h = h.charAt(0) + h.charAt(0) + h.charAt(1) + h.charAt(1) + h.charAt(2) + h.charAt(2); }
+  var r = parseInt(h.substring(0, 2), 16) || 0;
+  var g = parseInt(h.substring(2, 4), 16) || 0;
+  var b = parseInt(h.substring(4, 6), 16) || 0;
+  return 0.2126 * spChannel(r) + 0.7152 * spChannel(g) + 0.0722 * spChannel(b);
+}
+function spContrast(a, b){
+  var la = spLum(a), lb = spLum(b);
+  var hi = Math.max(la, lb), lo = Math.min(la, lb);
+  return (hi + 0.05) / (lo + 0.05);
+}
+/* 前景色自动取对比度更高者，保证色块上的文字可读 */
+function spOn(hex){
+  return spContrast(hex, '#111111') >= spContrast(hex, '#FBFBF9') ? '#111111' : '#FBFBF9';
+}
+
+/* 头像转 dataURL（与页面同源，避免导出阶段跨域或异步未就绪） */
+function spPortraitDataUrl(type, cb){
+  var rec = (window.PORTRAITS || {})[type];
+  if(!rec || !rec.url){ cb(''); return; }
+  var im = new Image();
+  im.onload = function(){
+    try{
+      var c = document.createElement('canvas');
+      c.width = im.naturalWidth || 300;
+      c.height = im.naturalHeight || 400;
+      c.getContext('2d').drawImage(im, 0, 0);
+      cb(c.toDataURL('image/png'));
+    }catch(e){ cb(''); }
+  };
+  im.onerror = function(){ cb(''); };
+  im.src = rec.url;
+}
+
+/* ===== 组装海报 DOM（1080×1620，独立于结果页，不污染页面样式） ===== */
+function buildSharePoster(res, done){
+  var type = res && res.type;
+  if(!type || !window.TYPE_INFO || !TYPE_INFO[type]){ if(done) done(null); return; }
+  var info = TYPE_INFO[type];
+  var fam = spFamily(type);
+  var pal = SP_PALETTES[fam];
+  var stack = (window.STACKS && STACKS[type]) || [];
+  var idx = SP_ORDER.indexOf(type);
+  if(idx < 0){ idx = 0; }
+  var atLetter = res.at || '';
+  var figName = info.figure || '';
+
+  var cardStyles = [
+    { bg: pal.pri, fg: spOn(pal.pri), bd: '' },
+    { bg: pal.sec, fg: spOn(pal.sec), bd: '' },
+    { bg: pal.acc, fg: spOn(pal.acc), bd: '' },
+    { bg: '#F7F4EC', fg: '#111111', bd: '2.5px solid #111111' }
+  ];
+  var roles = ['主导功能', '辅助功能', '第三功能', '劣势功能'];
+  var funcs = '';
+  for(var i = 0; i < 4; i++){
+    var fnKey = stack[i] || '';
+    var cs = cardStyles[i];
+    funcs += '<div class="sp-card" data-sp-card="' + (i + 1) + '"' +
+      ' style="background:' + cs.bg + ';color:' + cs.fg + (cs.bd ? ';border:' + cs.bd : '') + '">' +
+      '<div class="crow"><div>' +
+      '<div class="fn sp-latin">' + spEsc(fnKey) + '</div>' +
+      '<div class="nm">' + spEsc((window.FN_NAME || {})[fnKey] || '') + '</div>' +
+      '</div><div class="role">' + roles[i] + '</div></div>' +
+      '<div class="ds">' + spEsc((window.FN_DESC || {})[fnKey] || '') + '</div>' +
+      '<div class="idx sp-latin">0' + (i + 1) + '</div>' +
+      '</div>';
+  }
+
+  var old = document.getElementById('sharePoster');
+  if(old && old.parentNode){ old.parentNode.removeChild(old); }
+  var node = document.createElement('div');
+  node.id = 'sharePoster';
+  node.setAttribute('data-type', type);
+  node.setAttribute('data-family', fam);
+  node.setAttribute('style',
+    '--sp-pri:' + pal.pri + ';--sp-sec:' + pal.sec + ';--sp-acc:' + pal.acc +
+    ';--sp-on-pri:' + spOn(pal.pri) + ';--sp-on-sec:' + spOn(pal.sec) + ';--sp-on-acc:' + spOn(pal.acc) + ';');
+  node.innerHTML =
+    '<div class="sp-watermark sp-latin">' + spEsc(type) + '</div>' +
+    '<div class="sp-topbar">' +
+      '<div class="l">' +
+        '<span class="sp-swatch">' +
+          '<i style="background:' + pal.pri + '"></i>' +
+          '<i style="background:' + pal.sec + '"></i>' +
+          '<i style="background:' + pal.acc + '"></i>' +
+          '<i style="background:#111111"></i>' +
+        '</span>MBTI · 16 PERSONALITIES</div>' +
+      '<div class="r sp-latin">NO. ' + (idx + 1 < 10 ? '0' + (idx + 1) : idx + 1) + ' / 16</div>' +
+    '</div>' +
+    '<div class="sp-hero">' +
+      '<div class="sp-dots"></div>' +
+      '<div class="sp-stripes"></div>' +
+      '<div class="sp-kicker">TYPE PROFILE <b>·</b> ' + spEsc(pal.name) + ' ' + fam + '</div>' +
+      '<div class="sp-code-row">' +
+        '<div class="sp-code sp-latin">' + spEsc(type) + '</div>' +
+        '<div class="sp-variant sp-latin">' + spEsc(atLetter || 'A/T') + '<small>VAR.</small></div>' +
+      '</div>' +
+      '<div class="sp-cn-row">' +
+        '<div class="sp-cn">' + spEsc(info.name || '') + '</div>' +
+        '<div class="sp-cn-en sp-latin">' + spEsc(type + ' · ' + fam) + '</div>' +
+        '<div class="sp-family">' + spEsc(pal.name + ' (' + fam + ')') + '</div>' +
+      '</div>' +
+      '<div class="sp-desc">' + spEsc(spStripTags(info.desc)) + '</div>' +
+    '</div>' +
+    '<div class="sp-portrait-sec">' +
+      '<div class="sp-pwrap">' +
+        '<div class="sp-ring"></div>' +
+        '<div class="sp-duo" data-sp-portrait="1"></div>' +
+        '<div class="sp-disc sp-latin">' + spEsc(type.charAt(type.length - 1)) + '</div>' +
+      '</div>' +
+      '<div class="sp-pinfo">' +
+        '<div class="lbl">REPRESENTATIVE FIGURE</div>' +
+        '<div class="pname">' + spEsc(figName) + '</div>' +
+        '<div class="pname-en sp-latin">' + spEsc(pal.name + ' · ' + type) + '</div>' +
+        '<div class="prole">' + spEsc(spStripTags(info.fdesc)) + '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="sp-quote">' +
+      '<div class="qm">\u201C</div>' +
+      '<p>' + spEsc(spStripTags(info.mot)) + '</p>' +
+      '<div class="sig sp-latin">— ' + spEsc(figName) + ' · ' + spEsc(type) + '</div>' +
+    '</div>' +
+    '<div class="sp-func-sec">' +
+      '<div class="sp-func-head"><h3>四大认知功能</h3><span class="sp-latin">COGNITIVE STACK</span><div class="rule"></div></div>' +
+      '<div class="sp-grid">' + funcs + '</div>' +
+    '</div>' +
+    '<div class="sp-footer">' +
+      '<div class="sp-qrtile"><img alt="QR"></div>' +
+      '<div class="sp-fmain">' +
+        '<div class="sp-fcta">扫码测出你的 MBTI 类型</div>' +
+        '<div class="sp-furl">' + spEsc(SHARE_QR_URL.replace(/^https?:\/\//, '')) + '</div>' +
+      '</div>' +
+      '<div class="sp-fidx sp-latin">' + spEsc(type) + '<small>PROFILE</small></div>' +
+    '</div>';
+  document.body.appendChild(node);
+
+  /* 二维码 */
+  var qrImg = node.querySelector('.sp-qrtile img');
+  try{ qrImg.src = buildShareQRImg(SHARE_QR_URL, 168); }catch(e){}
+
+  /* 纯黑白人像：仅 grayscale，不做红底双色调叠加；失败回退首字母占位 */
+  var duo = node.querySelector('.sp-duo');
+  spPortraitDataUrl(type, function(src){
+    if(src){
+      duo.innerHTML = '<img alt="' + spEsc(figName) + '" src="' + src + '">';
+    }else{
+      duo.innerHTML = '<div class="sp-initial">' + spEsc((figName || '?').charAt(0)) + '</div>';
+    }
+    if(done){ done(node); }
+  });
+}
+
+function spEsc(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/* ===== 触发入口（与改造前一致：结果页「分享」按钮 → shareResult） ===== */
 function shareResult(){
   var r = window.__lastResult;
   if(!r || !r.type){ return; }
 
-  /* 按需加载 html-to-image：仅在结果页首次点击分享时动态注入（降低首屏 JS 解析成本）。
+  /* 按需加载 html-to-image：仅在首次点击分享时动态注入（降低首屏 JS 解析成本）。
      加载完成后重入 shareResult 继续；已加载则直接跳过。 */
   if(!window.htmlToImage){
     var _h2iS = document.createElement('script');
-    _h2iS.src = 'assets/html-to-image.min.js';
+    _h2iS.src = 'assets/html-to-image.min.js' + (window.__SITE_CSSV ? ('?cssv=' + window.__SITE_CSSV) : '');
     _h2iS.onload = function(){ shareResult(); };
     _h2iS.onerror = function(){
       showToast('分享组件加载失败，请检查网络后重试');
@@ -1831,205 +2190,70 @@ function shareResult(){
     document.head.appendChild(_h2iS);
     return;
   }
-
-  /* 结果页头像为外链图：先转 dataURL 避免 canvas 跨域污染；失败则回退首字母占位 */
-  var pImg = document.getElementById('figPortraitImg');
-  var pFb = document.getElementById('figPortraitFallback');
-  var src = pImg && pImg.getAttribute('src') || '';
-  if(pImg && src && src.indexOf('data:') !== 0 && pImg.style.display !== 'none'){
-    var tmp = new Image();
-    if(/^https?:\/\//i.test(src)){ tmp.crossOrigin = 'anonymous'; }
-    tmp.onload = function(){
-      try{
-        var c = document.createElement('canvas');
-        c.width = tmp.naturalWidth || 96; c.height = tmp.naturalHeight || 96;
-        c.getContext('2d').drawImage(tmp, 0, 0);
-        pImg.src = c.toDataURL('image/png');
-        pImg.onerror = null;
-      }catch(e){
-        /* canvas 被污染（file:// 下本地图为跨域资源无法转 dataURL）：回退首字母占位，
-           并把 src 置为透明 dataURL，避免 html-to-image 再 fetch 本地文件路径 */
-        pImg.style.display = 'none';
-        if(pFb){ pFb.style.display = 'flex'; }
-        pImg.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-      }
-      renderShareShot();
-    };
-    tmp.onerror = function(){
-      pImg.style.display = 'none';
-      if(pFb){ pFb.style.display = 'flex'; }
-      pImg.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-      renderShareShot();
-    };
-    tmp.src = src;
-    return;
-  }
   renderShareShot();
 }
 
-function renderShareShot(){
-  var res = document.getElementById('result');
-  if(!res){ return; }
-
-  /* 1. 结果卡片后追加「扫码测试 + 二维码」footer（截图完成后移除，不污染页面） */
-  var foot = document.getElementById('shareQrFooter');
-  if(!foot){
-    foot = document.createElement('div');
-    foot.id = 'shareQrFooter';
-    foot.className = 'share-qr-footer';
-    foot.innerHTML =
-      '<div class="sqr-copy">扫码立即测试 · 看看你的隐藏人格</div>' +
-      '<img class="sqr-img" alt="扫码测试二维码">';
-    res.appendChild(foot);
-  }
-  var sqImg = foot.querySelector('.sqr-img');
-  sqImg.src = buildShareQRImg(SHARE_QR_URL, 168);
-  foot.style.display = '';
-
-  /* 2. 记录 footer 底部文档坐标 → 进入分享模式（隐藏广告/操作区、背景铺满） */
-  document.body.classList.add('share-mode');
-  window.scrollTo(0, 0);
-  /* 2.0 关键修复：html-to-image 克隆 body 时保留其原始布局宽度（桌面为视口宽，如 1265px），
-         而画布固定 700px，导致右侧内容（含二维码）被裁。故临时把 body 布局宽度约束为 700px，
-         使内容在 700px 内居中排布；渲染完成后在 restore() 中还原。 */
-  var _bodyPrevW = document.body.style.width;
-  document.body.style.width = '700px';
-
-  /* 2.0b 分享图只保留结果卡：页面级区块（appbar / 首页推荐区 home-hub / 站内 footer / BGM 区）
-         在 700px 宽下会被一并拍进画布——home-hub 单块铺开约 2300px 且中部全空，
-         正是分享卡长度异常、中段大片空白的来源。此处随广告区一并隐藏。 */
-
-  /* 2.1 真实 DOM 上 inline 隐藏广告/操作区（html2canvas 克隆的是调用时刻快照，
-         inline style 随快照进入渲染，不依赖 onclone/CSS 类） */
-  var hideStack = [];
-  var hideNodes = [];
-  /* 桌面端三栏布局：除广告/操作区外，一并隐藏左右侧栏（在 #result 外部，故用 document 查询） */
-  var hideAll = document.querySelectorAll('.ad-box, .side-ad, .again, .disclaimer, .col-side, .col-right, ' +
-    '.appbar, .home-hub, .site-footer, #cookieBanner, body > section');
-  for(var hi = 0; hi < hideAll.length; hi++){
-    hideNodes.push(hideAll[hi]);
-  }
-  for(var hq = 0; hq < hideNodes.length; hq++){
-    hideStack.push({ el: hideNodes[hq], prev: hideNodes[hq].style.display });
-    hideNodes[hq].style.display = 'none';
-  }
-
-  /* 画布高度锁定到二维码 footer 底部（隐藏页面级区块后重算），避免把整页剩余空白计入 */
-  var _shotH = Math.ceil(foot.getBoundingClientRect().bottom + window.scrollY + 24);
-
-  function restore(){
-    for(var hr = 0; hr < hideStack.length; hr++){
-      hideStack[hr].el.style.display = hideStack[hr].prev;
-    }
-    hideStack = [];
-    document.body.classList.remove('share-mode');
-    document.body.style.width = _bodyPrevW;
-    if(foot && foot.parentNode){ foot.parentNode.removeChild(foot); }
-  }
-
-  /* 3. 截图组件 html-to-image 已由 shareResult() 动态注入保证就绪；
-          固定 700px 视口（600-800 区间）触发单列居中，两侧留白均匀 */
-  /* 3. 截图主流程：确保二维码图片就绪后再渲染，避免 dataURL 异步解码致 footer 偶发空白 */
-  function renderShot(){
-  /* html-to-image：原生渲染支持 color-mix 等现代 CSS；width:700 固定分享宽度，
-     卡片居中两侧留白均匀；filter 排除广告/操作区（配合 inline 隐藏双保险） */
-  /* 3.0 本地图片内联 dataURL：file:// 下 html-to-image fetch 本地文件会被 CORS 拦截 */
-  var _allImgs = document.querySelectorAll('img');
-  for(var _gi = 0; _gi < _allImgs.length; _gi++){
-    var _gim = _allImgs[_gi];
-    if(!_gim || !_gim.src || _gim.src.indexOf('data:') === 0) continue;
-    var _gw = _gim.naturalWidth || _gim.width || 0;
-    var _gh = _gim.naturalHeight || _gim.height || 0;
-    if(_gw < 1 || _gh < 1) continue;
-    try{
-      var _gcv = document.createElement('canvas');
-      _gcv.width = _gw; _gcv.height = _gh;
-      var _gcx = _gcv.getContext('2d');
-      _gcx.drawImage(_gim, 0, 0);
-      _gim.dataset.origSrc = _gim.src;
-      _gim.src = _gcv.toDataURL('image/png');
-    }catch(e){}
-  }
-  var _h2iBg = getComputedStyle(document.body).backgroundColor;
-  if(!_h2iBg || _h2iBg === 'transparent' || _h2iBg === 'rgba(0, 0, 0, 0)'){ _h2iBg = '#101013'; }
-  window.htmlToImage.toCanvas(document.body, {
-    width: 700,
-    height: _shotH,
-    pixelRatio: 2,
-    skipFonts: true,
-    backgroundColor: _h2iBg,
-    filter: function(node){
-      if(!node || node.nodeType !== 1) return true;
-      if(node.classList){
-        if(node.classList.contains('ad-box') || node.classList.contains('side-ad') ||
-           node.classList.contains('again') || node.classList.contains('disclaimer') ||
-           node.classList.contains('col-side') || node.classList.contains('col-right') ||
-           node.classList.contains('appbar') || node.classList.contains('home-hub') ||
-           node.classList.contains('site-footer')){
-          return false;
-        }
-      }
-      return true;
-    }
-  }).then(function(canvas){
-    try{
-      if(!canvas || canvas.width < 10){ showToast('生成分享图片失败，请重试'); return; }
-      /* 4. 裁切：扫描 canvas 最底部非透明像素行（含二维码 footer），保留底部少量留白 */
-      /* 4. 画布高度由结果卡实测高度决定，不再扫描透明像素行：
-            原逻辑依赖 body 底部透明区判定裁切点，而整页渲染时背景不透明 → lastRow 直接等于画布底，
-            页面级区块与中间空白全被保留，正是分享卡长度异常的成因。 */
-      var cropH = canvas.height;
-      var out = document.createElement('canvas');
-      out.width = canvas.width;
-      out.height = Math.max(1, cropH);
-      out.getContext('2d').drawImage(canvas, 0, 0, canvas.width, out.height, 0, 0, canvas.width, out.height);
-      /* 5. 输出：系统分享优先，否则下载 PNG */
-      out.toBlob(function(blob){
-        if(!blob){ showToast('生成分享图片失败，请重试'); return; }
-        var rr = window.__lastResult || {};
-        var fileName = 'mbti-result-' + (rr.type || 'unknown') + '.png';
-        var file = new File([blob], fileName, { type: 'image/png' });
-        if(navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share){
-          navigator.share({ files: [file], title: '我的 MBTI 结果', text: '我的 MBTI 认知功能测试结果：' + rr.type + (rr.at || '') + ' ' + rr.name + '。' }).catch(function(){});
-        } else {
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement('a');
-          a.href = url; a.download = fileName;
-          document.body.appendChild(a); a.click(); document.body.removeChild(a);
-          setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
-          showToast('分享图片已生成并保存到下载目录，可直接转发');
-        }
-      }, 'image/png');
-    } finally {
-      restore();
-    }
-  }).catch(function(err){
-    showToast('生成分享图片失败：' + (err && err.message ? err.message : '未知错误'));
-    restore();
-  });
-  } // end renderShot
-
-  /* 3.2 等待所有本地 img 标签加载完成后再开始截图（file:// 下 html-to-image fetch 本地文件
-         会被 CORS 拦截；加载完成的图会在 renderShot 内被内联为 dataURL，从而规避拦截） */
-  function _waitImgs(){
-    var _ps = [];
-    var _ims = document.querySelectorAll('img');
-    for(var _k = 0; _k < _ims.length; _k++){
-      var _im = _ims[_k];
-      if(!_im || !_im.src || _im.src.indexOf('data:') === 0) continue;
-      if(_im.complete && _im.naturalWidth > 0) continue;
-      _ps.push(new Promise(function(r){
-        var _done = false;
-        var _to = setTimeout(function(){ if(!_done){ _done = true; r(); } }, 3000);
-        var _fin = function(){ if(!_done){ _done = true; clearTimeout(_to); r(); } };
-        _im.addEventListener('load', _fin);
-        _im.addEventListener('error', _fin);
+function spWaitImgs(node, cb){
+  var imgs = node.querySelectorAll('img');
+  var pending = [];
+  for(var i = 0; i < imgs.length; i++){
+    (function(im){
+      if(im.complete && im.naturalWidth > 0){ return; }
+      pending.push(new Promise(function(resolve){
+        var done = false;
+        var to = setTimeout(function(){ if(!done){ done = true; resolve(); } }, 3000);
+        var fin = function(){ if(!done){ done = true; clearTimeout(to); resolve(); } };
+        im.addEventListener('load', fin);
+        im.addEventListener('error', fin);
       }));
-    }
-    return Promise.all(_ps);
+    })(imgs[i]);
   }
-  _waitImgs().then(function(){ renderShot(); });
+  Promise.all(pending).then(function(){ cb(); });
 }
+
+function spDropPoster(node){
+  if(node && node.parentNode){ node.parentNode.removeChild(node); }
+}
+
+function renderShareShot(){
+  var rr = window.__lastResult;
+  if(!rr || !rr.type){ showToast('请先完成测试再分享'); return; }
+  buildSharePoster(rr, function(node){
+    if(!node){ showToast('生成分享图片失败，请重试'); return; }
+    spWaitImgs(node, function(){
+      /* 固定 1080×1620 逻辑尺寸，2 倍像素密度输出 */
+      /* 海报节点平时以 left:-20000px 离屏挂载，导出时把克隆节点移回原点，否则画布会截到空白 */
+      window.htmlToImage.toCanvas(node, {
+        width: 1080, height: 1620, pixelRatio: 2, skipFonts: true, backgroundColor: '#F7F4EC',
+        style: { left: '0px', top: '0px', right: 'auto', bottom: 'auto', position: 'static' }
+      }).then(function(canvas){
+        if(!canvas || canvas.width < 10){ showToast('生成分享图片失败，请重试'); spDropPoster(node); return; }
+        canvas.toBlob(function(blob){
+          spDropPoster(node);
+          if(!blob){ showToast('生成分享图片失败，请重试'); return; }
+          var fileName = 'mbti-result-' + (rr.type || 'unknown') + '.png';
+          var file = new File([blob], fileName, { type: 'image/png' });
+          if(navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share){
+            navigator.share({ files: [file], title: '我的 MBTI 结果', text: '我的 MBTI 认知功能测试结果：' + rr.type + (rr.at || '') + ' ' + rr.name + '。' }).catch(function(){});
+          } else {
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url; a.download = fileName;
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+            showToast('分享图片已生成并保存到下载目录，可直接转发');
+          }
+        }, 'image/png');
+      }).catch(function(err){
+        spDropPoster(node);
+        showToast('生成分享图片失败：' + (err && err.message ? err.message : '未知错误'));
+      });
+    });
+  });
+}
+
+/* 供本地校验/联调使用 */
+window.buildSharePoster = buildSharePoster;
 
 /* ---------------- 元素重入场（换题内容） ---------------- */
 function animateIn(el){
