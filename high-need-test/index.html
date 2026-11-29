@@ -1210,15 +1210,15 @@ var I18N_DATA = {
   en: {
     DIMS: [
       { key: 'd1', name: 'Emotional Demandingness', color: 'var(--c-d1)',
-        advice: 'Try practicing “delayed gratification”: when a friend doesn\'t reply instantly, give yourself 10 minutes before deciding whether to follow up. Spread your emotional outlets across multiple channels (exercise, journaling, other friends) instead of fixating on one person.' },
+        advice: 'Wait 10 minutes before chasing a slow reply. Spread feelings across exercise and other friends.' },
       { key: 'd2', name: 'Self-Centeredness', color: 'var(--c-d2)',
-        advice: 'Practice asking about your friends\' lives: before sharing your own news, ask “how have you been lately?” and genuinely listen. Try making at least half of each conversation about the other person.' },
+        advice: 'Ask “how have you been?” before sharing your news. Make half of each talk about them.' },
       { key: 'd3', name: 'Blurred Boundaries', color: 'var(--c-d3)',
-        advice: 'Remind yourself: a friend having other close relationships or wanting alone time doesn\'t mean “you are not important.” Take the initiative to give them space, and try developing your own independent circle.' },
+        advice: 'Their other friends are not a threat. Build your own circle and give them space.' },
       { key: 'd4', name: 'Crisis-Making', color: 'var(--c-d4)',
-        advice: 'When friction arises, pause for 20 minutes before responding and ask yourself “will this still matter in three days?” Filter out the “big issues” that are actually small ones before asking friends to step in.' },
+        advice: 'Pause 20 minutes before reacting to friction. Ask if it will matter in three days.' },
       { key: 'd5', name: 'Resisting Feedback', color: 'var(--c-d5)',
-        advice: 'Understand advice as “they care about you” rather than “they are judging you.” When you receive a gentle rejection, repeat to yourself “what is being declined is this request, not me as a person,” then give each other some breathing room.' }
+        advice: 'Hear advice as care, not judgment. A declined request is not a rejected person.' }
     ],
     SCREEN_QUESTIONS: [
       { dim: 0, text: 'When a friend replies to my messages a little slowly, I start worrying that I might have upset them.' },
@@ -1248,11 +1248,11 @@ var I18N_DATA = {
       { dim: 4, text: 'When a friend doesn\'t comfort me the way I expected, I feel they don\'t care about me.' }
     ],
     TYPE_DEFS: [
-      { key: 'vampire', name: 'Emotional Vampire', sub: 'Emotion Dumper', advice: 'Under pressure you tend to use friends as an emotional outlet, habitually pouring out worries while rarely caring about their feelings — friendship can slowly become one-way. Suggestions: before venting, ask “is now a good time for you to listen?” After each vent, try to care about how your friend is doing. Practice digesting part of your emotions yourself before turning to friends.' },
-      { key: 'companion', name: 'High-Frequency Companion', sub: 'Social Dependent', advice: 'You value companionship highly; your sense of security depends heavily on your friends\' timely responses. When they move at their own pace, you feel neglected. Suggestions: lower your expectation of contact frequency to a more realistic level. Develop hobbies for alone time so companionship becomes a bonus rather than a necessity. When you miss a friend, say so directly instead of probing with questions and emotional testing.' },
-      { key: 'approval', name: 'Approval-Seeking', sub: 'Validation Seeker', advice: 'You care a lot about friends\' opinions and need their affirmation to confirm your own value, which makes you anxious and puts pressure on friends. Suggestions: put self-affirmation first — ask yourself “how do I think I did?” Keep a record of small things you did well and build your own evaluation system. Treat friends\' opinions as references, not verdicts.' },
-      { key: 'controller', name: 'Controller', sub: 'Boundary-Blurring', advice: 'You want relationships to develop the way you expect and unconsciously intervene in friends\' choices and lives. Your intention may be caring, but insufficient boundaries can make others want to escape. Suggestions: practice “suggest once, then respect fully.” Replace “I think” with “what do you think?” Accept that friends have the right to make different choices — that is what trust means.' },
-      { key: 'taker', name: 'One-Way Taker', sub: 'Resource & Help Dependent', advice: 'When you face difficulties you turn to friends first, but when they need you, you find it hard to give equal support. Long-term imbalance makes others feel drained. Suggestions: before asking for help, assess whether you can try to solve part of it yourself. Remember what friends have done for you and respond to their needs in time. Turn “mutual trouble” into give-and-take.' }
+      { key: 'vampire', name: 'Emotional Vampire', sub: 'Emotion Dumper', advice: 'Under pressure you vent to friends and rarely ask about their day, so care flows one way. Suggestions: ask “is now a good time?” before venting. After venting, check how they are doing. Sit with part of the feeling before you reach out.' },
+      { key: 'companion', name: 'Companion Seeker', sub: 'Social Dependent', advice: 'Your security rides on fast replies, so a slower pace feels like distance. Suggestions: agree on a contact rhythm you both keep. Build solo hobbies that feel good. Say “I miss you” instead of testing them.' },
+      { key: 'approval', name: 'Approval-Seeking', sub: 'Validation Seeker', advice: 'You need friends’ approval to feel worthy, which makes you anxious and pressures them. Suggestions: ask yourself how you think you did first. Keep a list of small wins you own. Treat their views as reference, not verdict.' },
+      { key: 'controller', name: 'Controller', sub: 'Boundary-Blurring', advice: 'You want the friendship to go your way and quietly steer their choices, even out of care. Suggestions: suggest once, then respect their call. Swap “I think” for “what do you think?”. Accept that they may choose differently.' },
+      { key: 'taker', name: 'One-Way Taker', sub: 'Help Seeker', advice: 'You turn to friends first in trouble but rarely match their support, so the balance slips. Suggestions: see what you can solve before asking. Notice what they did and return it soon. Keep it give-and-take, not one-way trouble.' }
     ],
     TYPE_QUESTIONS: [
       { type: 0, text: 'When chatting with a friend, I unconsciously steer the topic to my own worries, even when they wanted to share something happy.' },
@@ -1289,9 +1289,9 @@ var I18N_DATA = {
       { score: 5, label: 'Strongly Agree', desc: 'Almost always like this' }
     ],
     BANDS: [
-      { min: 90, name: 'Pronounced High-Need Tendency', text: 'You greatly value the connection between friends and invest a lot of emotion in relationships. This sensitivity and investment shows that friendship holds an important place in your heart — that itself is a good thing. But when “being responded to” becomes the only pillar of your relationships, the other person may feel strained. Try pulling some of those expectations back onto yourself: you don\'t need to be caught at all times to be worthy of love. You are already aware — and that is the beginning of change.' },
-      { min: 60, name: 'Moderate High-Need Tendency', text: 'In friendships you are used to both giving and taking, and sometimes you pin your sense of security on others\' reactions. Most of the time your relationships are healthy, but during emotional lows or friction, you may unconsciously amplify your needs. That is not wrong — you can just be gentler with yourself: soothe your own emotions first, then reach out to friends. You will find you are stronger than you think.' },
-      { min: 25, name: 'Relatively Healthy Relationship Boundaries', text: 'You know how to give friends space and how to take care of your own emotions; relationships nourish you rather than burden you. Even so, remember: being healthy doesn\'t mean having no needs — showing vulnerability and asking for help once in a while is also a form of intimacy. May you keep this clarity and gentleness.' }
+      { min: 90, name: 'Marked High-Need', text: 'You give a lot to friends; when replies become the only pillar, they feel strained — keep some of that expectation for yourself.' },
+      { min: 60, name: 'Moderate High-Need', text: 'You give and take; in low moods or friction your needs grow louder — soothe yourself first, then reach out to friends.' },
+      { min: 25, name: 'Healthy Boundaries', text: 'You give space and care for your own feelings; being healthy still allows asking for help — that is intimacy too.' }
     ]
   }
 };
@@ -1394,11 +1394,11 @@ var I18N_TEXT = {
     heroBadge: 'Self-reflection · Not a diagnostic tool',
     heroTitle: 'Are you a “high-need friend”?',
     heroSub: '50 questions · about 10 minutes · two stages: screening + type breakdown — see the role you tend to play in friendship.',
-    dimName1: 'Emotional Demandingness', dimDesc1: '— expecting others to respond to your emotions anytime',
-    dimName2: 'Self-Centeredness', dimDesc2: '— conversations and attention always circle back to you',
-    dimName3: 'Blurred Boundaries', dimDesc3: '— struggling to accept the other person\'s independence',
-    dimName4: 'Crisis-Making', dimDesc4: '— habitually amplifying conflict and lows',
-    dimName5: 'Resisting Feedback', dimDesc5: '— reading advice and rejection as disapproval',
+    dimName1: 'Emotional Demandingness', dimDesc1: '— wanting quick replies on your feelings',
+    dimName2: 'Self-Centeredness', dimDesc2: '— talk and attention circling back to you',
+    dimName3: 'Blurred Boundaries', dimDesc3: '— hard to accept their own space',
+    dimName4: 'Crisis-Making', dimDesc4: '— enlarging conflict and low moods',
+    dimName5: 'Resisting Feedback', dimDesc5: '— reading advice as disapproval',
     btnStart: 'Start the Test',
     qDimDefault: 'Dimension',
     transDone: 'Screening complete',
@@ -1431,14 +1431,14 @@ var I18N_TEXT = {
     shareIslandDims: 'Five Dimensions',
     shareIslandType: 'Type',
     shareIslandTips: 'Small Steps',
-    shareTierLegend: 'Bands: high ≥20 · mid ≥10 · low <10 (max 25 per dimension)',
+    shareTierLegend: 'High ≥20 · mid ≥10 · low <10 per dimension',
     shareTierHigh: 'High ≥20',
     shareTierMid: 'Mid ≥10',
     shareTierLow: 'Low <10',
-    shareTypeFocus: 'Across the five dimensions, this type mainly maps to:',
+    shareTypeFocus: 'This type mainly maps to:',
     shareQrLead: 'Scan to take the test',
-    shareQrNote: '25 + 25 questions, two phases to see your need pattern in friendship.',
-    shareFooterNote: 'This is a self-reflection reference, not a diagnosis or judgment. May you be well held in your relationships, and keep some room for yourself.',
+    shareQrNote: '50 questions, two phases to map your pattern.',
+    shareFooterNote: 'A self-reflection reference only, not a diagnosis — may you be well held and still keep room for yourself.',
     shareTitle: 'Are You a High-Need Friend?',
     shareSub: 'High-Need Self-Assessment · Result Sharing',
     shareMeta: function (total, pct) { return 'Total ' + total + ' / 125 · Similarity ' + pct + '%'; },
