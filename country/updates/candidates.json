@@ -1,7 +1,175 @@
 {
-  "generated_at": "2026-11-23T08:22:49Z",
+  "generated_at": "2026-11-30T09:11:11Z",
   "note": "本文件为自动抓取的候选池，未收录。人工核对后把要收录条目的 approved 改为 true，运行 merge_candidates.py 并入 data.js。",
   "candidates": [
+    {
+      "title": "Thinking of Moving Abroad? 10 Expat-Friendly Countries – and 6 That Make It Tough - Yahoo",
+      "source": "Yahoo",
+      "date": "2026-11-29",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNc2FGcWdFZU1yaGFHNFJmMkJrdjcxT2pGc294R1FyZ2dLV2w1cGwxcVg2TXBBZXpYSW9OVW1jRnB1Mlk0Y0ROSXN4ZTN6aDAxNmtydFhtUE04d0tuQlBNTm9Cd0lRQkpGeG1iOEs3VndmVHpjaVdRUkdJWlY0RFJGZUxtZDItSm13MXlsY3NJTUxoV25IWVYwUzVyTFcxZw?oc=5",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "approved": false
+    },
+    {
+      "title": "Vietnam Plans Digital Nomad Visa; Here’s What It Could Mean For Indian Remote Workers - Curly Tales",
+      "source": "Curly Tales",
+      "date": "2026-11-28",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNRkp2RktPSUlnSTI3ZUVmUmp1c2hCUUlKVTRaMkZoMU40MGNEeWVyeFBXeVc4Mjg4NXNsbG95dnNPR0JQQTBjSnpjLUdWZ2pUSmJfbjRzeTJZcV9NS0x0UmJsWHdvV1g5ekFlSmRTVDU4b1dmNVl2bGV4TlVaYTJBSTRwV3VRZ1NRUUpCOWduWUgxZEZNREVqeS1tRUROenhwTEk5NHB2c3drNjZuOEtycHh0dTBSMm_SAbwBQVVfeXFMT3hwVzl2SnZpS3lMbUxRTVJidGR6d2NqcWJmQkVySVI3dUozZ1NUMkhNeTdKbkRoRldZWFVTdkNuMmpEZ3B3VmtIUXRJV0p4LWdYeEZWSFlCYWpDWDNjaXAxY2luU0luMEw1VnpZLXg5OFd4S29SWWRRQVo2OUdtWHBFc1ZLZFhPZF9NWlNmMEtIZTFCOFRyTl9TZ1NPaFE2bmJFYXRRM05ybWhDSldxdl9DaVJ3cy1JSmxUQjA?oc=5",
+      "query": "\"digital nomad visa\" OR \"residence permit\" when:14d",
+      "approved": false
+    },
+    {
+      "title": "Golden Visa Routes Tighten As EU Urges Changes To Some Citizenship Programs - Forbes",
+      "source": "Forbes",
+      "date": "2026-11-28",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPUmMzVDZ5NDdRNjVBSzVaLXhvcXpzR3ZDLUYxQndnZHpGeVphaG0xUHlvVXRLZHVxYUNxb0QtMEEyWTA0dm5SNExpTFctbE15TFRhcy1YTzlBemN4ZjJWbnZBOHpvUzBrVnpkaUdfbjA1ejVNNGpVcXJyOUctZmJtMUkydHVIYmNERmRtanBlVEQ4SnE0MFJMWVRDVEFrLVh5TEY1WVpFbTl1SnR3WFpaRDBIZVM5Y19GWm95RlVQR3dUYXN6NXc?oc=5",
+      "query": "\"golden visa\" OR \"citizenship by investment\" when:14d",
+      "approved": false
+    },
+    {
+      "title": "Visa uncertainty leaves AU international students rethinking their futures - thewash.org",
+      "source": "thewash.org",
+      "date": "2026-11-28",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPT093cFh6RVVsZktPeURBUjgyVGRsSkpUdHlURDJLRFpXNVJKTk9qYnZXYjZBQWxybW4wSUJxNjMzUDdZQWZyU2JMMUcwSDV6QUltaG94LXhYTTRTazVvVnNheloxenhVSmlOMU9kVzJXSE80dzA5Y3ZLV3o3RzNtckV6cEhSdTJWMXFYUW1kamNiY3ZsVDdRU0Y1N0RlOTEzZjFYX3g2RURjdw?oc=5",
+      "query": "\"visa policy\" OR \"immigration policy\" changes when:14d",
+      "approved": false
+    },
+    {
+      "title": "House Democrats shouldn’t repeat mistake of 1974. Take permitting deal. - The Atlanta Journal-Constitution",
+      "source": "The Atlanta Journal-Constitution",
+      "date": "2026-11-28",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9FR0VxT3JsWEVDVkxIWXRuYU9lUXdpNUdoTmE3azVwdXVmQ1VWWGZjQXhlYTBfbmZxSVM3TlhqR2laVHozRTJrRWxZVkRyZWRJOE1DU1E3eUN0ZDVnLVFmWFkzZHduSTlHeTRyMWRPT3p0RmQ2Ymt0ZHlGRTJQbUk?oc=5",
+      "query": "Mexico OR Panama OR Georgia OR Serbia residence permit when:14d",
+      "approved": false
+    },
+    {
+      "title": "Trump effectively ended asylum. Advocates look to the Supreme Court to restore it - NPR",
+      "source": "NPR",
+      "date": "2026-11-27",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNeTBwVFYtVzRWWUgxSmFYZzBNMFBORndRMmJpTzVOT2ZRbFJua0RkeWJRQl9rajJFc0NJeUhwdUs0elVrOG90b1diVnJhM3lydzlXbndPdkZkSFVxTndLZkxVajZubGN3Ny1Xai1NVm5Uc2ZFdEsxZmVOTkozX29yNUVhTHQ4eVg4SGtaTFNwNWQwcms?oc=5",
+      "query": "\"visa policy\" OR \"immigration policy\" changes when:14d",
+      "approved": false
+    },
+    {
+      "title": "A Home Away from Home: The Best and Worst Cities for Expats - Falstaff",
+      "source": "Falstaff",
+      "date": "2026-11-27",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOTlRPQ2JrWDVZdl91NEg5UTRhNHVjcnlWWHItQmVwanV1X1dHM201cUhKeklLOVlsemttOFJvN1ViWjM3b1RERGxvVkFmMV9Eb2ZRd3FSRHVCN09zcjhtaTFEcDh0SFJJcUhJNjZmbGFMeFlyU29HeGt3ODZScUw4YWxTM1hQUEU3Tk9HdGszY2FpSjhqM3c?oc=5",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "approved": false
+    },
+    {
+      "title": "Korea to tighten visa checks on foreign entertainers to curb trafficking - The Korea Times",
+      "source": "The Korea Times",
+      "date": "2026-11-27",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPVjZYOVNyX1NmVUVhalowbnAteU5OYUpRY2FKdk1lWmUzdkR0VjJyQ2Jxc0plY1FwaUQzbzFxQi1RT2dtT2ROc2lGWjFpWUwyb2h5X2RZLVFrRFB2RDUwdEtKWFI0eEdwbU5ETU03a2czUDNINEljemE1cGJZT0RHM0RhdDVkUkYtVkNfSGM1OHRpUEdQWDVfdVVIT3ZLdlFZcTRSWDBiQUZhM2ZfbHNEMWppeXNoR1NoTjdDNTZNN1ZPVjNZelN0WNIBzgFBVV95cUxPR0NaS2NlUGxEbVd4aUNhanJtUm1fa3lwb3ZpUjl2Tkc1VzFxdGF4bC1uZjJfMzFJbFlQbDJDLUQtUnhaLXAxZVNOVlJIT0hlYXkyUHBSdmxQRlFDYmt1OUpMYnd0RHZQUlVFUDdtYXIxZFRpbl9aOUE1Znlhb3ZSX3l5aHdzLXlUR3daczRnTFh5NE5ncjhtSFJnVzFMZHpLdDBEbU5HYWJPZ0lNVm43U2NYZElYQ0xaQVpLbmdBcW0wQ0U5TEZ6NXhUY21Hdw?oc=5",
+      "query": "Japan OR Korea OR Taiwan OR Singapore visa OR residence when:14d",
+      "approved": false
+    },
+    {
+      "title": "Could Spain bring back the golden visa under a future right-wing government? - Majorca Daily Bulletin",
+      "source": "Majorca Daily Bulletin",
+      "date": "2026-11-27",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPR1JfX0NOY2JhMTVPZ1Vrd0RYZ1R2M05qQk0wUU9TTlNQc3VIUzNhOElBWURJQUVOT2FrVmc0TUhtU1diYmwwckxmSG1QajZ3WFlFdFY4TUNDc0IwalFlZ1djczZhRjlMRFNtZ1ZtTEFhMmp3eFBJUW14SDZrbUFqM25oV19LbTdQVTMtbVJMZUxKYS1CWkVQbXc0Ty1wenpraUhnOWFlcHNUcU45X0t3TXlXTUkwcGF4TS1sZk9SUE44SFNVLWZsVGtqVHRsQm1hRWVXSEpVRnZPX2RL0gHcAUFVX3lxTFA1Zk1HWWIySEx6azVxbE5WMzdmWWczby1QZVpraGtqSGoySDFITm9NbFNEZGc2Y3hFUHIxRlNpQ1NwaXFrdm1KZG12TmV4Z3Z6Y3NKQ24xVGE4LTBabHFSZHRLY283RUxFdXozQ281d3dXLVdWODN0N245T3hYNVpkVEYwYUpSbmpScWJqNV9sTzAzamFzN3Y2XzFrbGIzTWcwOExqd0puNjYzdVI0Yl9nMGRmd1FqOFJpWVJidzI2S2o1Q0xFNmFRWXNQbW5yQzFOT3k5TGdOSkNjdkU?oc=5",
+      "query": "Italy OR Spain OR Greece OR Hungary \"digital nomad\" OR visa when:14d",
+      "approved": false
+    },
+    {
+      "title": "Croatia Digital Nomad Visa: Costs and Planning Guide - Global Advisory Experts",
+      "source": "Global Advisory Experts",
+      "date": "2026-11-26",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOM2RaY1E3eHp0RXF5R2NTWWNJUHdCZUV2VVJmZ3lVODNPeFo2cm9kYkJsQVhCX0xscXZpZmc1Q0hxb2w4TFhjY0U0cmJGNVhGam9oZFQxb3RfNndRczZoNkVUMzFEVmh2VHljQlFDZUF4NnNlZ2hEWXhHTmpySG1KZUkwd3M5b2hwSHJZTGlBRnBRbVg0RUxfcHhUS3E0QQ?oc=5",
+      "query": "\"digital nomad visa\" OR \"residence permit\" when:14d",
+      "approved": false
+    },
+    {
+      "title": "Best places to retire in Germany for expats - Expatica",
+      "source": "Expatica",
+      "date": "2026-11-26",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOblQ5YUlXQ2JQOEVIZTBSeE1oWkJheW91c1RmeGZiX1R0bU0yVEZkVDlkTE5CZ2VaNEprdlRZZHU4VmJfaG1uVFlISmhIVWdjdjAxYzg1RTl1ZGxodjE5WlVmdjQwRGpRcHNDLUIwYWVpRHBtYlhWaVR6UnRZcUZfbjh2a0U3SlJTOWVZdm1kaFQ?oc=5",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "approved": false
+    },
+    {
+      "title": "8 Cities in South America That Are Becoming Retirement Hot Spots - AOL.com",
+      "source": "AOL.com",
+      "date": "2026-11-26",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNZnRBaTlGUXJFZTNTeTlDU0lPR0FtbFNyc3k3WFhQQ0tTSXRoaTUxd01SNDF3OEY1dC03TldaaGZoX2toT0RsTVBaeVJYTGFnRDdPNGVmM29fd1o2czI5MlVTNzk2SGhkRV9zamNSa1poblBfMFYweUU4VUdPZ254dQ?oc=5",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "approved": false
+    },
+    {
+      "title": "Belarus extends visa-free travel for 38 European countries through 2027 - VisasNews",
+      "source": "VisasNews",
+      "date": "2026-11-26",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPTWg0clJQS05uYnI2eW5QbnBjWTk0ZFRVWGRjNmR3WFphR2FFdGl3NVhPT0h2WnYxWGllVEdVcnVzVnFFbmNIMi1mR2NCYWZnZ1dZYmo3N094c3R0MjhLU0pxSXd3S2s5Y01JRmNrb3VJSDBFZHUwYTlJNHlad3RyU1BVYWtwZF9lNlFtdHBMc1dUd0ZTNzUzR29uTTRtdw?oc=5",
+      "query": "Japan OR Korea OR Taiwan OR Singapore visa OR residence when:14d",
+      "approved": false
+    },
+    {
+      "title": "Greece Ranks Fourth Among the World’s Top Destinations for Digital Nomads - GreekReporter.com",
+      "source": "GreekReporter.com",
+      "date": "2026-11-26",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1fSkRFY1VSYTJhT085SjAzaUxEX3I5b1lhbUlKT0tia09ieGlsQWtpMEt3TTltWnltZWt4NkZlQTY5VlpXcHQzc0QwZ1RMXzNISGRKVGJFZE5mZjNCajJJYVk0aHEwRUZvSlBtbUhjcTdDN1JqdkE?oc=5",
+      "query": "Italy OR Spain OR Greece OR Hungary \"digital nomad\" OR visa when:14d",
+      "approved": false
+    },
+    {
+      "title": "Congress will need to ‘force’ changes to immigration policy, says House Democrat - NBC News",
+      "source": "NBC News",
+      "date": "2026-11-25",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNGNpS0VqT1MzN3o1TmVTeDcwRk9HZ01MbERuVDZQVV9EaHBBcnczLUdYdHk5NXc5RG5GNloyR01Sak1VRThrcUVsWVo2d3loazN1aXVLcW1URFhfakZYWWVWS3I3akdWUEI1Snh5amVYd1BveGptNldDRDdWY2RtUHQ5THV2R2IwUm1uVkRaQnQta0RvcXEyMmZueWFPb210YzRMeUthZThZcll5cEg4LTEtZmwxZ29TQmJENzA5NHBFa0FtOFpjXzZIVzU0d1Br?oc=5",
+      "query": "\"visa policy\" OR \"immigration policy\" changes when:14d",
+      "approved": false
+    },
+    {
+      "title": "South Korea: ‘Visit Korea Year’ Temporarily Exempts 22 Countries from K-ETA - Fragomen",
+      "source": "Fragomen",
+      "date": "2026-11-25",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPbmpRaU1WTmhHbnZIQW1fTkJBakZQUjk2RHhCczRYNG5hYU5TWEFwMXJFejlTVDFhVE8wd0lyMWhBZDUzZllxUUZLUE5lU3pWOERjMFJlTG5MakRDSXBtVW5UYnRwdjRFOTFEVkpCZjNVQ2dIQzJMZURRSFAxQ0RkZERJX0RUYkE3Z1RSNWYzWDh3a0Y5d01DREVZdTh5LU1meXNtMkRGUTdvTEcyZVlMTg?oc=5",
+      "query": "Japan OR Korea OR Taiwan OR Singapore visa OR residence when:14d",
+      "approved": false
+    },
+    {
+      "title": "Visa Korea: \"South Korea Leads in Digital Payments, but Global Interoperability Remains a Challenge\" - BigGo Finance",
+      "source": "BigGo Finance",
+      "date": "2026-11-25",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1HYVBnNVcyX016YVE4T2x5akxtWnNPQUdtYU5rMzRQcEktbHRfUzIwWGo5d09WY2xZR0s4UG1LM3VvN2c1ZWNITmprZGEyS3ZkX1NWb1NwTGJHNDgtTDBmcmQ3ckwwWHJXTHVBbUNGcV8yVUsySmc?oc=5",
+      "query": "Japan OR Korea OR Taiwan OR Singapore visa OR residence when:14d",
+      "approved": false
+    },
+    {
+      "title": "These three countries offer long-term stays to Egyptians without visa - Egypt Independent",
+      "source": "Egypt Independent",
+      "date": "2026-11-25",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOOVctajlrS3ktMi1qQjhwUnNTbG9sWjZMS0FReVRDTkEzb0d3bXVCSFNuZ2drQy1VSFpSTVJCeEQ4TWZBdy1xVUNSQnA1REhKY1FTcHNpVEZ1RjQ1TkYtX2NEZURQT1lwb0pWT1NEd1R4Zm9uWTVxUjhwRU5jU01VazA3RU1kTHdUQmJYYUFaSzBZWGlpaXhOV1JZaXE4Nk5oSWZIa2R3?oc=5",
+      "query": "Mexico OR Panama OR Georgia OR Serbia residence permit when:14d",
+      "approved": false
+    },
+    {
+      "title": "Navigating International Mobility: A Complete Guide to the Mercan Greece Golden Visa - timesdaily.com",
+      "source": "timesdaily.com",
+      "date": "2026-11-24",
+      "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOdEZ5ZGR6MHE5Xy1pMl9QMlQ4SHBoTlc4QW11SzNqYkhRaURvaG1yb3NDSVU5LXpfLTBlREF3ckRseGhSZ3lxRTlOQ0JZclhWQk4zRnNzUTRic0dGYlNEMnkwRTlDWnBKVFN0enBLN2ZZbzRNM0FGV1BiTXV0dnU3M0pjOGNRUmdUUjRUSzRpaEFNZ1I4VGRjWjRsLVZxblJZODEzQXA3a2JtclZkSGpGZUdGRlI5aGFoZ0tDWHo5QVo1bFNTaU9BMGJubHpqdHMtOEU1STBGOUd3UGpmQzNPU09YdkJUSWhLRjR5cDVqcXJiSUNaU1NlX2t1bWpfUW8?oc=5",
+      "query": "\"golden visa\" OR \"citizenship by investment\" when:14d",
+      "approved": false
+    },
+    {
+      "title": "Portugal Golden Visa Fund Rules Approved for May 2027 - IMI Daily",
+      "source": "IMI Daily",
+      "date": "2026-11-24",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWHNvQThaakdOZ25ndUdBV0JZbTdjOW95VHN6VkprS0RPaXhFcVlSOU9RVzhjLTFSWEpDa1l1TXR4aFMycVNJRERqbWhnejVBU04tTWZ5YWlBYnJwUHJERWZ3UlRKLWJteG5kZ0R5UXFDYnNTSjJPWE0teUdxWHBWazQwT0ZSQlY0VG1lQXhydU4?oc=5",
+      "query": "\"golden visa\" OR \"citizenship by investment\" when:14d",
+      "approved": false
+    },
+    {
+      "title": "Spain Tops the Global Digital Nomad Index as the Race for Remote Workers Shifts From Attracting Them to Keeping Them - The Detroit News",
+      "source": "The Detroit News",
+      "date": "2026-11-24",
+      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPQnRzZlczN09QZmUxZ0otU2FKdnVZTkxjZnF0eTR1eW14UElXQjMtV2JGZnl6V1I3T2Z3RVh2d2tFcktYcGtYLVN4a1U2cy10ei1MZXVaT2dVZFB1cEZpWldUQTNXazdyZFRnb19ZMjhxMGpsOXFWaTZRWS03TjBmQ29BcTRyRC1ZTW9Oalo5QWlFc1BOQmU3VmJxOU83MkhRZzZEOEFOa0VWVGQyRTZzQzh5X2dJZFZWU1lOXzVLaVpMS0FjdnZxQUtTa0JwTUhRZlV1YlEyaG50LUZDTkQyV0RRdTlYRXNnR1UtdWVqQnFsbGZGVGx1bWM3cGVWVEtBYWc?oc=5",
+      "query": "Italy OR Spain OR Greece OR Hungary \"digital nomad\" OR visa when:14d",
+      "approved": false
+    },
     {
       "title": "5 Years Residence Permit Greece: 2026 Guide - Global Advisory Experts",
       "source": "Global Advisory Experts",
@@ -27,11 +195,51 @@
       "approved": false
     },
     {
+      "title": "How Do I Apply for a Residence Permit in Portugal? 2026 Business Guide - Global Advisory Experts",
+      "source": "Global Advisory Experts",
+      "date": "2026-11-23",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNbVJQMEp2QWZSR1Z5UXRNWFUzakRka05uVW1tdEhGcEJJaExNYzIwYzBwZG5KS1JEYTlVcXhsRng1TnpLbUdtNlk5VnBNcmdReUdRRWpfZ19mMDNNc3NFVmRUVHduMWpYTHRIS0ZrcGRUSVR3dERvcERQR2xyNVM0OXcwSVllOGZtcjBMN2M3bWRkbmJjT2p3Mw?oc=5",
+      "query": "\"digital nomad visa\" OR \"residence permit\" when:14d",
+      "approved": false
+    },
+    {
+      "title": "Liechtenstein Residence Permit Lottery: How the Draw Works - deeparrival.com",
+      "source": "deeparrival.com",
+      "date": "2026-11-23",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPRW1WVV9tQzNPX3NzNjhRaEVCR1JBU0dtNFBOYWVIQkkxTGVMc1pjZVY0d043bUNsSUJKcjNDOWlDWUNJUldLY25qQlZaUS1XZVo1RkdkTnduMW9YbXN6VU82TktqM3kyVEo1emNtNGhCVkRGOGtaZFlxMkhMd0V1dzg2OUJKQWlGSmFJcUlJMDY0Z01sblUza1VwWEdsMDAxcFRsOEpTVDBKN3ZoMGNDZg?oc=5",
+      "query": "\"digital nomad visa\" OR \"residence permit\" when:14d",
+      "approved": false
+    },
+    {
+      "title": "'Tinned tuna': Brit reveals how moving to Aus drastically changed her lifestyle - Sky News Australia",
+      "source": "Sky News Australia",
+      "date": "2026-11-23",
+      "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxNQzRfZkZUdWExdkxONGRGUnZYbWhfRVU2Rk8zUDBlazUyWEJXNG91M0JSM2VMRU90djhNLU8zOV9rcTBlYl9VQzNzNHdVRG5fRVhQd0NocGdoWWxHNXJtMmcxUGFGNkJOdTROSzBSVmFKc1VUdDEtUUVxNnB0dXRpeVlmMXVleGFqRmZkYl9fbjlCQXdOdkxPeHRYUW5YRS1sdHBVSlJELUdCVGo4T2tYdTBVbTR4M1pGdXNRZTRMNWp2b2RXMVVOMzVfLWpXNldub3AyOWgydk5kVDc2YjUxcmliWUVWemg5cHlqbWhSalhES0ZWZ3BlbFlLdkZRUkVKVlVpcnJVTm15NXoyUGRtdjhEZUU3X0hTV29MUlo3dw?oc=5",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "approved": false
+    },
+    {
+      "title": "Visa links agentic risk with resilience in Singapore - QA Financial",
+      "source": "QA Financial",
+      "date": "2026-11-23",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMUsyc1RTTnRVUW9QdWFDbkt5NXVGRFJiRHFLeFl6dkROSDR3NUNnVFNoRkZyRGk1OW96dm40LUk3QWZTOWRmNXdIV3ZDNjlRRDlCaDBRRmdiWUl0RkduM1hDVmRFVTdnbWJZQnRtTkpMZ1VQYmQ0Rmg2LWo2WGdvSWtuSV9CMW1PNGxGZ0Vhc0hYZw?oc=5",
+      "query": "Japan OR Korea OR Taiwan OR Singapore visa OR residence when:14d",
+      "approved": false
+    },
+    {
       "title": "Left in limbo: What happens to foreign spouses in Japan when a marriage ends - The Japan Times",
       "source": "The Japan Times",
       "date": "2026-11-22",
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOOEhGckEzVWdUSW5nT3dlM0xYN0xQa2g2SlVyMThZU2FIbFRWWEFWRDZMVTJLRnN2c21rZS1MVmJxVFBRQXlCX3ZBbkFpdGdvd2JrV2p3MURXaWlVbEpGaFNVY2Fkc3BscW52NnQzSkJ5NWhIRGZHY21SREYxXy10OW90TEk2cHZOWHMxWlBDVmE5SHZDMDZPcl9xSVQ?oc=5",
       "query": "Japan OR Korea OR Taiwan OR Singapore visa OR residence when:14d",
+      "approved": false
+    },
+    {
+      "title": "Is Portugal's Golden Visa the right choice for your family? - The Portugal News",
+      "source": "The Portugal News",
+      "date": "2026-11-22",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQRXRqY0Y5YkJNOVVWalotWUZXb2xkdllnQmFjM2R6TDNzTXktM1lILUJJUm9YTDYwY1k4UFlnYTVJdkNuN2NMZWhOVlBzWWh3eERqSHZrMGlwM21ib2wwX1Nja2ZCNmlGVjBoM1VHc2JJSlVrT2FMRWVBY3N3cXhOdjBjZmk5QlhweU9scFExTEljWHFLUzhzcUJkNzBPenllbkxFa0hSaFd3dnBxbGM5OGdfNA?oc=5",
+      "query": "\"golden visa\" OR \"citizenship by investment\" when:14d",
       "approved": false
     },
     {
@@ -48,6 +256,14 @@
       "date": "2026-11-21",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORDVvWG9pQU1tdFVSVFgwZDdFODlTN2dHMjNwOGtkcEZYUUE3eHlXaThUR0dpX1NaTWQwczVVVlBiX0lXcmZYeEhhdWxReV9tWlpxSzFzdFV3WTQ3N1UzdzJ2V3lMVkt6ZVZWZlJLdC1nQXNZSnd4dFdvNmxIU3dYMUNUZWdxVm0yWlVoenlrYVZhZDBQdFR1LTNhb0R1eUJCU1VndDhSc3Y?oc=5",
       "query": "Mexico OR Panama OR Georgia OR Serbia residence permit when:14d",
+      "approved": false
+    },
+    {
+      "title": "D7 & Digital Nomad Visa Health Insurance Requirements in Portugal (2026) - The Portugal News",
+      "source": "The Portugal News",
+      "date": "2026-11-21",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNVkZSdFBTM2Y2MFBjME5qaFhhcmswTkptSlFjZmU0MnByWGNhWVNiSXh0ZUtOeDBuUlRIQ0dRYkJJcTA0clVLc2RFeDBnSzlxdU1TRTdwZVNFYkVMakV3UmtlN0p2QWI2Y09PcXJKSDkwS1kydUZCVkpyeHlnTXdUUW1manRvaU5jZzZyQUNHWml2akN1bWgyam5YSDNVSUl4ZXBIQWtQZ2ZldGlMQWhFamhPd2xaZU0xU2tZVDBBdEgwZw?oc=5",
+      "query": "\"digital nomad visa\" OR \"residence permit\" when:14d",
       "approved": false
     },
     {
@@ -147,6 +363,46 @@
       "approved": false
     },
     {
+      "title": "New Policy Brief Finds Major Health Care Policy Changes Already Affecting Community Health Centers Nationwide | Newswise - Newswise",
+      "source": "Newswise",
+      "date": "2026-11-19",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPalhMYWtCZjgxQW5JdE1vZy1aU3FZcUZEMjBObDA3RGtjS2Vxcm9wNE45Qmh4WE1OdDFucG9QMVZpWXhIeEVUN2RmTVhhbTRsaTlYaW5nTUxKdFFMa3NNNDdtaVo5WkNwMTZnLUZTY0UtdDJzb0NET3diR1ZGb0NnTFRBNjlqa2Vwc2k0V3U2N0oydXlkd3FFOThvTUpRWF92UFRwN281QlB1RDc0T2xhOVprZFVtSEI5WjV5ZTFkODFSTkR6YTZQVnFBUDJBNWlMcEhubERza3BMZVHSAdsBQVVfeXFMT2pYTGFrQmY4MUFuSXRNb2ctWlNxWXFGRDIwTmwwN0RrY0tlcXJvcDROOUJoeFhNTnQxbnBvUDFWaVl4SHhFVDdkZk1YYW00bGk5WGluZ01MSnRRTGtzTTQ3bWlaOVpDcDE2Zy1GU2NFLXQyc29DRE93YkdWRm9DZ0xUQTY5amtlcHNpNFd1NjdKMnV5ZHdxRTk4b01KUVhfdlBUcDdvNUJQdUQ3NE9sYTlaa2RVbUhCOVo1eWUxZDgxUk5EemE2UFZxQVAyQTVpTHBIbmxEc2twTGVR?oc=5",
+      "query": "\"visa policy\" OR \"immigration policy\" changes when:14d",
+      "approved": false
+    },
+    {
+      "title": "JD Vance slams GOP governor’s call for immigration reform as ‘morally and electorally disastrous’ - Politico",
+      "source": "Politico",
+      "date": "2026-11-19",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxObWxKMHlnWWVUc0RnVlhydUhnY3Z5cXl0XzEzZ0NpOU1KVWo3cVZvcHZxaXd3dVE4MWJES1dzR0NSY0NuTFZ6dE1hR08yRWhmLWt5QkFYSjlBdExkbDljZnZPTFNCT2ZuWExjUU1QRHVPTzhHUjc3dm1qZGJPdzF5eDdsbHk0VTRhUHQyeFlXbTdfdTVzbkRqbkF5OWc?oc=5",
+      "query": "\"visa policy\" OR \"immigration policy\" changes when:14d",
+      "approved": false
+    },
+    {
+      "title": "Rep. María Elvira Salazar (R) on Trump’s immigration policy - The Washington Post",
+      "source": "The Washington Post",
+      "date": "2026-11-19",
+      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPNUhWLXBQLUtoSldudElYcGJudVloallETkxuMHVTcnByLVFscVJtcllwUlV4YXJWRnJuUkVQSlN5bjZzcnlVbFJhTjNxaVlEYkZVclBDaWxNei1HREtzUHhJVXpNbHVnSi1ybzJJaW52ZFRxNWV3OGVjeDJGTmMxVGlPOXhLWFdkR1YxOW5IblBPQzB2OU1nU2xaeGZhTjJBVm9RUXBYZ0FmeGo3dWpLOTNZbzdPeEhQbTAzdmZITTk4QzlqZk5FdThpeWczX1dCUVlEbDNWbUtTUkNDMklBX1daWHk3NGZ5ejNHYk1vQ1dkZw?oc=5",
+      "query": "\"visa policy\" OR \"immigration policy\" changes when:14d",
+      "approved": false
+    },
+    {
+      "title": "How to Retire in Uruguay: Costs, Visas and More - SmartAsset.com",
+      "source": "SmartAsset.com",
+      "date": "2026-11-19",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0xRVFLaEdURmMtS2V6Ym9hXy1wUi1CaTVWUF91Mm50UmdKUXFWQUxROC1QM0hoVk4tLWNlZ2lzUWVUeDQ1NlltckFJTHZDangzYUNjSnBrSzYzaEtKUnluTEdpVGFRQUVfWUE?oc=5",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "approved": false
+    },
+    {
+      "title": "These Are the 10 Best Countries for Expats and Retirees Looking to Save on Taxes—and No. 1 Has No Personal Income Tax - Travel + Leisure",
+      "source": "Travel + Leisure",
+      "date": "2026-11-19",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOZDJZQVEtZzFGWWIxTnlkWUROUzVtRk9KR19WNkRXOHE4ZmthT05MWmpJRnBfeTVCUWt4UmFfOTk4NmQ2WUVSeFFlaTh5c1ZaMVhfOVZ5RXl6TmktYnQ5bTZsWEtqRlgzejdUVndsV2JHWHhHNkN4SW1QRktWU3dFSW9pdzk?oc=5",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "approved": false
+    },
+    {
       "title": "Turkey Launches Investor Residence Permit From $150,000, No Property Purchase Needed - IMI Daily",
       "source": "IMI Daily",
       "date": "2026-11-18",
@@ -203,6 +459,14 @@
       "approved": false
     },
     {
+      "title": "Q&A: How Pew Research Center Projects Religious Groups’ Future Growth or Decline - Pew Research Center",
+      "source": "Pew Research Center",
+      "date": "2026-11-18",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNd2RwUVNjd3BnaEQ0NlNPcUFpMWszMDZwSjdqd0wwd2FBRWhyQVQ5SXdjRTFJWklaMUl4X01BQ05idjlFZU1tZ3p5bVpFNlJFY1pmd2tRQXlkZkUzQUlDb082QTE5dnlIZ0lJNy11UGtpVFhBT21rdnB3T0ZmTlJZNWluM2p4QTlnUko3SktDSW1JUERJZl9oMktRNHI2TWJZWFNZZWxBWW5tT1g0YVc1WHRLcmh0UWt1Y01ISXpCSlU1MlpXc1FZVA?oc=5",
+      "query": "\"visa policy\" OR \"immigration policy\" changes when:14d",
+      "approved": false
+    },
+    {
       "title": "Christmas Travel While Your German Residence Permit Is Pending: Do You Need a Fiktionsbescheinigung? - Fragomen",
       "source": "Fragomen",
       "date": "2026-11-17",
@@ -255,6 +519,38 @@
       "source": "IMI Daily",
       "date": "2026-11-17",
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxON1ZlbGY1dVBjRlVhWlpLYmZXZ3VZUExkd1d5UlNpVldvR1FzLVprVTVPTmhpdmliY3BYekZxVEdyNUNRSkRUTnJKUXRHNHkwZHZYYXEwcm5TczJ4RnVOUzN5SjdFZkVmb0dGV2ZuSHpvaExVUVM5MS1DYVhObmhuczY0MHQxaTFzblVGcktZRmtwSnRIdmNQb0F6cmFJeVRfOVRFMG1PaS0tYlN0WjhHRXpoa0N6QWpfNjI3aXl3?oc=5",
+      "query": "Italy OR Spain OR Greece OR Hungary \"digital nomad\" OR visa when:14d",
+      "approved": false
+    },
+    {
+      "title": "What the Au Pair Program Reveals About America’s Changing Immigration System - International Relations Review",
+      "source": "International Relations Review",
+      "date": "2026-11-17",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOai0wZ0V5TXVRdUFwQl82NWJVOVlDeTVlUDdheEFIcDRDd2E0RjNKT3loMDRVYUU1NkdsQjJvS1BCWk1NTlhDalRjcDJoS1BPMEhVbDc0MjZQOFBEVzVydFVLMnltaVE5YmhFOExXWkgweUhVbGEwa1pucXpKUlc4VWJJMzcwVnpUTWZpWWpwaUxwLTdEclVxSzFjbjNoNHV1X0loZzcxQ3hHdFFjMVVSX2hYS01MV1FQczcxQQ?oc=5",
+      "query": "\"visa policy\" OR \"immigration policy\" changes when:14d",
+      "approved": false
+    },
+    {
+      "title": "5 Places to Live in Colombia; 2 to Avoid - Where to Live in Colombia? - International Living",
+      "source": "International Living",
+      "date": "2026-11-17",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1SeHQ4dFlNLU9UT1hOeHhTY1NOSkFzWFU1ZVRZRk51b29oOHJ1bTV4SU9FN254dDgtVHRHSVh5WmIwajAzNjFTN2M5NjRZYTJ0bHV2Qm0xLTdMbWsxbzRVSGZJVHYtRWRmQk5lU0x4dlVSeUx1QjRtWUt6c2U?oc=5",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "approved": false
+    },
+    {
+      "title": "For taste of 1920-30s Japan, step into Tokyo’s former residence museums - Stripes Japan",
+      "source": "Stripes Japan",
+      "date": "2026-11-17",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBGZ3FYbzJYWHE5Z1VaMkNLRzZ6Q0U0SjlvMnR1ZlZnV19ucTNnQzR4Ni1kLXpTY0p0S29FS0JSNUZTSklpMEVRbUNKSXFYT1hoNXUyZ3RpUGduVDJIMWpRTmtFZWEyV2twR1V4enJYamhkckdLT2xJ?oc=5",
+      "query": "Japan OR Korea OR Taiwan OR Singapore visa OR residence when:14d",
+      "approved": false
+    },
+    {
+      "title": "Norfolk holidaymaker says visa error blocked entry to Italy - BBC",
+      "source": "BBC",
+      "date": "2026-11-17",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1nNDdjSzZnM05YTWhIOUNiUmR3clZzTEJidUoxemZReURGSHd0YU42OE8xR0ZQdkREVnhQTzdzYWRCQ3pHMWllVHlxVU9iREFwcHFUTmtWdU1HNHc?oc=5",
       "query": "Italy OR Spain OR Greece OR Hungary \"digital nomad\" OR visa when:14d",
       "approved": false
     },
