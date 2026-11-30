@@ -1249,10 +1249,10 @@ var I18N_DATA = {
     ],
     TYPE_DEFS: [
       { key: 'vampire', name: 'Emotional Vampire', sub: 'Emotion Dumper', advice: 'Under pressure you vent to friends and rarely ask about their day, so care flows one way. Suggestions: ask “is now a good time?” before venting. After venting, check how they are doing. Sit with part of the feeling before you reach out.' },
-      { key: 'companion', name: 'Companion Seeker', sub: 'Social Dependent', advice: 'Your security rides on fast replies, so a slower pace feels like distance. Suggestions: agree on a contact rhythm you both keep. Build solo hobbies that feel good. Say “I miss you” instead of testing them.' },
+      { key: 'companion', name: 'High-Frequency Companion', sub: 'Social Dependent', advice: 'Your security rides on fast replies, so a slower pace feels like distance. Suggestions: agree on a contact rhythm you both keep. Build solo hobbies that feel good. Say “I miss you” instead of testing them.' },
       { key: 'approval', name: 'Approval-Seeking', sub: 'Validation Seeker', advice: 'You need friends’ approval to feel worthy, which makes you anxious and pressures them. Suggestions: ask yourself how you think you did first. Keep a list of small wins you own. Treat their views as reference, not verdict.' },
       { key: 'controller', name: 'Controller', sub: 'Boundary-Blurring', advice: 'You want the friendship to go your way and quietly steer their choices, even out of care. Suggestions: suggest once, then respect their call. Swap “I think” for “what do you think?”. Accept that they may choose differently.' },
-      { key: 'taker', name: 'One-Way Taker', sub: 'Help Seeker', advice: 'You turn to friends first in trouble but rarely match their support, so the balance slips. Suggestions: see what you can solve before asking. Notice what they did and return it soon. Keep it give-and-take, not one-way trouble.' }
+      { key: 'taker', name: 'One-Way Taker', sub: 'Resource & Help Dependent', advice: 'You turn to friends first in trouble but rarely match their support, so the balance slips. Suggestions: see what you can solve before asking. Notice what they did and return it soon. Keep it give-and-take, not one-way trouble.' }
     ],
     TYPE_QUESTIONS: [
       { type: 0, text: 'When chatting with a friend, I unconsciously steer the topic to my own worries, even when they wanted to share something happy.' },
@@ -1361,6 +1361,17 @@ var I18N_TEXT = {
     shareTierMid: '中 ≥10',
     shareTierLow: '低 <10',
     shareTypeFocus: '在五个维度中，这一型主要对应：',
+    /* 分享卡专用短名（仅分享长图渲染使用，页面展示与 SEO 一律用 TYPE_DEFS 长名） */
+    shareTypeName0: '情绪吸血型',
+    shareTypeSub0: '情感宣泄者',
+    shareTypeName1: '高频陪伴型',
+    shareTypeSub1: '社交依赖者',
+    shareTypeName2: '认同与赞赏渴求型',
+    shareTypeSub2: '肯定寻求者',
+    shareTypeName3: '控制与介入型',
+    shareTypeSub3: '界限模糊者',
+    shareTypeName4: '单向索取型',
+    shareTypeSub4: '资源与帮助依赖者',
     shareQrLead: '扫码测测你的需求强度',
     shareQrNote: '25 + 25 题，两个阶段看清自己在友谊里的需求模式。',
     shareFooterNote: '这是一份自我觉察参考，不构成任何诊断或评价。愿你在关系里既被好好接住，也留有余地。',
@@ -1436,6 +1447,17 @@ var I18N_TEXT = {
     shareTierMid: 'Mid ≥10',
     shareTierLow: 'Low <10',
     shareTypeFocus: 'This type mainly maps to:',
+    /* Short labels for the share card only（页面展示与 SEO 一律用 TYPE_DEFS 长名） */
+    shareTypeName0: 'Emotional Vampire',
+    shareTypeSub0: 'Emotion Dumper',
+    shareTypeName1: 'Companion Seeker',
+    shareTypeSub1: 'Social Dependent',
+    shareTypeName2: 'Approval-Seeking',
+    shareTypeSub2: 'Validation Seeker',
+    shareTypeName3: 'Controller',
+    shareTypeSub3: 'Boundary-Blurring',
+    shareTypeName4: 'One-Way Taker',
+    shareTypeSub4: 'Help Seeker',
     shareQrLead: 'Scan to take the test',
     shareQrNote: '50 questions, two phases to map your pattern.',
     shareFooterNote: 'A self-reflection reference only, not a diagnosis — may you be well held and still keep room for yourself.',
@@ -1920,6 +1942,19 @@ function shareTypeText(def, key) {
   return phenomenon + ' ' + T('shareTypeFocus') + dimPart + (CUR_LANG === 'en' ? '.' : '。');
 }
 
+/* 分享卡专用短名：只读 shareTypeName{N} / shareTypeSub{N}（缺失时回退长名，保证不出现键名或 undefined） */
+function shareShortName(idx, field) {
+  var key = 'shareType' + field + idx;
+  var table = I18N_TEXT[CUR_LANG] || I18N_TEXT.zh;
+  var v = table ? table[key] : '';
+  if (typeof v !== 'string' || !v) v = I18N_TEXT.zh[key];
+  if (typeof v !== 'string' || !v) {
+    var d = TYPE_DEFS[idx];
+    v = d ? (field === 'Name' ? d.name : d.sub) : '';
+  }
+  return v;
+}
+
 function buildShareCard() {
   var r = computeResult();
   var total = r.total;
@@ -1927,9 +1962,11 @@ function buildShareCard() {
   var band = shareBandOf(total);
   var themeKey = 'companion';
   var def = null;
+  var typeIdx = -1;
   if (phase === 2) {
     var tr = computeTypeResult();
     def = TYPE_DEFS[tr.primary];
+    typeIdx = tr.primary;
     if (def && def.key) themeKey = def.key;
   } else {
     /* 第一阶段未细分类型：按最高维度给出最接近的主题色，不写死 */
@@ -1955,13 +1992,16 @@ function buildShareCard() {
   });
 
   var tips = def ? shareTipsOf(def.advice) : shareTipsFromDims(r.dimScores);
+  /* 分享卡读短名键，页面其余位置读 TYPE_DEFS 长名，两者不串用 */
+  var shareName = def ? shareShortName(typeIdx, 'Name') : '';
+  var shareSub = def ? shareShortName(typeIdx, 'Sub') : '';
 
   var html = '<div class="share-card" id="share-card" data-theme="' + themeKey + '" style="--t-on-c1:' + onC1 + '">' +
     '<div class="deco-layer" aria-hidden="true"><div class="dots"></div><div class="blk-a"></div><div class="blk-b"></div></div>' +
     '<div class="hd">' +
       '<div class="kicker">' + T('shareKicker') + '</div>' +
       '<div class="title">' + T('shareTitle') + '</div>' +
-      (def ? '<div class="tags"><span class="tag tag-type">' + def.name + '</span><span class="tag tag-sub">' + def.sub + '</span></div>' : '') +
+      (def ? '<div class="tags"><span class="tag tag-type">' + shareName + '</span><span class="tag tag-sub">' + shareSub + '</span></div>' : '') +
     '</div>' +
     '<div class="score">' +
       '<div class="score-num">' + total + '<span class="den">/125</span></div>' +
@@ -1979,8 +2019,8 @@ function buildShareCard() {
     '</section>' +
     (def ? '<section class="island">' +
       '<div class="island-label">' + T('shareIslandType') + '</div>' +
-      '<h2 class="type-big">' + def.name + '</h2>' +
-      '<div><span class="type-sub">' + def.sub + '</span></div>' +
+      '<h2 class="type-big">' + shareName + '</h2>' +
+      '<div><span class="type-sub">' + shareSub + '</span></div>' +
       '<p class="body-text">' + shareTypeText(def, themeKey) + '</p>' +
     '</section>' : '') +
     (tips.length ? '<section class="island alt">' +
