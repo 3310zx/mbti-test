@@ -30,8 +30,10 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JCKX59J312"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JCKX59J312',{anonymize_ip:true});</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"最适合生活的国家：MBTI 人生地理测试","url":"https://3310zx.github.io/mbti-test/country/","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"zh-CN","isAccessibleForFree":true,"description":"18 道题、6 个维度，用 55 个国家与地区的世界银行公开数据算出与你生活方式最契合的 3 个国家，并支持自己调整维度权重重算。","featureList":["18 道场景题推导 6 个维度权重","55 个国家与地区、12 项世界银行指标","结果页可拖动滑块按自己的权重实时重算","两国任意组合的六维数据对比"],"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"publisher":{"@type":"Organization","name":"MBTI · 人生地理"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"这个测试要做多久、要注册吗？","acceptedAnswer":{"@type":"Answer","text":"18 道单选题，通常 3 到 5 分钟做完，不需要注册也不需要填邮箱；结果只存在你自己的浏览器里，可以随时用同样的答案恢复。"}},{"@type":"Question","name":"结果是怎么算出来的？","acceptedAnswer":{"@type":"Answer","text":"每道题的选择会累加到六个维度（生活成本、收入机会、安全治安、医疗健康、自然环境、社会与数字化）的权重上，权重范围 0.4 到 2.6；再用这套权重把 55 个国家与地区的世界银行指标折算成分位分并加权求和，得到前三名。结果页可以手动拖动滑块改权重，排序会实时重算。"}},{"@type":"Question","name":"数据从哪里来、可信吗？","acceptedAnswer":{"@type":"Answer","text":"12 项指标全部取自世界银行公开数据（CC BY 4.0），每项都标注原始值与年份，未做估算、插值或填充；城市租金与签证标签是编辑整理，不是官方统计。所有指标都是国家级统计平均，不构成移民、法律或税务建议。"}}]}</script>
-<link rel="stylesheet" href="assets/country.css?v=20261115b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"这些数据来自哪里、多久更新一次？","acceptedAnswer":{"@type":"Answer","text":"12 项指标全部取自世界银行公开数据 API（CC BY 4.0），采用各国最新可用年份的原始值，未做估算、插值或填充。本页数值是抓取时的结果，页面不会自动刷新；各项指标年份并不统一，多为 2023–2025 年。"}},{"@type":"Question","name":"为什么没有「全球最适合居住的国家」这种总排名？","acceptedAnswer":{"@type":"Answer","text":"因为「最适合」取决于你愿意在哪方面让步：物价低的地方收入往往也低，收入高的地方物价往往更贵，治安与热闹也很难兼得。给所有人套一个固定排名，等于把某一种权重强加给所有人。"}},{"@type":"Question","name":"某一项数据缺失的国家怎么计分？","acceptedAnswer":{"@type":"Answer","text":"世界银行未收录的值为缺失：该项不计入所在维度的分母，也不用 0 或平均值填补。若某维度全部指标都缺失，该维度不参与该国的总分计算。"}}]}</script>
+<link rel="preload" href="assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/country.css?v=20261130a">
+<link rel="stylesheet" href="assets/report.css?v=20261130a">
 <script defer src="assets/nav.js?v=20261114g"></script>
 </head>
 <body>
@@ -45,904 +47,1118 @@
       <a href="rank/">维度榜单</a>
       <a href="c/">国家数据</a>
       <a href="compare/">两国对比</a>
-      <a href="#method">评分方法</a>
+      <a href="#docs">评分方法</a>
       <a href="#intro">开始测试</a>
     </nav>
   </div>
 </header>
-
 <main id="main">
+
+  <!-- ============ 01 首屏：标题 / 主张 / 主操作 / 数据快照 ============ -->
   <section id="intro">
-    <div class="wrap hero">
-      <div class="hero-main">
-      <p class="kicker">World Bank Data · 55 Countries &amp; Regions</p>
-      <h1>最适合生活的国家，<br>取决于你怎么活。</h1>
-      <p class="lede">18 道题，6 个维度，55 个国家与地区的世界银行公开数据。这里没有「全球最佳居住地」的排名，只回答一个问题：<strong>以你现在的生活偏好和处境，哪些地方最容易让你过下去。</strong></p>
-      <p class="lede">每个选项都不问你「喜欢哪个国家」，只问你怎么生活、在意什么、能让渡什么。答案由数据算出来。</p>
-      <ul class="dim-chips">
-        <li>生活成本</li><li>收入机会</li><li>安全治安</li>
-        <li>医疗健康</li><li>自然环境</li><li>社会与数字化</li>
-      </ul>
+    <div class="shell hero">
+      <div class="hero-top">
+        <span class="label">World Bank Data · 55 Countries &amp; Regions</span>
+        <span class="label">Dossier GEO-55</span>
       </div>
-      <div class="hero-actions">
-        <button class="btn primary" id="start" type="button">开始测试</button>
-        <button class="btn ghost" id="resumeBtn" type="button" hidden>恢复上次结果</button>
-        <p class="hero-note">约 3 分钟 · 无需登录 · 数据全部来自世界银行</p>
+      <h1><span>最适合生活的国家，</span><span>取决于你怎么活。</span></h1>
+      <p class="lede">
+        18 道题，6 个维度，55 个国家与地区的世界银行公开数据。这里没有「全球最佳居住地」的排名，只回答一个问题：<strong>以你现在的生活偏好和处境，哪些地方最容易让你过下去。</strong>
+      </p>
+      <div class="hero-cta">
+        <button class="btn btn-accent" id="start" type="button">开始测试</button>
+        <button class="btn btn-ghost" id="resumeBtn" type="button" hidden>恢复上次结果</button>
       </div>
-      <aside class="quick-card" id="quickCard" aria-labelledby="quickTitle">
-        <p class="quick-k">Data Snapshot</p>
-        <h2 class="quick-h" id="quickTitle">数据速览</h2>
-        <ul class="quick-list" id="quickList"></ul>
-        <p class="quick-note">单项指标的高低只是数据描述，不构成综合适宜度排名。数值取自世界银行最新可用年份。</p>
-      </aside>
-      <ul class="stat-strip">
-        <li><b>55</b><span>候选国家</span></li>
+      <p class="hero-note">约 3 分钟 · 无需登录 · 每题只问你怎么生活、在意什么、能让渡什么</p>
+
+      <ul class="snapshot">
+        <li><b>55</b><span>候选国家与地区</span></li>
         <li><b>12</b><span>世界银行指标</span></li>
         <li><b>6</b><span>生活维度</span></li>
         <li><b>18</b><span>道选择题</span></li>
       </ul>
-    </div>
-    <div class="wrap latest-update">
-      <a class="lu-link" href="updates/index.html">
-        <p class="lu-k"><span>最新动态 · 2026-10-13 · 希腊</span><span class="lu-more">查看全部 13 条 →</span></p>
-        <p class="lu-t">取消境内申请，须先在本国领事馆取得 D 类国别签证</p>
-        <p class="lu-m">只收录签证、居留与生活成本规则的变动，每条附原始来源名称与日期。非实时更新，以官方原文为准。</p>
+
+      <a class="ticker" href="updates/index.html">
+        <span class="ticker-k">最新动态 · 2026-10-13 · 希腊</span>
+        <span class="ticker-t">取消境内申请，须先在本国领事馆取得 D 类国别签证</span>
+        <span class="ticker-more">查看全部 13 条 →</span>
       </a>
     </div>
-    <div class="wrap dim-guide" id="dimGuide">
-      <h2>六个维度各看什么</h2>
-      <p class="dg-lede">每个维度由世界银行的若干项指标加权平均得出，下面列出实际参与计算的指标，括号内为该指标在维度内的权重。指标的国家数值与年份标注在结果页的数据表里。</p>
-      <ul class="dg-grid" id="dimGuideList"></ul>
+
+    <!-- 附录：数据速览 + 六维构成，默认收起，不占首屏 -->
+    <div class="shell appendix">
+      <details id="quickCard">
+        <summary class="acc-head">
+          <span class="label">附录 A</span>
+          <h3>数据速览</h3>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <div class="acc-body">
+          <ul class="qa-list" id="quickList"></ul>
+          <p class="weight-note">数值取自世界银行最新可用年份。</p>
+        </div>
+      </details>
+      <details id="dimGuide">
+        <summary class="acc-head">
+          <span class="label">附录 B</span>
+          <h3>六个维度各看什么</h3>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <div class="acc-body">
+          <ul class="dg-list" id="dimGuideList"></ul>
+        </div>
+      </details>
     </div>
   </section>
 
+  <!-- ============ 02 答题：单题聚焦 ============ -->
   <section id="quiz" hidden>
-    <div class="wrap">
+    <div class="shell">
       <div class="quiz-shell">
         <div class="quiz-top">
-          <div class="progress"><span id="bar"></span></div>
-          <div class="quiz-meta">
-            <span id="qcount">第 1 / 18 题</span>
-            <button class="link-btn" id="restart" type="button">重新开始</button>
+          <p class="quiz-no" id="qno">01 <span>/ 18</span></p>
+          <div class="progress" role="progressbar" aria-label="答题进度" aria-valuemin="1" aria-valuemax="18" aria-valuenow="1">
+            <i id="bar"></i>
           </div>
+          <button class="quiz-restart" id="restart" type="button">重新开始</button>
         </div>
+
         <div class="qcard" id="qcard"></div>
+
         <div class="quiz-nav">
-          <button class="btn ghost" id="prev" type="button">上一题</button>
-          <button class="btn primary" id="next" type="button" disabled>下一题</button>
+          <button class="btn btn-ghost" id="prev" type="button">上一题</button>
+          <button class="btn btn-primary" id="next" type="button" disabled>下一题</button>
         </div>
+        <p class="quiz-help"><button type="button" id="weightHelp">六维权重是怎么算出来的？</button></p>
       </div>
     </div>
   </section>
 
+  <!-- ============ 03 结果：权重 → 档案卡 → 备选 → 操作 ============ -->
   <section id="result" hidden>
-    <div class="wrap">
+    <div class="shell">
       <div class="result-head">
-        <p class="kicker">Your Result</p>
+        <span class="label">Result · Your Dossier</span>
         <h2>与你最契合的三个地方</h2>
-        <p id="resultLede"></p>
+        <p class="result-lede" id="resultLede"></p>
       </div>
 
-      <div class="ad-type-box"></div>
+      <div class="weights-block">
+        <div class="block-head">
+          <span class="block-no">01 — WEIGHTS</span>
+          <h3>你的六维权重</h3>
+        </div>
+        <div id="weights"></div>
+        <p class="weight-note">权重范围 0.4（几乎不在意）到 2.6（非常在意），来自你对 18 道题的回答。</p>
+        <button class="btn-text weight-toggle" id="weightToggle" type="button">自己调整权重，实时重算 →</button>
+        <div class="weight-ctl" id="weightCtl" hidden></div>
+      </div>
 
-      <div id="mbtiPref" hidden></div>
+      <div class="dossier-block">
+        <div class="block-head">
+          <span class="block-no">02 — TOP 01</span>
+          <h3>最契合国家档案卡</h3>
+        </div>
+        <div id="cards"></div>
+      </div>
 
-      <p class="block-label">你在问卷里给出的权重</p>
-      <div class="weight-box" id="weights"></div>
-      <div class="ctl" id="weightCtl" hidden></div>
+      <div class="alts-block">
+        <div class="block-head">
+          <span class="block-no">03 — RUNNERS UP</span>
+          <h3>备选 02 / 03</h3>
+        </div>
+        <div id="alts"></div>
+      </div>
 
-      <p class="block-label">排名前 3 的国家</p>
-      <div id="cards"></div>
+      <div class="result-actions" id="resultActions" hidden>
+        <button class="btn btn-accent" id="saveCardBtn" type="button">保存护照卡</button>
+        <button class="btn btn-primary" id="shareBtn" type="button">分享结果</button>
+        <a class="btn btn-ghost" id="compareBtn" href="compare/">两国对比</a>
+        <span class="spacer"></span>
+        <button class="btn-text" id="copyBtn" type="button">复制结果链接</button>
+        <button class="btn-text" id="retake2" type="button">重新测试</button>
+      </div>
 
       <section class="mbti-cta">
         <p class="mbti-cta-k">MBTI 认知功能测试</p>
-        <p class="mbti-cta-t">上面每个国家的类型联想，只是把统计维度换成 MBTI 的趣味对应。若想先确认自己属于哪一型，可以做一次完整的认知功能测试，再回头看这些国家。</p>
+        <p class="mbti-cta-t">上面的国家类型联想，是把统计维度换成 MBTI 的趣味对应。想先确认自己属于哪一型，可以去做完整测试，再回来看这些国家。</p>
         <a class="btn primary" href="https://3310zx.github.io/mbti-test/" target="_blank" rel="noopener">做一次 MBTI 认知功能测试 &rarr;</a>
       </section>
 
-
-      <div class="hero-actions" id="resultActions" style="margin:30px 0 0" hidden>
-        <button class="btn primary" id="shareBtn" type="button">分享结果</button>
-        <button class="btn" id="saveCardBtn" type="button">保存护照卡</button>
-        <button class="btn" id="copyBtn" type="button">复制结果链接</button>
-      </div>
-      <div class="hero-actions" style="margin:14px 0 0">
-        <button class="btn ghost" id="retake2" type="button">重新测试</button>
-      </div>
+      <aside class="ad-slot" aria-label="广告">
+        <p class="ad-label">广告</p>
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8250844529483545" data-ad-slot="5966315493" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+      </aside>
       <div class="data-fail" id="dataFail" hidden></div>
-
     </div>
   </section>
 
-  <aside class="ad-slot" aria-label="广告">
-    <p class="ad-label">广告</p>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8250844529483545" data-ad-slot="5966315493" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-  </aside>
+  <!-- ============ 04 长文：默认收起 ============ -->
+  <section id="docs">
+    <div class="shell">
+      <div class="docs">
+        <details id="method">
+          <summary>
+            <span class="label">01</span>
+            <h3>评分方法与数据说明</h3>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="doc-body">
+            <ol>
+              <li><strong>数据</strong>：12 项指标全部取自世界银行公开数据 API，采用各国最新可用年份的原始值，未做估算、插值或填充；世界银行未收录的值记为缺失。</li>
+              <li><strong>分位映射</strong>：每项指标在 55 个候选国家与地区内部按实际数值排序，折算为 0–100 分（分位排名制，不受极端值影响）。正向指标越高分越高；标记为反向的指标（物价水平、凶杀率、PM2.5、失业率）已做反转，分数越高代表越符合「越小越好」的偏好。人口密度为中性指标，越接近 55 国/地区中位数得分越高。</li>
+              <li><strong>缺失处理</strong>：某国缺某项指标时，该项不计入该维度分母，也不用 0 或平均值填充，因此缺数据国家的维度分只由有数据的指标决定。</li>
+              <li><strong>维度分</strong>：六个维度各由一组指标加权平均得到（例如医疗健康 = 预期寿命 55% + 医疗支出占 GDP 45%）。</li>
+              <li><strong>你的权重</strong>：每个选项给相关维度一个 0–3 的倾向分，按维度汇总后除以「该维度在全部 18 道题上最大可获得分之和」，消除题目数量差异。这个 0–1 的占比再线性映射到 0.4–2.6 倍。</li>
+              <li><strong>总分</strong>：<code>Σ(维度分 × 维度权重) ÷ Σ(维度权重)</code>，即按你在意的程度加权的平均分，因此同样的国家会因问卷不同而排位不同。</li>
+            </ol>
+          </div>
+        </details>
+        <details id="scope">
+          <summary>
+            <span class="label">02</span>
+            <h3>数据口径说明</h3>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="doc-body">
+            <ol>
+              <li>指标衡量的是国家层面的统计平均，读法上对应"这个国家的普遍水平"，而非某个城市或街区。</li>
+              <li>物价水平指数 = PPP 转换因子 ÷ 官方汇率 × 100（美国 = 100），是宏观价格水平，不含个人消费结构差异。</li>
+              <li>凶杀率只统计故意杀人案件；医疗支出占比反映投入强度，与医疗质量不是同一件事。</li>
+              <li>各指标年份不一致（多为 2023–2025 年），跨年比较会有轻微失真，年份逐项标注在结果页数据表里。</li>
+            </ol>
+          </div>
+        </details>
+        <details id="faq">
+          <summary>
+            <span class="label">03</span>
+            <h3>常见问题</h3>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="doc-body">
+            <div class="faq-list">
+              <details>
+                <summary>这些数据来自哪里、多久更新一次？<span class="plus" aria-hidden="true"></span></summary>
+                <div class="faq-body"><p>12 项指标全部取自世界银行公开数据 API（CC BY 4.0），采用各国最新可用年份的原始值，未做估算、插值或填充。本页数值是抓取时的结果，页面不会自动刷新；各项指标年份并不统一，多为 2023–2025 年。</p></div>
+              </details>
+              <details>
+                <summary>为什么没有「全球最适合居住的国家」这种总排名？<span class="plus" aria-hidden="true"></span></summary>
+                <div class="faq-body"><p>因为「最适合」取决于你愿意在哪方面让步：物价低的地方收入往往也低，收入高的地方物价往往更贵，治安与热闹也很难兼得。给所有人套一个固定排名，等于把某一种权重强加给所有人。</p></div>
+              </details>
+              <details>
+                <summary>某一项数据缺失的国家怎么计分？<span class="plus" aria-hidden="true"></span></summary>
+                <div class="faq-body"><p>世界银行未收录的值为缺失：该项不计入所在维度的分母，也不用 0 或平均值填补。若某维度全部指标都缺失，该维度不参与该国的总分计算。</p></div>
+              </details>
+              <details>
+                <summary>结果适合怎么用？<span class="plus" aria-hidden="true"></span></summary>
+                <div class="faq-body"><p>用来横向比较候选国家的相对位置：你越在意的维度，权重越高，排序越向它倾斜。12 项指标都在结果页列了原始值与年份，可以逐项核对；签证、税制、语言与个人消费结构不在指标范围内，需要另外查。</p></div>
+              </details>
+            </div>
+          </div>
+        </details>
+      </div>
 
-  <section id="method">
-    <div class="wrap method">
-      <h3>评分方法与数据说明</h3>
-      <details>
-        <summary>展开：分数是怎么算出来的</summary>
-        <div class="method-body">
-          <ol>
-            <li><strong>数据</strong>：12 项指标全部取自世界银行公开数据 API，采用各国最新可用年份的原始值，未做估算、插值或填充；世界银行未收录的值记为缺失。</li>
-            <li><strong>分位映射</strong>：每项指标在 55 个候选国家与地区内部按实际数值排序，折算为 0–100 分（分位排名制，不受极端值影响）。正向指标越高分越高；标记为反向的指标（物价水平、凶杀率、PM2.5、失业率）已做反转，分数越高代表越符合「越小越好」的偏好。人口密度为中性指标，越接近 55 国/地区中位数得分越高。</li>
-            <li><strong>缺失处理</strong>：某国缺某项指标时，该项不计入该维度分母，也不用 0 或平均值填充，因此缺数据国家的维度分只由有数据的指标决定。</li>
-            <li><strong>维度分</strong>：六个维度各由一组指标加权平均得到（例如医疗健康 = 预期寿命 55% + 医疗支出占 GDP 45%）。</li>
-            <li><strong>你的权重</strong>：每个选项给相关维度一个 0–3 的倾向分，按维度汇总后除以「该维度在全部 18 道题上最大可获得分之和」，消除题目数量差异（避免被问到次数多的维度被高估）。这个 0–1 的占比再线性映射到 0.4–2.6 倍：某维度你每次都选了最在意它的选项就是 2.6 倍，每次都避开就是 0.4 倍。权重越高，该维度在排序里的话语权越大。</li>
-            <li><strong>总分</strong>：<code>Σ(维度分 × 维度权重) ÷ Σ(维度权重)</code>，即按你在意的程度加权的平均分，因此同样的国家会因问卷不同而排位不同。</li>
-          </ol>
+      <div class="sublinks">
+        <span class="label">Site Index · 原有页面入口</span>
+        <div class="sub-grid">
+          <a href="rank/"><span class="sub-k">Ranking</span><span class="sub-t">六维榜单</span><span class="sub-n">按单一维度看 55 国排序</span></a>
+          <a href="c/"><span class="sub-k">Country</span><span class="sub-t">国家数据</span><span class="sub-n">55 个国家的指标档案</span></a>
+          <a href="compare/"><span class="sub-k">Compare</span><span class="sub-t">两国对比</span><span class="sub-n">六维数据并排看</span></a>
+          <a href="updates/index.html"><span class="sub-k">Updates</span><span class="sub-t">最新动态</span><span class="sub-n">签证与居留规则变动</span></a>
         </div>
-      </details>
-      <details style="margin-top:10px">
-        <summary>展开：数据口径与局限</summary>
-        <div class="method-body">
-          <ol>
-            <li>指标衡量的是国家层面的统计平均，无法反映城市之间、街区之间的巨大差异；同一国家的不同城市生活体验可能完全不同。</li>
-            <li>物价水平指数 = PPP 转换因子 ÷ 官方汇率 × 100（美国 = 100），是宏观价格水平，不含个人消费结构差异。</li>
-            <li>凶杀率仅覆盖故意杀人案件，不能代表全部治安状况；医疗支出占比反映投入强度，不直接等于医疗质量。</li>
-            <li>各指标年份不一致（多为 2023–2025 年），跨年比较存在轻微失真。</li>
-          </ol>
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="wrap faq">
-      <h2>常见问题</h2>
-      <div class="faq-grid">
-        <details class="faq-item">
-          <summary>这些数据来自哪里、多久更新一次？</summary>
-          <div class="faq-body"><p>12 项指标全部取自世界银行公开数据 API（CC BY 4.0），采用各国最新可用年份的原始值，未做估算、插值或填充。本页数值是抓取时的结果，页面不会自动刷新；各项指标年份并不统一，多为 2023–2025 年，具体年份标注在结果页的数据表中。</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>为什么没有「全球最适合居住的国家」这种总排名？</summary>
-          <div class="faq-body"><p>因为「最适合」取决于你愿意在哪方面让步：物价低的地方收入往往也低，收入高的地方物价往往更贵，治安与热闹也很难兼得。本站用 18 道题把你的偏好换算成六个维度的权重再排序，所以同一批国家在不同回答下顺序会不同。给所有人套一个固定排名，等于把某一种权重强加给所有人。</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>某一项数据缺失的国家怎么计分？</summary>
-          <div class="faq-body"><p>世界银行未收录的值为缺失：该项不计入所在维度的分母，也不用 0 或 55 国/地区平均值填补，因此缺数据国家的维度分只由它确实有数据的指标决定，缺失项不会把分数拉低或抬高。若某维度全部指标都缺失，该维度不参与该国的总分计算。</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>测试结果能直接用来做移民决策吗？</summary>
-          <div class="faq-body"><p>不能。这些指标是国家层面的统计平均，反映不了城市之间、街区之间的巨大差异，也覆盖不到签证政策、税制、语言与个人消费结构。结果只描述数据与你偏好的契合程度，不构成移民、法律或税务建议，任何迁居、签证、税务安排请咨询持牌专业人士。</p></div>
-        </details>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="site-foot">
-  <div class="wrap">
-    <p class="disc">免责声明：本测试基于公开统计数据，非移民、法律或税务建议。任何迁居、签证、税务安排请咨询持牌专业人士。</p>
-    <p class="src">数据来源：世界银行公开数据（<a href="https://data.worldbank.org/" target="_blank" rel="noopener">World Bank Open Data</a>，CC BY 4.0），年份见各指标。本页所有数值均直接取自 country_data.json，未做人工调整。</p>
-    <p class="copy">MBTI · 人生地理 / Where To Live</p>
+  <div class="shell foot-grid">
+    <p class="foot-p">数据来源：世界银行公开数据（World Bank Open Data，CC BY 4.0） · 仅供自我探索与参考</p>
+    <p class="foot-meta">MBTI · 人生地理 / WHERE TO LIVE</p>
   </div>
 </footer>
 
+<div class="modal" id="weightModal" role="dialog" aria-modal="true" aria-labelledby="weightModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <span class="label">Weights</span>
+        <h3 id="weightModalTitle">六维权重是怎么算出来的</h3>
+      </div>
+      <button class="modal-close" id="modalClose" type="button">关闭 ESC</button>
+    </div>
+    <ul class="dg-list" id="dimGuideModal"></ul>
+    <p class="weight-note">每个选项给相关维度 0–3 的倾向分；按维度汇总后除以该维度在 18 题上的最大可获得分之和，再线性映射到 0.4–2.6 倍。下面每组维度里的指标用于计算国家在该维度上的分数（括号为该指标在维度内的权重）。</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<canvas id="passportCanvas" hidden></canvas>
+<div id="mbtiPref" hidden style="margin-top:36px"></div>
+
 <script>
+
+
 function bootMain(DATA, EDITORIAL) {
   "use strict";
 
   var DIMS = [{"key":"cost","zh":"生活成本","note":"物价水平与日常开销压力，越低越轻松","inds":[{"k":"price_level","w":1.0}]},{"key":"income","zh":"收入机会","note":"人均产出水平与就业市场松紧","inds":[{"k":"gdp_pc_ppp","w":0.5},{"k":"unemployment","w":0.5}]},{"key":"safety","zh":"安全治安","note":"以每十万人凶杀率衡量的公共安全","inds":[{"k":"homicide","w":1.0}]},{"key":"health","zh":"医疗健康","note":"预期寿命与医疗体系投入强度","inds":[{"k":"life_expectancy","w":0.55},{"k":"health_spend","w":0.45}]},{"key":"nature","zh":"自然环境","note":"空气质量、森林覆盖与人口密度","inds":[{"k":"pm25","w":0.45},{"k":"forest","w":0.35},{"k":"density","w":0.2}]},{"key":"society","zh":"社会与数字化","note":"互联网普及、城市化与女性就业参与","inds":[{"k":"internet","w":0.4},{"k":"urbanization","w":0.3},{"k":"female_labor","w":0.3}]}];
+
   var HIGH_MEANS = {"price_level":"日常开销明显更贵","gdp_pc_ppp":"收入天花板更高","unemployment":"找工作更难","homicide":"治安压力更大","pm25":"空气更差","forest":"绿地更多","density":"更拥挤","female_labor":"女性就业更普遍","health_spend":"医疗投入更多","internet":"网络覆盖更好","urbanization":"城市生活为主","life_expectancy":"寿命更长"};
+
   var LOW_MEANS = {"price_level":"花钱更省","gdp_pc_ppp":"平均收入偏低","unemployment":"就业市场更稳","homicide":"街头更安全","pm25":"空气更干净","forest":"自然覆盖更少","density":"更空旷","female_labor":"女性劳动参与偏低","health_spend":"医疗投入偏少","internet":"数字基建偏弱","urbanization":"更偏乡村","life_expectancy":"预期寿命偏短"};
 
-  var IND_MAP = {};
-  DATA.indicators.forEach(function (i) { IND_MAP[i.key] = i; });
-
   var UNIT_TAIL = {
-    gdp_pc_ppp: " 国际元", life_expectancy: " 岁", homicide: " 起",
-    pm25: " µg/m³", forest: "%", density: " 人/km²", female_labor: "%",
-    health_spend: "%", internet: "%", unemployment: "%", urbanization: "%"
-  };
+      gdp_pc_ppp: " 国际元", life_expectancy: " 岁", homicide: " 起",
+      pm25: " µg/m³", forest: "%", density: " 人/km²", female_labor: "%",
+      health_spend: "%", internet: "%", unemployment: "%", urbanization: "%"
+    };
 
   var QUESTIONS = [
-    { q: "你目前的月收入（税后）大致在哪个区间？",
-      hint: "这决定了物价对你有多「痛」，也决定你有多需要高收入市场。",
-      opts: [
-        { t: "1 万人民币以内", w: { cost: 3 } },
-        { t: "1–2 万", w: { cost: 2, income: 1 } },
-        { t: "2–4 万", w: { cost: 1, income: 2 } },
-        { t: "4 万以上", w: { income: 3 } },
-        { t: "暂时没有固定收入", w: { cost: 3 } }
-      ] },
-    { q: "你的日常消费是什么风格？",
-      hint: "",
-      opts: [
-        { t: "能省则省，多数时候自己做饭", w: { cost: 3 } },
-        { t: "偶尔外食，会记账控制开销", w: { cost: 2 } },
-        { t: "常点外卖、常喝咖啡，不太算账", w: { cost: 1, society: 1 } },
-        { t: "愿意为品质和体验多付钱", w: { income: 2 } }
-      ] },
-    { q: "如果税负更高，但换来更好的医疗和公共服务，你愿意吗？",
-      hint: "",
-      opts: [
-        { t: "不愿意，钱留在自己口袋里更踏实", w: { cost: 3 } },
-        { t: "可以多缴一点，但要看得见回报", w: { cost: 2, society: 1 } },
-        { t: "愿意为医疗和教育多缴", w: { health: 2, society: 2 } },
-        { t: "高税收高福利，正是我理想的状态", w: { health: 3, society: 3 } }
-      ] },
-    { q: "你现在处在职业生涯的哪个阶段？",
-      hint: "",
-      opts: [
-        { t: "刚毕业或刚转行，先要有机会", w: { income: 3 } },
-        { t: "上升期，薪资增长优先", w: { income: 3, cost: 1 } },
-        { t: "求稳，工作与生活的平衡更重要", w: { cost: 2, health: 1 } },
-        { t: "已经半退休，时间由自己安排", w: { nature: 2, health: 2 } }
-      ] },
-    { q: "你所在的行业，更依赖哪种市场？",
-      hint: "",
-      opts: [
-        { t: "科技、金融、互联网", w: { income: 3 } },
-        { t: "制造、工程、贸易", w: { income: 2 } },
-        { t: "教育、医疗、公共服务", w: { health: 2, society: 2 } },
-        { t: "自由职业、远程接单、创作", w: { society: 3, income: 1 } }
-      ] },
-    { q: "每天通勤，你能接受多长？",
-      hint: "",
-      opts: [
-        { t: "15 分钟以内，宁可房租贵一点", w: { cost: 1, income: 2 } },
-        { t: "30 分钟左右，可以接受", w: { income: 2 } },
-        { t: "1 小时也行，换更大的住处", w: { cost: 2 } },
-        { t: "基本远程办公，城市不重要", w: { nature: 2, society: 2 } }
-      ] },
-    { q: "想到「失业」这件事，你的感受是？",
-      hint: "",
-      opts: [
-        { t: "非常担心，必须要有稳妥的就业环境", w: { income: 3 } },
-        { t: "有点担心，希望社会有兜底", w: { income: 1, society: 2 } },
-        { t: "不太担心，技能在哪里都能用", w: { income: 1 } },
-        { t: "完全不担心", w: {} }
-      ] },
-    { q: "夜里独自走路回家，你对安全的要求是？",
-      hint: "",
-      opts: [
-        { t: "必须毫无心理负担", w: { safety: 3 } },
-        { t: "基本放心就可以", w: { safety: 2 } },
-        { t: "有路灯和监控就足够", w: { safety: 1 } },
-        { t: "不太在意，自己会注意", w: {} }
-      ] },
-    { q: "对枪支和危险刀具的管控，你的态度是？",
-      hint: "",
-      opts: [
-        { t: "越严格越好", w: { safety: 3, society: 1 } },
-        { t: "倾向于严格", w: { safety: 2 } },
-        { t: "中立", w: { safety: 1 } },
-        { t: "个人持械是权利的一部分", w: {} }
-      ] },
-    { q: "下面哪一类安全，你最在意？",
-      hint: "",
-      opts: [
-        { t: "街头暴力与人身安全", w: { safety: 3 } },
-        { t: "抢劫、盗窃这类财产犯罪", w: { safety: 2 } },
-        { t: "食品、交通与生产安全", w: { health: 2, safety: 1 } },
-        { t: "网络与个人隐私安全", w: { society: 2 } }
-      ] },
-    { q: "你和家人的健康状况如何？",
-      hint: "",
-      opts: [
-        { t: "有慢性病，需要长期稳定就医", w: { health: 3 } },
-        { t: "偶尔要看病，问题不大", w: { health: 2 } },
-        { t: "基本健康，很少去医院", w: { health: 1 } },
-        { t: "有孕产或育儿计划", w: { health: 3, society: 1 } }
-      ] },
-    { q: "你更信任哪种医疗体系？",
-      hint: "",
-      opts: [
-        { t: "全民医保，看病不贵", w: { health: 3, society: 2 } },
-        { t: "商业保险加私立医院", w: { health: 2, income: 1 } },
-        { t: "公私混合，按需要选择", w: { health: 2 } },
-        { t: "自费也可以，只要技术好", w: { health: 1, income: 1 } }
-      ] },
-    { q: "要看病时，你最多能等多久？",
-      hint: "",
-      opts: [
-        { t: "一周之内必须看上", w: { health: 3 } },
-        { t: "一个月之内可以接受", w: { health: 2 } },
-        { t: "能等，但不能接受天价账单", w: { health: 2, cost: 1 } },
-        { t: "只要能治好，等多久都行", w: { health: 1 } }
-      ] },
-    { q: "你理想中的居住环境是？",
-      hint: "",
-      opts: [
-        { t: "大城市中心，便利第一", w: { society: 3, cost: 1 } },
-        { t: "城市近郊，通勤方便又有绿地", w: { nature: 2, society: 1 } },
-        { t: "小城或乡镇，安静、不拥挤", w: { nature: 3, cost: 1 } },
-        { t: "山海之间，离城市远一点没关系", w: { nature: 3 } }
-      ] },
-    { q: "你对空气质量的敏感程度？",
-      hint: "",
-      opts: [
-        { t: "非常敏感，空气质量是底线", w: { nature: 3 } },
-        { t: "比较在意", w: { nature: 2 } },
-        { t: "一般，没什么特别感觉", w: { nature: 1 } },
-        { t: "不太在意", w: {} }
-      ] },
-    { q: "你希望窗外看到什么？",
-      hint: "",
-      opts: [
-        { t: "森林、山或者海", w: { nature: 3 } },
-        { t: "公园和街道两旁的树", w: { nature: 2, society: 1 } },
-        { t: "城市天际线", w: { society: 3 } },
-        { t: "无所谓，反正早出晚归", w: {} }
-      ] },
-    { q: "如果断网 24 小时，你会怎样？",
-      hint: "",
-      opts: [
-        { t: "不行，工作全靠网络，网必须又快又稳", w: { society: 3, income: 1 } },
-        { t: "会不方便，但能忍", w: { society: 2 } },
-        { t: "正好休息一天", w: { nature: 2 } },
-        { t: "无所谓，我本来也不太上网", w: {} }
-      ] },
-    { q: "对社会包容度，你的期待是？",
-      hint: "",
-      opts: [
-        { t: "希望女性就业平等、社会多元", w: { society: 3 } },
-        { t: "在意，但不强求", w: { society: 2 } },
-        { t: "一般", w: { society: 1 } },
-        { t: "更看重传统的秩序", w: {} }
-      ] }
-  ];
+      { q: "你目前的月收入（税后）大致在哪个区间？",
+        hint: "这决定了物价对你有多「痛」，也决定你有多需要高收入市场。",
+        opts: [
+          { t: "1 万人民币以内", w: { cost: 3 } },
+          { t: "1–2 万", w: { cost: 2, income: 1 } },
+          { t: "2–4 万", w: { cost: 1, income: 2 } },
+          { t: "4 万以上", w: { income: 3 } },
+          { t: "暂时没有固定收入", w: { cost: 3 } }
+        ] },
+      { q: "你的日常消费是什么风格？",
+        hint: "",
+        opts: [
+          { t: "能省则省，多数时候自己做饭", w: { cost: 3 } },
+          { t: "偶尔外食，会记账控制开销", w: { cost: 2 } },
+          { t: "常点外卖、常喝咖啡，不太算账", w: { cost: 1, society: 1 } },
+          { t: "愿意为品质和体验多付钱", w: { income: 2 } }
+        ] },
+      { q: "如果税负更高，但换来更好的医疗和公共服务，你愿意吗？",
+        hint: "",
+        opts: [
+          { t: "不愿意，钱留在自己口袋里更踏实", w: { cost: 3 } },
+          { t: "可以多缴一点，但要看得见回报", w: { cost: 2, society: 1 } },
+          { t: "愿意为医疗和教育多缴", w: { health: 2, society: 2 } },
+          { t: "高税收高福利，正是我理想的状态", w: { health: 3, society: 3 } }
+        ] },
+      { q: "你现在处在职业生涯的哪个阶段？",
+        hint: "",
+        opts: [
+          { t: "刚毕业或刚转行，先要有机会", w: { income: 3 } },
+          { t: "上升期，薪资增长优先", w: { income: 3, cost: 1 } },
+          { t: "求稳，工作与生活的平衡更重要", w: { cost: 2, health: 1 } },
+          { t: "已经半退休，时间由自己安排", w: { nature: 2, health: 2 } }
+        ] },
+      { q: "你所在的行业，更依赖哪种市场？",
+        hint: "",
+        opts: [
+          { t: "科技、金融、互联网", w: { income: 3 } },
+          { t: "制造、工程、贸易", w: { income: 2 } },
+          { t: "教育、医疗、公共服务", w: { health: 2, society: 2 } },
+          { t: "自由职业、远程接单、创作", w: { society: 3, income: 1 } }
+        ] },
+      { q: "每天通勤，你能接受多长？",
+        hint: "",
+        opts: [
+          { t: "15 分钟以内，宁可房租贵一点", w: { cost: 1, income: 2 } },
+          { t: "30 分钟左右，可以接受", w: { income: 2 } },
+          { t: "1 小时也行，换更大的住处", w: { cost: 2 } },
+          { t: "基本远程办公，城市不重要", w: { nature: 2, society: 2 } }
+        ] },
+      { q: "想到「失业」这件事，你的感受是？",
+        hint: "",
+        opts: [
+          { t: "非常担心，必须要有稳妥的就业环境", w: { income: 3 } },
+          { t: "有点担心，希望社会有兜底", w: { income: 1, society: 2 } },
+          { t: "不太担心，技能在哪里都能用", w: { income: 1 } },
+          { t: "完全不担心", w: {} }
+        ] },
+      { q: "夜里独自走路回家，你对安全的要求是？",
+        hint: "",
+        opts: [
+          { t: "必须毫无心理负担", w: { safety: 3 } },
+          { t: "基本放心就可以", w: { safety: 2 } },
+          { t: "有路灯和监控就足够", w: { safety: 1 } },
+          { t: "不太在意，自己会注意", w: {} }
+        ] },
+      { q: "对枪支和危险刀具的管控，你的态度是？",
+        hint: "",
+        opts: [
+          { t: "越严格越好", w: { safety: 3, society: 1 } },
+          { t: "倾向于严格", w: { safety: 2 } },
+          { t: "中立", w: { safety: 1 } },
+          { t: "个人持械是权利的一部分", w: {} }
+        ] },
+      { q: "下面哪一类安全，你最在意？",
+        hint: "",
+        opts: [
+          { t: "街头暴力与人身安全", w: { safety: 3 } },
+          { t: "抢劫、盗窃这类财产犯罪", w: { safety: 2 } },
+          { t: "食品、交通与生产安全", w: { health: 2, safety: 1 } },
+          { t: "网络与个人隐私安全", w: { society: 2 } }
+        ] },
+      { q: "你和家人的健康状况如何？",
+        hint: "",
+        opts: [
+          { t: "有慢性病，需要长期稳定就医", w: { health: 3 } },
+          { t: "偶尔要看病，问题不大", w: { health: 2 } },
+          { t: "基本健康，很少去医院", w: { health: 1 } },
+          { t: "有孕产或育儿计划", w: { health: 3, society: 1 } }
+        ] },
+      { q: "你更信任哪种医疗体系？",
+        hint: "",
+        opts: [
+          { t: "全民医保，看病不贵", w: { health: 3, society: 2 } },
+          { t: "商业保险加私立医院", w: { health: 2, income: 1 } },
+          { t: "公私混合，按需要选择", w: { health: 2 } },
+          { t: "自费也可以，只要技术好", w: { health: 1, income: 1 } }
+        ] },
+      { q: "要看病时，你最多能等多久？",
+        hint: "",
+        opts: [
+          { t: "一周之内必须看上", w: { health: 3 } },
+          { t: "一个月之内可以接受", w: { health: 2 } },
+          { t: "能等，但不能接受天价账单", w: { health: 2, cost: 1 } },
+          { t: "只要能治好，等多久都行", w: { health: 1 } }
+        ] },
+      { q: "你理想中的居住环境是？",
+        hint: "",
+        opts: [
+          { t: "大城市中心，便利第一", w: { society: 3, cost: 1 } },
+          { t: "城市近郊，通勤方便又有绿地", w: { nature: 2, society: 1 } },
+          { t: "小城或乡镇，安静、不拥挤", w: { nature: 3, cost: 1 } },
+          { t: "山海之间，离城市远一点没关系", w: { nature: 3 } }
+        ] },
+      { q: "你对空气质量的敏感程度？",
+        hint: "",
+        opts: [
+          { t: "非常敏感，空气质量是底线", w: { nature: 3 } },
+          { t: "比较在意", w: { nature: 2 } },
+          { t: "一般，没什么特别感觉", w: { nature: 1 } },
+          { t: "不太在意", w: {} }
+        ] },
+      { q: "你希望窗外看到什么？",
+        hint: "",
+        opts: [
+          { t: "森林、山或者海", w: { nature: 3 } },
+          { t: "公园和街道两旁的树", w: { nature: 2, society: 1 } },
+          { t: "城市天际线", w: { society: 3 } },
+          { t: "无所谓，反正早出晚归", w: {} }
+        ] },
+      { q: "如果断网 24 小时，你会怎样？",
+        hint: "",
+        opts: [
+          { t: "不行，工作全靠网络，网必须又快又稳", w: { society: 3, income: 1 } },
+          { t: "会不方便，但能忍", w: { society: 2 } },
+          { t: "正好休息一天", w: { nature: 2 } },
+          { t: "无所谓，我本来也不太上网", w: {} }
+        ] },
+      { q: "对社会包容度，你的期待是？",
+        hint: "",
+        opts: [
+          { t: "希望女性就业平等、社会多元", w: { society: 3 } },
+          { t: "在意，但不强求", w: { society: 2 } },
+          { t: "一般", w: { society: 1 } },
+          { t: "更看重传统的秩序", w: {} }
+        ] }
+    ];
 
-  var N = QUESTIONS.length;
-  var state = { idx: 0, answers: new Array(N).fill(null) };
+  var MBTI_DIM_ORDER = ["cost", "income", "safety", "health", "nature", "society"];
 
-  /* ---------- 分位映射 ---------- */
+  var MBTI_POOL = {
+      income: ["ENTJ", "ESTJ", "INTJ"],
+      cost: ["INFP", "ISFP", "INTP"],
+      safety: ["ISTJ", "ISFJ", "ESTJ"],
+      health: ["ISFJ", "ESFJ", "INFJ"],
+      nature: ["INFP", "INFJ", "ISFP"],
+      society: ["ENFP", "ENFJ", "INTP"]
+    };
+
+  var MBTI_DESC = {
+      ENTJ: "目标导向、擅长组织资源",
+      ENTP: "喜欢提出新思路、乐于讨论不同方案",
+      ENFJ: "关注他人需求、擅长协调关系",
+      ENFP: "热情、容易被新的可能性吸引",
+      ESTJ: "讲求秩序与效率、重视规则",
+      ESTP: "行动力强、善于应对眼前的问题",
+      ESFJ: "看重照顾他人与群体氛围",
+      ESFP: "享受当下的体验与互动",
+      ISTJ: "务实、重视承诺与稳定",
+      ISTP: "冷静、擅长动手解决具体问题",
+      ISFJ: "细心、愿意照顾身边的人",
+      ISFP: "温和、重视个人感受与美感",
+      INTJ: "偏好长远规划、习惯独立判断",
+      INTP: "喜欢分析原理、乐于推敲逻辑",
+      INFJ: "关注意义、愿意理解他人",
+      INFP: "重视内在价值、看重真诚"
+    };
+
+  var MBTI_WHY = {
+      income: "对 {t} 的进取型职业路径友好",
+      cost: "让 {t} 的日常开销压力更小",
+      safety: "对 {t} 需要的秩序与可预期性友好",
+      health: "给 {t} 的长期健康规划留出空间",
+      nature: "契合 {t} 对安静环境与自然接触的需要",
+      society: "给 {t} 的社会连接与文化参与提供空间"
+    };
+
+  var MBTI_TYPE_BASE = "https://3310zx.github.io/mbti-test/types/";
+
+  var MBTI_NOTE = "MBTI 类型联想基于本页公开统计数据的趣味映射，属内容延伸，非心理学结论；统计数据来自世界银行。";
+
+  var DIM_RANK = null;
+
   function buildScores() {
-    var out = {};
-    DATA.indicators.forEach(function (ind) {
-      var pairs = [];
-      DATA.countries.forEach(function (c) {
-        var m = c.metrics[ind.key];
-        if (m && typeof m.value === "number") pairs.push({ iso: c.iso3, v: m.value });
-      });
-      pairs.sort(function (a, b) { return a.v - b.v; });
-      var n = pairs.length, map = {}, i = 0;
-      if (n === 1) { map[pairs[0].iso] = 50; }
-      while (i < n) {
-        var j = i;
-        while (j + 1 < n && pairs[j + 1].v === pairs[i].v) j++;
-        var pct = ((i + j) / 2) / (n - 1) * 100;
-        for (var t = i; t <= j; t++) {
-          var s;
-          if (ind.direction === -1) s = 100 - pct;
-          else if (ind.direction === 0) s = Math.max(0, 100 - 2 * Math.abs(pct - 50));
-          else s = pct;
-          map[pairs[t].iso] = s;
+      var out = {};
+      DATA.indicators.forEach(function (ind) {
+        var pairs = [];
+        DATA.countries.forEach(function (c) {
+          var m = c.metrics[ind.key];
+          if (m && typeof m.value === "number") pairs.push({ iso: c.iso3, v: m.value });
+        });
+        pairs.sort(function (a, b) { return a.v - b.v; });
+        var n = pairs.length, map = {}, i = 0;
+        if (n === 1) { map[pairs[0].iso] = 50; }
+        while (i < n) {
+          var j = i;
+          while (j + 1 < n && pairs[j + 1].v === pairs[i].v) j++;
+          var pct = ((i + j) / 2) / (n - 1) * 100;
+          for (var t = i; t <= j; t++) {
+            var s;
+            if (ind.direction === -1) s = 100 - pct;
+            else if (ind.direction === 0) s = Math.max(0, 100 - 2 * Math.abs(pct - 50));
+            else s = pct;
+            map[pairs[t].iso] = s;
+          }
+          i = j + 1;
         }
-        i = j + 1;
-      }
-      out[ind.key] = map;
-    });
-    return out;
-  }
+        out[ind.key] = map;
+      });
+      return out;
+    }
 
   function buildMedians() {
-    var med = {};
-    DATA.indicators.forEach(function (ind) {
-      var vals = [];
-      DATA.countries.forEach(function (c) {
-        var m = c.metrics[ind.key];
-        if (m && typeof m.value === "number") vals.push(m.value);
+      var med = {};
+      DATA.indicators.forEach(function (ind) {
+        var vals = [];
+        DATA.countries.forEach(function (c) {
+          var m = c.metrics[ind.key];
+          if (m && typeof m.value === "number") vals.push(m.value);
+        });
+        vals.sort(function (a, b) { return a - b; });
+        if (!vals.length) { med[ind.key] = null; return; }
+        var mid = Math.floor(vals.length / 2);
+        med[ind.key] = vals.length % 2 ? vals[mid] : (vals[mid - 1] + vals[mid]) / 2;
       });
-      vals.sort(function (a, b) { return a - b; });
-      if (!vals.length) { med[ind.key] = null; return; }
-      var mid = Math.floor(vals.length / 2);
-      med[ind.key] = vals.length % 2 ? vals[mid] : (vals[mid - 1] + vals[mid]) / 2;
-    });
-    return med;
-  }
+      return med;
+    }
+
+  function dimScore(c, dim) {
+      var num = 0, den = 0;
+      dim.inds.forEach(function (ind) {
+        var s = SCORES[ind.k][c.iso3];
+        if (typeof s === "number") { num += s * ind.w; den += ind.w; }
+      });
+      return den ? num / den : null;
+    }
+
+  function totalScore(c, weights) {
+      var num = 0, den = 0;
+      DIMS.forEach(function (d) {
+        var s = dimScore(c, d);
+        if (s !== null) { num += s * weights[d.key]; den += weights[d.key]; }
+      });
+      return den ? num / den : 0;
+    }
+
+  function fmtNum(key, v) {
+      if (typeof v !== "number") return "—";
+      if (key === "gdp_pc_ppp") return Math.round(v).toLocaleString("en-US");
+      if (key === "homicide") return v.toFixed(2);
+      return v.toFixed(1);
+    }
+
+  function qnum(v) { return String(Math.round(v * 10) / 10); }
+
+  function fact(key, m) {
+      if (!m || typeof m.value !== "number") return null;
+      var ind = IND_MAP[key];
+      var num = fmtNum(key, m.value);
+      if (key === "price_level") return ind.zh + " " + num + "（美国=100，" + m.year + " 年）";
+      return ind.zh + " " + num + (UNIT_TAIL[key] || "") + "（" + m.year + " 年）";
+    }
+
+  function compareNote(key, m) {
+      if (!m || typeof m.value !== "number") return "";
+      var med = MEDIANS[key];
+      if (typeof med !== "number") return "";
+      var tail = UNIT_TAIL[key] || "";
+      var medTxt = fmtNum(key, med) + tail;
+      var phrase = m.value > med ? HIGH_MEANS[key] : (m.value < med ? LOW_MEANS[key] : null);
+      if (m.value === med) return "与 55 国/地区中位数持平（" + medTxt + "）";
+      return (m.value > med ? "高于" : "低于") + " 55 国/地区中位数 " + medTxt + "，" + phrase;
+    }
+
+  function dimFacts(c, dim, maxN) {
+      var items = dim.inds.map(function (ind) {
+        return { k: ind.k, w: ind.w, m: c.metrics[ind.k] };
+      }).filter(function (x) { return x.m && typeof x.m.value === "number"; });
+      items.sort(function (a, b) { return b.w - a.w; });
+      return items.slice(0, maxN || 2).map(function (x) { return fact(x.k, x.m); })
+        .filter(function (x) { return !!x; });
+    }
+
+  function topIndicator(c, dim) {
+      var items = dim.inds.map(function (ind) {
+        return { k: ind.k, w: ind.w, m: c.metrics[ind.k] };
+      }).filter(function (x) { return x.m && typeof x.m.value === "number"; });
+      items.sort(function (a, b) { return b.w - a.w; });
+      return items[0] || null;
+    }
+
+  function computePreference() {
+      var sum = {};
+      DIMS.forEach(function (d) { sum[d.key] = 0; });
+  
+      QUESTIONS.forEach(function (q, qi) {
+        var ai = state.answers[qi];
+        if (ai === null) return;
+        var sel = q.opts[ai];
+        Object.keys(sel.w).forEach(function (k) { sum[k] += sel.w[k]; });
+      });
+  
+      var pref = {}, weights = {}, topKey = DIMS[0].key, topVal = -1;
+      DIMS.forEach(function (d) {
+        var denom = MAXPOS[d.key];
+        var p = denom ? sum[d.key] / denom : 0.5;
+        p = Math.max(0, Math.min(1, p));
+        pref[d.key] = p;
+        weights[d.key] = W_LO + W_SPAN * p;
+        if (p > topVal) { topVal = p; topKey = d.key; }
+      });
+      return { pref: pref, weights: weights, topKey: topKey, topVal: topVal };
+    }
+
+  function dimByKey(k) {
+      for (var i = 0; i < DIMS.length; i++) if (DIMS[i].key === k) return DIMS[i];
+      return DIMS[0];
+    }
+
+  function ensureRank() {
+      if (DIM_RANK) return DIM_RANK;
+      DIM_RANK = {};
+      DIMS.forEach(function (d) {
+        var arr = [];
+        DATA.countries.forEach(function (c) {
+          var s = dimScore(c, d);
+          if (s !== null) arr.push({ iso: c.iso3, s: s });
+        });
+        arr.sort(function (a, b) { return b.s - a.s; });
+        var m = {};
+        for (var i = 0; i < arr.length; i++) m[arr[i].iso] = i + 1;
+        DIM_RANK[d.key] = { map: m, total: arr.length };
+      });
+      return DIM_RANK;
+    }
+
+  function barRow(label, score, isLead) {
+      var v = score === null ? null : Math.round(score);
+      return '<div class="bar-row">' +
+        '<span class="bar-label">' + label + "</span>" +
+        '<span class="bar-track"><span class="bar-fill' + (isLead ? " lead" : "") + '" style="width:' + (v === null ? 0 : v) + '%"></span></span>' +
+        '<span class="bar-val">' + (v === null ? "—" : v) + "</span>" +
+        "</div>";
+    }
+
+  function buildReason(c, dimsSorted, weights, topKey) {
+      var rankInfo = ensureRank();
+      var byKey = {};
+      for (var i = 0; i < dimsSorted.length; i++) byKey[dimsSorted[i].d.key] = dimsSorted[i];
+  
+      var best = dimsSorted[0];
+      var top = byKey[topKey] || null;
+      var parts = [];
+      var spoken = {};
+  
+      function seg(item) {
+        var rk = rankInfo[item.d.key];
+        var f = dimFacts(c, item.d, 2);
+        var rank = rk.map[c.iso3] || "—";
+        spoken[item.d.key] = 1;
+        return "在「" + item.d.zh + "」上这个国家拿到 " + Math.round(item.s) + " 分，在 " +
+          rk.total + " 个有该项数据的国家里排第 " + rank + " 位" +
+          (f.length ? "：" + f.join("，") + "。" : "。");
+      }
+  
+      /* 叙述主角：你若最在意某维度且该国在这项上接近其最好水平，就先讲这项 */
+      var primary = (top && top.s !== null && top.s >= Math.max(best.s - 10, 80)) ? top : best;
+      parts.push(seg(primary));
+  
+      /* 再补一个强项（分数 55 以上，最多一条） */
+      var second = null;
+      for (var j = 0; j < dimsSorted.length; j++) {
+        var it = dimsSorted[j];
+        if (spoken[it.d.key] || it.s === null) continue;
+        if (it.s >= 55) { second = it; break; }
+      }
+      if (second) {
+        var rk2 = rankInfo[second.d.key];
+        var f2 = dimFacts(c, second.d, 1);
+        parts.push("「" + second.d.zh + "」也不弱，拿到 " + Math.round(second.s) + " 分，排第 " +
+          (rk2.map[c.iso3] || "—") + " 位" + (f2.length ? "：" + f2.join("，") + "。" : "。"));
+      }
+  
+      /* 你最在意但没被讲到的维度：如实说明它没帮上忙 */
+      if (top && !spoken[topKey] && top.s !== null && top.s < 80) {
+        var rkTop = rankInfo[top.d.key];
+        var myRank = rkTop.map[c.iso3] || "—";
+        if (top.s < 60) {
+          parts.push("你最在意的「" + top.d.zh + "」在这里只有 " + Math.round(top.s) + " 分（排第 " + myRank +
+            " 位），是靠其他维度把它抬上来的。");
+        } else {
+          parts.push("你最在意的「" + top.d.zh + "」在这里是 " + Math.round(top.s) + " 分，排第 " + myRank +
+            " 位——不差，但也不是它最强的地方。");
+        }
+      }
+      return parts.join("");
+    }
+
+  function buildTradeoff(c, dimsSorted, weights, topKey) {
+      var weakest = dimsSorted[dimsSorted.length - 1];
+      var topScore = null;
+      for (var i = 0; i < dimsSorted.length; i++) if (dimsSorted[i].d.key === topKey) topScore = dimsSorted[i].s;
+  
+      var target = weakest;
+      if (topScore !== null && topScore < 58 && weakest.d.key !== topKey) {
+        for (var j = 0; j < dimsSorted.length; j++) {
+          if (dimsSorted[j].d.key === topKey) { target = dimsSorted[j]; break; }
+        }
+      }
+  
+      var main = topIndicator(c, target.d);
+      var note = main ? compareNote(main.k, main.m) : "";
+      var f = dimFacts(c, target.d, 1);
+      var rank = dimsSorted.findIndex(function (x) { return x.d.key === target.d.key; }) + 1;
+  
+      var txt = "代价落在「" + target.d.zh + "」：得分只有 " + Math.round(target.s) + "，在它自己的六个维度里排第 " + rank + "。";
+      if (f.length) txt += f[0];
+      if (note) txt += "，" + note;
+      txt += "。";
+      if (target.d.key === topKey) txt += "而这一项正是你最在意的，选择这里意味着在这件事上主动妥协。";
+      return txt;
+    }
+
+  function metricsTable(c) {
+      var rows = DATA.indicators.map(function (ind) {
+        var m = c.metrics[ind.key];
+        var name = ind.zh + '<span class="dim"> · ' + ind.code + "</span>";
+        if (!m || typeof m.value !== "number") {
+          return "<tr><td>" + ind.zh + "</td><td class=\"num na\">缺失</td><td class=\"num\">—</td><td class=\"num na\">—</td></tr>";
+        }
+        var q = SCORES[ind.key][c.iso3];
+        return "<tr><td>" + ind.zh + "</td><td class=\"num\">" + fmtNum(ind.key, m.value) + (UNIT_TAIL[ind.key] || "") +
+          "</td><td class=\"num\">" + m.year + "</td><td class=\"num\">" + (typeof q === "number" ? Math.round(q) : "—") + "</td></tr>";
+      }).join("");
+      return '<details class="cc-data"><summary>查看 ' + c.zh + " 的 12 项原始数据</summary>" +
+        '<div class="tbl-wrap"><table class="metrics"><thead><tr><th>指标</th><th style="text-align:right">数值</th><th style="text-align:right">年份</th><th style="text-align:right">55 国/地区分位分</th></tr></thead>' +
+        "<tbody>" + rows + "</tbody></table></div>" +
+        '<p class="tbl-src">数据来源：世界银行公开数据，单位与年份逐项标注；缺失值原样保留，未做填充。</p>' +
+        "</details>";
+    }
+
+  function mbtiLink(t) {
+      return '<a class="mbti-type" href="' + MBTI_TYPE_BASE + t.toLowerCase() +
+        '.html" target="_blank" rel="noopener">' + t + "</a>";
+    }
+
+  function mbtiSeedDims(dimsSorted) {
+      return dimsSorted.slice().sort(function (a, b) {
+        if (b.s !== a.s) return b.s - a.s;
+        return MBTI_DIM_ORDER.indexOf(a.d.key) - MBTI_DIM_ORDER.indexOf(b.d.key);
+      }).slice(0, 2);
+    }
+
+  function pickMbti(dimsSorted) {
+      var seed = mbtiSeedDims(dimsSorted);
+      var list = [], seen = {};
+      seed.forEach(function (x) {
+        MBTI_POOL[x.d.key].forEach(function (t) {
+          if (!seen[t]) {
+            seen[t] = { t: t, score: 0, best: null, order: list.length };
+            list.push(seen[t]);
+          }
+          seen[t].score += x.s;
+          if (!seen[t].best || x.s > seen[t].best.s) seen[t].best = x;
+        });
+      });
+      list.sort(function (a, b) {
+        if (b.score !== a.score) return b.score - a.score;
+        return a.order - b.order;
+      });
+      return list.slice(0, 3);
+    }
+
+  function mbtiWhy(item, c) {
+      var d = item.best.d, s = item.best.s;
+      var rk = ensureRank()[d.key];
+      var rank = rk.map[c.iso3];
+      var rankTxt = rank ? ("在 " + rk.total + " 个有该项数据的国家里排第 " + rank + " 位") : "该项没有可比的排名";
+      return d.zh + " " + Math.round(s) + " 分，" + rankTxt + "，是这组联想的主要依据 —— " +
+        MBTI_WHY[d.key].replace("{t}", item.t) + "。";
+    }
+
+  function mbtiBlock(c, dimsSorted) {
+      var picks = pickMbti(dimsSorted);
+      var seed = mbtiSeedDims(dimsSorted);
+      var seedTxt = seed.map(function (x) { return "「" + x.d.zh + "」" + Math.round(x.s) + " 分"; }).join("、");
+      var lis = picks.map(function (it) {
+        return "<li>" + mbtiLink(it.t) +
+          '<span class="mbti-desc">' + (MBTI_DESC[it.t] || "") + "</span>" +
+          '<p class="mbti-why">' + mbtiWhy(it, c) + "</p></li>";
+      }).join("");
+      return '<div class="cc-mbti">' +
+        '<h4 class="cc-mbti-title">这个国家适合哪种 MBTI 人格</h4>' +
+        '<p class="cc-mbti-seed">' + c.zh + " 得分最高的两个维度是 " + seedTxt +
+        "。取这两个维度对应的类型池合并，再按该国各维度得分加权计数，取前 3 个类型：</p>" +
+        '<ul class="mbti-list">' + lis + "</ul>" +
+        '<p class="mbti-note">' + MBTI_NOTE + "</p>" +
+        "</div>";
+    }
+
+  function buildPrefMbti(p) {
+      var axes = [
+        { a: "E", b: "I", za: "外向", zb: "内向", sa: p.society, sb: p.nature },
+        { a: "S", b: "N", za: "实感", zb: "直觉", sa: (p.cost + p.safety) / 2, sb: (p.income + p.nature) / 2 },
+        { a: "T", b: "F", za: "思考", zb: "情感", sa: (p.cost + p.income) / 2, sb: (p.health + p.society) / 2 },
+        { a: "J", b: "P", za: "判断", zb: "感知", sa: (p.safety + p.health) / 2, sb: (p.cost + p.nature) / 2 }
+      ];
+      var code = "", labels = [], clear = 0, total = 0;
+      for (var i = 0; i < axes.length; i++) {
+        var x = axes[i];
+        var diff = Math.abs(x.sa - x.sb);
+        total += diff;
+        if (diff >= 0.1) clear++;
+        if (x.sa >= x.sb) { code += x.a; labels.push(x.za); } else { code += x.b; labels.push(x.zb); }
+      }
+      /* 四个轴都有明确差异才采用；仅一轴偏弱时要求整体差异足够大，否则视为无法可靠映射，直接省略 */
+      var ok = clear >= 4 || (clear === 3 && total >= 0.55);
+      if (!ok) return null;
+      return { code: code, labels: labels };
+    }
+
+  function pickExtreme(key, dir) {
+      var best = null;
+      DATA.countries.forEach(function (c) {
+        var m = c.metrics[key];
+        if (!m || typeof m.value !== "number") return;
+        if (!best || (dir > 0 ? m.value > best.m.value : m.value < best.m.value)) best = { c: c, m: m };
+      });
+      return best;
+    }
+
+  function pickTopDim(dimKey) {
+      var dim = null;
+      DIMS.forEach(function (d) { if (d.key === dimKey) dim = d; });
+      if (!dim) return null;
+      var best = null;
+      DATA.countries.forEach(function (c) {
+        var s = dimScore(c, dim);
+        if (typeof s !== "number") return;
+        if (!best || s > best.s) best = { c: c, s: s };
+      });
+      return best;
+    }
+
+  function normalizeWeights(obj) {
+      var w = {};
+      DIMS.forEach(function (d) {
+        var v = obj ? parseFloat(obj[d.key]) : 1;
+        if (!isFinite(v)) v = 1;
+        w[d.key] = Math.min(2.6, Math.max(0.4, v));
+      });
+      return w;
+    }
+
+  function topKeyOf(w) {
+      var k = DIMS[0].key;
+      DIMS.forEach(function (d) { if (w[d.key] > w[k]) k = d.key; });
+      return k;
+    }
+
+  function stateFrom(rawW) {
+      var o = {};
+      if (rawW) {
+        rawW.split(",").forEach(function (kv) {
+          var p = kv.split(":");
+          if (p.length === 2) o[p[0]] = p[1];
+        });
+      }
+      var w = normalizeWeights(o);
+      return { weights: w, topKey: topKeyOf(w) };
+    }
+
+  var MAXPOS = (function () {
+      var acc = {};
+      DIMS.forEach(function (d) { acc[d.key] = 0; });
+      QUESTIONS.forEach(function (q) {
+        var m = {};
+        q.opts.forEach(function (o) {
+          Object.keys(o.w).forEach(function (k) { m[k] = Math.max(m[k] || 0, o.w[k]); });
+        });
+        Object.keys(m).forEach(function (k) { acc[k] += m[k]; });
+      });
+      return acc;
+    })();
+
+  var W_LO = 0.4, W_SPAN = 2.2;
+
+/* =========================================================
+     状态与常量（与原站完全一致，保证恢复链接可用）
+     ========================================================= */
+  var LS_KEY = "country_result_v1";
+  var QUIZ_KEY = "country_quiz_v1";
+  var N = QUESTIONS.length;
+  var state = { idx: 0, answers: new Array(N).fill(null) };
+  var currentState = null;
 
   var SCORES = buildScores();
   var MEDIANS = buildMedians();
 
-  function dimScore(c, dim) {
-    var num = 0, den = 0;
-    dim.inds.forEach(function (ind) {
-      var s = SCORES[ind.k][c.iso3];
-      if (typeof s === "number") { num += s * ind.w; den += ind.w; }
-    });
-    return den ? num / den : null;
-  }
-
-  function totalScore(c, weights) {
-    var num = 0, den = 0;
-    DIMS.forEach(function (d) {
-      var s = dimScore(c, d);
-      if (s !== null) { num += s * weights[d.key]; den += weights[d.key]; }
-    });
-    return den ? num / den : 0;
-  }
-
-  /* ---------- 数值与文案 ---------- */
-  function fmtNum(key, v) {
-    if (typeof v !== "number") return "—";
-    if (key === "gdp_pc_ppp") return Math.round(v).toLocaleString("en-US");
-    if (key === "homicide") return v.toFixed(2);
-    return v.toFixed(1);
-  }
-
-  function fact(key, m) {
-    if (!m || typeof m.value !== "number") return null;
-    var ind = IND_MAP[key];
-    var num = fmtNum(key, m.value);
-    if (key === "price_level") return ind.zh + " " + num + "（美国=100，" + m.year + " 年）";
-    return ind.zh + " " + num + (UNIT_TAIL[key] || "") + "（" + m.year + " 年）";
-  }
-
-  function compareNote(key, m) {
-    if (!m || typeof m.value !== "number") return "";
-    var med = MEDIANS[key];
-    if (typeof med !== "number") return "";
-    var tail = UNIT_TAIL[key] || "";
-    var medTxt = fmtNum(key, med) + tail;
-    var phrase = m.value > med ? HIGH_MEANS[key] : (m.value < med ? LOW_MEANS[key] : null);
-    if (m.value === med) return "与 55 国/地区中位数持平（" + medTxt + "）";
-    return (m.value > med ? "高于" : "低于") + " 55 国/地区中位数 " + medTxt + "，" + phrase;
-  }
-
-  function dimFacts(c, dim, maxN) {
-    var items = dim.inds.map(function (ind) {
-      return { k: ind.k, w: ind.w, m: c.metrics[ind.k] };
-    }).filter(function (x) { return x.m && typeof x.m.value === "number"; });
-    items.sort(function (a, b) { return b.w - a.w; });
-    return items.slice(0, maxN || 2).map(function (x) { return fact(x.k, x.m); })
-      .filter(function (x) { return !!x; });
-  }
-
-  function topIndicator(c, dim) {
-    var items = dim.inds.map(function (ind) {
-      return { k: ind.k, w: ind.w, m: c.metrics[ind.k] };
-    }).filter(function (x) { return x.m && typeof x.m.value === "number"; });
-    items.sort(function (a, b) { return b.w - a.w; });
-    return items[0] || null;
-  }
-
-  /* ---------- 权重 ----------
-     归一化分母用「该维度在每道题上的最大可获得分之和」，而不是 3×题数，
-     否则题目少的维度（安全只有 3 题）权重会被系统性高估。 */
-  var MAXPOS = (function () {
-    var acc = {};
-    DIMS.forEach(function (d) { acc[d.key] = 0; });
-    QUESTIONS.forEach(function (q) {
-      var m = {};
-      q.opts.forEach(function (o) {
-        Object.keys(o.w).forEach(function (k) { m[k] = Math.max(m[k] || 0, o.w[k]); });
-      });
-      Object.keys(m).forEach(function (k) { acc[k] += m[k]; });
-    });
-    return acc;
-  })();
-
-  var W_LO = 0.4, W_SPAN = 2.2;
-
-  function computePreference() {
-    var sum = {};
-    DIMS.forEach(function (d) { sum[d.key] = 0; });
-
-    QUESTIONS.forEach(function (q, qi) {
-      var ai = state.answers[qi];
-      if (ai === null) return;
-      var sel = q.opts[ai];
-      Object.keys(sel.w).forEach(function (k) { sum[k] += sel.w[k]; });
-    });
-
-    var pref = {}, weights = {}, topKey = DIMS[0].key, topVal = -1;
-    DIMS.forEach(function (d) {
-      var denom = MAXPOS[d.key];
-      var p = denom ? sum[d.key] / denom : 0.5;
-      p = Math.max(0, Math.min(1, p));
-      pref[d.key] = p;
-      weights[d.key] = W_LO + W_SPAN * p;
-      if (p > topVal) { topVal = p; topKey = d.key; }
-    });
-    return { pref: pref, weights: weights, topKey: topKey, topVal: topVal };
-  }
-
-  function dimByKey(k) {
-    for (var i = 0; i < DIMS.length; i++) if (DIMS[i].key === k) return DIMS[i];
-    return DIMS[0];
-  }
-
-  /* ---------- 渲染题目 ---------- */
-  /* ---------- 首屏数据速览 & 维度说明（运行时由内联数据计算） ---------- */
-  function pickExtreme(key, dir) {
-    var best = null;
-    DATA.countries.forEach(function (c) {
-      var m = c.metrics[key];
-      if (!m || typeof m.value !== "number") return;
-      if (!best || (dir > 0 ? m.value > best.m.value : m.value < best.m.value)) best = { c: c, m: m };
-    });
-    return best;
-  }
-
-  function pickTopDim(dimKey) {
-    var dim = null;
-    DIMS.forEach(function (d) { if (d.key === dimKey) dim = d; });
-    if (!dim) return null;
-    var best = null;
-    DATA.countries.forEach(function (c) {
-      var s = dimScore(c, dim);
-      if (typeof s !== "number") return;
-      if (!best || s > best.s) best = { c: c, s: s };
-    });
-    return best;
-  }
-
-  function qnum(v) { return String(Math.round(v * 10) / 10); }
-
-  function buildQuickCard() {
-    var box = document.getElementById("quickList");
-    if (!box) return;
-    var items = [];
-
-    var b1 = pickExtreme("price_level", -1);
-    if (b1) items.push({ label: "物价水平最低", country: b1.c.zh,
-      main: "物价指数 " + qnum(b1.m.value) + "（美国=100）", year: b1.m.year });
-
-    var b2 = pickExtreme("life_expectancy", 1);
-    if (b2) items.push({ label: "预期寿命最高", country: b2.c.zh,
-      main: "预期寿命 " + qnum(b2.m.value) + (UNIT_TAIL.life_expectancy || ""), year: b2.m.year });
-
-    var b3 = pickTopDim("safety");
-    if (b3) {
-      var hm = b3.c.metrics.homicide;
-      items.push({ label: "安全治安得分最高", country: b3.c.zh,
-        main: "安全治安 " + Math.round(b3.s) + " 分" + (hm
-          ? "（凶杀率 " + fmtNum("homicide", hm.value) + (UNIT_TAIL.homicide || "") + "/十万人）" : ""),
-        year: hm ? hm.year : "" });
-    }
-
-    var b4 = pickExtreme("internet", 1);
-    if (b4) items.push({ label: "互联网使用率最高", country: b4.c.zh,
-      main: "互联网使用率 " + qnum(b4.m.value) + (UNIT_TAIL.internet || ""), year: b4.m.year });
-
-    box.innerHTML = items.map(function (it) {
-      return '<li><span class="quick-item-k">' + it.label + '</span>' +
-        '<span class="quick-item-v"><strong>' + it.country + "</strong> · " + it.main +
-        (it.year ? " · " + it.year + " 年" : "") + "</span></li>";
-    }).join("");
-  }
-
-  function buildDimGuide() {
-    var box = document.getElementById("dimGuideList");
-    if (!box) return;
-    box.innerHTML = DIMS.map(function (d) {
-      var inds = d.inds.map(function (i) {
-        var meta = IND_MAP[i.k] || { zh: i.k };
-        return "<li>" + meta.zh + "<em>" + Math.round(i.w * 100) + "%</em></li>";
-      }).join("");
-      return '<li class="dg-card"><h3>' + d.zh + "</h3>" +
-        '<p class="dg-note">' + d.note + "</p>" +
-        '<ul class="dg-inds">' + inds + "</ul></li>";
-    }).join("");
-  }
+  var IND_MAP = {};
+  DATA.indicators.forEach(function (i) { IND_MAP[i.key] = i; });
 
   var elIntro = document.getElementById("intro");
   var elQuiz = document.getElementById("quiz");
   var elResult = document.getElementById("result");
   var elCard = document.getElementById("qcard");
   var elBar = document.getElementById("bar");
-  var elCount = document.getElementById("qcount");
+  var elQno = document.getElementById("qno");
   var elPrev = document.getElementById("prev");
   var elNext = document.getElementById("next");
 
+  /* =========================================================
+     首屏附录：数据速览 / 六维构成
+     ========================================================= */
+  function renderQuickList() {
+    var box = document.getElementById("quickList");
+    if (!box) return;
+    var items = [];
+    var b1 = pickExtreme("price_level", -1);
+    if (b1) items.push({ k: "物价水平最低", c: b1.c.zh, v: "物价指数 " + qnum(b1.m.value) + "（美国=100）", y: b1.m.year });
+    var b2 = pickExtreme("life_expectancy", 1);
+    if (b2) items.push({ k: "预期寿命最高", c: b2.c.zh, v: "预期寿命 " + qnum(b2.m.value) + (UNIT_TAIL.life_expectancy || ""), y: b2.m.year });
+    var b3 = pickTopDim("safety");
+    if (b3) {
+      var hm = b3.c.metrics.homicide;
+      items.push({
+        k: "安全治安最优", c: b3.c.zh,
+        v: "安全治安 " + Math.round(b3.s) + " 分" + (hm ? "（凶杀率 " + fmtNum("homicide", hm.value) + (UNIT_TAIL.homicide || "") + "/十万人）" : ""),
+        y: hm ? hm.year : ""
+      });
+    }
+    var b4 = pickExtreme("internet", 1);
+    if (b4) items.push({ k: "互联网使用率最高", c: b4.c.zh, v: "互联网使用率 " + qnum(b4.m.value) + (UNIT_TAIL.internet || ""), y: b4.m.year });
+
+    box.innerHTML = items.map(function (it) {
+      return "<li><span class=\"qa-k\">" + it.k + "</span>" +
+        "<span class=\"qa-v\"><b>" + it.c + "</b> · " + it.v +
+        (it.y ? " <span class=\"qa-year\">" + it.y + " 年</span>" : "") + "</span></li>";
+    }).join("");
+  }
+
+  function renderDimGuide(ids) {
+    var html = DIMS.map(function (d, i) {
+      var inds = d.inds.map(function (x) {
+        var meta = IND_MAP[x.k] || { zh: x.k };
+        return "<li>" + meta.zh + "<em>" + Math.round(x.w * 100) + "%</em></li>";
+      }).join("");
+      return "<li><div class=\"dg-top\">" +
+        "<span class=\"dg-no mono\">" + (i < 9 ? "0" : "") + (i + 1) + "</span>" +
+        "<span class=\"dg-name\">" + d.zh + "</span></div>" +
+        "<p class=\"dg-note\">" + d.note + "</p>" +
+        "<ul class=\"dg-inds\">" + inds + "</ul></li>";
+    }).join("");
+    ids.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.innerHTML = html;
+    });
+  }
+
+  /* =========================================================
+     答题
+     ========================================================= */
   function renderQuestion(i) {
     var q = QUESTIONS[i];
-    var head = "<h2>" + q.q + "</h2>" + (q.hint ? '<p class="qhint">' + q.hint + "</p>" : "");
     var opts = q.opts.map(function (o, j) {
-      var sel = state.answers[i] === j ? " sel" : "";
-      return '<li><label class="opt' + sel + '" data-j="' + j + '">' +
-        '<input type="radio" name="q' + i + '" value="' + j + '"' + (state.answers[i] === j ? " checked" : "") + ">" +
-        "<span>" + o.t + "</span></label></li>";
+      var sel = state.answers[i] === j;
+      return "<li><button class=\"opt\" type=\"button\" role=\"radio\" data-j=\"" + j + "\"" +
+        " aria-checked=\"" + (sel ? "true" : "false") + "\">" +
+        "<span class=\"opt-idx mono\">" + (j < 9 ? "0" : "") + (j + 1) + "</span>" +
+        "<span class=\"opt-t\">" + o.t + "</span>" +
+        "<span class=\"opt-flag\">已选</span></button></li>";
     }).join("");
-    elCard.innerHTML = head + '<ul class="opts">' + opts + "</ul>";
 
-    elCount.textContent = "第 " + (i + 1) + " / " + N + " 题";
+    elCard.innerHTML = "<h2>" + q.q + "</h2>" +
+      (q.hint ? "<p class=\"qhint\">" + q.hint + "</p>" : "") +
+      "<ul class=\"opts\" role=\"radiogroup\" aria-label=\"" + q.q + "\">" + opts + "</ul>";
+
+    elQno.innerHTML = (i < 9 ? "0" : "") + (i + 1) + " <span>/ " + N + "</span>";
     elBar.style.width = ((i + 1) / N * 100) + "%";
+    var pr = elBar.parentNode;
+    if (pr && pr.setAttribute) pr.setAttribute("aria-valuenow", String(i + 1));
     elPrev.disabled = i === 0;
     elNext.textContent = i === N - 1 ? "查看结果" : "下一题";
     elNext.disabled = state.answers[i] === null;
   }
 
+  function goQuiz() {
+    elIntro.hidden = true;
+    elResult.hidden = true;
+    elQuiz.hidden = false;
+    renderQuestion(state.idx);
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  function resetAll() {
+    state.idx = 0;
+    state.answers = new Array(N).fill(null);
+    goQuiz();
+  }
+
   elCard.addEventListener("click", function (e) {
-    var label = e.target.closest ? e.target.closest(".opt") : null;
-    if (!label) return;
-    var j = parseInt(label.getAttribute("data-j"), 10);
+    var btn = e.target.closest ? e.target.closest(".opt") : null;
+    if (!btn) return;
+    var j = parseInt(btn.getAttribute("data-j"), 10);
     state.answers[state.idx] = j;
-    var labels = elCard.querySelectorAll(".opt");
-    for (var k = 0; k < labels.length; k++) labels[k].classList.remove("sel");
-    label.classList.add("sel");
+    Array.prototype.forEach.call(elCard.querySelectorAll(".opt"), function (b) {
+      b.setAttribute("aria-checked", b === btn ? "true" : "false");
+    });
     elNext.disabled = false;
+    if (state.idx < N - 1) {
+      // 选完自动进入下一题，保留手动回退
+      setTimeout(function () {
+        if (state.answers[state.idx] === j && state.idx < N - 1) {
+          state.idx += 1;
+          renderQuestion(state.idx);
+        }
+      }, 260);
+    }
+  });
+
+  document.getElementById("start").addEventListener("click", function () {
+    currentState = null;
+    state.idx = 0;
+    state.answers = new Array(N).fill(null);
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    goQuiz();
+  });
+
+  document.getElementById("restart").addEventListener("click", resetAll);
+
+  elPrev.addEventListener("click", function () {
+    if (state.idx === 0) return;
+    state.idx -= 1;
+    renderQuestion(state.idx);
+    window.scrollTo({ top: 0, behavior: "auto" });
   });
 
   elNext.addEventListener("click", function () {
     if (state.answers[state.idx] === null) return;
     if (state.idx === N - 1) { showResult(); return; }
-    state.idx++;
+    state.idx += 1;
     renderQuestion(state.idx);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
   });
 
-  elPrev.addEventListener("click", function () {
-    if (state.idx === 0) return;
-    state.idx--;
-    renderQuestion(state.idx);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-
-  document.getElementById("start").addEventListener("click", function () {
-    elIntro.hidden = true;
-    elQuiz.hidden = false;
-    state.idx = 0;
-    renderQuestion(0);
-    if (window.gtag) gtag("event", "quiz_start", { event_category: "quiz" });
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-
-  function resetAll() {
-    state.idx = 0;
-    for (var i = 0; i < N; i++) state.answers[i] = null;
-    elResult.hidden = true;
-    elQuiz.hidden = false;
-    elIntro.hidden = true;
-    renderQuestion(0);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  var navStart = document.querySelector('.head-nav a[href="#intro"]');
-  if (navStart) navStart.addEventListener("click", function (e) {
-    if (!elResult.hidden) { e.preventDefault(); resetAll(); }
-  });
-  var elRestart = document.getElementById("restart");
-  if (elRestart) elRestart.addEventListener("click", resetAll);
-
-  /* 每个维度在 55 国/地区中的名次（缺失该维度的国家不参与排名） */
-  var DIM_RANK = null;
-  function ensureRank() {
-    if (DIM_RANK) return DIM_RANK;
-    DIM_RANK = {};
-    DIMS.forEach(function (d) {
-      var arr = [];
-      DATA.countries.forEach(function (c) {
-        var s = dimScore(c, d);
-        if (s !== null) arr.push({ iso: c.iso3, s: s });
-      });
-      arr.sort(function (a, b) { return b.s - a.s; });
-      var m = {};
-      for (var i = 0; i < arr.length; i++) m[arr[i].iso] = i + 1;
-      DIM_RANK[d.key] = { map: m, total: arr.length };
-    });
-    return DIM_RANK;
-  }
-
-  /* ---------- MBTI 趣味映射（规则固定，只做统计维度到类型的对应） ---------- */
-  var MBTI_DIM_ORDER = ["cost", "income", "safety", "health", "nature", "society"];
-  var MBTI_POOL = {
-    income: ["ENTJ", "ESTJ", "INTJ"],
-    cost: ["INFP", "ISFP", "INTP"],
-    safety: ["ISTJ", "ISFJ", "ESTJ"],
-    health: ["ISFJ", "ESFJ", "INFJ"],
-    nature: ["INFP", "INFJ", "ISFP"],
-    society: ["ENFP", "ENFJ", "INTP"]
-  };
-  var MBTI_DESC = {
-    ENTJ: "目标导向、擅长组织资源",
-    ENTP: "喜欢提出新思路、乐于讨论不同方案",
-    ENFJ: "关注他人需求、擅长协调关系",
-    ENFP: "热情、容易被新的可能性吸引",
-    ESTJ: "讲求秩序与效率、重视规则",
-    ESTP: "行动力强、善于应对眼前的问题",
-    ESFJ: "看重照顾他人与群体氛围",
-    ESFP: "享受当下的体验与互动",
-    ISTJ: "务实、重视承诺与稳定",
-    ISTP: "冷静、擅长动手解决具体问题",
-    ISFJ: "细心、愿意照顾身边的人",
-    ISFP: "温和、重视个人感受与美感",
-    INTJ: "偏好长远规划、习惯独立判断",
-    INTP: "喜欢分析原理、乐于推敲逻辑",
-    INFJ: "关注意义、愿意理解他人",
-    INFP: "重视内在价值、看重真诚"
-  };
-  var MBTI_WHY = {
-    income: "对 {t} 的进取型职业路径友好",
-    cost: "让 {t} 的日常开销压力更小",
-    safety: "对 {t} 需要的秩序与可预期性友好",
-    health: "给 {t} 的长期健康规划留出空间",
-    nature: "契合 {t} 对安静环境与自然接触的需要",
-    society: "给 {t} 的社会连接与文化参与提供空间"
-  };
-  var MBTI_TYPE_BASE = "https://3310zx.github.io/mbti-test/types/";
-  var MBTI_NOTE = "MBTI 类型联想基于本页公开统计数据的趣味映射，属内容延伸，非心理学结论；统计数据来自世界银行。";
-
-  function mbtiLink(t) {
-    return '<a class="mbti-type" href="' + MBTI_TYPE_BASE + t.toLowerCase() +
-      '.html" target="_blank" rel="noopener">' + t + "</a>";
-  }
-
-  function mbtiSeedDims(dimsSorted) {
-    return dimsSorted.slice().sort(function (a, b) {
-      if (b.s !== a.s) return b.s - a.s;
-      return MBTI_DIM_ORDER.indexOf(a.d.key) - MBTI_DIM_ORDER.indexOf(b.d.key);
-    }).slice(0, 2);
-  }
-
-  function pickMbti(dimsSorted) {
-    var seed = mbtiSeedDims(dimsSorted);
-    var list = [], seen = {};
-    seed.forEach(function (x) {
-      MBTI_POOL[x.d.key].forEach(function (t) {
-        if (!seen[t]) {
-          seen[t] = { t: t, score: 0, best: null, order: list.length };
-          list.push(seen[t]);
-        }
-        seen[t].score += x.s;
-        if (!seen[t].best || x.s > seen[t].best.s) seen[t].best = x;
-      });
-    });
-    list.sort(function (a, b) {
-      if (b.score !== a.score) return b.score - a.score;
-      return a.order - b.order;
-    });
-    return list.slice(0, 3);
-  }
-
-  function mbtiWhy(item, c) {
-    var d = item.best.d, s = item.best.s;
-    var rk = ensureRank()[d.key];
-    var rank = rk.map[c.iso3];
-    var rankTxt = rank ? ("在 " + rk.total + " 个有该项数据的国家里排第 " + rank + " 位") : "该项没有可比的排名";
-    return d.zh + " " + Math.round(s) + " 分，" + rankTxt + "，是这组联想的主要依据 —— " +
-      MBTI_WHY[d.key].replace("{t}", item.t) + "。";
-  }
-
-  function mbtiBlock(c, dimsSorted) {
-    var picks = pickMbti(dimsSorted);
-    var seed = mbtiSeedDims(dimsSorted);
-    var seedTxt = seed.map(function (x) { return "「" + x.d.zh + "」" + Math.round(x.s) + " 分"; }).join("、");
-    var lis = picks.map(function (it) {
-      return "<li>" + mbtiLink(it.t) +
-        '<span class="mbti-desc">' + (MBTI_DESC[it.t] || "") + "</span>" +
-        '<p class="mbti-why">' + mbtiWhy(it, c) + "</p></li>";
+  /* =========================================================
+     结果
+     ========================================================= */
+  function weightRows(weights, topKey) {
+    var sorted = DIMS.slice().sort(function (a, b) { return weights[b.key] - weights[a.key]; });
+    return sorted.map(function (d) {
+      var pct = (weights[d.key] - W_LO) / W_SPAN * 100;
+      return "<div class=\"w-row" + (d.key === topKey ? " is-lead" : "") + "\">" +
+        "<span class=\"w-name\">" + d.zh + "</span>" +
+        "<span class=\"w-track\"><i style=\"width:" + pct + "%\"></i></span>" +
+        "<span class=\"w-val\">" + weights[d.key].toFixed(1) + "</span></div>";
     }).join("");
-    return '<div class="cc-mbti">' +
-      '<h4 class="cc-mbti-title">这个国家适合哪种 MBTI 人格</h4>' +
-      '<p class="cc-mbti-seed">' + c.zh + " 得分最高的两个维度是 " + seedTxt +
-      "。取这两个维度对应的类型池合并，再按该国各维度得分加权计数，取前 3 个类型：</p>" +
-      '<ul class="mbti-list">' + lis + "</ul>" +
-      '<p class="mbti-note">' + MBTI_NOTE + "</p>" +
-      "</div>";
   }
 
-  function buildPrefMbti(p) {
-    var axes = [
-      { a: "E", b: "I", za: "外向", zb: "内向", sa: p.society, sb: p.nature },
-      { a: "S", b: "N", za: "实感", zb: "直觉", sa: (p.cost + p.safety) / 2, sb: (p.income + p.nature) / 2 },
-      { a: "T", b: "F", za: "思考", zb: "情感", sa: (p.cost + p.income) / 2, sb: (p.health + p.society) / 2 },
-      { a: "J", b: "P", za: "判断", zb: "感知", sa: (p.safety + p.health) / 2, sb: (p.cost + p.nature) / 2 }
-    ];
-    var code = "", labels = [], clear = 0, total = 0;
-    for (var i = 0; i < axes.length; i++) {
-      var x = axes[i];
-      var diff = Math.abs(x.sa - x.sb);
-      total += diff;
-      if (diff >= 0.1) clear++;
-      if (x.sa >= x.sb) { code += x.a; labels.push(x.za); } else { code += x.b; labels.push(x.zb); }
-    }
-    /* 四个轴都有明确差异才采用；仅一轴偏弱时要求整体差异足够大，否则视为无法可靠映射，直接省略 */
-    var ok = clear >= 4 || (clear === 3 && total >= 0.55);
-    if (!ok) return null;
-    return { code: code, labels: labels };
-  }
-
-  /* ---------- 渲染结果 ---------- */
-  function barRow(label, score, isLead) {
-    var v = score === null ? null : Math.round(score);
-    return '<div class="bar-row">' +
-      '<span class="bar-label">' + label + "</span>" +
-      '<span class="bar-track"><span class="bar-fill' + (isLead ? " lead" : "") + '" style="width:' + (v === null ? 0 : v) + '%"></span></span>' +
-      '<span class="bar-val">' + (v === null ? "—" : v) + "</span>" +
-      "</div>";
-  }
-
-  function metricsTable(c) {
-    var rows = DATA.indicators.map(function (ind) {
-      var m = c.metrics[ind.key];
-      var name = ind.zh + '<span class="dim"> · ' + ind.code + "</span>";
-      if (!m || typeof m.value !== "number") {
-        return "<tr><td>" + ind.zh + "</td><td class=\"num na\">缺失</td><td class=\"num\">—</td><td class=\"num na\">—</td></tr>";
-      }
-      var q = SCORES[ind.key][c.iso3];
-      return "<tr><td>" + ind.zh + "</td><td class=\"num\">" + fmtNum(ind.key, m.value) + (UNIT_TAIL[ind.key] || "") +
-        "</td><td class=\"num\">" + m.year + "</td><td class=\"num\">" + (typeof q === "number" ? Math.round(q) : "—") + "</td></tr>";
+  function editorialBlock(c) {
+    var ed = (EDITORIAL && EDITORIAL.countries) ? EDITORIAL.countries[c.iso3] : null;
+    if (!ed) return "";
+    var tiers = ["第一档", "第二档", "第三档"];
+    var cities = (ed.cities || []).map(function (x, i) {
+      var t = x.tier ? (tiers[x.tier - 1] || "参考") : (tiers[i] || "参考");
+      return "<div class=\"city\"><p class=\"tier\">" + t + "</p>" +
+        "<h4>" + x.name + "</h4>" +
+        "<p class=\"rent\">$" + x.rent + "<small>/ 月租参考</small></p></div>";
     }).join("");
-    return '<details class="cc-data"><summary>查看 ' + c.zh + " 的 12 项原始数据</summary>" +
-      '<div class="tbl-wrap"><table class="metrics"><thead><tr><th>指标</th><th style="text-align:right">数值</th><th style="text-align:right">年份</th><th style="text-align:right">55 国/地区分位分</th></tr></thead>' +
-      "<tbody>" + rows + "</tbody></table></div>" +
-      '<p class="tbl-src">数据来源：世界银行公开数据，单位与年份逐项标注；缺失值原样保留，未做填充。</p>' +
-      "</details>";
+    var tags = (ed.tags || []).map(function (t) { return "<span class=\"tag\">" + t + "</span>"; }).join("");
+    var body = "";
+    if (cities) body += "<div class=\"city-grid\">" + cities + "</div>";
+    if (tags) body += "<div class=\"tags\">" + tags + "</div>";
+    if (ed.visa_note) body += "<p class=\"ed-note\">" + ed.visa_note + "</p>";
+    if (ed.hook) body += "<p class=\"ed-note\">" + ed.hook + "</p>";
+    if (ed.tip) body += "<p class=\"ed-note\">建议：" + ed.tip + "</p>";
+    return body;
   }
 
-  function buildReason(c, dimsSorted, weights, topKey) {
-    var rankInfo = ensureRank();
-    var byKey = {};
-    for (var i = 0; i < dimsSorted.length; i++) byKey[dimsSorted[i].d.key] = dimsSorted[i];
+  function dossier(item, weights, topDim) {
+    var c = item.c;
+    var dimsSorted = DIMS.map(function (d) { return { d: d, s: dimScore(c, d) }; })
+      .filter(function (x) { return x.s !== null; })
+      .sort(function (a, b) { return b.s - a.s; });
+    var lead = dimsSorted[0] ? dimsSorted[0].d.key : "";
+    var bars = DIMS.map(function (d) { return barRow(d.zh, dimScore(c, d), lead === d.key); }).join("");
+    var why = buildReason(c, dimsSorted, weights, topDim.key);
+    var trade = buildTradeoff(c, dimsSorted, weights, topDim.key);
+    var ed = editorialBlock(c);
 
-    var best = dimsSorted[0];
-    var top = byKey[topKey] || null;
-    var parts = [];
-    var spoken = {};
-
-    function seg(item) {
-      var rk = rankInfo[item.d.key];
-      var f = dimFacts(c, item.d, 2);
-      var rank = rk.map[c.iso3] || "—";
-      spoken[item.d.key] = 1;
-      return "在「" + item.d.zh + "」上这个国家拿到 " + Math.round(item.s) + " 分，在 " +
-        rk.total + " 个有该项数据的国家里排第 " + rank + " 位" +
-        (f.length ? "：" + f.join("，") + "。" : "。");
-    }
-
-    /* 叙述主角：你若最在意某维度且该国在这项上接近其最好水平，就先讲这项 */
-    var primary = (top && top.s !== null && top.s >= Math.max(best.s - 10, 80)) ? top : best;
-    parts.push(seg(primary));
-
-    /* 再补一个强项（分数 55 以上，最多一条） */
-    var second = null;
-    for (var j = 0; j < dimsSorted.length; j++) {
-      var it = dimsSorted[j];
-      if (spoken[it.d.key] || it.s === null) continue;
-      if (it.s >= 55) { second = it; break; }
-    }
-    if (second) {
-      var rk2 = rankInfo[second.d.key];
-      var f2 = dimFacts(c, second.d, 1);
-      parts.push("「" + second.d.zh + "」也不弱，拿到 " + Math.round(second.s) + " 分，排第 " +
-        (rk2.map[c.iso3] || "—") + " 位" + (f2.length ? "：" + f2.join("，") + "。" : "。"));
-    }
-
-    /* 你最在意但没被讲到的维度：如实说明它没帮上忙 */
-    if (top && !spoken[topKey] && top.s !== null && top.s < 80) {
-      var rkTop = rankInfo[top.d.key];
-      var myRank = rkTop.map[c.iso3] || "—";
-      if (top.s < 60) {
-        parts.push("你最在意的「" + top.d.zh + "」在这里只有 " + Math.round(top.s) + " 分（排第 " + myRank +
-          " 位），是靠其他维度把它抬上来的。");
-      } else {
-        parts.push("你最在意的「" + top.d.zh + "」在这里是 " + Math.round(top.s) + " 分，排第 " + myRank +
-          " 位——不差，但也不是它最强的地方。");
-      }
-    }
-    return parts.join("");
+    return "<article class=\"dossier\">" +
+      "<div class=\"d-head\">" +
+        "<div class=\"d-no mono\">01</div>" +
+        "<div class=\"d-id\">" +
+          "<span class=\"d-badge\">Top 01 · 最契合</span>" +
+          "<h3 class=\"d-name\">" + c.zh + "<span class=\"d-iso mono\">" + c.iso3 + "</span></h3>" +
+          "<p class=\"d-meta\">" + c.region + " · 12 项世界银行指标 · 分位分制</p>" +
+        "</div>" +
+        "<div class=\"d-score\"><b>" + item.total.toFixed(1) + "</b><span>综合匹配分</span></div>" +
+      "</div>" +
+      "<div class=\"d-body\">" +
+        "<div class=\"d-dims\">" + bars + "</div>" +
+        "<div class=\"d-text\">" +
+          "<h4>为什么是这里</h4><p>" + why + "</p>" +
+          "<h4>你要付出的代价</h4><p>" + trade + "</p>" +
+          "<p class=\"d-care\">权重是你自己在 18 题里给出的：越高说明你越在意，越会左右排序。</p>" +
+        "</div>" +
+      "</div>" +
+      "<div class=\"d-collapse\">" +
+        (ed ? "<details><summary>城市月租与签证门槛（编辑整理）<span class=\"plus\"></span></summary><div class=\"acc-inner\">" + ed + "</div></details>" : "") +
+        metricsTable(c) +
+        "<details><summary>延伸：这个国家适合哪种 MBTI 人格<span class=\"plus\"></span></summary><div class=\"acc-inner\">" + mbtiBlock(c, dimsSorted) + "</div></details>" +
+      "</div>" +
+    "</article>";
   }
 
-  function buildTradeoff(c, dimsSorted, weights, topKey) {
-    var weakest = dimsSorted[dimsSorted.length - 1];
-    var topScore = null;
-    for (var i = 0; i < dimsSorted.length; i++) if (dimsSorted[i].d.key === topKey) topScore = dimsSorted[i].s;
-
-    var target = weakest;
-    if (topScore !== null && topScore < 58 && weakest.d.key !== topKey) {
-      for (var j = 0; j < dimsSorted.length; j++) {
-        if (dimsSorted[j].d.key === topKey) { target = dimsSorted[j]; break; }
-      }
-    }
-
-    var main = topIndicator(c, target.d);
-    var note = main ? compareNote(main.k, main.m) : "";
-    var f = dimFacts(c, target.d, 1);
-    var rank = dimsSorted.findIndex(function (x) { return x.d.key === target.d.key; }) + 1;
-
-    var txt = "代价落在「" + target.d.zh + "」：得分只有 " + Math.round(target.s) + "，在它自己的六个维度里排第 " + rank + "。";
-    if (f.length) txt += f[0];
-    if (note) txt += "，" + note;
-    txt += "。";
-    if (target.d.key === topKey) txt += "而这一项正是你最在意的，选择这里意味着在这件事上主动妥协。";
-    return txt;
+  function altRow(item, idx, weights, topDim) {
+    var c = item.c;
+    var dimsSorted = DIMS.map(function (d) { return { d: d, s: dimScore(c, d) }; })
+      .filter(function (x) { return x.s !== null; })
+      .sort(function (a, b) { return b.s - a.s; });
+    var lead = dimsSorted[0] ? dimsSorted[0].d.key : "";
+    var bars = DIMS.map(function (d) { return barRow(d.zh, dimScore(c, d), lead === d.key); }).join("");
+    return "<article class=\"alt\">" +
+      "<div class=\"alt-head\">" +
+        "<span class=\"alt-no mono\">0" + (idx + 2) + "</span>" +
+        "<span class=\"alt-name\">" + c.zh + "</span>" +
+        "<span class=\"alt-iso mono\">" + c.iso3 + " · " + c.region + "</span>" +
+        "<span class=\"alt-score mono\">" + item.total.toFixed(1) + "</span>" +
+      "</div>" +
+      "<div class=\"alt-dims\">" + bars + "</div>" +
+      "<p class=\"alt-trade\"><b>代价</b>" + buildTradeoff(c, dimsSorted, weights, topDim.key) + "</p>" +
+      "<div class=\"alt-more\">" + metricsTable(c) + "</div>" +
+    "</article>";
   }
 
   function showResult(restored) {
@@ -951,225 +1167,88 @@ function bootMain(DATA, EDITORIAL) {
       : computePreference();
     var weights = pref.weights;
 
-    var scored = DATA.countries.map(function (c) {
-      return { c: c, total: totalScore(c, weights) };
-    }).sort(function (a, b) {
-      if (b.total !== a.total) return b.total - a.total;
-      return a.c.iso3.localeCompare(b.c.iso3);
-    });
+    var scored = DATA.countries.map(function (c) { return { c: c, total: totalScore(c, weights) }; })
+      .sort(function (a, b) {
+        if (b.total !== a.total) return b.total - a.total;
+        return a.c.iso3.localeCompare(b.c.iso3);
+      });
     var top3 = scored.slice(0, 3);
-
-    if (window.gtag) gtag("event", restored ? "quiz_restore" : "quiz_complete", {
-      event_category: "quiz",
-      top1_iso: top3[0] ? top3[0].c.iso3 : "",
-      top1_zh: top3[0] ? top3[0].c.zh : "",
-      top1_score: top3[0] ? Math.round(top3[0].total * 10) / 10 : 0,
-      top_dim: pref.topKey || ""
-    });
-
     var topDim = dimByKey(pref.topKey);
+
+    if (window.__lastTop3) window.__lastTop3 = top3.map(function (x) { return x.c.iso3; });
+
     var wSorted = DIMS.slice().sort(function (a, b) { return weights[b.key] - weights[a.key]; });
     var leadTxt;
     if (wSorted[1] && weights[wSorted[0].key] - weights[wSorted[1].key] < 0.45) {
       leadTxt = "18 道题里，你对「" + wSorted[0].zh + "」（" + weights[wSorted[0].key].toFixed(1) +
         " 倍）和「" + wSorted[1].zh + "」（" + weights[wSorted[1].key].toFixed(1) +
-        " 倍）的在意程度并列最高。下面是按这组权重在 55 个国家与地区里算出的前三名，每个都标出了它的强项和你要付出的代价。";
+        " 倍）的在意程度并列最高。下面是按这组权重在 55 个国家与地区里算出的前三名。";
     } else {
       leadTxt = "18 道题里，你给「" + topDim.zh + "」的权重最高（" + weights[topDim.key].toFixed(1) +
-        " 倍）。下面是按这个权重在 55 个国家与地区里算出的前三名，每个都标出了它的强项和你要付出的代价。";
+        " 倍）。下面是按这组权重在 55 个国家与地区里算出的前三名。";
     }
     document.getElementById("resultLede").textContent = leadTxt;
-
-    // 权重可视化
-    var wHtml = DIMS.slice().sort(function (a, b) {
-      return weights[b.key] - weights[a.key];
-    }).map(function (d) {
-      var pct = (weights[d.key] - W_LO) / W_SPAN * 100;
-      return '<div class="bar-row"><span class="bar-label">' + d.zh + "</span>" +
-        '<span class="bar-track"><span class="bar-fill' + (d.key === topDim.key ? " lead" : "") + '" style="width:' + pct + '%"></span></span>' +
-        '<span class="bar-val">' + weights[d.key].toFixed(1) + "</span></div>";
-    }).join("");
-    wHtml += '<p class="weight-note">权重范围 0.4（几乎不在意）到 2.6（非常在意），来自你对 18 道题的回答：某一维度被你反复选择，权重就会升高；被你明确放弃的维度会降到 1.0 以下，对最终排序的影响随之变小。</p>';
-    document.getElementById("weights").innerHTML = wHtml;
-
-    // 国家卡片
-    var cards = top3.map(function (item, idx) {
-      var c = item.c;
-      var dimsSorted = DIMS.map(function (d) {
-        return { d: d, s: dimScore(c, d) };
-      }).filter(function (x) { return x.s !== null; }).sort(function (a, b) { return b.s - a.s; });
-
-      var bars = DIMS.map(function (d) {
-        var s = dimScore(c, d);
-        return barRow(d.zh, s, dimsSorted[0] && dimsSorted[0].d.key === d.key);
-      }).join("");
-
-      var why = buildReason(c, dimsSorted, weights, topDim.key);
-      var trade = buildTradeoff(c, dimsSorted, weights, topDim.key);
-
-      return '<article class="country-card">' +
-        '<div class="cc-head">' +
-          '<div class="cc-rank">' + (idx < 9 ? "0" : "") + (idx + 1) + "</div>" +
-          '<div class="cc-name"><h3>' + c.zh + '<span class="cc-region">' + c.region + "</span></h3></div>" +
-          '<div class="cc-score"><strong>' + item.total.toFixed(1) + '</strong><span>综合匹配分</span></div>' +
-        "</div>" +
-        '<div class="cc-body">' +
-          '<div class="cc-dims">' + bars + "</div>" +
-          '<div class="cc-why">' +
-            "<h4>为什么是这里</h4><p>" + why + "</p>" +
-            "<h4>你要付出的代价</h4><p>" + trade + "</p>" +
-          "</div>" +
-        "</div>" +
-        editorialBlock(c) +
-        mbtiBlock(c, dimsSorted) +
-        metricsTable(c) +
-        "</article>";
+    document.getElementById("weights").innerHTML = weightRows(weights, topDim.key);
+    document.getElementById("cards").innerHTML = dossier(top3[0], weights, topDim);
+    document.getElementById("alts").innerHTML = top3.slice(1).map(function (it, i) {
+      return altRow(it, i, weights, topDim);
     }).join("");
 
-    // 你的偏好画像（可可靠映射到某一型时才展示）
     var elPref = document.getElementById("mbtiPref");
-    var pm = pref.pref ? buildPrefMbti(pref.pref) : null;
-    if (pm) {
-      elPref.innerHTML = '<p class="block-label">你的偏好画像</p>' +
-        '<div class="mbti-pref">' +
-        '<p class="mbti-pref-main">按你在 18 道题里的取舍，画像偏向 ' + mbtiLink(pm.code) +
-        "（" + pm.labels.join(" · ") + "）——" + (MBTI_DESC[pm.code] || "") +
-        "。这只是把你在意的维度换成四个维度上的倾向，不构成心理测评结论。</p>" +
-        '<p class="mbti-note">' + MBTI_NOTE + "</p>" +
-        "</div>";
-      elPref.hidden = false;
-    } else {
-      elPref.innerHTML = "";
-      elPref.hidden = true;
+    if (elPref) {
+      var pm = pref.pref ? buildPrefMbti(pref.pref) : null;
+      if (pm) {
+        elPref.innerHTML = "<div class=\"block-head\"><span class=\"block-no\">04 — PROFILE</span><h3>你的偏好画像</h3></div>" +
+          "<div class=\"mbti-pref\"><p class=\"mbti-pref-main\">按你在 18 道题里的取舍，画像偏向 " + mbtiLink(pm.code) +
+          "（" + pm.labels.join(" · ") + "）——" + (MBTI_DESC[pm.code] || "") +
+          "。这只是把你在意的维度换成四个维度上的倾向，不构成心理测评结论。</p>" +
+          "<p class=\"mbti-note\">" + MBTI_NOTE + "</p></div>";
+        elPref.hidden = false;
+      } else {
+        elPref.innerHTML = "";
+        elPref.hidden = true;
+      }
     }
 
-    document.getElementById("cards").innerHTML = cards;
-
-    window.__lastTop3 = top3.map(function (x) { return x.c.iso3; });
     window.__shareData = {
       countries: top3.map(function (x) { return { zh: x.c.zh, iso3: x.c.iso3, score: x.total }; }),
       topDim: { zh: topDim.zh, weight: weights[topDim.key] },
       date: new Date().toISOString().slice(0, 10),
-      url: "3310zx.github.io/mbti-test/country/"
+      url: "3310zx.github.io/mbti-test/country/",
+      dims: DIMS.map(function (d) { return { zh: d.zh, s: dimScore(top3[0].c, d) }; })
     };
     currentState = { weights: weights, topKey: topDim.key, top3: top3 };
     syncURL();
     persist();
     renderWeightControls(weights, topDim.key);
+
     var ra = document.getElementById("resultActions");
     if (ra) ra.hidden = false;
 
     elQuiz.hidden = true;
     elIntro.hidden = true;
     elResult.hidden = false;
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
   }
 
-
-  /* ---------- 城市成本与签证门槛（编辑整理数据） ---------- */
-  function editorialBlock(c) {
-    var ed = (EDITORIAL && EDITORIAL.countries) ? EDITORIAL.countries[c.iso3] : null;
-    if (!ed) return "";
-    var tiers = ["第一档", "第二档", "第三档"];
-    var cities = (ed.cities || []).map(function (x, i) {
-      var t = x.tier ? (tiers[x.tier - 1] || "参考") : (tiers[i] || "参考");
-      return '<div class="city"><p class="tier">' + t + "</p>" +
-        "<h4>" + x.name + "</h4>" +
-        '<p class="rent">$' + x.rent + "<small> / 月租参考</small></p></div>";
-    }).join("");
-    var tags = (ed.tags || []).map(function (t) { return '<span class="tag">' + t + "</span>"; }).join("");
-    return '<div class="cc-city">' +
-      '<p class="block-label">城市生活成本：一居室月租参考</p>' +
-      '<div class="city-grid">' + cities + "</div>" +
-      '<p class="block-label" style="margin-top:18px">签证与居留门槛</p>' +
-      '<div class="tagrow">' + tags + "</div>" +
-      '<p class="weight-note">' + ed.hook + " " + ed.visa_note + " 实用提示：" + ed.tip + "</p>" +
-      '<p class="weight-note">租金与签证标签为编辑整理、非官方数据，政策以各国官方发布为准。' +
-      '<a href="c/' + c.iso3.toLowerCase() + '/">查看 ' + c.zh + " 的完整数据页 &rarr;</a></p>" +
-      "</div>";
-  }
-
-  /* ---------- 结果深链 / 权重可调 / 本地保存 / 存图 ---------- */
-  var currentState = null;
-  var LS_KEY = "country_result_v1";
-  var QUIZ_KEY = "country_quiz_v1";
-
-  function normalizeWeights(obj) {
-    var w = {};
-    DIMS.forEach(function (d) {
-      var v = obj ? parseFloat(obj[d.key]) : 1;
-      if (!isFinite(v)) v = 1;
-      w[d.key] = Math.min(2.6, Math.max(0.4, v));
-    });
-    return w;
-  }
-  function topKeyOf(w) {
-    var k = DIMS[0].key;
-    DIMS.forEach(function (d) { if (w[d.key] > w[k]) k = d.key; });
-    return k;
-  }
-  function syncURL() {
-    if (!currentState) return;
-    var iso = currentState.top3.map(function (x) { return x.c.iso3; }).join(",");
-    var w = DIMS.map(function (d) { return d.key + ":" + currentState.weights[d.key].toFixed(2); }).join(",");
-    try { history.replaceState(null, "", "?r=" + iso + "&w=" + w); } catch (e) {}
-  }
-  function persist(isQuiz) {
-    if (!currentState) return;
-    var payload = JSON.stringify({
-      r: currentState.top3.map(function (x) { return x.c.iso3; }),
-      w: currentState.weights,
-      ts: Date.now()
-    });
-    try {
-      localStorage.setItem(LS_KEY, payload);
-      if (isQuiz) localStorage.setItem(QUIZ_KEY, payload);
-    } catch (e) {}
-  }
-  function stateFrom(rawW) {
-    var o = {};
-    if (rawW) {
-      rawW.split(",").forEach(function (kv) {
-        var p = kv.split(":");
-        if (p.length === 2) o[p[0]] = p[1];
-      });
-    }
-    var w = normalizeWeights(o);
-    return { weights: w, topKey: topKeyOf(w) };
-  }
-  function parseURLState() {
-    try {
-      var q = new URLSearchParams(location.search);
-      var raw = q.get("w");
-      if (!raw) return null;
-      return stateFrom(raw);
-    } catch (e) { return null; }
-  }
-  function readKey(key) {
-    try {
-      var raw = localStorage.getItem(key);
-      if (!raw) return null;
-      var o = JSON.parse(raw);
-      if (!o || !o.w) return null;
-      return stateFrom(DIMS.map(function (d) { return d.key + ":" + o.w[d.key]; }).join(","));
-    } catch (e) { return null; }
-  }
-
+  /* =========================================================
+     权重滑块（默认收起）
+     ========================================================= */
   function renderWeightControls(weights, topKey) {
     var box = document.getElementById("weightCtl");
     if (!box) return;
-    box.hidden = false;
     var rows = DIMS.map(function (d) {
       var v = weights[d.key];
-      return '<div class="ctl-row"><label for="w-' + d.key + '">' + d.zh + "</label>" +
-        '<input type="range" id="w-' + d.key + '" data-k="' + d.key + '" min="0.4" max="2.6" step="0.1" value="' + v.toFixed(1) + '">' +
-        '<output id="o-' + d.key + '">' + v.toFixed(1) + "</output></div>";
+      return "<div class=\"ctl-row\">" +
+        "<label for=\"w-" + d.key + "\">" + d.zh + "</label>" +
+        "<input type=\"range\" id=\"w-" + d.key + "\" data-k=\"" + d.key + "\" min=\"0.4\" max=\"2.6\" step=\"0.1\" value=\"" + v.toFixed(1) + "\">" +
+        "<output id=\"o-" + d.key + "\">" + v.toFixed(1) + "</output></div>";
     }).join("");
-    box.innerHTML = '<p class="block-label">自己调权重，重算排序（0.4 几乎不在意 — 2.6 非常在意）</p>' + rows +
-      '<div class="hero-actions" style="margin:12px 0 0">' +
-      '<button class="btn primary" id="applyW" type="button">按新权重重算</button>' +
-      '<button class="btn ghost" id="resetW" type="button">' + (readKey(QUIZ_KEY) ? "回到问卷权重" : "恢复等权（六维各 1.0）") + '</button></div>' +
-      '<p class="weight-note">调整后的权重会写进地址栏，复制链接就能把同一组权重下的结果发给别人。</p>';
+    box.innerHTML = rows +
+      "<div class=\"ctl-actions\">" +
+      "<button class=\"btn btn-primary\" id=\"applyW\" type=\"button\">按新权重重算</button>" +
+      "<button class=\"btn btn-ghost\" id=\"resetW\" type=\"button\">" + (readKey(QUIZ_KEY) ? "回到问卷权重" : "恢复等权（六维各 1.0）") + "</button>" +
+      "</div><p class=\"weight-note\">调整后的权重会写进地址栏，复制链接就能把同一组权重下的结果发给别人。</p>";
     Array.prototype.forEach.call(box.querySelectorAll("input[type=range]"), function (inp) {
       inp.addEventListener("input", function () {
         var out = document.getElementById("o-" + inp.getAttribute("data-k"));
@@ -1181,143 +1260,341 @@ function bootMain(DATA, EDITORIAL) {
       Array.prototype.forEach.call(box.querySelectorAll("input[type=range]"), function (inp) {
         w[inp.getAttribute("data-k")] = parseFloat(inp.value);
       });
-      showResult({ weights: normalizeWeights(w), topKey: topKeyOf(normalizeWeights(w)) });
+      var nw = normalizeWeights(w);
+      showResult({ weights: nw, topKey: topKeyOf(nw) });
+      var box2 = document.getElementById("weightCtl");
+      if (box2) box2.hidden = false;
     });
     document.getElementById("resetW").addEventListener("click", function () {
       var q = readKey(QUIZ_KEY);
       if (q) { showResult(q); return; }
-      /* 深链进入没有问卷答案：语义上只能回到等权，不能假装有"问卷权重" */
       var w = {};
       DIMS.forEach(function (d) { w[d.key] = 1; });
-      showResult({ weights: normalizeWeights(w), topKey: topKeyOf(normalizeWeights(w)) });
+      var nw = normalizeWeights(w);
+      showResult({ weights: nw, topKey: topKeyOf(nw) });
     });
   }
 
-  function downloadImage(dataUrl, name) {
-    var a = document.createElement("a");
-    a.href = dataUrl;
-    a.download = name;
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(function () { a.parentNode && a.parentNode.removeChild(a); }, 0);
+  var wToggle = document.getElementById("weightToggle");
+  if (wToggle) wToggle.addEventListener("click", function () {
+    var box = document.getElementById("weightCtl");
+    if (!box) return;
+    box.hidden = !box.hidden;
+    wToggle.textContent = box.hidden ? "自己调整权重，实时重算 →" : "收起权重滑块 ↑";
+  });
+
+  /* =========================================================
+     URL / 本地存储
+     ========================================================= */
+  function syncURL() {
+    if (!currentState) return;
+    var iso = currentState.top3.map(function (x) { return x.c.iso3; }).join(",");
+    var w = DIMS.map(function (d) { return d.key + ":" + currentState.weights[d.key].toFixed(2); }).join(",");
+    try { history.replaceState(null, "", "?r=" + iso + "&w=" + w); } catch (e) {}
   }
-  function saveImage() {
-    var isos = (window.__lastTop3 || []).join("-").toLowerCase();
-    var name = "where-to-live-" + (isos || "result") + ".png";
-    if (!window.htmlToImage) {
-      var sc = document.createElement("script");
-      sc.src = "../assets/html-to-image.min.js";
-      sc.onload = function () { saveImage(); };
-      sc.onerror = function () { alert("图片组件加载失败，可改用「复制结果链接」分享。"); };
-      document.head.appendChild(sc);
-      return;
+
+  function persist(isQuiz) {
+    if (!currentState) return;
+    var payload = JSON.stringify({
+      r: currentState.top3.map(function (x) { return x.c.iso3; }),
+      w: currentState.weights, ts: Date.now()
+    });
+    try {
+      localStorage.setItem(LS_KEY, payload);
+      if (isQuiz) localStorage.setItem(QUIZ_KEY, payload);
+    } catch (e) {}
+  }
+
+  function parseURLState() {
+    try {
+      var q = new URLSearchParams(location.search);
+      var raw = q.get("w");
+      if (!raw) return null;
+      return stateFrom(raw);
+    } catch (e) { return null; }
+  }
+
+  function readKey(key) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || !o.w) return null;
+      return stateFrom(DIMS.map(function (d) { return d.key + ":" + o.w[d.key]; }).join(","));
+    } catch (e) { return null; }
+  }
+
+  /* =========================================================
+     护照卡（Canvas 1080×680，导出 PNG）
+     ========================================================= */
+  function pad(s, n) { s = String(s); while (s.length < n) s += "<"; return s.slice(0, n); }
+  function monoStr(weights) {
+    return DIMS.map(function (d) { return d.key.slice(0, 2).toUpperCase() + Math.round(weights[d.key] * 10); }).join("");
+  }
+
+  function drawPassport(d) {
+    var W = 1080, H = 680, DPR = 2;
+    var cvs = document.getElementById("passportCanvas");
+    cvs.width = W * DPR; cvs.height = H * DPR;
+    var g = cvs.getContext("2d");
+    g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var FONT = "\"Space Grotesk\",\"PingFang SC\",\"Hiragino Sans GB\",\"Microsoft YaHei\",-apple-system,sans-serif";
+    var MONO = "\"Space Grotesk\",\"SF Mono\",ui-monospace,Menlo,Consolas,monospace";
+
+    g.fillStyle = "#F7F7F5"; g.fillRect(0, 0, W, H);
+
+    // 经纬网格
+    g.strokeStyle = "rgba(17,17,17,0.055)"; g.lineWidth = 1;
+    for (var x = 0; x < W; x += 36) { g.beginPath(); g.moveTo(x + .5, 0); g.lineTo(x + .5, H); g.stroke(); }
+    for (var y = 0; y < H; y += 36) { g.beginPath(); g.moveTo(0, y + .5); g.lineTo(W, y + .5); g.stroke(); }
+
+    // 双线边框 + 角标
+    g.strokeStyle = "#111"; g.lineWidth = 2; g.strokeRect(26, 26, W - 52, H - 52);
+    g.lineWidth = 1; g.strokeRect(36, 36, W - 72, H - 72);
+
+    // 顶部栏
+    g.fillStyle = "#111";
+    g.font = "600 15px " + MONO;
+    g.textBaseline = "alphabetic";
+    g.fillText("PASSPORT", 62, 84);
+    g.fillStyle = "#6E6E68";
+    g.font = "12px " + MONO;
+    g.textAlign = "right";
+    g.fillText("GEO-55 / WORLD BANK ARCHIVE", W - 62, 84);
+    g.textAlign = "left";
+    g.strokeStyle = "#D9D9D3"; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(62, 100.5); g.lineTo(W - 62, 100.5); g.stroke();
+
+    // 编号 + 日期
+    g.fillStyle = "#6E6E68"; g.font = "11px " + MONO;
+    g.fillText("REF. " + pad(d.countries[0].iso3 + "-" + d.date.replace(/-/g, ""), 18), 62, 126);
+    g.textAlign = "right";
+    g.fillText("ISSUED " + d.date, W - 62, 126);
+    g.textAlign = "left";
+
+    // 国家名
+    g.fillStyle = "#111";
+    g.font = "600 82px " + FONT;
+    g.fillText(d.countries[0].zh, 62, 236);
+    g.font = "20px " + MONO;
+    g.fillStyle = "#6E6E68";
+    g.fillText(d.countries[0].iso3 + "   ·   NO. 01", 64, 268);
+
+    // 分数块
+    g.strokeStyle = "#D9D9D3"; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(62, 300.5); g.lineTo(W - 62, 300.5); g.stroke();
+
+    g.fillStyle = "#111"; g.font = "600 54px " + MONO;
+    g.fillText(d.countries[0].score.toFixed(1), 62, 366);
+    g.fillStyle = "#6E6E68"; g.font = "11px " + MONO;
+    g.fillText("MATCH SCORE", 62, 390);
+
+    // Top 维度
+    g.fillStyle = "#111"; g.font = "600 15px " + FONT;
+    g.fillText("最在意 · " + d.topDim.zh + "  " + d.topDim.weight.toFixed(1) + "×", 300, 362);
+    g.fillStyle = "#6E6E68"; g.font = "12px " + FONT;
+    g.fillText("其后：" + d.countries.slice(1).map(function (c) { return c.zh + " " + c.score.toFixed(1); }).join("   /   "), 300, 386);
+
+    // 六维条
+    var top = 416;
+    (d.dims || []).forEach(function (dm, i) {
+      var bx = 62, bw = 520, by = top + i * 26;
+      g.fillStyle = "#2C2C29"; g.font = "12px " + FONT;
+      g.fillText(dm.zh, bx, by + 10);
+      g.fillStyle = "#E8E8E2"; g.fillRect(bx + 92, by + 1, bw, 6);
+      g.fillStyle = i === 0 ? "#FF6B35" : "#111";
+      g.fillRect(bx + 92, by + 1, bw * Math.max(0, Math.min(1, (dm.s || 0) / 100)), 6);
+      g.fillStyle = "#6E6E68"; g.font = "11px " + MONO;
+      g.fillText(Math.round(dm.s || 0), bx + 92 + bw + 10, by + 10);
+    });
+
+    // 印章
+    g.save();
+    g.translate(880, 470); g.rotate(-0.16);
+    g.strokeStyle = "#FF6B35"; g.lineWidth = 2;
+    g.beginPath(); g.arc(0, 0, 62, 0, Math.PI * 2); g.stroke();
+    g.lineWidth = 1;
+    g.beginPath(); g.arc(0, 0, 52, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = "#FF6B35"; g.textAlign = "center";
+    g.font = "600 13px " + MONO;
+    g.fillText("WB DATA", 0, -4);
+    g.font = "10px " + MONO;
+    g.fillText("GEO-55", 0, 14);
+    g.font = "9px " + MONO;
+    g.fillText(d.date.slice(0, 4), 0, 32);
+    g.restore();
+    g.textAlign = "left";
+
+    // MRZ
+    g.strokeStyle = "#111"; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(62, 566.5); g.lineTo(W - 62, 566.5); g.stroke();
+    var mrz1 = pad("P<GEO" + d.countries[0].iso3 + "<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<", 44);
+    var mrz2 = pad("GEO55" + d.date.replace(/-/g, "") + "S" + Math.round(d.countries[0].score * 10) + "W" + monoStr(d2w(d)), 44);
+    g.fillStyle = "#111"; g.font = "17px " + MONO;
+    g.fillText(mrz1, 62, 604);
+    g.fillText(mrz2, 62, 632);
+
+    g.fillStyle = "#6E6E68"; g.font = "10px " + MONO;
+    g.textAlign = "right";
+    g.fillText("DATA: WORLD BANK OPEN DATA (CC BY 4.0)", W - 62, 656);
+    g.textAlign = "left";
+    return cvs;
+  }
+
+  function d2w(d) { return (currentState && currentState.weights) || { cost: 1, income: 1, safety: 1, health: 1, nature: 1, society: 1 }; }
+
+  function saveCard() {
+    var d = window.__shareData;
+    if (!d) return;
+    /* Canvas 不会自动等字体就绪，导出前先等自托管的 Space Grotesk 加载完，
+       否则护照卡里的分数 / ISO 码会退回系统字体。 */
+    var go = function () {
+      try {
+        var cvs = drawPassport(d);
+        cvs.toBlob(function (blob) {
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "passport-" + d.countries[0].iso3 + ".png";
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+          toast("护照卡已导出 PNG（1080×680）");
+        }, "image/png");
+      } catch (e) { toast("导出失败，请刷新后重试"); }
+    };
+    if (document.fonts && document.fonts.load) {
+      Promise.all([
+        document.fonts.load('600 40px "Space Grotesk"'),
+        document.fonts.load('400 16px "Space Grotesk"')
+      ]).then(go, go);
+    } else { go(); }
+  }
+
+  function toast(msg) {
+    var t = document.getElementById("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("is-on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("is-on"); }, 2200);
+  }
+
+  function copyText(txt, tip) {
+    var done = function () { toast(tip || "已复制到剪贴板"); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done).catch(function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { toast("复制失败，请手动复制地址栏链接"); }
+      document.body.removeChild(ta);
     }
-    var node = document.querySelector("#result .wrap");
-    if (!node) return;
-    document.body.classList.add("sharing");
-    var restore = function () { document.body.classList.remove("sharing"); };
-    htmlToImage.toPng(node, { pixelRatio: 2, backgroundColor: "#f7f5f0", cacheBust: true })
-      .then(function (url) { downloadImage(url, name); })
-      .catch(function () { alert("生成图片失败，可改用「复制结果链接」分享。"); })
-      .then(restore, restore);
   }
+
   function shareResult() {
     var d = window.__shareData;
-    var top = d && d.countries[0] ? d.countries[0] : null;
-    var title = top ? "我的地理护照：" + top.zh : "国家匹配测试";
-    var text = d ? "我最契合的三个地方：" + d.countries.slice(0, 3).map(function (c) { return c.zh; }).join(" / ") : "";
-    if (navigator.share) {
-      navigator.share({ title: title, text: text, url: location.href }).catch(function () {});
-      return;
+    if (!d) return;
+    var text = "我在「最适合生活的国家」测试里最契合的是 " + d.countries[0].zh +
+      "（" + d.countries[0].score.toFixed(1) + " 分），其后是 " + d.countries[1].zh + "、" + d.countries[2].zh + "。";
+    var url = "https://" + d.url;
+    var cvs, blob = null;
+    try { cvs = drawPassport(d); } catch (e) { cvs = null; }
+
+    function tryShare(file) {
+      var payload = { title: "最适合生活的国家 · MBTI 人生地理", text: text, url: url };
+      if (file) payload.files = [file];
+      if (navigator.share) {
+        navigator.share(payload).catch(function () { copyText(text + " " + url); });
+      } else {
+        copyText(text + " " + url);
+      }
     }
-    copyLink();
+
+    if (cvs && cvs.toBlob) {
+      cvs.toBlob(function (b) {
+        if (b && window.File && navigator.canShare) {
+          var f = new File([b], "passport.png", { type: "image/png" });
+          if (navigator.canShare({ files: [f] })) { tryShare(f); return; }
+        }
+        tryShare(null);
+      }, "image/png");
+    } else { tryShare(null); }
   }
-  function saveCard() {
-    if (!window.PassportCard || !window.__shareData) {
-      alert("分享卡组件未就绪，可先点「复制结果链接」分享。");
-      return;
-    }
-    try { window.PassportCard.download(window.__shareData); }
-    catch (e) { alert("生成失败，可改用「复制结果链接」分享。"); }
-  }
+
   function copyLink() {
-    var url = location.href;
-    var btn = document.getElementById("copyBtn");
-    function done(ok) {
-      if (!btn) return;
-      btn.textContent = ok ? "链接已复制" : "复制失败，请手动复制地址栏";
-      setTimeout(function () { btn.textContent = "复制结果链接"; }, 2000);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(false); });
-      return;
-    }
-    var ta = document.createElement("textarea");
-    ta.value = url;
-    document.body.appendChild(ta);
-    ta.select();
-    try { done(document.execCommand("copy")); } catch (e) { done(false); }
-    ta.parentNode && ta.parentNode.removeChild(ta);
+    copyText(location.href, "结果链接已复制");
   }
 
-  function setupExtras() {
-    var shareBtn = document.getElementById("shareBtn");
-    if (shareBtn) shareBtn.addEventListener("click", shareResult);
-    var saveCardBtn = document.getElementById("saveCardBtn");
-    if (saveCardBtn) saveCardBtn.addEventListener("click", saveCard);
-    var copyBtn = document.getElementById("copyBtn");
-    if (copyBtn) copyBtn.addEventListener("click", copyLink);
-    var retake2 = document.getElementById("retake2");
-    if (retake2) retake2.addEventListener("click", function () {
-      try { history.replaceState(null, "", location.pathname); } catch (e) {}
-      var ra = document.getElementById("resultActions");
-      if (ra) ra.hidden = true;
-      var wc = document.getElementById("weightCtl");
-      if (wc) wc.hidden = true;
-      resetAll();
+  /* =========================================================
+     事件绑定 + 启动
+     ========================================================= */
+  document.getElementById("saveCardBtn").addEventListener("click", saveCard);
+  document.getElementById("shareBtn").addEventListener("click", shareResult);
+  document.getElementById("copyBtn").addEventListener("click", copyLink);
+
+  document.getElementById("retake2").addEventListener("click", function () {
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    var ra = document.getElementById("resultActions");
+    if (ra) ra.hidden = true;
+    var wc = document.getElementById("weightCtl");
+    if (wc) wc.hidden = true;
+    resetAll();
+  });
+
+  var resumeBtn = document.getElementById("resumeBtn");
+  var lastState = readKey(LS_KEY);
+  if (resumeBtn && lastState) {
+    resumeBtn.hidden = false;
+    resumeBtn.addEventListener("click", function () {
+      var st = readKey(LS_KEY);
+      if (st) showResult(st);
     });
-    var resume = document.getElementById("resumeBtn");
-    if (resume && readKey(LS_KEY)) {
-      resume.hidden = false;
-      resume.addEventListener("click", function () {
-        var st = readKey(LS_KEY);
-        if (st) showResult(st);
-      });
-    }
-    var urlState = parseURLState();
-    if (urlState) showResult(urlState);
   }
-  window.__bootCountry = setupExtras;
 
-  buildQuickCard();
-  buildDimGuide();
+  // 弹窗
+  var modal = document.getElementById("weightModal");
+  function openModal() {
+    modal.classList.add("is-open");
+    document.getElementById("modalClose").focus();
+  }
+  function closeModal() { modal.classList.remove("is-open"); }
+  document.getElementById("weightHelp").addEventListener("click", openModal);
+  document.getElementById("modalClose").addEventListener("click", closeModal);
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+
+  renderQuickList();
+  renderDimGuide(["dimGuideList", "dimGuideModal"]);
+
+  var urlState = parseURLState();
+  if (urlState) showResult(urlState);
 }
 
-/* 数据外置：先取 JSON 再启动，首屏不再解析 30KB 内嵌数据 */
-(function bootLoader() {
-  "use strict";
-  function badge(msg) {
-    var el = document.getElementById("dataFail");
-    if (!el) return;
-    el.hidden = false;
-    el.innerHTML = msg;
-  }
-  function json(url, soft) {
-    return fetch(url, { credentials: "same-origin" }).then(function (r) {
-      if (!r.ok) { if (soft) return null; throw new Error(url); }
-      return r.json();
-    }).catch(function () { if (soft) return null; throw new Error(url); });
-  }
-  Promise.all([json("data/country_data.json", false), json("data/editorial.json", true)])
-    .then(function (res) {
-      bootMain(res[0], res[1] || { countries: {} });
-      if (window.__bootCountry) window.__bootCountry();
-    })
-    .catch(function () {
-      badge("数据加载失败：请刷新页面重试。若持续失败，可先<a href=\"data/country_data.json\">直接打开数据文件</a>核对。");
-    });
-})();
+/* ============================================================
+   生产环境数据加载：data/country_data.json + data/editorial.json
+   ============================================================ */
+function __showDataFail(msg) {
+  var el = document.getElementById("dataFail");
+  if (!el) return;
+  el.hidden = false;
+  el.textContent = "数据加载失败（" + msg + "），请刷新页面重试。";
+}
+Promise.all([
+  fetch("data/country_data.json", { cache: "no-cache" }).then(function (r) {
+    if (!r.ok) throw new Error("country_data.json HTTP " + r.status);
+    return r.json();
+  }),
+  fetch("data/editorial.json", { cache: "no-cache" }).then(function (r) {
+    if (!r.ok) return null;
+    return r.json();
+  }).catch(function () { return null; })
+]).then(function (res) {
+  bootMain(res[0], res[1] || { updated: "", disclaimer: "", countries: {} });
+}).catch(function (err) {
+  __showDataFail(err && err.message ? err.message : "未知错误");
+});
 </script>
-<script src="assets/passport-card.js?v=20261115c" defer></script>
+
 </body>
 </html>

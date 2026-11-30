@@ -773,3 +773,94 @@ body.sharing .country-card,body.sharing .bar-fill,body.sharing .result-head{anim
 .same-note{margin:0 0 22px;padding:14px 18px;border-radius:14px;border:1px solid #f0c36d;background:#fff8e6;color:#7a4b00;font-size:14.5px;line-height:1.7}
 .same-note[hidden]{display:none}
 @media (prefers-color-scheme: dark){.same-note{background:#3a2d12;border-color:#7a5c1e;color:#f2d79a}}
+
+/* ===== 2026-11-30 合并：Space Grotesk 自托管（全站共用） ===== ===== */
+/* ==========================================================================
+   country 站字体样式片段 —— 可直接粘贴进 country/assets/country.css
+   --------------------------------------------------------------------------
+   方案：标题 / 标签 / 题号 / 统计数字 = 自托管 Space Grotesk（仅 Latin 子集，
+         单文件 21.8 KB / 22,320 字节，可变字重 300–700）；
+         中文正文与长段说明 = 纯系统无衬线栈（System UI），不自托管任何 CJK 包。
+   前置条件：字体文件已放到  country/assets/fonts/space-grotesk-latin-var.woff2
+            （许可证 OFL 1.1，同目录 OFL.txt 一并上传）
+   ⚠️ 路径注意：本片段写在 country/assets/country.css 里，CSS 文件本身已在
+      assets/ 目录，所以 url() 用 fonts/… 而不是 assets/fonts/…。
+      若把本片段内联进 country/index.html 的 <style>，则要改成 assets/fonts/…
+   ========================================================================== */
+
+/* ---------------------------------------------------------------
+   1. 字体声明（单文件可变字重，无需 400/500/600/700 四个文件）
+   unicode-range 与 Google Fonts 的 latin 分片完全一致：只有拉丁字母、
+   数字、常用标点命中这个 face；汉字不在范围内，直接由后面的系统中文
+   黑体接管，因此不会触发任何 CJK 字体下载。
+   --------------------------------------------------------------- */
+@font-face{
+  font-family:"Space Grotesk";
+  src:url("fonts/space-grotesk-latin-var.woff2") format("woff2");
+  font-weight:300 700;
+  font-style:normal;
+  font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* ---------------------------------------------------------------
+   2. 变量层（若线上已有 --font-ui / --font-mono，用下面两行别名即可平滑替换）
+   --------------------------------------------------------------- */
+:root{
+  /* 显示层：英数字先用 Space Grotesk，汉字由后面的系统中文无衬线接管（混排） */
+  --font-display:"Space Grotesk",-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  /* 正文层：纯系统栈 */
+  --font-body:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  /* 数据层：编号 / 分数 / 指标值；Space Grotesk 默认比例数字，配 tnum 才等宽 */
+  --font-data:"Space Grotesk",ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",monospace;
+  /* 兼容旧引用 */
+  --font-mono:var(--font-data);
+  --font-ui:var(--font-body);
+}
+
+/* ---------------------------------------------------------------
+   3. 应用层：哪些元素用显示字体
+   汉字不在 woff2 的 unicode-range 内，会自动回退到链尾的系统中文黑体，
+   所以中英混排里英文/数字是 Space Grotesk、汉字是 PingFang/雅黑。
+   --------------------------------------------------------------- */
+body{font-family:var(--font-body)}
+h1,h2,h3,h4,.brand,.btn,.btn-text,.d-name,.alt-name,.head-nav a{font-family:var(--font-display)}
+/* 编号 / 分数 / 指标 / 榜单：与原型一致的类名集合 */
+.d-no,.d-score b,.snapshot b,.w-val,.ctl-row output,.bar-val,.alt-score,
+.quiz-no,.alt-no,.d-meta,.d-iso,table.metrics .num,.ticker-k,.hero-note{
+  font-family:var(--font-data);
+}
+
+/* ---------------------------------------------------------------
+   4. 等宽数字：Space Grotesk 默认是比例数字（pnum），
+   必须显式开 tnum，分数 / 百分比 / 榜单 / 进度条才能在竖直方向对齐。
+   --------------------------------------------------------------- */
+body{font-variant-numeric:tabular-nums}
+.d-no,.d-score b,.snapshot b,.w-val,.ctl-row output,.bar-val,.alt-score,
+.quiz-no,.alt-no,.d-meta,.d-iso,table.metrics .num,.ticker-k,.hero-note{
+  font-variant-numeric:tabular-nums lining-nums;
+  font-feature-settings:"tnum" 1,"lnum" 1;
+}
+
+/* ==========================================================================
+   部署清单
+   --------------------------------------------------------------------------
+   1) 上传  country/assets/fonts/space-grotesk-latin-var.woff2（22,320 B）
+              country/assets/fonts/OFL.txt（许可证，OFL 要求随字体分发）
+   2) 把本片段贴到 country/assets/country.css 末尾（或开头，@font-face 位置不限）
+   3) 可选：在 country/index.html 的 <head> 里加预加载，减少首屏字体闪动
+      <link rel="preload" as="font" type="font/woff2"
+            href="/country/assets/fonts/space-grotesk-latin-var.woff2" crossorigin>
+      （preload 必须带 crossorigin，否则字体会被下载两次）
+   4) 若 en/ ja/ 多语目录共用同一份 country.css，字体路径不用改；
+      若各语种目录各有一份 CSS，注意每份的 url() 相对路径层级
+
+   体积与兼容性速查
+   --------------------------------------------------------------------------
+   · 传输量：单文件 21.8 KB（woff2 已压缩，无需再 gzip 二次优化）
+   · 覆盖字符：ASCII 全量 + Latin-1 补充（é ü ñ 等欧洲姓名）+ ¥ € — · × ↑ ↓ – ± ° %
+   · 缺失字符：→（U+2192）字体本身不含，会回退到系统字体；若正文大量使用
+             箭头建议直接写成 &rarr; 并用系统字体承载，或改用 ↑/↓（已内嵌）
+   · 中文：不加载任何 CJK 包，靠 unicode-range 保证汉字不进这条 face
+   · 字重：单文件可变字重 300–700，CSS 里写 font-weight:600/700 均生效
+   ========================================================================== */
