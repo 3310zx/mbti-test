@@ -864,3 +864,8 @@ body{font-variant-numeric:tabular-nums}
    · 中文：不加载任何 CJK 包，靠 unicode-range 保证汉字不进这条 face
    · 字重：单文件可变字重 300–700，CSS 里写 font-weight:600/700 均生效
    ========================================================================== */
+
+/* 中等宽度（761-1000px）：导航项较多时收紧间距，避免与语言切换冲突 */
+@media (min-width:761px) and (max-width:1000px){
+  .head-nav a{margin-left:12px;font-size:12.5px;letter-spacing:.03em}
+}

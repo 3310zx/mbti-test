@@ -34,7 +34,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Where Should You Live? MBTI Life Geography Quiz","url":"https://3310zx.github.io/mbti-test/country/en/","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"en","isAccessibleForFree":true,"description":"18 questions and 6 dimensions applied to World Bank open data on 55 countries and regions, ranking the three places that fit how you live, with sliders to recalculate on your own weights.","featureList":["18 scenario questions derive 6 dimension weights","55 countries and regions, 12 World Bank indicators","Recalculate live by dragging the weight sliders","Side-by-side six-dimension comparison of any two countries"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"MBTI · Life Geography"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where does this data come from, and how often is it updated?","acceptedAnswer":{"@type":"Answer","text":"All 12 indicators come from the World Bank Open Data API (CC BY 4.0) as raw values for each country's latest available year, with no estimates, interpolation or imputation. The numbers here are a snapshot from the last scrape; the page does not refresh itself, and indicator years differ — most are 2023–2025."}},{"@type":"Question","name":"Why is there no single global ranking of the best countries to live in?","acceptedAnswer":{"@type":"Answer","text":"Because best depends on what you are willing to trade away: cheap places usually pay less, high-paying places usually cost more, and safety and buzz rarely come together. A fixed ranking for everyone would simply impose one set of weights on everyone."}},{"@type":"Question","name":"How is a country scored when an indicator is missing?","acceptedAnswer":{"@type":"Answer","text":"Values the World Bank does not publish are treated as missing: they are left out of the dimension denominator and are not replaced with 0 or an average. If every indicator of a dimension is missing, that dimension is excluded from the country's total."}}]}</script>
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/country.css?v=20261130a">
+<link rel="stylesheet" href="../assets/country.css?v=20261130b">
 <link rel="stylesheet" href="../assets/report.css?v=20261130b">
 <script defer src="../assets/nav.js?v=20261114g"></script>
 </head>
@@ -51,6 +51,7 @@
       <a href="../compare/">Compare</a>
       <a href="#docs">Scoring method</a>
       <a href="#intro">Start the test</a>
+      <a href="../../en/types/index.html" class="lib-nav-entry">Personality types</a>
     </nav>
   </div>
 </header>
@@ -190,7 +191,7 @@
       <section class="mbti-cta">
         <p class="mbti-cta-k">MBTI cognitive function test</p>
         <p class="mbti-cta-t">The country-to-type mapping above turns statistical dimensions into a playful MBTI reading. If you want to know which type you actually are, take the full test and come back to these countries.</p>
-        <a class="btn primary" href="https://3310zx.github.io/mbti-test/" target="_blank" rel="noopener">Take the full MBTI cognitive function test &rarr;</a>
+        <a class="btn primary" href="https://3310zx.github.io/mbti-test/en/" target="_blank" rel="noopener">Take the full MBTI cognitive function test &rarr;</a>
       </section>
       <div class="data-fail" id="dataFail" hidden></div>
     </div>
@@ -521,7 +522,7 @@ function bootMain(DATA, EDITORIAL, I18N) {
       society: "Opens up social connection and cultural participation for {t}"
     };
 
-  var MBTI_TYPE_BASE = "https://3310zx.github.io/mbti-test/types/";
+  var MBTI_TYPE_BASE = "https://3310zx.github.io/mbti-test/en/types/";
 
   var MBTI_NOTE = "The MBTI link is a playful mapping built from this page's public statistics. It is editorial extension content, not a psychological conclusion; the statistics come from the World Bank.";
 
