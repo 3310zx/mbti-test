@@ -95,7 +95,7 @@ h1,h2,h3,h4,.brand,.btn,.btn-text,.d-name,.alt-name,.head-nav a{font-family:var(
 }
 
 /* ---------- 首屏 ---------- */
-.hero{position:relative;padding:clamp(44px,6vw,84px) 0 0;overflow:hidden}
+.hero{position:relative;padding-top:clamp(44px,6vw,84px);padding-bottom:0;overflow:hidden}
 .hero::before{
   content:"";position:absolute;inset:0;pointer-events:none;
   background-image:
@@ -570,4 +570,76 @@ table.metrics .na{color:#9A9A93}
 .site-foot p.foot-p{font-size:12.5px;line-height:1.9;margin:0;max-width:64ch}
 .alt-more summary{padding:0;background:none;border:0}
 .weight-note{padding-top:0;border-top:0}
+
+/* ============================================================
+   手机竖屏修复（<=760px）：顶栏对比度 / 安全边距 / 首屏轴线 /
+   四宫格高度 / 动态条两行结构
+   ============================================================ */
+
+/* ---- 1) 顶栏：抵消 country.css 为深色导航写的白色字与白色汉堡线 ---- */
+.site-head .brand{color:var(--ink)}
+.site-head .brand em{color:var(--muted)}
+.site-head .nav-toggle i{background:var(--ink)}
+.site-head .nav-toggle{border-radius:6px}
+.site-head .nav-toggle:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* ---- 2) 安全边距：所有通栏容器统一使用 --pad，避免首屏被子元素 padding 清零 ---- */
+.shell.hero,.hero>.shell{padding-left:var(--pad);padding-right:var(--pad)}
+.hero-top,.hero h1,.lede,.hero-cta,.hero-note,.snapshot,.ticker{max-width:100%}
+
+@media (max-width:760px){
+  /* 顶栏：浅色吸顶 + 深色字，导航抽屉同步改成浅色，避免深底浅字 */
+  .site-head{background:rgba(247,247,245,.96)}
+  .head-inner{height:56px}
+  .site-head .brand{font-size:14px;letter-spacing:0;color:var(--ink)}
+  .site-head .brand i{width:8px;height:8px}
+  .head-nav{
+    background:var(--paper);border-top:1px solid var(--line);
+    box-shadow:0 14px 28px rgba(17,17,17,.10);
+  }
+  .head-nav a{color:var(--ink);border-bottom:1px solid var(--line-soft);font-size:14.5px;letter-spacing:0}
+  .head-nav a.is-cta{color:var(--ink);border-bottom-color:var(--orange)}
+
+  /* 2) 安全边距：移动端左右至少 16–20px，全宽区块不再贴边 */
+  .shell{padding-left:max(18px,var(--pad));padding-right:max(18px,var(--pad))}
+  .wrap{padding-left:18px;padding-right:18px}
+  .wrap.head-inner{padding-left:18px;padding-right:18px}
+
+  /* 3) 首屏轴线：标签 / 标题 / 导语 / 按钮 / 备注全部居中同一轴线 */
+  .hero{align-items:center}
+  .hero-top{
+    flex-wrap:wrap;justify-content:center;align-items:center;
+    gap:6px 14px;padding-bottom:12px;margin-bottom:24px;
+  }
+  .hero-top .label{font-size:10px;letter-spacing:.1em;text-align:center}
+  .hero-top .label:last-child{text-align:center}
+  .hero h1{max-width:100%;margin:0 auto}
+  .lede{margin-left:auto;margin-right:auto}
+  .hero-cta{
+    display:flex;flex-wrap:nowrap;justify-content:center;align-items:stretch;
+    gap:10px;margin-top:22px;
+  }
+  .hero-cta .btn{
+    flex:1 1 0;min-width:0;min-height:50px;padding:0 12px;
+    font-size:15px;white-space:nowrap;
+  }
+  .hero-note{text-align:center;font-size:11px;line-height:1.7;margin-top:12px}
+
+  /* 4) 四宫格：收紧上下 padding，数字与标签间距同步压缩 */
+  .snapshot{margin-top:clamp(26px,7vw,34px)}
+  .snapshot li{padding:12px 0 13px}
+  .snapshot li:nth-child(odd){padding-right:14px}
+  .snapshot li:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
+  .snapshot b{font-size:clamp(24px,7.4vw,30px)}
+  .snapshot span{margin-top:6px;font-size:9.5px;letter-spacing:.1em}
+
+  /* 5) 最新动态：两行结构 —— 第一行「日期标签 + 查看全部」，第二行新闻标题 */
+  .ticker{
+    flex-wrap:wrap;align-items:center;gap:8px 12px;
+    margin-top:clamp(26px,7vw,34px);padding:14px 0;
+  }
+  .ticker-k{order:1;font-size:10.5px;letter-spacing:.08em}
+  .ticker-more{order:2;margin-left:auto;font-size:10.5px;flex:none}
+  .ticker-t{order:3;flex:1 0 100%;min-width:0;font-size:13.5px;line-height:1.75}
+}
 
