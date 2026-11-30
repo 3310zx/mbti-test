@@ -1,244 +1,262 @@
-/* 护照风分享卡：1080×1440 canvas，无外部依赖 */
+/* 护照风分享卡：1080×680 canvas（DPR 2），无外部依赖 */
 (function () {
-  var W = 1080, H = 1440;
-  var NAVY = "#1b2a4a", INK = "#14213d", GOLD = "#a8853f", PAPER = "#f5f2e9";
-  var LABEL = "#7b8296", MUTED = "#8f8b80", BLUE = "rgba(32,56,107,";
-
-  function font(ctx, size, weight, family) {
-    ctx.font = (weight ? weight + " " : "") + size + "px " +
-      (family || 'Georgia,"Songti SC","PingFang SC",serif');
+  var holder = null;
+  function getCanvas() {
+    if (!holder) holder = document.createElement("canvas");
+    holder.id = "passportCanvas";
+    return holder;
   }
-  function spaced(ctx, text, x, y, sp, align) {
-    var chars = String(text).split(""), i, w = [], total = 0, sx;
-    for (i = 0; i < chars.length; i++) { w.push(ctx.measureText(chars[i]).width); total += w[i] + (i < chars.length - 1 ? sp : 0); }
-    sx = align === "right" ? x - total : (align === "center" ? x - total / 2 : x);
-    ctx.textAlign = "left";
-    for (i = 0; i < chars.length; i++) { ctx.fillText(chars[i], sx, y); sx += w[i] + sp; }
-    return total;
-  }
-  function star(ctx, cx, cy, r, rot) {
-    var i, a;
-    ctx.beginPath();
-    for (i = 0; i < 10; i++) {
-      a = (rot || -Math.PI / 2) + i * Math.PI / 5;
-      var rr = i % 2 ? r * 0.42 : r;
-      i ? ctx.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr)
-        : ctx.moveTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr);
+  window.PassportCard = {
+    draw: function (d) { return drawPassport(d); },
+    render: function (d) { return drawPassport(d || window.__shareData).toDataURL("image/png"); },
+    download: function (d) {
+      var url = drawPassport(d || window.__shareData).toDataURL("image/png");
+      var iso = ((d || window.__shareData).countries[0].iso3 || "WTL").toLowerCase();
+      var a = document.createElement("a");
+      a.href = url; a.download = "passport-" + iso + ".png";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
     }
-    ctx.closePath(); ctx.fill();
-  }
-  function paper(ctx) {
-    ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
-    var g = ctx.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, "rgba(226,232,240,0.55)");
-    g.addColorStop(.5, "rgba(250,248,241,0.15)");
-    g.addColorStop(1, "rgba(219,226,236,0.5)");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  }
-  function guilloche(ctx) {
-    var x, y, i, t;
-    ctx.lineWidth = 0.9;
-    for (i = 0; i < 26; i++) {
-      y = 150 + i * 44;
-      ctx.strokeStyle = "rgba(96,120,158," + (0.05 + (i % 3) * 0.022) + ")";
-      ctx.beginPath();
-      for (x = 0; x <= W; x += 6) {
-        t = y + Math.sin(x / (52 + i * 3) + i) * (5 + (i % 4) * 2.4);
-        x ? ctx.lineTo(x, t) : ctx.moveTo(x, t);
+  };
+
+  function drawPassport(d) {
+    var W = 1080, H = 680, DPR = 2;
+    var cvs = getCanvas();
+    cvs.width = W * DPR; cvs.height = H * DPR;
+    var g = cvs.getContext("2d");
+    g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var FONT = '"Space Grotesk","PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif';
+    var MONO = '"Space Grotesk","SF Mono",ui-monospace,Menlo,Consolas,monospace';
+    var INK = "#111111", MUT = "#6E6E68", RULE = "#D9D9D3", TRACK = "#E8E8E2", ORANGE = "#FF6B35";
+    var c1 = d.countries[0], c2 = d.countries[1], c3 = d.countries[2];
+    var date = (d.date || "").replace(/-/g, ".");
+    var dateRaw = (d.date || "").replace(/-/g, "");
+    var dims = (d.dims || []).slice(0, 6);
+    var topWeight = d.topDim && typeof d.topDim.weight === "number" ? d.topDim.weight : 1;
+
+    function zpad(s, n) { s = String(s); while (s.length < n) s = "0" + s; return s; }
+    function pad(s, n) { s = String(s); while (s.length < n) s += "<"; return s.slice(0, n); }
+    function ls(txt, x, y, sp, align) {
+      txt = String(txt);
+      var chars = txt.split(""), ws = [], total = 0, i;
+      for (i = 0; i < chars.length; i++) {
+        ws.push(g.measureText(chars[i]).width);
+        total += ws[i] + (i < chars.length - 1 ? sp : 0);
       }
-      ctx.stroke();
+      var sx = align === "right" ? x - total : (align === "center" ? x - total / 2 : x);
+      g.textAlign = "left";
+      for (i = 0; i < chars.length; i++) { g.fillText(chars[i], sx, y); sx += ws[i] + sp; }
+      return total;
     }
-    for (i = 0; i < 18; i++) {
-      x = 30 + i * 60;
-      ctx.strokeStyle = "rgba(96,120,158," + (0.04 + (i % 3) * 0.018) + ")";
-      ctx.beginPath();
-      for (y = 140; y <= 1230; y += 6) {
-        t = x + Math.cos(y / (60 + i * 2.5) + i) * (4 + (i % 3) * 2);
-        y === 140 ? ctx.moveTo(t, y) : ctx.lineTo(t, y);
+    /* 机读区按字符栅格居中排布，做到真正等距、左右齐边 */
+    function mrz(txt, x, y, cell, size) {
+      var i, t, w;
+      g.textAlign = "center";
+      for (i = 0; i < txt.length; i++) {
+        t = txt.charAt(i);
+        if (t === "<") {
+          g.fillRect(x + i * cell + cell * 0.5 - size * 0.16, y - size * 0.26, size * 0.32, size * 0.32);
+        } else {
+          g.fillText(t, x + i * cell + cell / 2, y);
+        }
       }
-      ctx.stroke();
+      g.textAlign = "left";
     }
-  }
-  function watermark(ctx) {
-    var cx = 540, cy = 700, r = 430, i, a;
-    var g = ctx.createRadialGradient(cx, cy, 20, cx, cy, r);
-    g.addColorStop(0, "rgba(27,42,74,0.055)");
-    g.addColorStop(0.7, "rgba(27,42,74,0.03)");
-    g.addColorStop(1, "rgba(27,42,74,0)");
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill();
-    ctx.save();
-    ctx.strokeStyle = "rgba(27,42,74,0.11)"; ctx.setLineDash([7, 9]);
-    [r * 0.98, r * 0.9, r * 0.56].forEach(function (rr) {
-      ctx.lineWidth = rr > r * 0.9 ? 1 : 1.6;
-      ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 7); ctx.stroke();
+    function badge(txt, x, y, h, mono, size) {
+      g.font = (mono ? "" : "500 ") + size + "px " + (mono ? MONO : FONT);
+      var tw = g.measureText(txt).width, pw = 11, w = tw + pw * 2;
+      g.fillStyle = "rgba(255,255,255,0.72)";
+      g.fillRect(x, y, w, h);
+      g.strokeStyle = INK; g.lineWidth = 1;
+      g.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+      g.fillStyle = INK;
+      g.fillText(txt, x + pw, y + h / 2 + size * 0.36);
+      return w;
+    }
+    function corner(cx, cy, dx, dy) {
+      g.strokeStyle = INK; g.lineWidth = 2;
+      g.beginPath();
+      g.moveTo(cx, cy + dy * 26);
+      g.lineTo(cx, cy);
+      g.lineTo(cx + dx * 26, cy);
+      g.stroke();
+      g.strokeStyle = "rgba(17,17,17,0.35)"; g.lineWidth = 1;
+      g.beginPath();
+      g.moveTo(cx + dx * 10, cy + dy * 34);
+      g.lineTo(cx + dx * 34, cy + dy * 34);
+      g.stroke();
+    }
+
+    /* 底纸 + 经纬网格 */
+    g.fillStyle = "#F7F7F5"; g.fillRect(0, 0, W, H);
+    g.strokeStyle = "rgba(17,17,17,0.055)"; g.lineWidth = 1;
+    var x, y;
+    for (x = 0; x < W; x += 36) { g.beginPath(); g.moveTo(x + .5, 0); g.lineTo(x + .5, H); g.stroke(); }
+    for (y = 0; y < H; y += 36) { g.beginPath(); g.moveTo(0, y + .5); g.lineTo(W, y + .5); g.stroke(); }
+
+    /* 双层边框 + 四角档案角标 */
+    g.strokeStyle = INK; g.lineWidth = 2; g.strokeRect(22, 22, W - 44, H - 44);
+    g.lineWidth = 1; g.strokeRect(32, 32, W - 64, H - 64);
+    corner(22, 22, 1, 1); corner(W - 22, 22, -1, 1);
+    corner(22, H - 22, 1, -1); corner(W - 22, H - 22, -1, -1);
+
+    /* ===== 眉栏：PASSPORT + 编号 / 签发机构 / 签发日 ===== */
+    g.textBaseline = "alphabetic";
+    g.fillStyle = INK; g.font = "600 17px " + MONO;
+    ls("PASSPORT", 62, 64, 3.4);
+    g.fillStyle = RULE; g.fillRect(196, 46, 1, 22);
+    g.font = "10px " + FONT; g.fillStyle = MUT;
+    ls("护照 · 国家档案", 208, 64, 1.4);
+
+    g.fillStyle = RULE; g.fillRect(700, 40, 1, 42); g.fillRect(902, 40, 1, 42);
+
+    g.font = "9px " + MONO; g.fillStyle = MUT;
+    ls("PASSPORT NO.", 520, 50, 1.5);
+    ls("AUTHORITY", 716, 50, 1.5);
+    ls("ISSUED", 1018, 50, 1.5, "right");
+
+    var passNo = "GEO-" + c1.iso3 + "-" + dateRaw.slice(2, 6) + "-01";
+    g.font = "600 13px " + MONO; g.fillStyle = INK;
+    ls(passNo, 520, 76, 1.2);
+    g.font = "12px " + MONO;
+    ls("LIFE GEOGRAPHY ARCHIVE", 716, 76, 0.6);
+    g.font = "600 13px " + MONO;
+    ls(date, 1018, 76, 1.2, "right");
+
+    g.fillStyle = INK; g.fillRect(62, 95, 64, 2);
+    g.fillStyle = RULE; g.fillRect(62, 96, 956, 1);
+
+    /* ===== 主体：国家名 + 徽章 + 匹配分 ===== */
+    g.font = "10px " + MONO; g.fillStyle = MUT;
+    ls("DESTINATION · 首选国家", 62, 132, 2);
+
+    g.font = "600 76px " + FONT; g.fillStyle = INK;
+    g.fillText(c1.zh, 62, 214);
+
+    var by = 234, bh = 26, bx = 62, bw;
+    bw = badge(c1.iso3, bx, by, bh, true, 11); bx += bw + 10;
+    bw = badge("NO. 01 / 55", bx, by, bh, true, 11); bx += bw + 10;
+    bw = badge("最在意 · " + (d.topDim ? d.topDim.zh : "综合均衡") + " " + topWeight.toFixed(1) + "×", bx, by, bh, false, 11); bx += bw + 10;
+    var runner = [];
+    if (c2) runner.push(c2.zh + " " + c2.score.toFixed(1));
+    if (c3) runner.push(c3.zh + " " + c3.score.toFixed(1));
+    if (runner.length) badge("其后 · " + runner.join("  "), bx, by, bh, false, 11);
+
+    g.font = "10px " + MONO; g.fillStyle = MUT;
+    ls("MATCH SCORE", 1018, 132, 2, "right");
+    g.font = "600 66px " + MONO; g.fillStyle = INK;
+    ls(String(Number(c1.score).toFixed(1)), 1018, 204, 1, "right");
+    g.font = "10px " + FONT; g.fillStyle = MUT;
+    ls("六维加权 · 满分 100", 1018, 226, 1, "right");
+    g.fillStyle = TRACK; g.fillRect(720, 240, 298, 7);
+    g.fillStyle = INK; g.fillRect(720, 240, 298 * Math.max(0, Math.min(1, c1.score / 100)), 7);
+
+    g.fillStyle = RULE; g.fillRect(62, 282, 956, 1);
+
+    /* ===== 六维条形图（左） ===== */
+    g.font = "10px " + MONO; g.fillStyle = MUT;
+    ls("SIX DIMENSIONS · 六维评分", 62, 308, 2);
+    ls("0 — 100", 1018, 308, 1, "right");
+
+    var barX = 168, barW = 432, rowTop = 326, rowStep = 26;
+    dims.forEach(function (dm, i) {
+      var top = rowTop + i * rowStep;
+      var v = Math.max(0, Math.min(100, dm.s || 0));
+      g.font = "12px " + FONT; g.fillStyle = "#2C2C29";
+      g.fillText(dm.zh, 62, top + 10);
+      g.fillStyle = TRACK; g.fillRect(barX, top + 2, barW, 7);
+      g.fillStyle = i === 0 ? ORANGE : INK;
+      g.fillRect(barX, top + 2, barW * v / 100, 7);
+      g.fillStyle = MUT; g.font = "11px " + MONO;
+      g.textAlign = "right";
+      g.fillText(String(Math.round(v)), barX + barW + 14, top + 10);
+      g.textAlign = "left";
     });
-    ctx.restore();
-    ctx.fillStyle = "rgba(27,42,74,0.10)";
-    for (i = 0; i < 26; i++) {
-      a = i * Math.PI * 2 / 26;
-      star(ctx, cx + Math.cos(a) * r * 0.76, cy + Math.sin(a) * r * 0.76, 9, a + Math.PI / 2);
+
+    /* ===== 右侧：橙色印章 + 维度摘要小块 ===== */
+    g.save();
+    g.translate(742, 396); g.rotate(-0.15);
+    g.strokeStyle = ORANGE; g.lineWidth = 3;
+    g.beginPath(); g.arc(0, 0, 60, 0, Math.PI * 2); g.stroke();
+    g.lineWidth = 1;
+    g.beginPath(); g.arc(0, 0, 51, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = ORANGE;
+    g.font = "600 12px " + MONO;
+    ls("APPROVED", 0, -12, 1.8, "center");
+    g.font = "9px " + MONO;
+    ls("ISSUED " + date, 0, 8, 0.6, "center");
+    g.font = "8px " + MONO;
+    ls("GEO-55 · WTL", 0, 26, 1.4, "center");
+    g.beginPath();
+    for (var si = 0; si < 10; si++) {
+      var ang = -Math.PI / 2 + si * Math.PI / 5, rr = si % 2 ? 4.4 : 10.5;
+      si ? g.lineTo(Math.cos(ang) * rr, -40 + Math.sin(ang) * rr) : g.moveTo(Math.cos(ang) * rr, -40 + Math.sin(ang) * rr);
     }
-    ctx.fillStyle = "rgba(27,42,74,0.07)";
-    star(ctx, cx, cy, 92, -Math.PI / 2);
-    ctx.strokeStyle = "rgba(27,42,74,0.10)"; ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.arc(cx, cy, 120, 0, 7); ctx.stroke();
-  }
-  function header(ctx, d) {
-    ctx.fillStyle = NAVY; ctx.fillRect(0, 0, W, 132);
-    ctx.fillStyle = GOLD; ctx.fillRect(0, 132, W, 5);
-    ctx.fillStyle = "#ffffff";
-    font(ctx, 34, "", 'Georgia,"Songti SC",serif');
-    spaced(ctx, "PASSPORT", 64, 62, 9);
-    font(ctx, 15, "", '"PingFang SC","Songti SC",sans-serif');
-    ctx.fillStyle = "rgba(255,255,255,0.66)";
-    spaced(ctx, "护 照", 66, 96, 3);
-    font(ctx, 19, "", 'Georgia,"Songti SC",serif');
-    ctx.fillStyle = "rgba(255,255,255,0.9)";
-    spaced(ctx, "WHERE TO LIVE", 1016, 60, 3, "right");
-    font(ctx, 13, "", '"PingFang SC",sans-serif');
-    ctx.fillStyle = "rgba(255,255,255,0.6)";
-    spaced(ctx, "国家匹配测试 · 55 国/地区 · 六维度", 1016, 92, 1.6, "right");
-  }
-  function checkDigit(str) {
-    var total = 0, w = [7, 3, 1], i, ch, v;
-    for (i = 0; i < str.length; i++) {
-      ch = str.charAt(i);
-      v = ch === "<" ? 0 : (ch >= "0" && ch <= "9" ? +ch : ch.charCodeAt(0) - 55);
-      total += v * w[i % 3];
-    }
-    return total % 10;
-  }
-  function pad(s, n, fill) { s = String(s); while (s.length < n) s += (fill || "<"); return s.slice(0, n); }
+    g.closePath(); g.fill();
+    g.restore();
 
-  function render(d) {
-    var cv = document.createElement("canvas");
-    cv.width = W; cv.height = H;
-    var ctx = cv.getContext("2d");
-    var c1 = d.countries[0] || { zh: "—", iso3: "WLD", score: 0 };
-    var date = (d.date || "").replace(/-/g, "").slice(2);
-    var no = String(checkDigit(c1.iso3 + date) + "" + (d.countries.length) + (c1.score | 0));
-    var i;
+    var sumX = 830, sumY = 330, sumW = 188, sumH = 136;
+    g.fillStyle = "rgba(255,255,255,0.62)";
+    g.fillRect(sumX, sumY, sumW, sumH);
+    g.strokeStyle = RULE; g.lineWidth = 1;
+    g.strokeRect(sumX + 0.5, sumY + 0.5, sumW - 1, sumH - 1);
+    g.fillStyle = INK; g.fillRect(sumX, sumY, 3, sumH);
 
-    paper(ctx); guilloche(ctx); watermark(ctx); header(ctx);
+    g.font = "8.5px " + MONO; g.fillStyle = MUT;
+    ls("DIM SUMMARY", sumX + 14, sumY + 22, 1.4);
+    g.font = "9px " + FONT;
+    g.fillText("维度摘要", sumX + 14, sumY + 38);
 
-    /* 顶栏信息：TYPE / CODE / NO. */
-    var cols = [["TYPE", "P"], ["CODE", c1.iso3], ["PASSPORT NO.", pad(no, 8, "0")]];
-    cols.forEach(function (c, idx) {
-      var x = 64 + idx * 236;
-      font(ctx, 12, "", '"Helvetica Neue","PingFang SC",sans-serif');
-      ctx.fillStyle = LABEL; spaced(ctx, c[0], x, 200, 2.2);
-      font(ctx, 24, "", 'Menlo,Consolas,"Courier New",monospace');
-      ctx.fillStyle = NAVY; spaced(ctx, c[1], x, 238, 2);
+    var peak = null, dip = null, sum = 0, cnt = 0;
+    dims.forEach(function (dm) {
+      var v = dm.s || 0;
+      if (!peak || v > peak.s) peak = { zh: dm.zh, s: v };
+      if (!dip || v < dip.s) dip = { zh: dm.zh, s: v };
+      sum += v; cnt++;
     });
-
-    /* 证件照位：首位匹配国 */
-    ctx.fillStyle = "rgba(255,255,255,0.55)";
-    ctx.fillRect(762, 176, 254, 322);
-    ctx.strokeStyle = NAVY; ctx.lineWidth = 3; ctx.strokeRect(762, 176, 254, 322);
-    ctx.strokeStyle = BLUE + "0.25)"; ctx.lineWidth = 1; ctx.strokeRect(770, 184, 238, 306);
-    ctx.textAlign = "center";
-    font(ctx, 12, "", '"Helvetica Neue","PingFang SC",sans-serif');
-    ctx.fillStyle = LABEL; spaced(ctx, "DESTINATION", 889, 214, 2.4, "center");
-    font(ctx, 21, "", '"PingFang SC","Songti SC",sans-serif');
-    ctx.fillStyle = INK; ctx.fillText(c1.zh, 889, 330);
-    font(ctx, 54, "", 'Georgia,serif');
-    ctx.fillStyle = NAVY; spaced(ctx, c1.iso3, 889, 396, 4, "center");
-    ctx.fillStyle = BLUE + "0.18)"; ctx.fillRect(800, 414, 178, 1);
-    font(ctx, 15, "", 'Menlo,Consolas,monospace');
-    ctx.fillStyle = "#4c576e";
-    spaced(ctx, "RANK 01 / 55", 889, 448, 1.6, "center");
-    font(ctx, 26, "", 'Georgia,serif');
-    ctx.fillStyle = NAVY; ctx.fillText(Number(c1.score).toFixed(1), 889, 484);
-
-    /* 字段区 */
-    var fields = [
-      ["SURNAME / 首选地", c1.zh + "（" + c1.iso3 + "）"],
-      ["PRIORITY / 最在意", d.topDim ? d.topDim.zh + "  " + Number(d.topDim.weight).toFixed(1) + "×" : "综合均衡"],
-      ["DATE OF ISSUE / 测试日", d.date || ""],
-      ["AUTHORITY / 签发机关", "WHERE-TO-LIVE TEST"]
+    var rows = [
+      ["PEAK", peak ? peak.zh : "—", peak ? Math.round(peak.s) : 0],
+      ["DIP", dip ? dip.zh : "—", dip ? Math.round(dip.s) : 0],
+      ["AVG", "六维均值", cnt ? Math.round(sum / cnt) : 0]
     ];
-    fields.forEach(function (f, idx) {
-      var y = 340 + idx * 116;
-      font(ctx, 12, "", '"Helvetica Neue","PingFang SC",sans-serif');
-      ctx.fillStyle = LABEL; spaced(ctx, f[0], 64, y, 2.2);
-      font(ctx, 29, "", 'Georgia,"Songti SC","PingFang SC",serif');
-      ctx.fillStyle = INK; ctx.textAlign = "left";
-      ctx.fillText(f[1], 64, y + 40);
+    rows.forEach(function (r, i) {
+      var ry = sumY + 68 + i * 26;
+      g.font = "8.5px " + MONO; g.fillStyle = MUT;
+      ls(r[0], sumX + 14, ry, 1.2);
+      g.font = "11px " + FONT; g.fillStyle = INK;
+      g.fillText(r[1], sumX + 52, ry);
+      g.font = "600 11px " + MONO;
+      g.textAlign = "right";
+      g.fillText(String(r[2]), sumX + sumW - 14, ry);
+      g.textAlign = "left";
     });
 
-    /* 三强列表 */
-    var listY = 846;
-    font(ctx, 12, "", '"Helvetica Neue","PingFang SC",sans-serif');
-    ctx.fillStyle = LABEL; spaced(ctx, "TOP 3 MATCHES / 三强", 64, listY, 2.4);
-    d.countries.slice(0, 3).forEach(function (c, idx) {
-      var y = listY + 40 + idx * 82;
-      ctx.strokeStyle = "rgba(20,33,61,0.13)"; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(64, y); ctx.lineTo(700, y); ctx.stroke();
-      font(ctx, 15, "", 'Menlo,Consolas,monospace');
-      ctx.fillStyle = GOLD; ctx.textAlign = "left";
-      ctx.fillText("0" + (idx + 1), 64, y + 46);
-      font(ctx, 27, "", 'Georgia,"Songti SC",serif');
-      ctx.fillStyle = INK;
-      ctx.fillText(c.zh, 128, y + 48);
-      font(ctx, 15, "", 'Menlo,Consolas,monospace');
-      ctx.fillStyle = LABEL;
-      ctx.fillText(c.iso3, 400, y + 46);
-      font(ctx, 24, "", 'Georgia,serif');
-      ctx.fillStyle = NAVY; ctx.textAlign = "right";
-      ctx.fillText(Number(c.score).toFixed(1), 700, y + 47);
-      ctx.textAlign = "left";
-    });
+    /* ===== 机读区 ===== */
+    g.strokeStyle = INK; g.lineWidth = 1; g.setLineDash([8, 7]);
+    g.beginPath(); g.moveTo(62, 490.5); g.lineTo(1018, 490.5); g.stroke();
+    g.setLineDash([]);
 
-    /* 印章 */
-    var sx = 872, sy = 1046, sr = 108;
-    ctx.save();
-    ctx.translate(sx, sy); ctx.rotate(-0.21);
-    ctx.strokeStyle = BLUE + "0.55)";
-    ctx.lineWidth = 3.4; ctx.beginPath(); ctx.arc(0, 0, sr, 0, 7); ctx.stroke();
-    ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(0, 0, sr - 12, 0, 7); ctx.stroke();
-    ctx.fillStyle = BLUE + "0.6)";
-    font(ctx, 17, "", '"Helvetica Neue",sans-serif');
-    spaced(ctx, "APPROVED", 0, -14, 3, "center");
-    font(ctx, 13, "", 'Menlo,Consolas,monospace');
-    spaced(ctx, (d.date || "").replace(/-/g, "."), 0, 18, 1.5, "center");
-    font(ctx, 11, "", '"Helvetica Neue",sans-serif');
-    ctx.fillStyle = BLUE + "0.42)";
-    spaced(ctx, "WTL · 55", 0, 46, 2.2, "center");
-    star(ctx, 0, -46, 11, -Math.PI / 2);
-    ctx.restore();
+    g.font = "8.5px " + MONO; g.fillStyle = MUT;
+    ls("MACHINE READABLE ZONE · 机读区", 62, 512, 1.6);
+    ls("2 × 44", 1018, 512, 1.2, "right");
 
-    /* MRZ 机读区 */
-    ctx.fillStyle = "rgba(27,42,74,0.055)";
-    ctx.fillRect(0, 1236, W, 156);
-    ctx.strokeStyle = "rgba(27,42,74,0.18)"; ctx.lineWidth = 1;
-    ctx.setLineDash([9, 8]);
-    ctx.beginPath(); ctx.moveTo(0, 1236); ctx.lineTo(W, 1236); ctx.stroke();
-    ctx.setLineDash([]);
-    var l1 = pad("P<WTL" + c1.iso3 + "<<GEOGRAPHIC<PROFILE", 44);
-    var body2 = pad(String(Math.round(c1.score * 10)), 4, "0") + c1.iso3 + date + "<" + checkDigit(pad(String(Math.round(c1.score * 10)), 4, "0") + c1.iso3 + date);
-    var l2 = pad(body2, 44);
-    font(ctx, 27, "", 'Menlo,Consolas,"Courier New",monospace');
-    ctx.fillStyle = NAVY; ctx.textAlign = "left";
-    spaced(ctx, l1, 60, 1300, 1.1);
-    spaced(ctx, l2, 60, 1352, 1.1);
+    var dimCodes = ["CO", "IN", "SA", "HE", "NA", "SO"];
+    var dimStr = dims.map(function (dm, i) {
+      return dimCodes[i] + zpad(Math.round(Math.max(0, Math.min(100, dm.s || 0))), 2);
+    }).join("");
+    var scoreDigits = zpad(Math.round(c1.score * 10), 3);
+    var mrz1 = pad("P<GEO" + c1.iso3 + "<<" + "LIFE<GEOGRAPHY<ARCHIVE", 44);
+    var mrz2 = pad("GEO55" + dateRaw + "S" + scoreDigits + dimStr, 43) + String(Math.round(c1.score) % 10);
 
-    /* 页脚 */
-    font(ctx, 13, "", '"Helvetica Neue","PingFang SC",sans-serif');
-    ctx.fillStyle = MUTED; ctx.textAlign = "center";
-    spaced(ctx, d.url || "3310zx.github.io/mbti-test/country/", 540, 1416, 1.2, "center");
-    ctx.textAlign = "left";
-    return cv.toDataURL("image/png");
+    g.fillStyle = INK; g.font = "20px " + MONO;
+    mrz(mrz1, 62, 544, 956 / 44, 20);
+    mrz(mrz2, 62, 576, 956 / 44, 20);
+
+    /* ===== 页脚 ===== */
+    g.font = "9.5px " + MONO; g.fillStyle = MUT;
+    g.fillText(d.url || "3310zx.github.io/mbti-test/country/", 62, 620);
+    g.textAlign = "right";
+    g.fillText("DATA: WORLD BANK OPEN DATA (CC BY 4.0)", 1018, 620);
+    g.textAlign = "left";
+    return cvs;
   }
-
-  function download(d) {
-    var url = render(d);
-    var iso = (d.countries[0] && d.countries[0].iso3 || "WTL").toLowerCase();
-    var a = document.createElement("a");
-    a.href = url;
-    a.download = "passport-" + iso + ".png";
-    document.body.appendChild(a); a.click();
-    setTimeout(function () { a.parentNode && a.parentNode.removeChild(a); }, 0);
-  }
-
-  window.PassportCard = { render: render, download: download };
 })();
