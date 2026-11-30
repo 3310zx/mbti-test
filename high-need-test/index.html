@@ -825,7 +825,7 @@ footer {
   background: var(--c1); color: var(--t-on-c1); padding: 18px 20px 16px; margin-top: 16px;
   display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
 }
-#share-card .score-num { font-size: var(--fs-xl); font-weight: 900; line-height: .84; letter-spacing: -.03em; }
+#share-card .score-num { font-size: var(--score-fs, var(--fs-xl)); font-weight: 900; line-height: .84; letter-spacing: -.03em; }
 #share-card .score-num .den { font-size: var(--fs-md); font-weight: 700; letter-spacing: 0; }
 #share-card .score-right { text-align: right; padding-bottom: 6px; }
 #share-card .score-right .val { font-size: var(--fs-sm); font-weight: 700; opacity: .85; line-height: 1.4; }
@@ -865,8 +865,11 @@ footer {
 
 /* ---- 类型解析 ---- */
 #share-card .type-big {
-  font-size: var(--fs-xl); font-weight: 900; line-height: .95; letter-spacing: -.015em;
-  margin: 2px 0 10px; color: var(--ink); overflow-wrap: anywhere;
+  /* 字号由 JS 按 448px 可用宽实测择优写入 --type-fs；无 JS 时回退 88px */
+  font-size: var(--type-fs, var(--fs-xl)); font-weight: 900; line-height: .95; letter-spacing: -.015em;
+  margin: 2px 0 10px; color: var(--ink);
+  /* 只允许整词换行，禁止词内断字；不溢出由 JS 降档保证 */
+  overflow-wrap: normal; word-break: normal;
 }
 #share-card .type-sub {
   display: inline-block; font-size: var(--fs-sm); font-weight: 800; line-height: 1.5;
@@ -2040,11 +2043,42 @@ function buildShareCard() {
   return html;
 }
 
-function generateShareCard() {
-  if (!window.htmlToImage) { alert(T('shareLoadFail')); return; }
+/* ---- 巨型字自适应字号：448px 可用宽内按实测宽度择优降档，保证整词换行 ---- */
+var SHARE_FS_TIERS = [88, 76, 64, 56, 48];
+
+function shareFitBigText(el, maxRows, propName) {
+  if (!el) return 0;
+  var avail = el.clientWidth;
+  if (!avail) return 0;
+  var chosen = SHARE_FS_TIERS[SHARE_FS_TIERS.length - 1];
+  for (var i = 0; i < SHARE_FS_TIERS.length; i++) {
+    var fs = SHARE_FS_TIERS[i];
+    el.style.fontSize = fs + 'px';
+    if (propName) el.style.setProperty(propName, fs + 'px');
+    var lh = parseFloat(getComputedStyle(el).lineHeight) || fs;
+    var rows = Math.round(el.getBoundingClientRect().height / lh);
+    if (el.scrollWidth <= avail + 1 && rows <= maxRows) { chosen = fs; break; }
+  }
+  el.style.fontSize = chosen + 'px';
+  if (propName) el.style.setProperty(propName, chosen + 'px');
+  return chosen;
+}
+
+function mountShareCard() {
   var stage = document.getElementById('share-stage');
   stage.innerHTML = buildShareCard();
   var card = document.getElementById('share-card');
+  if (!card) return null;
+  /* 类型巨字最多两行，总分巨字最多一行；超出即继续降档 */
+  shareFitBigText(card.querySelector('.type-big'), 2, '--type-fs');
+  shareFitBigText(card.querySelector('.score-num'), 1, '--score-fs');
+  return card;
+}
+
+function generateShareCard() {
+  if (!window.htmlToImage) { alert(T('shareLoadFail')); return; }
+  var stage = document.getElementById('share-stage');
+  var card = mountShareCard();
   if (!card) { stage.innerHTML = ''; return; }
   window.htmlToImage.toPng(card, {
     width: card.offsetWidth,
