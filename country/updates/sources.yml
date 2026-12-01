@@ -1,0 +1,191 @@
+# 来源白名单（抓取层 L1 与规则层 R1/R2 的唯一入口）
+#
+# 约束：
+#   1. 只有本表内的域名/发布者别名能进入流水线，表外来源一律不抓、不打 R1/R2 加分；
+#   2. tier 只有 official / aggregator / media 三值：
+#        official   → 该国对口政府部门、官方公报，R1 +20
+#        aggregator → 权威政策汇总（律所、行业媒体），R2 +12
+#        media      → 一般媒体，不加分也不扣分，仅记录
+#   3. 字段说明见下方 sources[].*，缺省值继承 defaults；
+#   4. 修改本表需单独提交并 review：任何一次白名单扩张都会直接改变打分分布。
+#
+# 说明：Google News RSS 返回的链接域名恒为 news.google.com，无法从 URL 判定来源，
+#      因此每个源额外维护 aliases（RSS 中的发布者名称别名），规则层按 aliases 匹配。
+
+version: 1
+
+defaults:
+  interval: weekly          # weekly | daily
+  min_gap_seconds: 2        # 同域串行间隔，礼貌抓取
+  timeout_seconds: 20
+  retry: 2
+
+sources:
+  # ---------- 官方源：欧洲 ----------
+  - id: pt-aima
+    name: 葡萄牙移民与庇护局（AIMA）
+    tier: official
+    type: html
+    url: https://aima.gov.pt/
+    interval: daily
+    enabled: true
+    aliases:
+      - AIMA
+      - Portal AIMA
+      - Agência para a Integração, Migrações e Asilo
+
+  - id: es-extranjeria
+    name: 西班牙移民事务门户（Ministerio de Inclusión）
+    tier: official
+    type: html
+    url: https://extranjeros.inclusion.gob.es/
+    interval: weekly
+    enabled: true
+    aliases:
+      - Extranjería
+      - Ministerio de Inclusión, Seguridad Social y Migraciones
+
+  - id: it-esteri-visto
+    name: 意大利外交部签证门户
+    tier: official
+    type: html
+    url: https://vistoperitalia.esteri.it/
+    interval: weekly
+    enabled: true
+    aliases:
+      - Visto per l'Italia
+      - Ministero degli Affari Esteri
+
+  - id: gr-migration
+    name: 希腊移民与庇护部
+    tier: official
+    type: html
+    url: https://migration.gov.gr/
+    interval: weekly
+    enabled: true
+    aliases:
+      - Υπουργείο Μετανάστευσης και Ασύλου
+      - Greek Ministry of Migration and Asylum
+
+  - id: eu-eurlex
+    name: 欧盟官方公报（EUR-Lex）
+    tier: official
+    type: sitemap
+    url: https://eur-lex.europa.eu/
+    interval: daily
+    enabled: true
+    aliases:
+      - EUR-Lex
+      - Official Journal of the European Union
+
+  # ---------- 官方源：亚太 ----------
+  - id: th-boi
+    name: 泰国投资促进委员会（BOI，LTR 签证主管）
+    tier: official
+    type: html
+    url: https://www.boi.go.th/
+    interval: weekly
+    enabled: true
+    aliases:
+      - Thailand BOI
+      - Board of Investment of Thailand
+
+  - id: th-mfa
+    name: 泰国外交部
+    tier: official
+    type: html
+    url: https://www.mfa.go.th/
+    interval: weekly
+    enabled: true
+    aliases:
+      - Ministry of Foreign Affairs of Thailand
+      - 泰国外交部
+
+  - id: my-immi
+    name: 马来西亚移民局
+    tier: official
+    type: html
+    url: https://www.imi.gov.my/
+    interval: daily
+    enabled: true
+    aliases:
+      - Jabatan Imigresen Malaysia
+      - Immigration Department of Malaysia
+
+  - id: id-imigrasi
+    name: 印度尼西亚移民总局
+    tier: official
+    type: html
+    url: https://www.imigrasi.go.id/
+    interval: daily
+    enabled: true
+    aliases:
+      - Direktorat Jenderal Imigrasi
+      - Ditjen Imigrasi
+
+  - id: jp-moj-isa
+    name: 日本出入国在留管理厅
+    tier: official
+    type: html
+    url: https://www.moj.go.jp/isa/
+    interval: weekly
+    enabled: true
+    aliases:
+      - 出入国在留管理庁
+      - Immigration Services Agency of Japan
+
+  - id: kr-immigration
+    name: 韩国法务部出入境管理事务所
+    tier: official
+    type: html
+    url: https://www.immigration.go.kr/
+    interval: weekly
+    enabled: true
+    aliases:
+      - 하이코리아
+      - Korea Immigration Service
+
+  - id: ae-icp
+    name: 阿联酋身份、公民身份、海关与港口安全局（ICP）
+    tier: official
+    type: html
+    url: https://icp.gov.ae/
+    interval: weekly
+    enabled: true
+    aliases:
+      - Federal Authority for Identity and Citizenship
+      - ICP UAE
+
+  # ---------- 权威汇总（aggregator） ----------
+  - id: imi-daily
+    name: IMI Daily（投资移民行业汇总）
+    tier: aggregator
+    type: rss
+    url: https://www.imidaily.com/feed/
+    interval: daily
+    enabled: true
+    aliases:
+      - IMI Daily
+      - IMI Daily -
+
+  - id: fragomen
+    name: Fragomen（跨境用工与签证律所动态）
+    tier: aggregator
+    type: rss
+    url: https://www.fragomen.com/insights.html
+    interval: weekly
+    enabled: true
+    aliases:
+      - Fragomen
+      - Fragomen, Del Rey, Bernsen & Loewy
+
+  # ---------- 一般媒体（media，不加分/不扣分） ----------
+  - id: expatica
+    name: Expatica（移居与生活成本媒体）
+    tier: media
+    type: rss
+    url: https://www.expatica.com/feed/
+    interval: weekly
+    enabled: true
+    aliases:
+      - Expatica

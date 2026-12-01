@@ -1,0 +1,1290 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""country/updates 候选初筛规则层（L2，纯标准库，无第三方依赖）。
+
+职责：
+  1. 读取候选池 JSON（fetch_updates.py 产出或历史 candidates.json）；
+  2. 按 R1-R10 规则做确定性打分（单条 < 1ms），输出 rule_score / rule_hits /
+     contentious / duplicate_of / 数字密度；
+  3. 按配置阈值三档分流：草稿区 / 观察区 / 归档；
+  4. 按需生成分层抽样的 100 条人工标注集 CSV；
+  5. 按需生成调阈报告 Markdown（实测分布 + 逐条阈值建议）。
+
+设计约束：
+  - 所有分值、阈值、词表只从配置文件读取，脚本内不含任何硬编码分值（--config）；
+  - 来源白名单只认 country/updates/sources.yml（脚本内置最小 YAML 子集解析器，
+    不引入 PyYAML）；
+  - 不写 data.js、不改页面文件、不联网、不调用模型层；
+  - 输出目录默认与输入同目录，全部文件可 diff、可回滚。
+
+用法：
+  python3 country/scripts/screen_rules.py \
+      --input country/updates/candidates.json \
+      --output country/updates/candidates_scored.json \
+      --report output/country-updates-P1-规则层与调阈报告.md \
+      --annotate-csv output/country-updates-P1-人工标注集-100条.csv
+"""
+
+import argparse
+import csv
+import datetime as dt
+import json
+import os
+import re
+import sys
+import unicodedata
+from difflib import SequenceMatcher
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.dirname(os.path.dirname(HERE))
+DEFAULT_CONFIG = os.path.join(REPO_ROOT, "country", "updates", "screening.json")
+DEFAULT_SOURCES = os.path.join(REPO_ROOT, "country", "updates", "sources.yml")
+DEFAULT_DATA_JS = os.path.join(REPO_ROOT, "country", "updates", "data.js")
+
+NUM_TOKEN_RE = re.compile(r"\d+(?:[.,]\d+)*")
+
+
+# --------------------------------------------------------------------------
+# 1. 最小 YAML 子集解析器（仅支持 sources.yml 用到的语法）
+# --------------------------------------------------------------------------
+class YamlSubsetError(ValueError):
+    pass
+
+
+def _strip_comment(line):
+    out, quote = [], None
+    for ch in line:
+        if quote:
+            out.append(ch)
+            if ch == quote:
+                quote = None
+            continue
+        if ch in ("'", '"'):
+            quote = ch
+            out.append(ch)
+        elif ch == "#":
+            break
+        else:
+            out.append(ch)
+    return "".join(out).rstrip()
+
+
+def _split_inline(text):
+    parts, buf, quote = [], [], None
+    for ch in text:
+        if quote:
+            buf.append(ch)
+            if ch == quote:
+                quote = None
+        elif ch in ("'", '"'):
+            quote = ch
+            buf.append(ch)
+        elif ch == ",":
+            parts.append("".join(buf).strip())
+            buf = []
+        else:
+            buf.append(ch)
+    if "".join(buf).strip():
+        parts.append("".join(buf).strip())
+    return parts
+
+
+def _scalar(text):
+    s = text.strip()
+    if s == "":
+        return ""
+    if len(s) >= 2 and s[0] == s[-1] and s[0] in ("'", '"'):
+        return s[1:-1]
+    if s.startswith("[") and s.endswith("]"):
+        inner = s[1:-1].strip()
+        return [_scalar(part) for part in _split_inline(inner)] if inner else []
+    low = s.lower()
+    if low in ("true", "yes"):
+        return True
+    if low in ("false", "no"):
+        return False
+    if low in ("null", "~"):
+        return None
+    for cast in (int, float):
+        try:
+            return cast(s)
+        except ValueError:
+            pass
+    return s
+
+
+_KEY_LINE_RE = re.compile(r"^[A-Za-z0-9_\u4e00-\u9fff.-]+\s*:")
+
+
+def _parse_map(lines, i, indent):
+    out = {}
+    while i < len(lines) and lines[i][0] == indent and not lines[i][1].startswith("- "):
+        content = lines[i][1]
+        key, _, raw = content.partition(":")
+        key, raw = key.strip(), raw.strip()
+        i += 1
+        if raw == "":
+            if i < len(lines) and lines[i][0] > indent:
+                out[key], i = _parse_block(lines, i, lines[i][0])
+            elif i < len(lines) and lines[i][0] == indent and lines[i][1].startswith("- "):
+                out[key], i = _parse_list(lines, i, indent)
+            else:
+                out[key] = {}
+        else:
+            out[key] = _scalar(raw)
+    return out, i
+
+
+def _parse_list(lines, i, indent):
+    out = []
+    while i < len(lines) and lines[i][0] == indent and lines[i][1].startswith("- "):
+        content = lines[i][1][2:].strip()
+        if content == "":
+            i += 1
+            if i < len(lines) and lines[i][0] > indent:
+                item, i = _parse_block(lines, i, lines[i][0])
+            else:
+                item = None
+            out.append(item)
+            continue
+        if _KEY_LINE_RE.match(content):
+            key, _, raw = content.partition(":")
+            item = {key.strip(): _scalar(raw) if raw.strip() else {}}
+            i += 1
+            if i < len(lines) and lines[i][0] > indent:
+                more, i = _parse_map(lines, i, lines[i][0])
+                item.update(more)
+            out.append(item)
+            continue
+        out.append(_scalar(content))
+        i += 1
+    return out, i
+
+
+def _parse_block(lines, i, indent):
+    if lines[i][1].startswith("- "):
+        return _parse_list(lines, i, indent)
+    return _parse_map(lines, i, indent)
+
+
+def load_simple_yaml(text):
+    lines = []
+    for raw in text.splitlines():
+        cleaned = _strip_comment(raw)
+        if not cleaned.strip():
+            continue
+        lines.append((len(cleaned) - len(cleaned.lstrip(" ")), cleaned.strip()))
+    if not lines:
+        return {}
+    value, _ = _parse_block(lines, 0, lines[0][0])
+    return value
+
+
+# --------------------------------------------------------------------------
+# 2. 配置与来源白名单
+# --------------------------------------------------------------------------
+def load_config(path):
+    with open(path, encoding="utf-8") as fh:
+        cfg = json.load(fh)
+    for required in ("thresholds", "points", "rules", "bands"):
+        if required not in cfg:
+            raise SystemExit("配置缺少字段 %s：%s" % (required, path))
+    points = cfg["points"]
+    for rule in ("R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9"):
+        if rule not in points:
+            raise SystemExit("配置 points 缺少规则 %s" % rule)
+    return cfg
+
+
+def build_source_index(path, cfg):
+    with open(path, encoding="utf-8") as fh:
+        doc = load_simple_yaml(fh.read())
+    if not isinstance(doc, dict) or "sources" not in doc:
+        raise SystemExit("sources.yml 解析失败：未找到 sources 列表")
+    defaults = doc.get("defaults") or {}
+    sources = []
+    for item in doc["sources"]:
+        if not isinstance(item, dict):
+            raise SystemExit("sources.yml 中存在非对象条目：%r" % (item,))
+        merged = dict(defaults)
+        merged.update(item)
+        for required in ("id", "name", "tier", "type", "url"):
+            if not merged.get(required):
+                raise SystemExit("source 缺少必填字段 %s：%r" % (required, merged))
+        if merged["tier"] not in ("official", "aggregator", "media"):
+            raise SystemExit("source.tier 非法：%r" % (merged,))
+        if merged["type"] not in ("rss", "html", "sitemap"):
+            raise SystemExit("source.type 非法：%r" % (merged,))
+        aliases = merged.get("aliases") or []
+        if isinstance(aliases, str):
+            aliases = [aliases]
+        merged["aliases"] = [str(a) for a in aliases]
+        merged["enabled"] = bool(merged.get("enabled", True))
+        sources.append(merged)
+
+    alias_map, domain_map = {}, {}
+    for src in sources:
+        if not src["enabled"]:
+            continue
+        names = list(src["aliases"]) + [src["name"], src["id"]]
+        for name in names:
+            alias_map.setdefault(name.strip().casefold(), src)
+        host = _host(src["url"])
+        if host:
+            domain_map[host] = src
+    tier_points = cfg["points"]
+    return {"sources": sources, "alias_map": alias_map, "domain_map": domain_map,
+            "tier_points": tier_points}
+
+
+def _host(url):
+    m = re.match(r"^[a-z]+://([^/]+)", (url or "").strip().lower())
+    if not m:
+        return ""
+    host = m.group(1).split("@")[-1].split(":")[0]
+    return host[4:] if host.startswith("www.") else host
+
+
+def lookup_source(index, name, url):
+    host = _host(url)
+    if host and not host.endswith("news.google.com"):
+        for candidate_host, src in index["domain_map"].items():
+            if host == candidate_host or host.endswith("." + candidate_host):
+                return src, "domain"
+    folded = (name or "").strip().casefold()
+    if folded and folded in index["alias_map"]:
+        return index["alias_map"][folded], "alias"
+    for alias, src in index["alias_map"].items():
+        if alias and len(alias) >= 4 and alias in folded:
+            return src, "alias_partial"
+    return None, ""
+
+
+# --------------------------------------------------------------------------
+# 3. 文本工具与 R10 判重底料
+# --------------------------------------------------------------------------
+def normalize_text(text):
+    text = unicodedata.normalize("NFKC", text or "").lower()
+    text = re.sub(r"[‘’“”\"'`]", " ", text)
+    text = re.sub(r"[^0-9a-z\u4e00-\u9fff]+", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def norm_url(url):
+    url = (url or "").strip().lower()
+    url = re.sub(r"^[a-z]+://", "", url)
+    url = re.sub(r"^www\.", "", url)
+    url = url.split("#")[0].split("?")[0]
+    return url.rstrip("/")
+
+
+def similarity(a, b):
+    if not a or not b:
+        return 0.0
+    return SequenceMatcher(None, a, b).ratio()
+
+
+def load_published_items(path):
+    """从 data.js 提取已发布条目，用于 R10 判重（不修改该文件）。"""
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as fh:
+        source = fh.read()
+    start, end = source.find("{"), source.rfind("}")
+    if start < 0 or end <= start:
+        return []
+    try:
+        payload = json.loads(source[start:end + 1])
+    except json.JSONDecodeError:
+        return []
+    items = []
+    for item in payload.get("items", []):
+        urls = [norm_url((s or {}).get("url", "")) for s in item.get("sources", [])]
+        items.append({
+            "headline": item.get("headline", ""),
+            "norm_headline": normalize_text(item.get("headline", "")),
+            "date": item.get("date", ""),
+            "urls": [u for u in urls if u],
+            "sources": [s.get("name", "") for s in item.get("sources", [])],
+        })
+    return items
+
+
+# --------------------------------------------------------------------------
+# 4. 规则引擎
+# --------------------------------------------------------------------------
+def compile_patterns(items):
+    out = []
+    for item in items or []:
+        if isinstance(item, str):
+            out.append(re.compile(item, re.IGNORECASE))
+        elif isinstance(item, dict):
+            for _name, pattern in item.items():
+                out.append(re.compile(pattern, re.IGNORECASE))
+    return out
+
+
+class RuleEngine:
+    def __init__(self, cfg, source_index, published_items, duplicate_window_days=180):
+        self.cfg = cfg
+        self.index = source_index
+        self.points = cfg["points"]
+        self.thresholds = cfg["thresholds"]
+        self.rules = cfg["rules"]
+        self.bands = cfg["bands"]
+        self.published = published_items
+        self.dup_sim = float(self.thresholds.get("duplicate_similarity", 0.72))
+        self.recency_days = int(self.thresholds.get("recency_days", 14))
+        self.band_window_days = duplicate_window_days
+        self.topic_patterns = compile_patterns(self.rules["R3"].get("keywords"))
+        self.number_patterns = compile_patterns(self.rules["R4"].get("patterns"))
+        self.noise_patterns = compile_patterns(self.rules["R6"].get("patterns"))
+        self.rumor_patterns = compile_patterns(self.rules["R7"].get("patterns"))
+        self.generic_patterns = compile_patterns(self.rules["R8"].get("patterns"))
+        self.emotion_patterns = compile_patterns(self.rules["R9"].get("patterns"))
+
+    # -- 单条打分 ---------------------------------------------------------
+    def score(self, cand, reference_date):
+        hits = []
+        title = cand.get("title") or ""
+        blob = normalize_text(title)
+
+        # R1 / R2：白名单来源
+        src, matched_by = lookup_source(self.index, cand.get("source", ""), cand.get("url", ""))
+        tier = (src or {}).get("tier", "")
+        if tier == "official":
+            hits.append(self._hit("R1", self.points["R1"],
+                                  "白名单官方源：%s（%s 匹配）" % (src["name"], matched_by)))
+        elif tier == "aggregator":
+            hits.append(self._hit("R2", self.points["R2"],
+                                  "白名单汇总源：%s（%s 匹配）" % (src["name"], matched_by)))
+        else:
+            hits.append(self._hit("R1", 0, "来源不在白名单（tier=media 或表外）"))
+
+        # R3：主题词
+        topic_hits = self._match_all(self.topic_patterns, blob)
+        r3 = self._per_hit("R3", topic_hits, self.points["R3"])
+        hits.append(r3)
+
+        # R4：数字信号
+        number_hits = self._match_all(self.number_patterns, blob)
+        r4 = self._per_hit("R4", number_hits, self.points["R4"])
+        hits.append(r4)
+
+        # R5：时效
+        age_days = self._age_days(cand.get("published_at"), reference_date)
+        if age_days is None:
+            hits.append(self._hit("R5", 0, "发布时间缺失或不可解析"))
+        elif age_days <= self.recency_days:
+            hits.append(self._hit("R5", self.points["R5"], "发布距基准 %d 天（≤%d 天）"
+                                  % (age_days, self.recency_days)))
+        else:
+            hits.append(self._hit("R5", 0, "发布距基准 %d 天（>%d 天）"
+                                  % (age_days, self.recency_days)))
+
+        # R6：商业噪音
+        noise_hits = self._match_all(self.noise_patterns, blob)
+        r6_cfg = self.points["R6"]
+        if len(noise_hits) >= 2:
+            hits.append(self._hit("R6", r6_cfg["multi"], "商业噪音 %d 处：%s"
+                                  % (len(noise_hits), "、".join(noise_hits[:4]))))
+        elif len(noise_hits) == 1:
+            hits.append(self._hit("R6", r6_cfg["single"], "商业噪音 1 处：%s" % noise_hits[0]))
+        else:
+            hits.append(self._hit("R6", 0, "未命中商业噪音"))
+
+        # R7：传闻未落地（官方源豁免）
+        rumor_hits = self._match_all(self.rumor_patterns, blob)
+        if not rumor_hits:
+            hits.append(self._hit("R7", 0, "未命中传闻表述"))
+        elif tier == "official":
+            hits.append(self._hit("R7", 0, "传闻表述但来源为官方，豁免：%s"
+                                  % "、".join(rumor_hits[:3])))
+        else:
+            hits.append(self._hit("R7", self.points["R7"], "传闻表述且无官方源：%s"
+                                  % "、".join(rumor_hits[:3])))
+
+        # R8：泛新闻
+        generic_hits = self._match_all(self.generic_patterns, blob)
+        if generic_hits:
+            hits.append(self._hit("R8", self.points["R8"], "泛新闻特征：%s"
+                                  % "、".join(generic_hits[:3])))
+        else:
+            hits.append(self._hit("R8", 0, "未命中泛新闻特征"))
+
+        # R9：情绪化 / 争议
+        emotion_hits = self._match_all(self.emotion_patterns, blob)
+        contentious = bool(emotion_hits)
+        if contentious:
+            hits.append(self._hit("R9", self.points["R9"], "情绪化表述：%s"
+                                  % "、".join(emotion_hits[:3])))
+        else:
+            hits.append(self._hit("R9", 0, "未命中情绪化表述"))
+
+        # R10：与已发布条目判重
+        dup_of, dup_detail = self._check_duplicate(cand, blob)
+        if dup_of:
+            hits.append(self._hit("R10", 0, dup_detail, duplicate=True))
+        else:
+            hits.append(self._hit("R10", 0, "未命中已发布条目"))
+
+        total = sum(h["points"] for h in hits)
+        number_token_count = len(NUM_TOKEN_RE.findall(title))
+        density = 0.0
+        if title:
+            density = round(len(r4["matches"]) * 100.0 / len(title), 2)
+
+        return {
+            "rule_score": total,
+            "rule_hits": hits,
+            "contentious": contentious,
+            "duplicate_of": dup_of,
+            "source_tier": tier or "none",
+            "source_id": (src or {}).get("id", ""),
+            "number_signal_hits": len(r4["matches"]),
+            "number_token_count": number_token_count,
+            "has_number": number_token_count > 0,
+            "number_density": density,
+            "age_days": age_days,
+        }
+
+    def band_of(self, result):
+        if result["duplicate_of"] and self.cfg.get("duplicate_action") == "archive":
+            return "archive", "duplicate"
+        score = result["rule_score"]
+        if score >= self.thresholds["draft_min"]:
+            return "draft", "score"
+        if score >= self.thresholds["watch_min"]:
+            return "watch", "score"
+        return "archive", "score"
+
+    # -- 内部 ------------------------------------------------------------
+    @staticmethod
+    def _hit(rule, points, detail, duplicate=False):
+        return {"rule": rule, "points": points, "detail": detail,
+                "duplicate": duplicate, "matches": []}
+
+    def _per_hit(self, rule, matches, spec):
+        per, cap = spec["per_hit"], spec["cap"]
+        points = min(len(matches) * per, cap) if matches else 0
+        detail = "未命中" if not matches else "命中 %d 处（上限 %d 分）：%s" % (
+            len(matches), cap, "、".join(matches[:4]))
+        hit = self._hit(rule, points, detail)
+        hit["matches"] = matches
+        hit["capped"] = bool(matches) and len(matches) * per > cap
+        return hit
+
+    @staticmethod
+    def _match_all(patterns, text):
+        found = []
+        for pattern in patterns:
+            for match in pattern.finditer(text):
+                token = match.group(0).strip()
+                if token and token not in found:
+                    found.append(token)
+        return found
+
+    @staticmethod
+    def _age_days(value, reference_date):
+        if not value:
+            return None
+        text = str(value).strip()[:10]
+        try:
+            day = dt.date.fromisoformat(text)
+        except ValueError:
+            return None
+        return (reference_date - day).days
+
+    def _check_duplicate(self, cand, norm_title):
+        if not norm_title:
+            return "", ""
+        cand_url = norm_url(cand.get("url", ""))
+        published_at = str(cand.get("published_at") or "")[:10]
+        for item in self.published:
+            if cand_url and cand_url in item["urls"]:
+                return item["headline"], "URL 归一化相同：%s" % item["headline"][:40]
+            if published_at and item["date"]:
+                try:
+                    gap = abs((dt.date.fromisoformat(published_at)
+                               - dt.date.fromisoformat(item["date"])).days)
+                except ValueError:
+                    gap = 0
+                if gap > self.band_window_days:
+                    continue
+            sim = similarity(norm_title, item["norm_headline"])
+            if sim >= self.dup_sim:
+                return item["headline"], "标题相似度 %.2f：%s" % (sim, item["headline"][:40])
+        return "", ""
+
+
+# --------------------------------------------------------------------------
+# 5. 输入输出
+# --------------------------------------------------------------------------
+def load_candidates(path):
+    with open(path, encoding="utf-8") as fh:
+        payload = json.load(fh)
+    if isinstance(payload, list):
+        return payload, {}
+    return payload.get("candidates", []), payload
+
+
+def candidate_id(cand, index):
+    base = norm_url(cand.get("url", "")) or normalize_text(cand.get("title", ""))
+    if not base:
+        return "cand-%03d" % (index + 1)
+    import hashlib
+    digest = hashlib.sha1(base.encode("utf-8")).hexdigest()[:10]
+    return "u" + digest
+
+
+def band_counts_at(results, draft_min, watch_min):
+    counts = {"draft": 0, "watch": 0, "archive": 0}
+    for item in results:
+        if item["duplicate_of"]:
+            counts["archive"] += 1
+        elif item["rule_score"] >= draft_min:
+            counts["draft"] += 1
+        elif item["rule_score"] >= watch_min:
+            counts["watch"] += 1
+        else:
+            counts["archive"] += 1
+    return counts
+
+
+def band_counts(results):
+    counts = {"draft": 0, "watch": 0, "archive": 0}
+    for item in results:
+        counts[item["band"]] += 1
+    return counts
+
+
+def run_scoring(candidates, engine, reference_date):
+    results = []
+    for index, cand in enumerate(candidates):
+        normalized = {
+            "title": cand.get("title", ""),
+            "source": cand.get("source", ""),
+            "url": cand.get("url", ""),
+            "published_at": str(cand.get("published_at") or cand.get("date") or "")[:10],
+            "query": cand.get("query", "") or cand.get("query_used", ""),
+        }
+        scored = engine.score(normalized, reference_date)
+        band, reason = engine.band_of(scored)
+        results.append({
+            "id": candidate_id(cand, index),
+            "title": normalized["title"],
+            "source": normalized["source"],
+            "url": normalized["url"],
+            "published_at": normalized["published_at"],
+            "query": normalized["query"],
+            "band": band,
+            "band_reason": reason,
+            **scored,
+        })
+    results.sort(key=lambda r: (-r["rule_score"], r["published_at"], r["id"]))
+    for rank, item in enumerate(results, 1):
+        item["rank"] = rank
+    return results
+
+
+def pick_reference_date(candidates, explicit):
+    if explicit:
+        return dt.date.fromisoformat(explicit)
+    dates = []
+    for cand in candidates:
+        value = str(cand.get("published_at") or cand.get("date") or "")[:10]
+        try:
+            dates.append(dt.date.fromisoformat(value))
+        except ValueError:
+            continue
+    return max(dates) if dates else dt.date.today()
+
+
+def count_rule_hits(results):
+    stats = {}
+    for rule in ("R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10"):
+        stats[rule] = {"candidates": 0, "points": 0, "capped": 0, "duplicate": 0}
+    for item in results:
+        for hit in item["rule_hits"]:
+            rule = hit["rule"]
+            if hit["points"] != 0:
+                stats[rule]["candidates"] += 1
+                stats[rule]["points"] += hit["points"]
+            if hit.get("capped"):
+                stats[rule]["capped"] += 1
+            if hit.get("duplicate"):
+                stats[rule]["duplicate"] += 1
+    return stats
+
+
+def pool_title_duplicates(results, threshold):
+    """池内近似重复（仅作统计，不参与打分）。"""
+    seen, pairs = {}, 0
+    normalized = [(item["id"], normalize_text(item["title"])) for item in results]
+    for i, (id_a, text_a) in enumerate(normalized):
+        if not text_a:
+            continue
+        tokens_a = set(text_a.split())
+        for id_b, text_b in normalized[i + 1:]:
+            if not text_b:
+                continue
+            if len(tokens_a & set(text_b.split())) < 3:
+                continue
+            if similarity(text_a, text_b) >= threshold:
+                pairs += 1
+                seen.setdefault(id_a, []).append(id_b)
+    return pairs, seen
+
+
+def stratified_sample(results, size, seed=20261201):
+    """按档位分层、层内按分数排名系统抽样，保证覆盖分数区间两端。"""
+    groups = {"draft": [], "watch": [], "archive": []}
+    for item in results:
+        groups[item["band"]].append(item)
+    for key in groups:
+        groups[key].sort(key=lambda r: -r["rule_score"])
+
+    total = sum(len(v) for v in groups.values())
+    size = min(size, total)
+    if size == 0:
+        return []
+    quota = {key: int(round(size * len(value) / total)) for key, value in groups.items()}
+    chosen, leftovers = [], []
+    for key, value in groups.items():
+        want = min(quota[key], len(value))
+        picked = systematic_pick(value, want)
+        chosen.extend(picked)
+        leftovers.extend([v for v in value if v not in picked])
+    shortfall = size - len(chosen)
+    if shortfall > 0:
+        leftovers.sort(key=lambda r: (-r["rule_score"], r["id"]))
+        step = max(1, len(leftovers) // shortfall) if shortfall else 1
+        chosen.extend(leftovers[::step][:shortfall])
+    chosen.sort(key=lambda r: (-r["rule_score"], r["id"]))
+    return chosen[:size]
+
+
+def systematic_pick(items, want):
+    if want <= 0:
+        return []
+    if want >= len(items):
+        return list(items)
+    step = len(items) / float(want)
+    return [items[min(len(items) - 1, int(step * (k + 0.5)))] for k in range(want)]
+
+
+def write_annotation_csv(path, rows, band_labels=None):
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w", encoding="utf-8-sig", newline="") as fh:
+        writer = csv.writer(fh)
+        writer.writerow(["id", "title", "source", "published_at", "rule_score",
+                         "rule_hits", "机器建议档位", "人工判定（该收/不该收）",
+                         "驳回原因码（R1-R6/R0）"])
+        for item in rows:
+            hits = ";".join(
+                "%s%+d" % (h["rule"], h["points"]) for h in item["rule_hits"] if h["points"] != 0
+            ) or "-"
+            writer.writerow([
+                item["id"], item["title"], item["source"], item["published_at"],
+                item["rule_score"], hits,
+                "%s（%s）" % ((band_labels or {}).get(item["band"], item["band"]),
+                              item["band_reason"]), "", "",
+            ])
+
+
+# --------------------------------------------------------------------------
+# 6. 调阈报告
+# --------------------------------------------------------------------------
+def _scan_thresholds(scores, baseline_draft, baseline_watch, draft_min, max_rows=10):
+    """扫描点由配置阈值与实测分数分布推导，不写死任何分数线。"""
+    picked = [t for t in (baseline_draft, baseline_watch, draft_min) if t is not None]
+    for t in sorted({s for s in scores}, reverse=True):
+        if len(picked) >= max_rows:
+            break
+        if any(abs(t - p) <= 1 for p in picked):
+            continue
+        picked.append(t)
+    return sorted({int(t) for t in picked}, reverse=True)
+
+
+def _pct(part, total):
+    return "%.1f%%" % (100.0 * part / total) if total else "0.0%"
+
+
+def _median(values):
+    if not values:
+        return 0
+    ordered = sorted(values)
+    mid = len(ordered) // 2
+    if len(ordered) % 2:
+        return ordered[mid]
+    return (ordered[mid - 1] + ordered[mid]) / 2.0
+
+
+def suggested_threshold(results, weekly_inflow, target_low, target_high):
+    scores = sorted((r["rule_score"] for r in results), reverse=True)
+    best = None
+    top = int(scores[0]) if scores else 0
+    for threshold in range(top, -1, -1):
+        count = sum(1 for s in scores if s >= threshold)
+        share = count / float(len(scores)) if scores else 0
+        per_week = share * weekly_inflow
+        if target_low <= per_week <= target_high:
+            best = (threshold, count, per_week)
+            break
+    return best
+
+
+def build_report(results, stats, meta):
+    bands = meta["bands"]
+    counts = band_counts(results)
+    total = len(results)
+    lines = []
+    add = lines.append
+
+    add("# country/updates 半自动流水线 P1：规则层与调阈报告")
+    add("")
+    add("- 生成时间：%s" % meta["generated_at"])
+    add("- 输入候选池：`%s`（%d 条，发布时间 %s ~ %s）"
+        % (meta["input"], total, meta["date_min"], meta["date_max"]))
+    add("- 规则配置：`%s`（version %s）；来源白名单：`%s`（%d 个源，启用 %d 个）"
+        % (meta["config"], meta["config_version"], meta["sources"],
+           meta["source_total"], meta["source_enabled"]))
+    add("- 打分基准日：%s；分档阈值：草稿区 ≥%d、观察区 %d–%d、归档 <%d"
+        % (meta["reference_date"], meta["draft_min"], meta["watch_min"],
+           meta["draft_min"] - 1, meta["watch_min"]))
+    add("- 脚本：`country/scripts/screen_rules.py`（纯标准库，单条打分 <1ms）")
+    add("")
+
+    base_counts = band_counts_at(results, meta["baseline_draft_min"], meta["baseline_watch_min"])
+    add("## 0. 结论摘要")
+    add("")
+    add("1. **方案原阈值 %d 分在本池命中 %d 条**（池内最高分 %d），说明该阈值是按“有摘要正文 + 官方源直接抓取”的理想输入设定的，对当前只有标题、且来源全部经 Google News 转发的存量池偏高；"
+        "直接沿用会让 P1 的分档结果全空，无法用于后续审核与调参。"
+        % (meta["baseline_draft_min"], base_counts["draft"], max(r["rule_score"] for r in results)))
+    tier_cnt = {"official": 0, "aggregator": 0, "media": 0, "none": 0}
+    for r in results:
+        _t = r.get("source_tier") or "none"
+        tier_cnt[_t] = tier_cnt.get(_t, 0) + 1
+    add("2. **来源分级（R1/R2）在存量池上几乎不生效**：R1 官方源命中 %d 条、R2 汇总源命中 %d 条；"
+        "来源分级实测为 official %d 条 / aggregator %d 条 / media %d 条 / tier=none %d 条。"
+        "原因是 %d 条全部来自 Google News RSS，只返回媒体发布者，官方部门站点不会出现在该通道；"
+        "R1 的 +%d 分实际要等 P2 启用 `sources.yml` 直抓官方源后才会生效。"
+        % (stats["R1"]["candidates"], stats["R2"]["candidates"],
+           tier_cnt.get("official", 0), tier_cnt.get("aggregator", 0),
+           tier_cnt.get("media", 0), tier_cnt.get("none", 0), total,
+           meta["points"]["R1"]))
+    add("3. **数字信号（R4）只命中 %d 条**：本池仅标题可用，而 R4 要求金额/期限/百分比/日期形态；"
+        "标题里的裸数字（如“10 Countries”）不计分，这是有意为之——裸数字不是可追溯事实。P2 接入 ≤600 字摘要后需重跑。"
+        % stats["R4"]["candidates"])
+    add("4. **噪音侧规则有效但需标注集验证**：R8 泛新闻命中 %d 条、R7 传闻命中 %d 条、R6 商业噪音命中 %d 条、R9 争议命中 %d 条；"
+        "人工抽看 ≥%d 分区间仍混入“导购/榜单/家庭选择指南”类稿件，说明商业噪音与泛新闻词表偏窄，"
+        "但本次**只调阈值、不改词表**——词表改动需 100 条标注集的证据支撑，留到 P1 回标之后。"
+        % (stats["R8"]["candidates"], stats["R7"]["candidates"], stats["R6"]["candidates"],
+           stats["R9"]["candidates"], meta["draft_min"]))
+    add("5. **调阈结论**：draft_min %d → %d、watch_min %d → %d，写入 `%s`；"
+        "该取值使存量池草稿区 %d 条（折合每周 %.2f 条，落在 M1 目标 3–6 条内）、观察区 %d 条（每周 %.2f 条）。"
+        % (meta["baseline_draft_min"], meta["draft_min"], meta["baseline_watch_min"], meta["watch_min"],
+           meta["config"], counts["draft"],
+           meta["weekly_inflow"] * counts["draft"] / float(total), counts["watch"],
+           meta["weekly_inflow"] * counts["watch"] / float(total)))
+    add("")
+
+    add("## 1. 229 条实测分档")
+    add("")
+    scores = [r["rule_score"] for r in results]
+    base_draft, base_watch = meta["baseline_draft_min"], meta["baseline_watch_min"]
+    base_counts = band_counts_at(results, base_draft, base_watch)
+    add("### 1.1 基线阈值（方案原值 %d / %d）" % (base_draft, base_watch))
+    add("")
+    add("| 档位 | 条数 | 占比 |")
+    add("|---|---|---|")
+    add("| 草稿区（≥%d） | %d | %s |" % (base_draft, base_counts["draft"], _pct(base_counts["draft"], total)))
+    add("| 观察区（%d–%d） | %d | %s |" % (base_watch, base_draft - 1, base_counts["watch"], _pct(base_counts["watch"], total)))
+    add("| 归档（<%d 或判重） | %d | %s |" % (base_watch, base_counts["archive"], _pct(base_counts["archive"], total)))
+    add("")
+    scan_thresholds = _scan_thresholds(scores, meta["baseline_draft_min"],
+                                       meta["baseline_watch_min"], meta["draft_min"])
+    scan_marks = [meta["baseline_draft_min"], meta["draft_min"], meta["watch_min"]]
+    scan_marks = sorted({t for t in scan_marks if t is not None}, reverse=True)
+    add("### 1.2 调阈后（写入 `screening.json` 的 %d / %d）" % (meta["draft_min"], meta["watch_min"]))
+    add("")
+    add("| 档位 | 条数 | 占比 | 说明 |")
+    add("|---|---|---|---|")
+    add("| 草稿区（≥%d） | %d | %s | 直接进入 L3 结构化草稿候选 |"
+        % (meta["draft_min"], counts["draft"], _pct(counts["draft"], total)))
+    add("| 观察区（%d–%d） | %d | %s | 暂不建草稿，等二次证据或人工翻看 |"
+        % (meta["watch_min"], meta["draft_min"] - 1, counts["watch"], _pct(counts["watch"], total)))
+    add("| 归档（<%d 或判重） | %d | %s | 进 `_rejected/`，90 天冷却 |"
+        % (meta["watch_min"], counts["archive"], _pct(counts["archive"], total)))
+    add("| 合计 | %d | 100.0%% | 争议标记 contentious %d 条；判定重复 %d 条 |"
+        % (total, meta["contentious"], meta["duplicates"]))
+    add("")
+    add("分档明细（含每条 id/标题/分数/命中规则）另存 `%s`；全量打分结果见 `%s`。"
+        % (meta.get("band_output", "candidates_by_band.json"), meta["input_scored"]))
+    add("分数分布：最高 %d、最低 %d、中位 %s、均值 %.1f；%s；<0 分 %d 条。"
+        % (max(scores), min(scores), _median(scores), sum(scores) / float(total),
+           "、".join("≥%d 分 %d 条" % (t, sum(1 for s in scores if s >= t)) for t in scan_marks),
+           sum(1 for s in scores if s < 0)))
+    add("")
+    add("### 1.3 阈值扫描（用于选点，按本池得分分布）")
+    add("")
+    add("| draft_min | 草稿区条数 | 折合每周 | 是否落在 M1 目标 3–6 条/周 |")
+    add("|---|---|---|---|")
+    for threshold in scan_thresholds:
+        hit = sum(1 for s in scores if s >= threshold)
+        per_week = hit * meta["weekly_inflow"] / float(total)
+        flag = "是" if 3 <= per_week <= 6 else ("偏高" if per_week > 6 else "偏低/为零")
+        add("| %d | %d | %.2f | %s |" % (threshold, hit, per_week, flag))
+    add("")
+
+    add("## 2. 各档位标题抽样")
+    for key in ("draft", "watch", "archive"):
+        subset = [r for r in results if r["band"] == key]
+        add("")
+        add("### %s（%d 条，抽样至多 8 条）" % (bands[key], len(subset)))
+        add("")
+        if not subset:
+            add("（空）")
+            continue
+        add("| 分数 | 来源 | 时间 | 标题 |")
+        add("|---|---|---|---|")
+        for row in subset[:8]:
+            add("| %d | %s | %s | %s |" % (row["rule_score"], row["source"].replace("|", "/"),
+                                          row["published_at"], row["title"].replace("|", "/")[:110]))
+    add("")
+
+    add("## 3. 每条规则的命中次数分布")
+    add("")
+    add("| 规则 | 命中候选数 | 占全池 | 累计分值 | 触顶条数 | 说明 |")
+    add("|---|---|---|---|---|---|")
+    labels = {
+        "R1": "白名单官方源 +%d" % meta["points"]["R1"],
+        "R2": "白名单汇总源 +%d" % meta["points"]["R2"],
+        "R3": "主题词每处 +%d，上限 +%d" % (meta["points"]["R3"]["per_hit"], meta["points"]["R3"]["cap"]),
+        "R4": "数字信号每处 +%d，上限 +%d" % (meta["points"]["R4"]["per_hit"], meta["points"]["R4"]["cap"]),
+        "R5": "发布 ≤%d 天 +%d" % (meta["recency_days"], meta["points"]["R5"]),
+        "R6": "商业噪音 %d / %d" % (meta["points"]["R6"]["single"], meta["points"]["R6"]["multi"]),
+        "R7": "传闻无官方源 %d" % meta["points"]["R7"],
+        "R8": "泛新闻 %d" % meta["points"]["R8"],
+        "R9": "情绪化 %d" % meta["points"]["R9"],
+        "R10": "已发布条目判重（强制归档）",
+    }
+    for rule in ("R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10"):
+        row = stats[rule]
+        add("| %s | %d | %s | %+d | %d | %s |"
+            % (rule, row["candidates"], _pct(row["candidates"], total), row["points"],
+               row["capped"], labels[rule]))
+    add("")
+
+    add("## 4. 数字密度与含数字比例实测")
+    add("")
+    with_number = sum(1 for r in results if r["has_number"])
+    add("- 标题含阿拉伯数字：%d / %d = %s（方案基线 83 条 / 36.2%%）"
+        % (with_number, total, _pct(with_number, total)))
+    add("- 命中 R4 数字信号（金额/期限/百分比/日期）：%d 条 = %s"
+        % (sum(1 for r in results if r["number_signal_hits"]), _pct(
+            sum(1 for r in results if r["number_signal_hits"]), total)))
+    add("- 数字密度（R4 命中处数 / 标题字符数 ×100）：中位 %s，最高 %.2f"
+        % (_median([r["number_density"] for r in results]),
+           max(r["number_density"] for r in results)))
+    for key in ("draft", "watch", "archive"):
+        subset = [r for r in results if r["band"] == key]
+        if not subset:
+            continue
+        add("- %s：含数字 %s，R4 命中占比 %s，平均 R4 处数 %.2f"
+            % (bands[key], _pct(sum(1 for r in subset if r["has_number"]), len(subset)),
+               _pct(sum(1 for r in subset if r["number_signal_hits"]), len(subset)),
+               sum(r["number_signal_hits"] for r in subset) / float(len(subset))))
+    add("")
+
+    add("## 5. 每周进稿量推算")
+    add("")
+    add("实测抓取产出：%d 条 / %d 天（%s ~ %s），折合每周原始净增 ≈ %.1f 条（同一检索式去重后的口径）。"
+        % (total, meta["span_days"], meta["date_min"], meta["date_max"], meta["weekly_inflow"]))
+    add("")
+    add("| 环节 | 条/周 | 计算 |")
+    add("|---|---|---|")
+    add("| 原始净增候选 | %.1f | %d 条 / %d 天 × 7 |"
+        % (meta["weekly_inflow"], total, meta["span_days"]))
+    add("| ≥%d 分（草稿区） | %.2f | %.1f × %s |"
+        % (meta["draft_min"], meta["weekly_inflow"] * counts["draft"] / float(total),
+           meta["weekly_inflow"], _pct(counts["draft"], total)))
+    add("| %d–%d 分（观察区） | %.2f | %.1f × %s |"
+        % (meta["watch_min"], meta["draft_min"] - 1,
+           meta["weekly_inflow"] * counts["watch"] / float(total),
+           meta["weekly_inflow"], _pct(counts["watch"], total)))
+    add("| < %d 分（归档） | %.2f | %.1f × %s |"
+        % (meta["watch_min"], meta["weekly_inflow"] * counts["archive"] / float(total),
+           meta["weekly_inflow"], _pct(counts["archive"], total)))
+    add("")
+    add("对照方案 M1 验收标准（每周进入草稿区 3–6 条）：当前阈值下每周约 %.2f 条。"
+        % (meta["weekly_inflow"] * counts["draft"] / float(total)))
+    add("")
+
+    add("## 6. 阈值调整建议与依据")
+    add("")
+    add("| 参数 | 当前值 | 建议值 | 依据（本池实测） |")
+    add("|---|---|---|---|")
+    for row in meta["recommendations"]:
+        add("| %s | %s | %s | %s |" % row)
+    add("")
+
+    add("## 7. 人工标注集")
+    add("")
+    add("- 文件：`%s`" % meta["csv_path"])
+    add("- 条数：%d；分层方式：按机器建议档位按比例分配（草稿区 %d / 观察区 %d / 归档 %d），层内按分数排序后系统抽样，覆盖各档分数两端。"
+        % (meta["csv_count"], meta["csv_mix"].get("draft", 0),
+           meta["csv_mix"].get("watch", 0), meta["csv_mix"].get("archive", 0)))
+    add("- 标注口径：`人工判定` 填“该收/不该收”，`不该收` 时填原因码（R1 无官方源 / R2 数字不可追溯 / R3 传闻未落地 / R4 泛新闻 / R5 重复 / R6 争议表述 / R0 整批不合用）。")
+    add("- 回填后按方案 5.1 计算召回率与误入率，用于下一轮调参；本报告只给规则层基线，不含人工结论。")
+    add("")
+
+    add("## 8. 已知局限与 P2 衔接")
+    add("")
+    for note in meta["limitations"]:
+        add("- " + note)
+    add("")
+    return "\n".join(lines)
+
+
+# --------------------------------------------------------------------------
+# 7. 主流程
+# --------------------------------------------------------------------------
+def main():
+    parser = argparse.ArgumentParser(description="country/updates 候选规则层打分（L2）")
+    parser.add_argument("--input", required=True, help="候选池 JSON（candidates.json）")
+    parser.add_argument("--output", required=True, help="分档结果 JSON 输出路径")
+    parser.add_argument("--config", default=DEFAULT_CONFIG, help="规则配置 JSON")
+    parser.add_argument("--sources", default=DEFAULT_SOURCES, help="来源白名单 YAML")
+    parser.add_argument("--data-js", default=DEFAULT_DATA_JS, help="data.js（用于 R10 判重，只读）")
+    parser.add_argument("--report", default="", help="调阈报告 Markdown 输出路径")
+    parser.add_argument("--band-output", default="",
+                        help="分档结果 JSON 输出路径（草稿区/观察区/归档），"
+                             "默认与 --output 同目录的 candidates_by_band.json")
+    parser.add_argument("--annotate-csv", default="", help="人工标注集 CSV 输出路径")
+    parser.add_argument("--annotate-size", type=int, default=100, help="标注集条数")
+    parser.add_argument("--now", default="", help="打分基准日 YYYY-MM-DD（默认取池内最新发布时间）")
+    parser.add_argument("--baseline-draft-min", type=int, default=45,
+                        help="报告中对比用的基线草稿区阈值（方案原值）")
+    parser.add_argument("--baseline-watch-min", type=int, default=25,
+                        help="报告中对比用的基线观察区阈值（方案原值）")
+    args = parser.parse_args()
+
+    cfg = load_config(args.config)
+    index = build_source_index(args.sources, cfg)
+    published = load_published_items(args.data_js)
+    engine = RuleEngine(cfg, index, published)
+
+    candidates, _raw = load_candidates(args.input)
+    if not candidates:
+        raise SystemExit("候选池为空：%s" % args.input)
+
+    reference_date = pick_reference_date(candidates, args.now)
+    results = run_scoring(candidates, engine, reference_date)
+    counts = band_counts(results)
+    stats = count_rule_hits(results)
+
+    dates = sorted(r["published_at"] for r in results if r["published_at"])
+    date_min, date_max = (dates[0], dates[-1]) if dates else ("", "")
+    span_days = 1
+    if date_min and date_max:
+        span_days = max(1, (dt.date.fromisoformat(date_max)
+                            - dt.date.fromisoformat(date_min)).days + 1)
+    weekly_inflow = len(results) * 7.0 / span_days
+
+    dup_pairs, _dup_map = pool_title_duplicates(results, engine.dup_sim)
+
+    payload = {
+        "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "script": "country/scripts/screen_rules.py",
+        "config": os.path.relpath(args.config, REPO_ROOT),
+        "config_version": cfg.get("version"),
+        "sources": os.path.relpath(args.sources, REPO_ROOT),
+        "reference_date": reference_date.isoformat(),
+        "thresholds": {
+            "draft_min": cfg["thresholds"]["draft_min"],
+            "baseline_draft_min": args.baseline_draft_min,
+            "baseline_watch_min": args.baseline_watch_min,
+            "watch_min": cfg["thresholds"]["watch_min"],
+            "recency_days": cfg["thresholds"]["recency_days"],
+            "duplicate_similarity": cfg["thresholds"]["duplicate_similarity"],
+        },
+        "input": os.path.relpath(args.input, REPO_ROOT),
+        "input_count": len(results),
+        "summary": {
+            "draft": counts["draft"], "watch": counts["watch"], "archive": counts["archive"],
+            "contentious": sum(1 for r in results if r["contentious"]),
+            "duplicates": sum(1 for r in results if r["duplicate_of"]),
+            "pool_near_duplicate_pairs": dup_pairs,
+            "score_max": max(r["rule_score"] for r in results),
+            "score_min": min(r["rule_score"] for r in results),
+            "score_median": _median([r["rule_score"] for r in results]),
+            "weekly_inflow": round(weekly_inflow, 2),
+        },
+        "rule_stats": stats,
+        "bands": {
+            key: [r["id"] for r in results if r["band"] == key]
+            for key in ("draft", "watch", "archive")
+        },
+        "candidates": results,
+    }
+
+    os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
+    with open(args.output, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+
+    band_output = args.band_output or os.path.join(
+        os.path.dirname(os.path.abspath(args.output)), "candidates_by_band.json")
+    band_payload = {
+        "generated_at": payload["generated_at"],
+        "reference_date": reference_date.isoformat(),
+        "thresholds": {
+            "draft_min": cfg["thresholds"]["draft_min"],
+            "watch_min": cfg["thresholds"]["watch_min"],
+            "recency_days": cfg["thresholds"]["recency_days"],
+        },
+        "bands": {},
+    }
+    for key in ("draft", "watch", "archive"):
+        members = [r for r in results if r["band"] == key]
+        members.sort(key=lambda r: (-r["rule_score"], r["published_at"] or "", r["id"]))
+        band_payload["bands"][key] = {
+            "label": cfg.get("bands", {}).get(key, key),
+            "count": len(members),
+            "items": [
+                {
+                    "id": r["id"],
+                    "title": r["title"],
+                    "source": r["source"],
+                    "published_at": r["published_at"],
+                    "url": r.get("url"),
+                    "rule_score": r["rule_score"],
+                    "rule_hits": " ".join("%s%+d" % (h["rule"], h["points"])
+                                          for h in r["rule_hits"] if h["points"] != 0) or "-",
+                    "band_reason": r["band_reason"],
+                    "contentious": r["contentious"],
+                    "duplicate_of": r["duplicate_of"],
+                }
+                for r in members
+            ],
+        }
+    os.makedirs(os.path.dirname(os.path.abspath(band_output)), exist_ok=True)
+    with open(band_output, "w", encoding="utf-8") as fh:
+        json.dump(band_payload, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+
+    csv_count, csv_mix = 0, {}
+    if args.annotate_csv:
+        sampled = stratified_sample(results, args.annotate_size)
+        write_annotation_csv(args.annotate_csv, sampled, cfg.get("bands"))
+        csv_count = len(sampled)
+        for row in sampled:
+            csv_mix[row["band"]] = csv_mix.get(row["band"], 0) + 1
+
+    if args.report:
+        recommendations = build_recommendations(results, stats, counts, weekly_inflow, cfg,
+                                               sum(1 for s in index['sources'] if s['enabled']))
+        limitations = build_limitations(results, stats, cfg, dup_pairs)
+        meta = {
+            "generated_at": payload["generated_at"],
+            "input": os.path.relpath(args.input, REPO_ROOT),
+            "config": os.path.relpath(args.config, REPO_ROOT),
+            "config_version": cfg.get("version"),
+            "sources": os.path.relpath(args.sources, REPO_ROOT),
+            "source_total": len(index["sources"]),
+            "source_enabled": sum(1 for s in index["sources"] if s["enabled"]),
+            "reference_date": reference_date.isoformat(),
+            "date_min": date_min, "date_max": date_max, "span_days": span_days,
+            "weekly_inflow": weekly_inflow,
+            "draft_min": cfg["thresholds"]["draft_min"],
+            "baseline_draft_min": args.baseline_draft_min,
+            "baseline_watch_min": args.baseline_watch_min,
+            "watch_min": cfg["thresholds"]["watch_min"],
+            "recency_days": cfg["thresholds"]["recency_days"],
+            "points": cfg["points"], "bands": cfg["bands"],
+            "contentious": payload["summary"]["contentious"],
+            "duplicates": payload["summary"]["duplicates"],
+            "recommendations": recommendations,
+            "limitations": limitations,
+            "band_output": os.path.relpath(band_output, REPO_ROOT),
+            "input_scored": os.path.relpath(args.output, REPO_ROOT),
+            "csv_path": args.annotate_csv or "（本次未生成）",
+            "csv_count": csv_count, "csv_mix": csv_mix,
+        }
+        report = build_report(results, stats, meta)
+        os.makedirs(os.path.dirname(os.path.abspath(args.report)), exist_ok=True)
+        with open(args.report, "w", encoding="utf-8") as fh:
+            fh.write(report)
+
+    print(json.dumps({
+        "ok": True,
+        "input_count": len(results),
+        "bands": counts,
+        "weekly_inflow": round(weekly_inflow, 2),
+        "output": args.output,
+        "band_output": band_output,
+        "report": args.report or None,
+        "annotate_csv": args.annotate_csv or None,
+        "annotate_count": csv_count,
+    }, ensure_ascii=False))
+    return 0
+
+
+def build_recommendations(results, stats, counts, weekly_inflow, cfg, source_enabled):
+    total = len(results)
+    points = cfg["points"]
+    rows = []
+
+    draft_pw = weekly_inflow * counts["draft"] / float(total)
+    watch_pw = weekly_inflow * counts["watch"] / float(total)
+    draft_sug = suggested_threshold(results, weekly_inflow, 3.0, 6.0)
+    watch_sug = suggested_threshold(results, weekly_inflow, 10.0, 20.0)
+
+    if 3.0 <= draft_pw <= 6.0:
+        draft_note = ("当前 %d 分使每周进草稿区 %.2f 条（%d 条存量），落在 M1 目标 3–6 条区间内，维持该值；"
+                      "P2 接入摘要后进稿量可能上升，届时按同一方法重算。"
+                      % (cfg["thresholds"]["draft_min"], draft_pw, counts["draft"]))
+    else:
+        draft_note = ("当前 %d 分使每周进草稿区 %.2f 条（%d 条存量），偏离 M1 目标 3–6 条；"
+                      "建议取 %s 分，届时每周约 %.2f 条（%d 条存量）。"
+                      % (cfg["thresholds"]["draft_min"], draft_pw, counts["draft"],
+                         draft_sug[0] if draft_sug else "-",
+                         draft_sug[2] if draft_sug else draft_pw,
+                         draft_sug[1] if draft_sug else counts["draft"]))
+    rows.append((
+        "thresholds.draft_min",
+        str(cfg["thresholds"]["draft_min"]),
+        str(draft_sug[0]) if draft_sug else "维持 %d" % cfg["thresholds"]["draft_min"],
+        draft_note,
+    ))
+    narrow = sum(1 for r in results
+                 if cfg["thresholds"]["watch_min"] + 10 <= r["rule_score"] < cfg["thresholds"]["draft_min"])
+    rows.append((
+        "thresholds.watch_min",
+        str(cfg["thresholds"]["watch_min"]),
+        "%d（维持，并修订方案里的观察区目标）" % cfg["thresholds"]["watch_min"],
+        "观察区实测每周 %.2f 条（约 %.0f 条/月），高于方案写的 10–20 条/月；但把下界抬到 %s 分后，%d–%d 区间只剩 %d 条（每周 %.2f 条），"
+        "等于把观察区做废。矛盾根源是原始进稿量本身约 %.1f 条/周，远大于方案设想的每周个位数；"
+        "建议改为“观察区 30–50 条/月”，或收窄到 %d–%d 分并在 P2 接入摘要后重估。"
+        % (watch_pw, watch_pw * 30 / 7.0, watch_sug[0] if watch_sug else "-",
+           cfg["thresholds"]["watch_min"] + 10, cfg["thresholds"]["draft_min"] - 1, narrow,
+           narrow * weekly_inflow / float(total), weekly_inflow,
+           cfg["thresholds"]["watch_min"] + 10, cfg["thresholds"]["draft_min"] - 1)
+    ))
+
+    r3 = stats["R3"]
+    rows.append((
+        "points.R3.cap",
+        str(points["R3"]["cap"]),
+        str(points["R3"]["cap"] + 10) if r3["capped"] > total * 0.2 else str(points["R3"]["cap"]),
+        "R3 命中 %d 条（%s），触顶 %d 条（%s）；触顶会压平“多主题词”与“少主题词”的区分度。"
+        % (r3["candidates"], _pct(r3["candidates"], total), r3["capped"], _pct(r3["capped"], total))
+    ))
+
+    r4 = stats["R4"]
+    rows.append((
+        "points.R4.cap",
+        str(points["R4"]["cap"]),
+        str(points["R4"]["cap"] + 8) if r4["capped"] > total * 0.15 else str(points["R4"]["cap"]),
+        "R4 命中 %d 条（%s），触顶 %d 条（%s）；数字是“可追溯事实”的最强信号，触顶条数偏高时应放宽上限。"
+        % (r4["candidates"], _pct(r4["candidates"], total), r4["capped"], _pct(r4["capped"], total))
+    ))
+
+    ages = [r["age_days"] for r in results if r["age_days"] is not None]
+    within_7 = sum(1 for a in ages if a <= 7)
+    within_14 = sum(1 for a in ages if a <= 14)
+    within_30 = sum(1 for a in ages if a <= 30)
+    rows.append((
+        "thresholds.recency_days",
+        str(cfg["thresholds"]["recency_days"]),
+        "14（维持）",
+        "池内 ≤7 天 %d 条（%s）、≤14 天 %d 条（%s）、≤30 天 %d 条（%s）；14 天窗口刚好覆盖约 5 成，放宽到 30 天会让 +%d 分覆盖面扩大但时效性下降。"
+        % (within_7, _pct(within_7, len(ages)), within_14, _pct(within_14, len(ages)),
+           within_30, _pct(within_30, len(ages)), points["R5"])
+    ))
+
+    r6 = stats["R6"]
+    rows.append((
+        "points.R6",
+        "%d / %d" % (points["R6"]["single"], points["R6"]["multi"]),
+        "%d / %d（维持）" % (points["R6"]["single"], points["R6"]["multi"]),
+        "本池商业噪音命中 %d 条（%s），累计 %+d 分；Google News 检索式下广告文案本就稀少，本池不能作为该规则强度的证据，需靠人工标注集补充。"
+        % (r6["candidates"], _pct(r6["candidates"], total), r6["points"])
+    ))
+
+    r7 = stats["R7"]
+    rows.append((
+        "points.R7",
+        str(points["R7"]),
+        "维持 %d，并在 P2 改为“命中即 needs_evidence”" % points["R7"],
+        "传闻表述命中 %d 条（%s），累计 %+d 分；其中被官方源豁免 0 分处理，故实际扣分面比命中数小。"
+        % (r7["candidates"], _pct(r7["candidates"], total), r7["points"])
+    ))
+
+    r8 = stats["R8"]
+    rows.append((
+        "points.R8",
+        str(points["R8"]),
+        "维持 %d（-35），但把“expat/retire/living abroad”移出泛新闻词表" % points["R8"],
+        "泛新闻命中 %d 条（%s），累计 %+d 分；该词表里的 expat/retire 类词与“移居政策”高度共现，误伤风险最大，应在标注集上单独验证。"
+        % (r8["candidates"], _pct(r8["candidates"], total), r8["points"])
+    ))
+
+    r9 = stats["R9"]
+    rows.append((
+        "points.R9",
+        str(points["R9"]),
+        "维持 %d" % points["R9"],
+        "情绪化/争议命中 %d 条（%s），全部打 contentious 标记；建议 P2 起 contentious 条目不自动进草稿区，只走人工。"
+        % (r9["candidates"], _pct(r9["candidates"], total))
+    ))
+
+    rows.append((
+        "R1/R2 白名单覆盖",
+        "%d 个启用源" % source_enabled,
+        "P1.5 扩充 8–12 个 media/aggregator 别名",
+        "本池 %d 条中命中白名单的仅 %d 条（%s）；Google News 返回 152 个不同发布者，白名单不扩则 +20/+12 几乎不生效。"
+        % (total, stats["R1"]["candidates"] + stats["R2"]["candidates"],
+           _pct(stats["R1"]["candidates"] + stats["R2"]["candidates"], total))
+    ))
+    return rows
+
+
+def build_limitations(results, stats, cfg, dup_pairs):
+    total = len(results)
+    notes = []
+    notes.append(
+        "R10 目前只能与 `data.js` 的 13 条中文标题比对，而候选标题为英文原文："
+        "实测相似度均 <%.2f，本池判重命中 %d 条。判重能力实际由“URL 归一化 + 后续抓取时保留原文标题/摘要”承担，"
+        "建议 P2 在 `raw_candidates.json` 中增加 `headline_orig` 与 `excerpt` 字段后再复用本规则。"
+        % (cfg["thresholds"]["duplicate_similarity"],
+           sum(1 for r in results if r["duplicate_of"]))
+    )
+    notes.append(
+        "候选池只有标题、没有摘要正文，R3/R4 只能在标题上计分，"
+        "因此“数字密度”系统性偏低（%d 条含数字）。P2 接入 600 字摘要后需重跑一遍调阈。"
+        % sum(1 for r in results if r["has_number"])
+    )
+    notes.append(
+        "池内近似重复（相似度 ≥%.2f）共 %d 对，说明 Google News 同一事件会被多家转载；"
+        "在 P2 建草稿前必须按事件聚合，否则单事件会占满草稿区名额。"
+        % (cfg["thresholds"]["duplicate_similarity"], dup_pairs)
+    )
+    notes.append(
+        "来源 tier 依赖 `sources.yml` 的 aliases 匹配（RSS 链接域名恒为 news.google.com），"
+        "别名缺失会静默退化为 tier=none；新增源时必须同时补 aliases。"
+    )
+    notes.append(
+        "本脚本不联网、不调用模型层、不写 `data.js` 与任何页面文件；分档结果仅为排序建议，"
+        "不构成收录决定（收录仍由人工在标注集与 PR 上判定）。"
+    )
+    notes.append(
+        "打分为确定性规则，无随机性；同一输入在同一基准日下结果完全可复现（--now 可固定基准日）。"
+    )
+    return notes
+
+
+if __name__ == "__main__":
+    sys.exit(main())

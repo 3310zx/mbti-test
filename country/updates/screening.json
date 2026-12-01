@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "note": "规则层唯一可调参数文件（P1 已按 229 条存量实测调阈：draft_min 45→30、watch_min 25→15，依据见 output/country-updates-P1-规则层与调阈报告.md）。修改本文件即改变打分，不需要改代码；所有阈值、权重、词表均在此维护，screen_rules.py 内不含任何硬编码分值。",
+  "reference_date": null,
+  "thresholds": {
+    "draft_min": 30,
+    "watch_min": 15,
+    "draft_max": null,
+    "recency_days": 14,
+    "duplicate_similarity": 0.72
+  },
+  "points": {
+    "R1": 20,
+    "R2": 12,
+    "R3": { "per_hit": 10, "cap": 30 },
+    "R4": { "per_hit": 8, "cap": 24 },
+    "R5": 10,
+    "R6": { "single": -30, "multi": -40 },
+    "R7": -25,
+    "R8": -35,
+    "R9": -20
+  },
+  "duplicate_action": "archive",
+  "bands": {
+    "draft": "草稿区",
+    "watch": "观察区",
+    "archive": "归档"
+  },
+  "rules": {
+    "R1": { "label": "白名单官方源", "tier": "official" },
+    "R2": { "label": "白名单权威汇总", "tier": "aggregator" },
+    "R3": {
+      "label": "主题词命中",
+      "keywords": [
+        "visa", "residence permit", "residence card", "permanent residence", "golden visa",
+        "digital nomad", "citizenship", "naturalisation", "naturalization", "immigration",
+        "income requirement", "minimum income", "threshold", "application", "fee", "effective",
+        "policy change", "tighten", "amendment",
+        "签证", "居留", "永居", "绿卡", "数字游民", "投资移民", "入籍", "移民政策",
+        "门槛", "收入线", "申请", "费用", "生效", "收紧", "关停", "实施细则"
+      ]
+    },
+    "R4": {
+      "label": "数字信号",
+      "patterns": [
+        {"currency": "(?:us\\$|\\$|€|£|rmb|cny|thb|myr|idr|jpy|krw|aed|mxn)\\s?\\d[\\d.,]*\\s?(?:k\\b|m\\b|million|billion|万|亿)?"},
+        {"percent": "\\d+(?:\\.\\d+)?\\s?%"},
+        {"duration": "\\d+(?:\\.\\d+)?\\s?(?:years?|yrs?|months?|weeks?|days?|年|个月|天|日)"},
+        {"date": "\\b(?:19|20)\\d{2}[-/](?:0?[1-9]|1[0-2])[-/](?:0?[1-9]|[12]\\d|3[01])\\b"},
+        {"money_zh": "\\d+(?:\\.\\d+)?\\s?(?:万|亿)?\\s?(?:美元|欧元|英镑|泰铢|林吉特|比索|日元|韩元|迪拉姆)"},
+        {"threshold_zh": "(?:存款|收入|投资|资产|门槛|额度|费用)\\s?\\d"}
+      ]
+    },
+    "R6": {
+      "label": "商业噪音",
+      "patterns": [
+        "\\bapply now\\b", "\\bbook now\\b", "\\bget started\\b", "\\bguarantee[ds]?\\b", "\\b100%\\s?approval\\b",
+        "\\bagenc(?:y|ies)\\b", "\\bconsult(?:ant|ants|ation|ing)?\\b", "\\bdiscount\\b", "\\bpromo\\b",
+        "\\bspecial offer\\b", "\\bsponsored\\b", "\\bbuy now\\b", "\\bcheapest\\b",
+        "办理", "包过", "名额", "抢购", "中介", "咨询", "优惠", "折扣", "广告", "代办", "低价"
+      ]
+    },
+    "R7": {
+      "label": "传闻未落地",
+      "patterns": [
+        "\\bmay\\b", "\\bmight\\b", "\\bcould\\b", "\\bplans? to\\b", "\\bis considering\\b",
+        "\\bconsidering\\b", "\\bexpected to\\b", "\\bset to\\b", "\\breportedly\\b",
+        "\\brumou?rs?\\b", "\\bspeculat\\w*\\b", "\\bweighs?\\b", "\\bproposal\\b",
+        "或将", "有望", "传闻", "拟推", "据悉", "可能", "正考虑", "传出"
+      ]
+    },
+    "R8": {
+      "label": "泛新闻",
+      "patterns": [
+        "\\bbest (?:and worst )?(?:cities|places|countries)\\b", "\\bworst\\b", "\\btop \\d+\\b",
+        "\\branking\\b", "\\branked\\b", "\\blisticle\\b", "\\btourism\\b", "\\btourist\\b",
+        "\\bflights?\\b", "\\bairlines?\\b", "\\bhotels?\\b", "\\bworld cup\\b", "\\bolympic\\w*\\b",
+        "\\btravel guide\\b", "\\bthings to know\\b", "\\bretire(?:ment)?\\b", "\\bliving abroad\\b",
+        "\\bexpat\\w*\\b",
+        "榜单", "排行", "旅游", "航班", "酒店", "世界杯", "奥运", "移居故事", "生活成本排名", "攻略"
+      ]
+    },
+    "R9": {
+      "label": "情绪化/争议",
+      "patterns": [
+        "\\bdisaster\\b", "\\bchaos\\b", "\\bcollapse\\b", "\\bcrash\\b", "\\bscam\\w*\\b",
+        "\\bscandal\\w*\\b", "\\bfury\\b", "\\boutrage\\b", "\\bpanic\\b", "\\bcrackdown\\b",
+        "\\bexodus\\b", "\\bbacklash\\b", "\\bnightmare\\b",
+        "最差", "灾难", "崩盘", "大逃亡", "收割", "骗局", "愤怒", "恐慌", "抛售", "怒斥"
+      ]
+    }
+  }
+}
