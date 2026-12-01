@@ -1,17 +1,7 @@
 name: indexnow
 
+# 只在 Pages 部署成功完成后提交：避免与 deploy 并行时 keyLocation 尚未上线被 IndexNow 拒绝
 on:
-  push:
-    branches: [main]
-    paths:
-      - "**.html"
-      - "sitemap.xml"
-      - "sitemap-index.xml"
-      - "sitemap-images.xml"
-      - "sitemaps/*.xml"
-      - "country/sitemap*.xml"
-      - "scripts/indexnow.py"
-      - ".github/workflows/indexnow.yml"
   workflow_run:
     workflows: ["Deploy to GitHub Pages"]
     types: [completed]
