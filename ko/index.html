@@ -128,6 +128,9 @@
   .theme-at { --md-primary:#9A6BE8; --md-on-primary:#FFFFFF; --md-primary-container:#F1EBFD; --md-on-primary-container:#3A1E6E; --md-secondary-container:#F2EEFA; }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  /* 背景兜底：.bg-layer 退到负层级后，根元素与 body 各持一层同主题底色，
+     保证深浅两套主题下滚到底 / overscroll 都不透白、不透黑 */
+  html { background: var(--md-surface-container); }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro SC", "PingFang SC", "Noto Sans SC", "Helvetica Neue", sans-serif;
     background: var(--md-surface-container); color: var(--md-on-surface);
@@ -598,7 +601,7 @@
   html[data-theme="dark"] body.result-type-ESFP{--rt-bg1:#43232D;--rt-bg2:#3D3718;--rt-bg3:#1D3342;}
 
   /* 背景：纯灰（移除莫奈彩色光斑与粒子动效） */
-  .bg-layer { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--md-surface-container); }
+  .bg-layer { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--md-surface-container); }
   .blob, .particle { display: none; }
 
   /* 换题内容重入场 */
