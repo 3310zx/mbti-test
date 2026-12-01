@@ -23,9 +23,13 @@ def find_key():
 
 
 def urls():
-    """汇总 sitemap.xml 页面 URL + sitemap-images.xml 中的图片 URL"""
+    """汇总 sitemap.xml / 分片 sitemap / sitemap-images.xml 中的 URL（去重保序）"""
     out = []
-    for path in (SITEMAP, os.path.join(BASE, "sitemap-images.xml")):
+    paths = [SITEMAP, os.path.join(BASE, "sitemap-index.xml"), os.path.join(BASE, "sitemap-images.xml")]
+    shard_dir = os.path.join(BASE, "sitemaps")
+    if os.path.isdir(shard_dir):
+        paths += [os.path.join(shard_dir, n) for n in sorted(os.listdir(shard_dir)) if n.endswith(".xml")]
+    for path in paths:
         if not os.path.exists(path):
             continue
         xml = open(path, encoding="utf-8").read()

@@ -6,19 +6,53 @@ on:
     paths:
       - "**.html"
       - "sitemap.xml"
+      - "sitemap-index.xml"
       - "sitemap-images.xml"
+      - "sitemaps/*.xml"
       - "country/sitemap*.xml"
       - "scripts/indexnow.py"
       - ".github/workflows/indexnow.yml"
+  workflow_run:
+    workflows: ["Deploy to GitHub Pages"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+permissions:
+  contents: read
 
 jobs:
   submit:
+    # Pages 部署失败时不提交，避免把未上线的 URL 推给搜索引擎
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Wait for GitHub Pages to be live
+        run: |
+          url="https://3310zx.github.io/mbti-test/sitemap-index.xml"
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" -H "Cache-Control: no-cache" "$url?cb=${RANDOM}${i}")
+            if [ "$code" = "200" ]; then
+              echo "Pages 已上线：sitemap-index.xml HTTP $code"
+              exit 0
+            fi
+            echo "等待 Pages 部署生效（第 ${i} 次，HTTP $code）…"
+            sleep 10
+          done
+          echo "Pages 300s 内未上线，跳过本次提交"
+          exit 1
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
       - name: Submit sitemap URLs to IndexNow
         run: python3 scripts/indexnow.py
