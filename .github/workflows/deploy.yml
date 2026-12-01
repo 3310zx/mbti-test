@@ -3,6 +3,15 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+    # P0 双保险：候选池与草稿的正常去处是 drafts 分支，workflow_dispatch 可手动兜底。
+    # 万一有提交把这类文件带进 main，也不触发 Pages 部署，避免无页面变化的空转部署
+    # 与随之而来的 IndexNow 重复提交。
+    paths-ignore:
+      - 'country/updates/_drafts/**'
+      - 'country/updates/_rejected/**'
+      - 'country/updates/candidates.json'
+      - 'country/updates/raw_candidates.json'
+      - 'country/updates/candidates_scored.json'
   workflow_dispatch:
 
 permissions:

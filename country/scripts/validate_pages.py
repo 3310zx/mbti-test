@@ -1,11 +1,70 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""校验 country 子站：内部链接、占位符、JSON-LD、元信息唯一性。"""
-import os, re, json, sys
+"""校验 country 子站：内部链接、占位符、JSON-LD、元信息唯一性，
+以及 main 分支的分支隔离断言（main 不得含候选池与草稿文件）。"""
+import os, re, json, sys, subprocess
 from urllib.parse import urlparse
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(BASE)
+
+# ---------------------------------------------------------------------------
+# 分支隔离断言（P0）：候选池与草稿只能存在于 drafts 分支。
+# 半自动流水线把"抓取产物 / 待审草稿"全部放在 drafts 分支，main 作为 Pages
+# 发布源必须保持干净——否则未核对内容会随站点域名公开，且每次候选更新都会
+# 触发一次无意义的 Pages 部署与 IndexNow 提交。
+# ---------------------------------------------------------------------------
+FORBIDDEN_FILES_ON_MAIN = [
+    'country/updates/candidates.json',
+    'country/updates/raw_candidates.json',
+    'country/updates/candidates_scored.json',
+]
+FORBIDDEN_DIRS_ON_MAIN = [
+    'country/updates/_drafts',
+    'country/updates/_rejected',
+]
+
+
+def _current_branch():
+    """返回 (分支名, 来源说明)；无法判定时分支名为空串。"""
+    env = (os.environ.get('GITHUB_REF_NAME') or '').strip()
+    if env:
+        return env, 'GITHUB_REF_NAME'
+    try:
+        out = subprocess.run(
+            ['git', '-C', ROOT, 'rev-parse', '--abbrev-ref', 'HEAD'],
+            capture_output=True, text=True, timeout=10,
+        )
+        if out.returncode == 0:
+            return out.stdout.strip(), 'git rev-parse'
+    except Exception:
+        pass
+    return '', '未知'
+
+
+def check_branch_isolation():
+    """main 分支不得出现草稿与候选池文件；其他分支不约束。"""
+    branch, source = _current_branch()
+    if not branch or branch == 'HEAD':
+        print(f'[分支隔离] 跳过：无法判定当前分支（来源 {source}）')
+        return []
+    if branch != 'main':
+        print(f'[分支隔离] 跳过：当前分支为 {branch}，仅约束 main')
+        return []
+    hits = []
+    for rel in FORBIDDEN_FILES_ON_MAIN:
+        if os.path.exists(os.path.join(ROOT, rel)):
+            hits.append(f'{rel}: main 分支不得包含候选池文件（应只存在于 drafts 分支）')
+    for rel in FORBIDDEN_DIRS_ON_MAIN:
+        if os.path.isdir(os.path.join(ROOT, rel)):
+            hits.append(f'{rel}/: main 分支不得包含草稿目录（应只存在于 drafts 分支）')
+    if hits:
+        print('[分支隔离] 未通过：')
+        for h in hits:
+            print(' -', h)
+    else:
+        print('[分支隔离] 通过：main 分支无候选池与草稿文件')
+    return hits
 pages = []
 for dirpath, dirnames, filenames in os.walk(BASE):
     if 'scripts' in dirpath or 'data' in dirpath or 'assets' in dirpath:
@@ -69,6 +128,9 @@ for k, v in descs.items():
 for k, v in canons.items():
     if len(v) > 1:
         problems.append(f'canonical 重复: {k} -> {v}')
+
+branch_problems = check_branch_isolation()
+problems.extend(branch_problems)
 
 print(f'页面数: {len(pages)} | JSON-LD 块: {ld_count} | 问题数: {len(problems)}')
 for x in problems[:40]:

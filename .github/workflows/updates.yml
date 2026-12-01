@@ -2,6 +2,8 @@ name: 国际动态候选抓取
 
 # 方案 B 半自动：每周抓一批候选新闻，人工核对后再并入 data.js
 # 本 workflow 只更新候选池 country/updates/candidates.json，不会改动线上 data.js
+# P0：候选池与草稿一律写在 drafts 分支。main 是 Pages 发布源，只允许出现
+# 已审核通过的 data.js / index.html，未核对内容与草稿不得进入 main。
 
 on:
   schedule:
@@ -21,8 +23,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: 检出仓库
+      - name: 检出仓库（drafts 分支）
         uses: actions/checkout@v4
+        with:
+          ref: drafts
+          fetch-depth: 1
 
       - name: 准备 Python
         uses: actions/setup-python@v5
@@ -32,7 +37,7 @@ jobs:
       - name: 抓取候选
         run: python3 country/scripts/fetch_updates.py
 
-      - name: 提交候选文件
+      - name: 提交候选文件到 drafts 分支
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -41,5 +46,5 @@ jobs:
             echo "候选无变化，跳过提交"
           else
             git commit -m "chore(updates): 抓取国际动态候选 $(date -u +%Y-%m-%d)"
-            git push
+            git push origin HEAD:refs/heads/drafts
           fi
