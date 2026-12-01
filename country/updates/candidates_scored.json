@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T14:48:25Z",
+  "generated_at": "2026-12-01T14:58:28Z",
   "script": "country/scripts/screen_rules.py",
   "config": "country/updates/screening.json",
   "config_version": 1,
@@ -17,13 +17,13 @@
   "input_count": 229,
   "summary": {
     "draft": 24,
-    "watch": 51,
-    "archive": 154,
+    "watch": 56,
+    "archive": 149,
     "contentious": 2,
     "duplicates": 0,
     "pool_near_duplicate_pairs": 1,
     "score_max": 42,
-    "score_min": -55,
+    "score_min": -35,
     "score_median": 10,
     "weekly_inflow": 42.18
   },
@@ -71,8 +71,8 @@
       "duplicate": 0
     },
     "R8": {
-      "candidates": 35,
-      "points": -1225,
+      "candidates": 11,
+      "points": -385,
       "capped": 0,
       "duplicate": 0
     },
@@ -124,10 +124,12 @@
       "uef9a13eaaf",
       "uc1238c7b0b",
       "ueec38609e0",
+      "uc2b0cdf406",
       "u3e11064a5f",
       "udb33017c4f",
       "ue9b26406b7",
       "u10cb7b81bb",
+      "u4375e36246",
       "u16042e0313",
       "u6880dd1eb7",
       "u8112f0fa66",
@@ -140,6 +142,7 @@
       "u6ed58389f0",
       "u6772a006b0",
       "u686008b05d",
+      "uefd4949229",
       "uf3e7c5e30c",
       "ud427db6378",
       "u04ad1ccf9f",
@@ -148,8 +151,10 @@
       "uab150830da",
       "ud78e9fb58c",
       "u2c8f26d4ea",
+      "u14dda06d7e",
       "u657a23fc1f",
       "u8f6bdd9e47",
+      "uc31326693d",
       "ucf98002cd8",
       "ue08bd1e2b8",
       "u535a3560bf",
@@ -232,18 +237,23 @@
       "u94dff48a6c",
       "ube84d58729",
       "u225f53c781",
+      "u7a2f290a0f",
+      "u1a69d2b602",
       "u44f04d41bc",
       "u9e4f2bc659",
       "ufacf44b443",
       "u2b55550498",
       "u31061563e2",
       "u80a483d6a6",
+      "u488c22a8d5",
       "u7cf56529ed",
       "u0be59949b9",
       "u6a57d7cb23",
       "ude4ada4aa9",
       "uc5136b5dc7",
+      "u24a323520e",
       "u32d63bfbc9",
+      "u0e1b25b25e",
       "u0b7aefd304",
       "ucde7d67fb3",
       "u148944fc3d",
@@ -251,30 +261,43 @@
       "u25f6a287d1",
       "u42fac17741",
       "ua260ec3d8b",
+      "u658d983fcd",
+      "ubfd5db4277",
+      "u0a14df6071",
       "u2cb8842a77",
       "u5e398370e2",
       "uad83915676",
       "u02da81ea39",
+      "u201ea95024",
       "ubc2c7fad03",
       "ucbacec8d2e",
+      "uc4aa4d4673",
+      "u631cf4f8ce",
       "u5ee3ce14ee",
+      "u66c946fa10",
       "uf4c0ee1b44",
       "uf0a2645298",
       "u519cc3f1cf",
+      "u8e5bef7cdc",
+      "ub30823562a",
       "ue19d931544",
       "ue8ef026004",
       "ud398eb10fc",
       "ue0e25aacaa",
+      "ueae784c620",
       "u5c16458bd7",
       "uebcb9e3e38",
       "u62a9684e6a",
       "u729b0ba5b1",
       "u87d654e61b",
+      "u9646dde796",
+      "uaa88d3f43a",
       "u1e62e81998",
       "u23826cce75",
       "u2cf16d51b1",
       "u76f936c660",
       "ub94ac0b394",
+      "u4240e5154f",
       "u0c5afe295a",
       "u82deae0c3e",
       "u5f397ea0ff",
@@ -282,48 +305,25 @@
       "u10b2cd3167",
       "u0e3be24e8b",
       "u2556caa9eb",
-      "uc2b0cdf406",
       "uac880ed6eb",
-      "u4375e36246",
       "u8c06b1a6d0",
       "u2d4a496036",
       "ua7c87b280f",
       "ue3973b4f4f",
       "u87d654e61b",
-      "uefd4949229",
-      "u14dda06d7e",
-      "uc31326693d",
+      "u34848e1d4d",
       "u48f4a99e64",
       "u70ddf5fafd",
       "u899bf3fd34",
       "u61ae82b53f",
       "uc7eeed484c",
       "u838cfefef8",
-      "u7a2f290a0f",
-      "u1a69d2b602",
-      "u488c22a8d5",
       "u4e9a966f88",
-      "u24a323520e",
       "u717d23127f",
       "u4c2a6b5f46",
-      "u0e1b25b25e",
       "ub5dab930d0",
       "u7f0b91e5b1",
-      "u658d983fcd",
-      "ubfd5db4277",
-      "u0a14df6071",
-      "u201ea95024",
-      "uc4aa4d4673",
-      "u631cf4f8ce",
-      "u66c946fa10",
-      "u8e5bef7cdc",
-      "ub30823562a",
-      "ueae784c620",
-      "ua5231b1d5d",
-      "u9646dde796",
-      "uaa88d3f43a",
-      "u4240e5154f",
-      "u34848e1d4d"
+      "ua5231b1d5d"
     ]
   },
   "candidates": [
@@ -3149,6 +3149,97 @@
       "rank": 31
     },
     {
+      "id": "uc2b0cdf406",
+      "title": "Italy Golden Visa Tax Benefits in 2026 - Expatica",
+      "source": "Expatica",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQQlRvMEl3TVRsdXYyZjZhSjlkbVg5cEttMS1TMTBnZzNhQ3ZJOU9qSHg2SVBMaE1reERWWW9sSk9qdXJjbGJuOHNZYlBVNTR1b3RCMVNibTRXeVRJRElVbTJKOXA5OGtUWWdXUnlrTzd5THhDM002bXlzNTZxWkptR0owWHRHcEtm?oc=5",
+      "published_at": "2026-10-26",
+      "query": "\"golden visa\" OR \"citizenship by investment\" when:14d",
+      "band": "watch",
+      "band_reason": "score",
+      "rule_score": 20,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 0,
+          "detail": "来源不在白名单（tier=media 或表外）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 20,
+          "detail": "命中 2 处（上限 30 分）：visa、golden visa",
+          "duplicate": false,
+          "matches": [
+            "visa",
+            "golden visa"
+          ],
+          "capped": false
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R5",
+          "points": 0,
+          "detail": "发布距基准 34 天（>14 天）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "media",
+      "source_id": "expatica",
+      "number_signal_hits": 0,
+      "number_token_count": 1,
+      "has_number": true,
+      "number_density": 0.0,
+      "age_days": 34,
+      "rank": 32
+    },
+    {
       "id": "u3e11064a5f",
       "title": "UAE Golden Visa Holders Can Seek Free Return Document After Passport Loss Abroad - NDTV Profit",
       "source": "NDTV Profit",
@@ -3237,7 +3328,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 32,
-      "rank": 32
+      "rank": 33
     },
     {
       "id": "udb33017c4f",
@@ -3328,7 +3419,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 32,
-      "rank": 33
+      "rank": 34
     },
     {
       "id": "ue9b26406b7",
@@ -3419,7 +3510,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 32,
-      "rank": 34
+      "rank": 35
     },
     {
       "id": "u10cb7b81bb",
@@ -3510,7 +3601,98 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 28,
-      "rank": 35
+      "rank": 36
+    },
+    {
+      "id": "u4375e36246",
+      "title": "Digital nomad visa France: your options in 2026 - Expatica",
+      "source": "Expatica",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNWnlhUEFKWFJnNFN2SFgzc3J6N0VVOFo2R24zOEI3WGdqNEhZZ05FUEQ2SzlNXzdhemtkVTQ3VVFHTkVKMm84LUZZUXJyT0lMS0gtellEOU43dC1DYmVLazVKVXljN0h2bGdhSXZlLVRqRWNpdWNkQjQ1QlQ1a1k4Wg?oc=5",
+      "published_at": "2026-11-02",
+      "query": "\"digital nomad visa\" OR \"residence permit\" when:14d",
+      "band": "watch",
+      "band_reason": "score",
+      "rule_score": 20,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 0,
+          "detail": "来源不在白名单（tier=media 或表外）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 20,
+          "detail": "命中 2 处（上限 30 分）：visa、digital nomad",
+          "duplicate": false,
+          "matches": [
+            "visa",
+            "digital nomad"
+          ],
+          "capped": false
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R5",
+          "points": 0,
+          "detail": "发布距基准 27 天（>14 天）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "media",
+      "source_id": "expatica",
+      "number_signal_hits": 0,
+      "number_token_count": 1,
+      "has_number": true,
+      "number_density": 0.0,
+      "age_days": 27,
+      "rank": 37
     },
     {
       "id": "u16042e0313",
@@ -3601,7 +3783,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 26,
-      "rank": 36
+      "rank": 38
     },
     {
       "id": "u6880dd1eb7",
@@ -3692,7 +3874,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 26,
-      "rank": 37
+      "rank": 39
     },
     {
       "id": "u8112f0fa66",
@@ -3783,7 +3965,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 26,
-      "rank": 38
+      "rank": 40
     },
     {
       "id": "u76bb43a49f",
@@ -3874,7 +4056,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 24,
-      "rank": 39
+      "rank": 41
     },
     {
       "id": "ua5bad57b5b",
@@ -3965,7 +4147,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 24,
-      "rank": 40
+      "rank": 42
     },
     {
       "id": "ude955bdf21",
@@ -4056,7 +4238,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 24,
-      "rank": 41
+      "rank": 43
     },
     {
       "id": "ue9b4f9e7fd",
@@ -4147,7 +4329,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 24,
-      "rank": 42
+      "rank": 44
     },
     {
       "id": "ub064222533",
@@ -4238,7 +4420,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 23,
-      "rank": 43
+      "rank": 45
     },
     {
       "id": "u4c2e14f33d",
@@ -4329,7 +4511,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 22,
-      "rank": 44
+      "rank": 46
     },
     {
       "id": "u6ed58389f0",
@@ -4420,7 +4602,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 17,
-      "rank": 45
+      "rank": 47
     },
     {
       "id": "u6772a006b0",
@@ -4511,7 +4693,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 16,
-      "rank": 46
+      "rank": 48
     },
     {
       "id": "u686008b05d",
@@ -4602,7 +4784,98 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 16,
-      "rank": 47
+      "rank": 49
+    },
+    {
+      "id": "uefd4949229",
+      "title": "Digital Nomad Visa in Italy - Expatica",
+      "source": "Expatica",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAxdVBBbDQ0V2tocmYyUzh6N3VyeWtnQl9lUnUxc2dQWEJiQThFNVZZRUs1cTEwYmJOTWgzOWV1V1M5RFBnN3hiczktYURqMjk3cjNXTkQ3SjhIdFFNMlllZmdLODI2MW9td0x2aEpGSVpBd3VDMGRFdlhHekFxcDA?oc=5",
+      "published_at": "2026-11-13",
+      "query": "\"digital nomad visa\" OR \"residence permit\" when:14d",
+      "band": "watch",
+      "band_reason": "score",
+      "rule_score": 20,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 0,
+          "detail": "来源不在白名单（tier=media 或表外）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 20,
+          "detail": "命中 2 处（上限 30 分）：visa、digital nomad",
+          "duplicate": false,
+          "matches": [
+            "visa",
+            "digital nomad"
+          ],
+          "capped": false
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R5",
+          "points": 0,
+          "detail": "发布距基准 16 天（>14 天）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "media",
+      "source_id": "expatica",
+      "number_signal_hits": 0,
+      "number_token_count": 0,
+      "has_number": false,
+      "number_density": 0.0,
+      "age_days": 16,
+      "rank": 50
     },
     {
       "id": "uf3e7c5e30c",
@@ -4692,7 +4965,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 14,
-      "rank": 48
+      "rank": 51
     },
     {
       "id": "ud427db6378",
@@ -4782,7 +5055,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 13,
-      "rank": 49
+      "rank": 52
     },
     {
       "id": "u04ad1ccf9f",
@@ -4872,7 +5145,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 12,
-      "rank": 50
+      "rank": 53
     },
     {
       "id": "u34a40503c6",
@@ -4962,7 +5235,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 12,
-      "rank": 51
+      "rank": 54
     },
     {
       "id": "u6f97162a56",
@@ -5052,7 +5325,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 12,
-      "rank": 52
+      "rank": 55
     },
     {
       "id": "uab150830da",
@@ -5142,7 +5415,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 12,
-      "rank": 53
+      "rank": 56
     },
     {
       "id": "ud78e9fb58c",
@@ -5232,7 +5505,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 12,
-      "rank": 54
+      "rank": 57
     },
     {
       "id": "u2c8f26d4ea",
@@ -5322,7 +5595,97 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 11,
-      "rank": 55
+      "rank": 58
+    },
+    {
+      "id": "u14dda06d7e",
+      "title": "How to Retire in Uruguay: Costs, Visas and More - SmartAsset.com",
+      "source": "SmartAsset.com",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0xRVFLaEdURmMtS2V6Ym9hXy1wUi1CaTVWUF91Mm50UmdKUXFWQUxROC1QM0hoVk4tLWNlZ2lzUWVUeDQ1NlltckFJTHZDangzYUNjSnBrSzYzaEtKUnluTEdpVGFRQUVfWUE?oc=5",
+      "published_at": "2026-11-19",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "band": "watch",
+      "band_reason": "score",
+      "rule_score": 20,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 0,
+          "detail": "来源不在白名单（tier=media 或表外）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 10,
+          "detail": "命中 1 处（上限 30 分）：visa",
+          "duplicate": false,
+          "matches": [
+            "visa"
+          ],
+          "capped": false
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R5",
+          "points": 10,
+          "detail": "发布距基准 10 天（≤14 天）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "none",
+      "source_id": "",
+      "number_signal_hits": 0,
+      "number_token_count": 0,
+      "has_number": false,
+      "number_density": 0.0,
+      "age_days": 10,
+      "rank": 59
     },
     {
       "id": "u657a23fc1f",
@@ -5412,7 +5775,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 10,
-      "rank": 56
+      "rank": 60
     },
     {
       "id": "u8f6bdd9e47",
@@ -5502,7 +5865,97 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 10,
-      "rank": 57
+      "rank": 61
+    },
+    {
+      "id": "uc31326693d",
+      "title": "Portugal Job Search Visa: 2026 Rules and Alternatives - Expatica",
+      "source": "Expatica",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9ncUxpOVFPdlVkc01vb1lsdWZoLUZiTUFPQWRJeERHWEIxVV80ZFNacTl4UnM3S0kteE9Nd3l4LU04ZFdRRm1KOUtxQm43dDllYV9ucmNJeURTemlaWm5jYXlfNWE1YkxGb3VGMHVRNV9sNFVQU05BNG9FVDVtRlU?oc=5",
+      "published_at": "2026-11-19",
+      "query": "Thailand OR Malaysia OR Portugal OR \"United Arab Emirates\" visa rule when:14d",
+      "band": "watch",
+      "band_reason": "score",
+      "rule_score": 20,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 0,
+          "detail": "来源不在白名单（tier=media 或表外）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 10,
+          "detail": "命中 1 处（上限 30 分）：visa",
+          "duplicate": false,
+          "matches": [
+            "visa"
+          ],
+          "capped": false
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R5",
+          "points": 10,
+          "detail": "发布距基准 10 天（≤14 天）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "media",
+      "source_id": "expatica",
+      "number_signal_hits": 0,
+      "number_token_count": 1,
+      "has_number": true,
+      "number_density": 0.0,
+      "age_days": 10,
+      "rank": 62
     },
     {
       "id": "ucf98002cd8",
@@ -5592,7 +6045,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 10,
-      "rank": 58
+      "rank": 63
     },
     {
       "id": "ue08bd1e2b8",
@@ -5682,7 +6135,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 10,
-      "rank": 59
+      "rank": 64
     },
     {
       "id": "u535a3560bf",
@@ -5772,7 +6225,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 9,
-      "rank": 60
+      "rank": 65
     },
     {
       "id": "u3e98eea564",
@@ -5862,7 +6315,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 6,
-      "rank": 61
+      "rank": 66
     },
     {
       "id": "u71e1c66e73",
@@ -5952,7 +6405,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 6,
-      "rank": 62
+      "rank": 67
     },
     {
       "id": "u9a9130da05",
@@ -6042,7 +6495,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 6,
-      "rank": 63
+      "rank": 68
     },
     {
       "id": "ua2ded46839",
@@ -6132,7 +6585,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 6,
-      "rank": 64
+      "rank": 69
     },
     {
       "id": "ua76167b0a0",
@@ -6222,7 +6675,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 6,
-      "rank": 65
+      "rank": 70
     },
     {
       "id": "ue89e1e63b0",
@@ -6312,7 +6765,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 5,
-      "rank": 66
+      "rank": 71
     },
     {
       "id": "u03619050ca",
@@ -6402,7 +6855,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 4,
-      "rank": 67
+      "rank": 72
     },
     {
       "id": "u5637d1a6b3",
@@ -6492,7 +6945,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 4,
-      "rank": 68
+      "rank": 73
     },
     {
       "id": "u9ff3f6ebef",
@@ -6582,7 +7035,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 4,
-      "rank": 69
+      "rank": 74
     },
     {
       "id": "u5a952fd0c8",
@@ -6672,7 +7125,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 3,
-      "rank": 70
+      "rank": 75
     },
     {
       "id": "u655fc615bf",
@@ -6762,7 +7215,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 3,
-      "rank": 71
+      "rank": 76
     },
     {
       "id": "u3d47b515b0",
@@ -6852,7 +7305,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 2,
-      "rank": 72
+      "rank": 77
     },
     {
       "id": "u4c0c4b362e",
@@ -6942,7 +7395,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 1,
-      "rank": 73
+      "rank": 78
     },
     {
       "id": "u5b35dbda8c",
@@ -7034,7 +7487,7 @@
       "has_number": true,
       "number_density": 0.92,
       "age_days": 31,
-      "rank": 74
+      "rank": 79
     },
     {
       "id": "u7148399a9a",
@@ -7125,7 +7578,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 5,
-      "rank": 75
+      "rank": 80
     },
     {
       "id": "u38d711d3ce",
@@ -7213,7 +7666,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 25,
-      "rank": 76
+      "rank": 81
     },
     {
       "id": "u4c1d103b5a",
@@ -7301,7 +7754,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 24,
-      "rank": 77
+      "rank": 82
     },
     {
       "id": "ua058bc076e",
@@ -7391,7 +7844,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 37,
-      "rank": 78
+      "rank": 83
     },
     {
       "id": "u4637a3440d",
@@ -7481,7 +7934,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 34,
-      "rank": 79
+      "rank": 84
     },
     {
       "id": "u4edee1716f",
@@ -7571,7 +8024,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 34,
-      "rank": 80
+      "rank": 85
     },
     {
       "id": "ub928eff9e5",
@@ -7661,7 +8114,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 34,
-      "rank": 81
+      "rank": 86
     },
     {
       "id": "uc4b37ee9e2",
@@ -7751,7 +8204,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 34,
-      "rank": 82
+      "rank": 87
     },
     {
       "id": "uf8d4cfc5cf",
@@ -7841,7 +8294,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 34,
-      "rank": 83
+      "rank": 88
     },
     {
       "id": "uc13f11c4d5",
@@ -7931,7 +8384,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 33,
-      "rank": 84
+      "rank": 89
     },
     {
       "id": "u24c6ea4e3d",
@@ -8021,7 +8474,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 32,
-      "rank": 85
+      "rank": 90
     },
     {
       "id": "u8622cdb082",
@@ -8111,7 +8564,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 32,
-      "rank": 86
+      "rank": 91
     },
     {
       "id": "ud2faf5542e",
@@ -8201,7 +8654,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 32,
-      "rank": 87
+      "rank": 92
     },
     {
       "id": "u3310a83473",
@@ -8291,7 +8744,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 31,
-      "rank": 88
+      "rank": 93
     },
     {
       "id": "ub77dc48a7c",
@@ -8381,7 +8834,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 31,
-      "rank": 89
+      "rank": 94
     },
     {
       "id": "ue7ec2c1a33",
@@ -8471,7 +8924,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 31,
-      "rank": 90
+      "rank": 95
     },
     {
       "id": "u32e281e94c",
@@ -8561,7 +9014,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 30,
-      "rank": 91
+      "rank": 96
     },
     {
       "id": "u7e3007764d",
@@ -8651,7 +9104,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 30,
-      "rank": 92
+      "rank": 97
     },
     {
       "id": "ue3ab8d2e40",
@@ -8741,7 +9194,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 30,
-      "rank": 93
+      "rank": 98
     },
     {
       "id": "u2d58bd36f2",
@@ -8831,7 +9284,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 27,
-      "rank": 94
+      "rank": 99
     },
     {
       "id": "u4e9344305a",
@@ -8921,7 +9374,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 27,
-      "rank": 95
+      "rank": 100
     },
     {
       "id": "ud4932ec9e2",
@@ -9011,7 +9464,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 27,
-      "rank": 96
+      "rank": 101
     },
     {
       "id": "udcc1107dcd",
@@ -9101,7 +9554,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 27,
-      "rank": 97
+      "rank": 102
     },
     {
       "id": "u2fff6524af",
@@ -9191,7 +9644,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 26,
-      "rank": 98
+      "rank": 103
     },
     {
       "id": "u957f642d83",
@@ -9281,7 +9734,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 26,
-      "rank": 99
+      "rank": 104
     },
     {
       "id": "u9c58dd3e87",
@@ -9371,7 +9824,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 26,
-      "rank": 100
+      "rank": 105
     },
     {
       "id": "ud1ecb88be8",
@@ -9461,7 +9914,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 26,
-      "rank": 101
+      "rank": 106
     },
     {
       "id": "u071df706da",
@@ -9551,7 +10004,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 25,
-      "rank": 102
+      "rank": 107
     },
     {
       "id": "u192051f9e3",
@@ -9641,7 +10094,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 25,
-      "rank": 103
+      "rank": 108
     },
     {
       "id": "u4c60cc376b",
@@ -9731,7 +10184,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 25,
-      "rank": 104
+      "rank": 109
     },
     {
       "id": "ub3d12b9a4b",
@@ -9821,7 +10274,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 25,
-      "rank": 105
+      "rank": 110
     },
     {
       "id": "u44a3f6dafc",
@@ -9911,7 +10364,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 24,
-      "rank": 106
+      "rank": 111
     },
     {
       "id": "u65cdd8e0c8",
@@ -10001,7 +10454,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 24,
-      "rank": 107
+      "rank": 112
     },
     {
       "id": "u9e3c28f68f",
@@ -10091,7 +10544,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 24,
-      "rank": 108
+      "rank": 113
     },
     {
       "id": "uc087b63870",
@@ -10181,7 +10634,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 24,
-      "rank": 109
+      "rank": 114
     },
     {
       "id": "uc791c50404",
@@ -10271,7 +10724,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 24,
-      "rank": 110
+      "rank": 115
     },
     {
       "id": "ud47df6d7b4",
@@ -10361,7 +10814,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 24,
-      "rank": 111
+      "rank": 116
     },
     {
       "id": "ud799dd9614",
@@ -10451,7 +10904,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 24,
-      "rank": 112
+      "rank": 117
     },
     {
       "id": "u2c82b1362e",
@@ -10541,7 +10994,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 23,
-      "rank": 113
+      "rank": 118
     },
     {
       "id": "u385adfc821",
@@ -10631,7 +11084,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 23,
-      "rank": 114
+      "rank": 119
     },
     {
       "id": "u5279f2d77f",
@@ -10721,7 +11174,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 23,
-      "rank": 115
+      "rank": 120
     },
     {
       "id": "u641f40baad",
@@ -10811,7 +11264,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 23,
-      "rank": 116
+      "rank": 121
     },
     {
       "id": "uad3c0bcc3b",
@@ -10901,7 +11354,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 23,
-      "rank": 117
+      "rank": 122
     },
     {
       "id": "ub65cc775e9",
@@ -10991,7 +11444,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 23,
-      "rank": 118
+      "rank": 123
     },
     {
       "id": "udb8bdcabb4",
@@ -11081,7 +11534,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 20,
-      "rank": 119
+      "rank": 124
     },
     {
       "id": "u4b2680f7d5",
@@ -11171,7 +11624,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 19,
-      "rank": 120
+      "rank": 125
     },
     {
       "id": "u5781da524c",
@@ -11261,7 +11714,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 19,
-      "rank": 121
+      "rank": 126
     },
     {
       "id": "u67d0a65e73",
@@ -11351,7 +11804,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 19,
-      "rank": 122
+      "rank": 127
     },
     {
       "id": "uf715a9c7c6",
@@ -11441,7 +11894,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 19,
-      "rank": 123
+      "rank": 128
     },
     {
       "id": "u294e5f3159",
@@ -11531,7 +11984,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 18,
-      "rank": 124
+      "rank": 129
     },
     {
       "id": "u4a07f363a1",
@@ -11621,7 +12074,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 18,
-      "rank": 125
+      "rank": 130
     },
     {
       "id": "ub633652387",
@@ -11711,7 +12164,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 18,
-      "rank": 126
+      "rank": 131
     },
     {
       "id": "ub8afe567c1",
@@ -11801,7 +12254,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 18,
-      "rank": 127
+      "rank": 132
     },
     {
       "id": "u4561135b45",
@@ -11891,7 +12344,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 17,
-      "rank": 128
+      "rank": 133
     },
     {
       "id": "u848a0dba6e",
@@ -11981,7 +12434,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 17,
-      "rank": 129
+      "rank": 134
     },
     {
       "id": "ua494005d06",
@@ -12071,7 +12524,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 17,
-      "rank": 130
+      "rank": 135
     },
     {
       "id": "udee8e096d1",
@@ -12161,7 +12614,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 17,
-      "rank": 131
+      "rank": 136
     },
     {
       "id": "uf137902a59",
@@ -12251,7 +12704,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 17,
-      "rank": 132
+      "rank": 137
     },
     {
       "id": "ufcacc64573",
@@ -12341,7 +12794,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 17,
-      "rank": 133
+      "rank": 138
     },
     {
       "id": "u020db98b59",
@@ -12431,7 +12884,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 16,
-      "rank": 134
+      "rank": 139
     },
     {
       "id": "u94dff48a6c",
@@ -12521,7 +12974,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 16,
-      "rank": 135
+      "rank": 140
     },
     {
       "id": "ube84d58729",
@@ -12611,7 +13064,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 15,
-      "rank": 136
+      "rank": 141
     },
     {
       "id": "u225f53c781",
@@ -12699,7 +13152,183 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 13,
-      "rank": 137
+      "rank": 142
+    },
+    {
+      "id": "u7a2f290a0f",
+      "title": "Is Vietnam Still an Affordable Place to Live? What the 2026 Expat Index Tells Us - Vietcetera",
+      "source": "Vietcetera",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNSHd4WTI1Umt2ZnB1X2NHM083OTlLNld0RnFPck1wREFvb3VVS1NZYXg1QlV0bWMySE5yYnJIUWNfYlV1Wmh3bmQ0WmRKTDVaUzJNbENQVVBLY1VXQmYtaHZlMTY3UGF2MEpERXJxWVp4ZEdDWXFsbVlnQ0UybWRYYjljRWp4d3hWZkMwWGFyQTc1YWtGeVZqTkllYVU1YzlKbEVVQmFCT1_SAa4BQVVfeXFMTzhCeVJyMTVKR2xySnJrMDdXcWRPSll2UkRZbElOd2V0QWg0NlFZTFF4Wmh3WWRfSm9zWHZ0ZkdlbWQ3QUtyWndVWW1fTzJOWFkzcEZzNHlxSy1RekZ6V1oxRGdrcXFSMDU2VWwtNnZfRVlEdzEyTlR5aTFXNnQwSmJEb2VIOGlIY1pDaXlvS3lOX1hvWDNkUE9WUkJOU0NMX3NONTRkR1ZPQzdjUXJ3?oc=5",
+      "published_at": "2026-11-16",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "band": "archive",
+      "band_reason": "score",
+      "rule_score": 10,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 0,
+          "detail": "来源不在白名单（tier=media 或表外）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R5",
+          "points": 10,
+          "detail": "发布距基准 13 天（≤14 天）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "none",
+      "source_id": "",
+      "number_signal_hits": 0,
+      "number_token_count": 1,
+      "has_number": true,
+      "number_density": 0.0,
+      "age_days": 13,
+      "rank": 143
+    },
+    {
+      "id": "u1a69d2b602",
+      "title": "4 Top Asian Destinations for Retirement: Affordable, Comfortable, and Expat-Friendly Options - Investopedia",
+      "source": "Investopedia",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOV1o0SU1aMUhJOUpob1h3ZlpoWjJjTkVuaHBManJUWjJrVmhpak5XM1hLLW5kd1ltU1Z6dlIyam5GQlhGSGItdFZOb204b09QY2pHMHhGTTZ0ZjVJMkVYLXJXVFpmam5fN3lFVFZ4MjlaRXpKcUUzelRrTV9zMGVCcmZSb0dMTWJFWm5lU3NWZ0tjdkp3WUxkM1dvWGlJOVRIcHlfRzZaXzR1anV2WlJPTmNoclREaG5jS0xaM0xjVGdhVW16R1E?oc=5",
+      "published_at": "2026-11-17",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "band": "archive",
+      "band_reason": "score",
+      "rule_score": 10,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 0,
+          "detail": "来源不在白名单（tier=media 或表外）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R5",
+          "points": 10,
+          "detail": "发布距基准 12 天（≤14 天）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "none",
+      "source_id": "",
+      "number_signal_hits": 0,
+      "number_token_count": 1,
+      "has_number": true,
+      "number_density": 0.0,
+      "age_days": 12,
+      "rank": 144
     },
     {
       "id": "u44f04d41bc",
@@ -12787,7 +13416,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 12,
-      "rank": 138
+      "rank": 145
     },
     {
       "id": "u9e4f2bc659",
@@ -12875,7 +13504,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 12,
-      "rank": 139
+      "rank": 146
     },
     {
       "id": "ufacf44b443",
@@ -12963,7 +13592,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 12,
-      "rank": 140
+      "rank": 147
     },
     {
       "id": "u2b55550498",
@@ -13051,7 +13680,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 11,
-      "rank": 141
+      "rank": 148
     },
     {
       "id": "u31061563e2",
@@ -13139,7 +13768,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 11,
-      "rank": 142
+      "rank": 149
     },
     {
       "id": "u80a483d6a6",
@@ -13227,7 +13856,95 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 11,
-      "rank": 143
+      "rank": 150
+    },
+    {
+      "id": "u488c22a8d5",
+      "title": "Ras Al Khaimah Named the World’s Best City for Expats in 2026 - WOW-RAK",
+      "source": "WOW-RAK",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBzMU5kN05IZlIyNnNDN1I0UkRYU29GVHVhNzI1bE8tbll2clIydnRaaVlPY3hlQnRQR0dla2dYamtsMUlZZ1RSS1pWcFk0cFlobHpGam9LQ1FPN1BEYktZcnp4TXd4Ykk?oc=5",
+      "published_at": "2026-11-19",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "band": "archive",
+      "band_reason": "score",
+      "rule_score": 10,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 0,
+          "detail": "来源不在白名单（tier=media 或表外）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R5",
+          "points": 10,
+          "detail": "发布距基准 10 天（≤14 天）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "none",
+      "source_id": "",
+      "number_signal_hits": 0,
+      "number_token_count": 1,
+      "has_number": true,
+      "number_density": 0.0,
+      "age_days": 10,
+      "rank": 151
     },
     {
       "id": "u7cf56529ed",
@@ -13315,7 +14032,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 10,
-      "rank": 144
+      "rank": 152
     },
     {
       "id": "u0be59949b9",
@@ -13403,7 +14120,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 8,
-      "rank": 145
+      "rank": 153
     },
     {
       "id": "u6a57d7cb23",
@@ -13491,7 +14208,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 8,
-      "rank": 146
+      "rank": 154
     },
     {
       "id": "ude4ada4aa9",
@@ -13579,7 +14296,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 7,
-      "rank": 147
+      "rank": 155
     },
     {
       "id": "uc5136b5dc7",
@@ -13667,7 +14384,95 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 6,
-      "rank": 148
+      "rank": 156
+    },
+    {
+      "id": "u24a323520e",
+      "title": "8 Cities in South America That Are Becoming Retirement Hot Spots - AOL.com",
+      "source": "AOL.com",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNZnRBaTlGUXJFZTNTeTlDU0lPR0FtbFNyc3k3WFhQQ0tTSXRoaTUxd01SNDF3OEY1dC03TldaaGZoX2toT0RsTVBaeVJYTGFnRDdPNGVmM29fd1o2czI5MlVTNzk2SGhkRV9zamNSa1poblBfMFYweUU4VUdPZ254dQ?oc=5",
+      "published_at": "2026-11-26",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "band": "archive",
+      "band_reason": "score",
+      "rule_score": 10,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 0,
+          "detail": "来源不在白名单（tier=media 或表外）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R5",
+          "points": 10,
+          "detail": "发布距基准 3 天（≤14 天）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "none",
+      "source_id": "",
+      "number_signal_hits": 0,
+      "number_token_count": 1,
+      "has_number": true,
+      "number_density": 0.0,
+      "age_days": 3,
+      "rank": 157
     },
     {
       "id": "u32d63bfbc9",
@@ -13755,7 +14560,95 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 1,
-      "rank": 149
+      "rank": 158
+    },
+    {
+      "id": "u0e1b25b25e",
+      "title": "Thinking of Moving Abroad? 10 Expat-Friendly Countries – and 6 That Make It Tough - Yahoo",
+      "source": "Yahoo",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNc2FGcWdFZU1yaGFHNFJmMkJrdjcxT2pGc294R1FyZ2dLV2w1cGwxcVg2TXBBZXpYSW9OVW1jRnB1Mlk0Y0ROSXN4ZTN6aDAxNmtydFhtUE04d0tuQlBNTm9Cd0lRQkpGeG1iOEs3VndmVHpjaVdRUkdJWlY0RFJGZUxtZDItSm13MXlsY3NJTUxoV25IWVYwUzVyTFcxZw?oc=5",
+      "published_at": "2026-11-29",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "band": "archive",
+      "band_reason": "score",
+      "rule_score": 10,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 0,
+          "detail": "来源不在白名单（tier=media 或表外）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R5",
+          "points": 10,
+          "detail": "发布距基准 0 天（≤14 天）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "none",
+      "source_id": "",
+      "number_signal_hits": 0,
+      "number_token_count": 2,
+      "has_number": true,
+      "number_density": 0.0,
+      "age_days": 0,
+      "rank": 159
     },
     {
       "id": "u0b7aefd304",
@@ -13845,7 +14738,7 @@
       "has_number": true,
       "number_density": 0.94,
       "age_days": 22,
-      "rank": 150
+      "rank": 160
     },
     {
       "id": "ucde7d67fb3",
@@ -13936,7 +14829,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 2,
-      "rank": 151
+      "rank": 161
     },
     {
       "id": "u148944fc3d",
@@ -14027,7 +14920,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 1,
-      "rank": 152
+      "rank": 162
     },
     {
       "id": "u89cc270614",
@@ -14115,7 +15008,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 34,
-      "rank": 153
+      "rank": 163
     },
     {
       "id": "u25f6a287d1",
@@ -14203,7 +15096,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 33,
-      "rank": 154
+      "rank": 164
     },
     {
       "id": "u42fac17741",
@@ -14291,7 +15184,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 33,
-      "rank": 155
+      "rank": 165
     },
     {
       "id": "ua260ec3d8b",
@@ -14379,7 +15272,271 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 33,
-      "rank": 156
+      "rank": 166
+    },
+    {
+      "id": "u658d983fcd",
+      "title": "Bracing for midterms: Americans at the UG on voting as an expat - UKrant",
+      "source": "UKrant",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOQkNjeXNYbXdicWxRSG5qcTdnZzFsQnVpRS1LODFqWkZsS05vQXlzd2l6Ri1NUjI1QTNOTHNmMlRzRUhxYmNaQkVJV29McUY1R3BpWVdYd0FJTDFhVkJKREt4eGM0R0xPZTkzVmIxSFk2MHYzMG9OMkx5VHpndWlXMVNnU3hvd3ZkUC1IMVloQU5PZDB6NmNsMjJPYTBHOUU?oc=5",
+      "published_at": "2026-10-28",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "band": "archive",
+      "band_reason": "score",
+      "rule_score": 0,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 0,
+          "detail": "来源不在白名单（tier=media 或表外）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R5",
+          "points": 0,
+          "detail": "发布距基准 32 天（>14 天）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "none",
+      "source_id": "",
+      "number_signal_hits": 0,
+      "number_token_count": 0,
+      "has_number": false,
+      "number_density": 0.0,
+      "age_days": 32,
+      "rank": 167
+    },
+    {
+      "id": "ubfd5db4277",
+      "title": "5 best credit cards for foreigners in Thailand (2026) - Expatica",
+      "source": "Expatica",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQLU45cUZiN3Zua1FhR2d0dzJzZ0d1S29UMWd4bEdlQ2NHSElBT05wT3d0RHVaQnFuNlBOOWtQa2NtbkFBMGc1X0VfZFhvTHNSdVdwWk1XSldMY1dpam5zX2dKYWk3RjNmVXlJRXJsRndhNnFFeHlZUXRyNXcxRmxWS1BUZVVRcWFObGdKRFNPMkhZRjBMMy02Zm1B?oc=5",
+      "published_at": "2026-10-28",
+      "query": "Thailand OR Malaysia OR Portugal OR \"United Arab Emirates\" visa rule when:14d",
+      "band": "archive",
+      "band_reason": "score",
+      "rule_score": 0,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 0,
+          "detail": "来源不在白名单（tier=media 或表外）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R5",
+          "points": 0,
+          "detail": "发布距基准 32 天（>14 天）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "media",
+      "source_id": "expatica",
+      "number_signal_hits": 0,
+      "number_token_count": 2,
+      "has_number": true,
+      "number_density": 0.0,
+      "age_days": 32,
+      "rank": 168
+    },
+    {
+      "id": "u0a14df6071",
+      "title": "Best USD accounts in Thailand for expats 2026 - Expatica",
+      "source": "Expatica",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOenRkeExHcktyb0lpMnlwT0t3MkNOS2RUYThqLWt2XzRTZkhaWGlPa3ctdkMxX0hBNjQ2c1VJU212blZHRmliMGRhUkhGa3U0bG54MW1lUlNrSjY5UVMtci0tM0Q0bTd5cXVQTzFRUWNDeks3Y0N6UkZvZmdfWXFkMl9XSF92Zw?oc=5",
+      "published_at": "2026-10-29",
+      "query": "Thailand OR Malaysia OR Portugal OR \"United Arab Emirates\" visa rule when:14d",
+      "band": "archive",
+      "band_reason": "score",
+      "rule_score": 0,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 0,
+          "detail": "来源不在白名单（tier=media 或表外）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R5",
+          "points": 0,
+          "detail": "发布距基准 31 天（>14 天）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "media",
+      "source_id": "expatica",
+      "number_signal_hits": 0,
+      "number_token_count": 1,
+      "has_number": true,
+      "number_density": 0.0,
+      "age_days": 31,
+      "rank": 169
     },
     {
       "id": "u2cb8842a77",
@@ -14467,7 +15624,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 31,
-      "rank": 157
+      "rank": 170
     },
     {
       "id": "u5e398370e2",
@@ -14555,7 +15712,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 31,
-      "rank": 158
+      "rank": 171
     },
     {
       "id": "uad83915676",
@@ -14643,7 +15800,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 31,
-      "rank": 159
+      "rank": 172
     },
     {
       "id": "u02da81ea39",
@@ -14731,7 +15888,95 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 30,
-      "rank": 160
+      "rank": 173
+    },
+    {
+      "id": "u201ea95024",
+      "title": "How to Retire in the Philippines: A Guide - SmartAsset",
+      "source": "SmartAsset",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE82TkU1T29iRVRHamIwTmxUUkVsNXpPMWpTdERfUE5lRDZXSDRwNXNfMVhXWDNaZmFwUm9oNHExWkN6eXdmX3ZSNVdCUWh4WDJCNWZIYkt3T0d4MlVzY25GMm9SR3EtZDRwUWVwc1ZRVlE5SzZC?oc=5",
+      "published_at": "2026-10-30",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "band": "archive",
+      "band_reason": "score",
+      "rule_score": 0,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 0,
+          "detail": "来源不在白名单（tier=media 或表外）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R5",
+          "points": 0,
+          "detail": "发布距基准 30 天（>14 天）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "none",
+      "source_id": "",
+      "number_signal_hits": 0,
+      "number_token_count": 0,
+      "has_number": false,
+      "number_density": 0.0,
+      "age_days": 30,
+      "rank": 174
     },
     {
       "id": "ubc2c7fad03",
@@ -14819,7 +16064,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 30,
-      "rank": 161
+      "rank": 175
     },
     {
       "id": "ucbacec8d2e",
@@ -14907,7 +16152,183 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 30,
-      "rank": 162
+      "rank": 176
+    },
+    {
+      "id": "uc4aa4d4673",
+      "title": "UK budget brings good and bad news for British expat pensioners in Europe - Majorca Daily Bulletin",
+      "source": "Majorca Daily Bulletin",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQUFhiR0x0M0dpTnV6OTBNckFRQlFiTHJ0SFJaam82QmdoMmE2bjV5YUtSazNYQW04dXlYYThuSVZPWTNOZDE3c0lGN1FPa0VCZHZvQkZkZ3RROWU2dFR6WjM3c2pzdGQ5LWNLa21QNW9FdUxKTkFvTXlERDlBTWpNLVhpbXl1aGdaTzVvRG4xdFlWTFk2X19RYmhIYl81enRmV0Rfem1WUkNFSzd4aWdCZl9TQ2JaakYyV21ab0hMS3hCalV4RjlDTEpkSzJZcWROTlhIZtIB1AFBVV95cUxOaDY4SzBHZWJINjFjeFE3M3h1RWZVTFJMdEJwMlZSdnMxTkVQMzlqQWpaS1lwRnBlTlh6ZEhCakQza25oWl9ad2k3NldIVjNXWEF6YkNrZy1sUXlEaUZ2ZkFSVVhIVDlaMnIxRW9fbGZDcXBpTWtkQVNDaExtS0F4SmV4YjNycEhadXZTTVgwSzAzUHVtOVJDcHRINDNjZHZvNFVyT1Mzb3F6ZXY0YWMybWNjNlFsdmRneklDZjY1QlBjT0NZNDA2Ni1JUk5hLTVmMXJXXw?oc=5",
+      "published_at": "2026-10-31",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "band": "archive",
+      "band_reason": "score",
+      "rule_score": 0,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 0,
+          "detail": "来源不在白名单（tier=media 或表外）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R5",
+          "points": 0,
+          "detail": "发布距基准 29 天（>14 天）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "none",
+      "source_id": "",
+      "number_signal_hits": 0,
+      "number_token_count": 0,
+      "has_number": false,
+      "number_density": 0.0,
+      "age_days": 29,
+      "rank": 177
+    },
+    {
+      "id": "u631cf4f8ce",
+      "title": "Malaysia to ease work restrictions on expats' spouses, but will it make a difference? - CNA",
+      "source": "CNA",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQQjlaWWRsS2JyODAwS3kwQi1ScEpvdzFIbVFEWmFHMTZSRVl6V3VPcElDQ1VRWFBLVURoMFRTZTFvNkNKU3BZM2dkcUhVcXdWY09jdm95cDhoeTZERGNreEJoTTJ0ZXppY005cm9JVWtNZEFIZmNvenkwdXNPZnZDVkNTWTBIR28?oc=5",
+      "published_at": "2026-11-01",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "band": "archive",
+      "band_reason": "score",
+      "rule_score": 0,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 0,
+          "detail": "来源不在白名单（tier=media 或表外）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R5",
+          "points": 0,
+          "detail": "发布距基准 28 天（>14 天）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "none",
+      "source_id": "",
+      "number_signal_hits": 0,
+      "number_token_count": 0,
+      "has_number": false,
+      "number_density": 0.0,
+      "age_days": 28,
+      "rank": 178
     },
     {
       "id": "u5ee3ce14ee",
@@ -14995,7 +16416,95 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 27,
-      "rank": 163
+      "rank": 179
+    },
+    {
+      "id": "u66c946fa10",
+      "title": "First Canadian winter guide for newcomers - Expatica",
+      "source": "Expatica",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNZE5QWFFpX29nRVE2dnptbGw3Q3JIcjFmeVhOSEdlenpNTXk5WVYyN2ROS3AzNy03SHFlV0F0UGYyRmdvNGlKb2tUNGFGX1g0SWx1SG5sRkJNZUdqV2dSRDhad1VYM3J0RWlULUdoSHhkcDA0Mjg1QVNuRHA3eWFIOVZrdFltZFFKMDVfTGZCWEVXVVJGU09iOEtJY2Y?oc=5",
+      "published_at": "2026-11-02",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "band": "archive",
+      "band_reason": "score",
+      "rule_score": 0,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 0,
+          "detail": "来源不在白名单（tier=media 或表外）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R5",
+          "points": 0,
+          "detail": "发布距基准 27 天（>14 天）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "media",
+      "source_id": "expatica",
+      "number_signal_hits": 0,
+      "number_token_count": 0,
+      "has_number": false,
+      "number_density": 0.0,
+      "age_days": 27,
+      "rank": 180
     },
     {
       "id": "uf4c0ee1b44",
@@ -15083,7 +16592,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 27,
-      "rank": 164
+      "rank": 181
     },
     {
       "id": "uf0a2645298",
@@ -15171,7 +16680,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 26,
-      "rank": 165
+      "rank": 182
     },
     {
       "id": "u519cc3f1cf",
@@ -15259,7 +16768,183 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 25,
-      "rank": 166
+      "rank": 183
+    },
+    {
+      "id": "u8e5bef7cdc",
+      "title": "Expat Financial Planning in 2026 - WSJ",
+      "source": "WSJ",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPTUYxeGY0S1VVU1pwTkpUQTlDU1RHTWpnM2dUWXhIODJ0QzF6c2N1dmliWFdYWFR5bUxzMnQxR0hpd1NZN1QzVVBWMjlVTUdmeHBSM0pnZWZfWFlFY3BBSi16Rk52M3FkbzBGbkM4YzdPZXhhTnJYT3BUYjJwendqUHpJNzBYQ0ltZ3ZEWU8xYktzUQ?oc=5",
+      "published_at": "2026-11-04",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "band": "archive",
+      "band_reason": "score",
+      "rule_score": 0,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 0,
+          "detail": "来源不在白名单（tier=media 或表外）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R5",
+          "points": 0,
+          "detail": "发布距基准 25 天（>14 天）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "none",
+      "source_id": "",
+      "number_signal_hits": 0,
+      "number_token_count": 1,
+      "has_number": true,
+      "number_density": 0.0,
+      "age_days": 25,
+      "rank": 184
+    },
+    {
+      "id": "ub30823562a",
+      "title": "Renting a property in Belgium - Expatica",
+      "source": "Expatica",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9vTXhqbU5fX0wtekV5MzBCdDVXbU83NHNtMWlMUlRmWnZwRXBsNHMxUHdadTA2a28wWjdRdzVKRHNMMHRfWnl2d0s4Z0pQSnVQZ1dGN0pGOTN2VFY2V21fMEM4em5jeElxUjFLemNSZWN4cU8yU3c?oc=5",
+      "published_at": "2026-11-04",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "band": "archive",
+      "band_reason": "score",
+      "rule_score": 0,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 0,
+          "detail": "来源不在白名单（tier=media 或表外）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R5",
+          "points": 0,
+          "detail": "发布距基准 25 天（>14 天）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "media",
+      "source_id": "expatica",
+      "number_signal_hits": 0,
+      "number_token_count": 0,
+      "has_number": false,
+      "number_density": 0.0,
+      "age_days": 25,
+      "rank": 185
     },
     {
       "id": "ue19d931544",
@@ -15347,7 +17032,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 25,
-      "rank": 167
+      "rank": 186
     },
     {
       "id": "ue8ef026004",
@@ -15435,7 +17120,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 25,
-      "rank": 168
+      "rank": 187
     },
     {
       "id": "ud398eb10fc",
@@ -15523,7 +17208,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 24,
-      "rank": 169
+      "rank": 188
     },
     {
       "id": "ue0e25aacaa",
@@ -15611,7 +17296,95 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 24,
-      "rank": 170
+      "rank": 189
+    },
+    {
+      "id": "ueae784c620",
+      "title": "Minimum wage rise not sufficient to make me stay, says Portuguese expat - Luxembourg Times",
+      "source": "Luxembourg Times",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPY2dFZVRZYThOSjdrdTYyWjNpaWs5bE14NjlGeFNGVkMwZDhiZWppeFJDcGd5Uy04U3F4aVowZ2JidmpMaG1BYXF3SHRJQ1lZRGczZDNNQ2Z0VlhIdFcwQXpEb3dwVlUteXFOdnl2dGNaUXE0YjVwZll3bXVzbVphNm9HSGtsM3c5SktzV2NocGEweFAxUDNMNW5rTS10MktpeDNqVGt1TnV6VExpTjdzenNhQlZPQ2M1b2xwSQ?oc=5",
+      "published_at": "2026-11-05",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "band": "archive",
+      "band_reason": "score",
+      "rule_score": 0,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 0,
+          "detail": "来源不在白名单（tier=media 或表外）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R5",
+          "points": 0,
+          "detail": "发布距基准 24 天（>14 天）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "none",
+      "source_id": "",
+      "number_signal_hits": 0,
+      "number_token_count": 0,
+      "has_number": false,
+      "number_density": 0.0,
+      "age_days": 24,
+      "rank": 190
     },
     {
       "id": "u5c16458bd7",
@@ -15699,7 +17472,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 22,
-      "rank": 171
+      "rank": 191
     },
     {
       "id": "uebcb9e3e38",
@@ -15787,7 +17560,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 22,
-      "rank": 172
+      "rank": 192
     },
     {
       "id": "u62a9684e6a",
@@ -15875,7 +17648,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 20,
-      "rank": 173
+      "rank": 193
     },
     {
       "id": "u729b0ba5b1",
@@ -15963,7 +17736,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 20,
-      "rank": 174
+      "rank": 194
     },
     {
       "id": "u87d654e61b",
@@ -16051,7 +17824,183 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 17,
-      "rank": 175
+      "rank": 195
+    },
+    {
+      "id": "u9646dde796",
+      "title": "The cost of living in the Netherlands - updated in 2026 - Expatica",
+      "source": "Expatica",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNU2VWdFFZVU9iTXlZdkFneDJLR01Rb2JyTVJ6QUlfTzRTSWpUU3g4T1NuTktGMmdObElMclVRQWxBMVhhQ1VoM0Vac0R0Q2FTQkswOG0xZjh2RFpyemx4Uk1SVXBSdk05cnNKS25EVm5kZ0R5Z3RJODN3b1diQ0gxUUVkR3BCQQ?oc=5",
+      "published_at": "2026-11-12",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "band": "archive",
+      "band_reason": "score",
+      "rule_score": 0,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 0,
+          "detail": "来源不在白名单（tier=media 或表外）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R5",
+          "points": 0,
+          "detail": "发布距基准 17 天（>14 天）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "media",
+      "source_id": "expatica",
+      "number_signal_hits": 0,
+      "number_token_count": 1,
+      "has_number": true,
+      "number_density": 0.0,
+      "age_days": 17,
+      "rank": 196
+    },
+    {
+      "id": "uaa88d3f43a",
+      "title": "Discover an Affordable Retirement in This Charming Panama Town - Money Talks News",
+      "source": "Money Talks News",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcms1aVRuemszekZ1VWItSy1xVVdjUHFQOG1qeFhqZ3Zjb3lyWXhPa1lSS2QtazhTREtlSF9HRjdFNG4wTDJRZmtkQnRSNkNtY1JQMTVNMFdFcVh1SXIwV3NmZllKZ1ZpLXVOcndVaVNaTnVhR1M3NzJnc3ZwcnRfLWdaOGFKUy15VDJ3ZTFjRUJOanBzYlFkYUxORVNzS2dyQ1p5N21fcG1zMV8walFDdHBn?oc=5",
+      "published_at": "2026-11-12",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "band": "archive",
+      "band_reason": "score",
+      "rule_score": 0,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 0,
+          "detail": "来源不在白名单（tier=media 或表外）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R5",
+          "points": 0,
+          "detail": "发布距基准 17 天（>14 天）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "none",
+      "source_id": "",
+      "number_signal_hits": 0,
+      "number_token_count": 0,
+      "has_number": false,
+      "number_density": 0.0,
+      "age_days": 17,
+      "rank": 197
     },
     {
       "id": "u1e62e81998",
@@ -16139,7 +18088,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 16,
-      "rank": 176
+      "rank": 198
     },
     {
       "id": "u23826cce75",
@@ -16227,7 +18176,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 16,
-      "rank": 177
+      "rank": 199
     },
     {
       "id": "u2cf16d51b1",
@@ -16315,7 +18264,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 16,
-      "rank": 178
+      "rank": 200
     },
     {
       "id": "u76f936c660",
@@ -16403,7 +18352,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 16,
-      "rank": 179
+      "rank": 201
     },
     {
       "id": "ub94ac0b394",
@@ -16491,7 +18440,95 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 16,
-      "rank": 180
+      "rank": 202
+    },
+    {
+      "id": "u4240e5154f",
+      "title": "Expat Tales: The honest trade-offs of moving from Wellington to Canada - Stuff",
+      "source": "Stuff",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNTVlVT2VqUTNCQ3JiSElfakRfRHlwbGhvMmxOVHBsQUVHMFZVSjBGNTFLNmVha01VOGxWaFU5SjlJT0g2VXk4NVE4QlJvYnRwbzJDRDZsVENNNjlqUTAta1JVOVZNcXp1VE5zX1R3WnZvZVRjQWRvYnNjUkNfbmc0Qm95WjNJOVlOZlF0UGVZQ0Z6ODNfak0zcE5GTkFNZGE1UVlLVFA3Q3hTTXZtTlZMSFhDazFZdF9rMEdfY2JJcV8yWjQ?oc=5",
+      "published_at": "2026-11-14",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "band": "archive",
+      "band_reason": "score",
+      "rule_score": 0,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 0,
+          "detail": "来源不在白名单（tier=media 或表外）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false
+        },
+        {
+          "rule": "R5",
+          "points": 0,
+          "detail": "发布距基准 15 天（>14 天）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "none",
+      "source_id": "",
+      "number_signal_hits": 0,
+      "number_token_count": 0,
+      "has_number": false,
+      "number_density": 0.0,
+      "age_days": 15,
+      "rank": 203
     },
     {
       "id": "u0c5afe295a",
@@ -16582,7 +18619,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 37,
-      "rank": 181
+      "rank": 204
     },
     {
       "id": "u82deae0c3e",
@@ -16673,7 +18710,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 31,
-      "rank": 182
+      "rank": 205
     },
     {
       "id": "u5f397ea0ff",
@@ -16764,7 +18801,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 17,
-      "rank": 183
+      "rank": 206
     },
     {
       "id": "u5cab3eb0aa",
@@ -16854,7 +18891,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 14,
-      "rank": 184
+      "rank": 207
     },
     {
       "id": "u10b2cd3167",
@@ -16944,7 +18981,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 10,
-      "rank": 185
+      "rank": 208
     },
     {
       "id": "u0e3be24e8b",
@@ -17034,7 +19071,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 9,
-      "rank": 186
+      "rank": 209
     },
     {
       "id": "u2556caa9eb",
@@ -17127,98 +19164,7 @@
       "has_number": true,
       "number_density": 0.83,
       "age_days": 24,
-      "rank": 187
-    },
-    {
-      "id": "uc2b0cdf406",
-      "title": "Italy Golden Visa Tax Benefits in 2026 - Expatica",
-      "source": "Expatica",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQQlRvMEl3TVRsdXYyZjZhSjlkbVg5cEttMS1TMTBnZzNhQ3ZJOU9qSHg2SVBMaE1reERWWW9sSk9qdXJjbGJuOHNZYlBVNTR1b3RCMVNibTRXeVRJRElVbTJKOXA5OGtUWWdXUnlrTzd5THhDM002bXlzNTZxWkptR0owWHRHcEtm?oc=5",
-      "published_at": "2026-10-26",
-      "query": "\"golden visa\" OR \"citizenship by investment\" when:14d",
-      "band": "archive",
-      "band_reason": "score",
-      "rule_score": -15,
-      "rule_hits": [
-        {
-          "rule": "R1",
-          "points": 0,
-          "detail": "来源不在白名单（tier=media 或表外）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R3",
-          "points": 20,
-          "detail": "命中 2 处（上限 30 分）：visa、golden visa",
-          "duplicate": false,
-          "matches": [
-            "visa",
-            "golden visa"
-          ],
-          "capped": false
-        },
-        {
-          "rule": "R4",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R5",
-          "points": 0,
-          "detail": "发布距基准 34 天（>14 天）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R6",
-          "points": 0,
-          "detail": "未命中商业噪音",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R7",
-          "points": 0,
-          "detail": "未命中传闻表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R8",
-          "points": -35,
-          "detail": "泛新闻特征：expatica",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R9",
-          "points": 0,
-          "detail": "未命中情绪化表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R10",
-          "points": 0,
-          "detail": "未命中已发布条目",
-          "duplicate": false,
-          "matches": []
-        }
-      ],
-      "contentious": false,
-      "duplicate_of": "",
-      "source_tier": "media",
-      "source_id": "expatica",
-      "number_signal_hits": 0,
-      "number_token_count": 1,
-      "has_number": true,
-      "number_density": 0.0,
-      "age_days": 34,
-      "rank": 188
+      "rank": 210
     },
     {
       "id": "uac880ed6eb",
@@ -17308,98 +19254,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 32,
-      "rank": 189
-    },
-    {
-      "id": "u4375e36246",
-      "title": "Digital nomad visa France: your options in 2026 - Expatica",
-      "source": "Expatica",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNWnlhUEFKWFJnNFN2SFgzc3J6N0VVOFo2R24zOEI3WGdqNEhZZ05FUEQ2SzlNXzdhemtkVTQ3VVFHTkVKMm84LUZZUXJyT0lMS0gtellEOU43dC1DYmVLazVKVXljN0h2bGdhSXZlLVRqRWNpdWNkQjQ1QlQ1a1k4Wg?oc=5",
-      "published_at": "2026-11-02",
-      "query": "\"digital nomad visa\" OR \"residence permit\" when:14d",
-      "band": "archive",
-      "band_reason": "score",
-      "rule_score": -15,
-      "rule_hits": [
-        {
-          "rule": "R1",
-          "points": 0,
-          "detail": "来源不在白名单（tier=media 或表外）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R3",
-          "points": 20,
-          "detail": "命中 2 处（上限 30 分）：visa、digital nomad",
-          "duplicate": false,
-          "matches": [
-            "visa",
-            "digital nomad"
-          ],
-          "capped": false
-        },
-        {
-          "rule": "R4",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R5",
-          "points": 0,
-          "detail": "发布距基准 27 天（>14 天）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R6",
-          "points": 0,
-          "detail": "未命中商业噪音",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R7",
-          "points": 0,
-          "detail": "未命中传闻表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R8",
-          "points": -35,
-          "detail": "泛新闻特征：expatica",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R9",
-          "points": 0,
-          "detail": "未命中情绪化表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R10",
-          "points": 0,
-          "detail": "未命中已发布条目",
-          "duplicate": false,
-          "matches": []
-        }
-      ],
-      "contentious": false,
-      "duplicate_of": "",
-      "source_tier": "media",
-      "source_id": "expatica",
-      "number_signal_hits": 0,
-      "number_token_count": 1,
-      "has_number": true,
-      "number_density": 0.0,
-      "age_days": 27,
-      "rank": 190
+      "rank": 211
     },
     {
       "id": "u8c06b1a6d0",
@@ -17490,7 +19345,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 27,
-      "rank": 191
+      "rank": 212
     },
     {
       "id": "u2d4a496036",
@@ -17580,7 +19435,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 24,
-      "rank": 192
+      "rank": 213
     },
     {
       "id": "ua7c87b280f",
@@ -17670,7 +19525,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 24,
-      "rank": 193
+      "rank": 214
     },
     {
       "id": "ue3973b4f4f",
@@ -17760,7 +19615,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 23,
-      "rank": 194
+      "rank": 215
     },
     {
       "id": "u87d654e61b",
@@ -17850,109 +19705,18 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 20,
-      "rank": 195
+      "rank": 216
     },
     {
-      "id": "uefd4949229",
-      "title": "Digital Nomad Visa in Italy - Expatica",
-      "source": "Expatica",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAxdVBBbDQ0V2tocmYyUzh6N3VyeWtnQl9lUnUxc2dQWEJiQThFNVZZRUs1cTEwYmJOTWgzOWV1V1M5RFBnN3hiczktYURqMjk3cjNXTkQ3SjhIdFFNMlllZmdLODI2MW9td0x2aEpGSVpBd3VDMGRFdlhHekFxcDA?oc=5",
-      "published_at": "2026-11-13",
-      "query": "\"digital nomad visa\" OR \"residence permit\" when:14d",
-      "band": "archive",
-      "band_reason": "score",
-      "rule_score": -15,
-      "rule_hits": [
-        {
-          "rule": "R1",
-          "points": 0,
-          "detail": "来源不在白名单（tier=media 或表外）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R3",
-          "points": 20,
-          "detail": "命中 2 处（上限 30 分）：visa、digital nomad",
-          "duplicate": false,
-          "matches": [
-            "visa",
-            "digital nomad"
-          ],
-          "capped": false
-        },
-        {
-          "rule": "R4",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R5",
-          "points": 0,
-          "detail": "发布距基准 16 天（>14 天）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R6",
-          "points": 0,
-          "detail": "未命中商业噪音",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R7",
-          "points": 0,
-          "detail": "未命中传闻表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R8",
-          "points": -35,
-          "detail": "泛新闻特征：expatica",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R9",
-          "points": 0,
-          "detail": "未命中情绪化表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R10",
-          "points": 0,
-          "detail": "未命中已发布条目",
-          "duplicate": false,
-          "matches": []
-        }
-      ],
-      "contentious": false,
-      "duplicate_of": "",
-      "source_tier": "media",
-      "source_id": "expatica",
-      "number_signal_hits": 0,
-      "number_token_count": 0,
-      "has_number": false,
-      "number_density": 0.0,
-      "age_days": 16,
-      "rank": 196
-    },
-    {
-      "id": "u14dda06d7e",
-      "title": "How to Retire in Uruguay: Costs, Visas and More - SmartAsset.com",
-      "source": "SmartAsset.com",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0xRVFLaEdURmMtS2V6Ym9hXy1wUi1CaTVWUF91Mm50UmdKUXFWQUxROC1QM0hoVk4tLWNlZ2lzUWVUeDQ1NlltckFJTHZDangzYUNjSnBrSzYzaEtKUnluTEdpVGFRQUVfWUE?oc=5",
-      "published_at": "2026-11-19",
+      "id": "u34848e1d4d",
+      "title": "'Australia, I'm out': Furious US expat calls Down Under a 'scam' - Sky News Australia",
+      "source": "Sky News Australia",
+      "url": "https://news.google.com/rss/articles/CBMisgJBVV95cUxNWGR3STJOaG9FY09tNXg0LXF6U3kzQmM4SkcwTGFOdXhMSjlPQ1R4OS1qbVN0bUIyZU1sRlA2MkM1M1Y1STJJSUZUeXhocDI5S21QZXNUWF90bnkwMUpCcUVHdTRXaVhWUnZhc3R1aWQyVXF1eE9EZE1wYlhxV3dmZE9hUm52Q1lvdjBwZkc0SmI4aWs2RkZSWXREeHFqUnRoVGY3TUEtWWtmLWtQNzQ1TW1tRzB1RV85Mk9tR2VjUS1wUVZsaVBhY3BxSVNoM0t5N1ZQRWtNRmNrVE1LZUZ1M2p5UVk1T0p6YlMwTFRrTzBVd3owdENFdS13VE9RSkNXSGhUUWQ5WHBtN2l0WlpfRDRYX2ZhYzZRZlJ4UzR2TE1yTk5PaE9LdXVhTXpUQzM0eEE?oc=5",
+      "published_at": "2026-10-27",
       "query": "\"cost of living\" expat policy OR rule when:14d",
       "band": "archive",
       "band_reason": "score",
-      "rule_score": -15,
+      "rule_score": -20,
       "rule_hits": [
         {
           "rule": "R1",
@@ -17963,12 +19727,10 @@
         },
         {
           "rule": "R3",
-          "points": 10,
-          "detail": "命中 1 处（上限 30 分）：visa",
+          "points": 0,
+          "detail": "未命中",
           "duplicate": false,
-          "matches": [
-            "visa"
-          ],
+          "matches": [],
           "capped": false
         },
         {
@@ -17981,8 +19743,8 @@
         },
         {
           "rule": "R5",
-          "points": 10,
-          "detail": "发布距基准 10 天（≤14 天）",
+          "points": 0,
+          "detail": "发布距基准 33 天（>14 天）",
           "duplicate": false,
           "matches": []
         },
@@ -18002,15 +19764,15 @@
         },
         {
           "rule": "R8",
-          "points": -35,
-          "detail": "泛新闻特征：retire",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
           "duplicate": false,
           "matches": []
         },
         {
           "rule": "R9",
-          "points": 0,
-          "detail": "未命中情绪化表述",
+          "points": -20,
+          "detail": "情绪化表述：scam",
           "duplicate": false,
           "matches": []
         },
@@ -18022,7 +19784,7 @@
           "matches": []
         }
       ],
-      "contentious": false,
+      "contentious": true,
       "duplicate_of": "",
       "source_tier": "none",
       "source_id": "",
@@ -18030,98 +19792,8 @@
       "number_token_count": 0,
       "has_number": false,
       "number_density": 0.0,
-      "age_days": 10,
-      "rank": 197
-    },
-    {
-      "id": "uc31326693d",
-      "title": "Portugal Job Search Visa: 2026 Rules and Alternatives - Expatica",
-      "source": "Expatica",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9ncUxpOVFPdlVkc01vb1lsdWZoLUZiTUFPQWRJeERHWEIxVV80ZFNacTl4UnM3S0kteE9Nd3l4LU04ZFdRRm1KOUtxQm43dDllYV9ucmNJeURTemlaWm5jYXlfNWE1YkxGb3VGMHVRNV9sNFVQU05BNG9FVDVtRlU?oc=5",
-      "published_at": "2026-11-19",
-      "query": "Thailand OR Malaysia OR Portugal OR \"United Arab Emirates\" visa rule when:14d",
-      "band": "archive",
-      "band_reason": "score",
-      "rule_score": -15,
-      "rule_hits": [
-        {
-          "rule": "R1",
-          "points": 0,
-          "detail": "来源不在白名单（tier=media 或表外）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R3",
-          "points": 10,
-          "detail": "命中 1 处（上限 30 分）：visa",
-          "duplicate": false,
-          "matches": [
-            "visa"
-          ],
-          "capped": false
-        },
-        {
-          "rule": "R4",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R5",
-          "points": 10,
-          "detail": "发布距基准 10 天（≤14 天）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R6",
-          "points": 0,
-          "detail": "未命中商业噪音",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R7",
-          "points": 0,
-          "detail": "未命中传闻表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R8",
-          "points": -35,
-          "detail": "泛新闻特征：expatica",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R9",
-          "points": 0,
-          "detail": "未命中情绪化表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R10",
-          "points": 0,
-          "detail": "未命中已发布条目",
-          "duplicate": false,
-          "matches": []
-        }
-      ],
-      "contentious": false,
-      "duplicate_of": "",
-      "source_tier": "media",
-      "source_id": "expatica",
-      "number_signal_hits": 0,
-      "number_token_count": 1,
-      "has_number": true,
-      "number_density": 0.0,
-      "age_days": 10,
-      "rank": 198
+      "age_days": 33,
+      "rank": 217
     },
     {
       "id": "u48f4a99e64",
@@ -18209,7 +19881,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 31,
-      "rank": 199
+      "rank": 218
     },
     {
       "id": "u70ddf5fafd",
@@ -18299,7 +19971,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 33,
-      "rank": 200
+      "rank": 219
     },
     {
       "id": "u899bf3fd34",
@@ -18389,7 +20061,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 23,
-      "rank": 201
+      "rank": 220
     },
     {
       "id": "u61ae82b53f",
@@ -18479,7 +20151,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 18,
-      "rank": 202
+      "rank": 221
     },
     {
       "id": "uc7eeed484c",
@@ -18569,7 +20241,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 18,
-      "rank": 203
+      "rank": 222
     },
     {
       "id": "u838cfefef8",
@@ -18657,271 +20329,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 16,
-      "rank": 204
-    },
-    {
-      "id": "u7a2f290a0f",
-      "title": "Is Vietnam Still an Affordable Place to Live? What the 2026 Expat Index Tells Us - Vietcetera",
-      "source": "Vietcetera",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNSHd4WTI1Umt2ZnB1X2NHM083OTlLNld0RnFPck1wREFvb3VVS1NZYXg1QlV0bWMySE5yYnJIUWNfYlV1Wmh3bmQ0WmRKTDVaUzJNbENQVVBLY1VXQmYtaHZlMTY3UGF2MEpERXJxWVp4ZEdDWXFsbVlnQ0UybWRYYjljRWp4d3hWZkMwWGFyQTc1YWtGeVZqTkllYVU1YzlKbEVVQmFCT1_SAa4BQVVfeXFMTzhCeVJyMTVKR2xySnJrMDdXcWRPSll2UkRZbElOd2V0QWg0NlFZTFF4Wmh3WWRfSm9zWHZ0ZkdlbWQ3QUtyWndVWW1fTzJOWFkzcEZzNHlxSy1RekZ6V1oxRGdrcXFSMDU2VWwtNnZfRVlEdzEyTlR5aTFXNnQwSmJEb2VIOGlIY1pDaXlvS3lOX1hvWDNkUE9WUkJOU0NMX3NONTRkR1ZPQzdjUXJ3?oc=5",
-      "published_at": "2026-11-16",
-      "query": "\"cost of living\" expat policy OR rule when:14d",
-      "band": "archive",
-      "band_reason": "score",
-      "rule_score": -25,
-      "rule_hits": [
-        {
-          "rule": "R1",
-          "points": 0,
-          "detail": "来源不在白名单（tier=media 或表外）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R3",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R4",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R5",
-          "points": 10,
-          "detail": "发布距基准 13 天（≤14 天）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R6",
-          "points": 0,
-          "detail": "未命中商业噪音",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R7",
-          "points": 0,
-          "detail": "未命中传闻表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R8",
-          "points": -35,
-          "detail": "泛新闻特征：expat",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R9",
-          "points": 0,
-          "detail": "未命中情绪化表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R10",
-          "points": 0,
-          "detail": "未命中已发布条目",
-          "duplicate": false,
-          "matches": []
-        }
-      ],
-      "contentious": false,
-      "duplicate_of": "",
-      "source_tier": "none",
-      "source_id": "",
-      "number_signal_hits": 0,
-      "number_token_count": 1,
-      "has_number": true,
-      "number_density": 0.0,
-      "age_days": 13,
-      "rank": 205
-    },
-    {
-      "id": "u1a69d2b602",
-      "title": "4 Top Asian Destinations for Retirement: Affordable, Comfortable, and Expat-Friendly Options - Investopedia",
-      "source": "Investopedia",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOV1o0SU1aMUhJOUpob1h3ZlpoWjJjTkVuaHBManJUWjJrVmhpak5XM1hLLW5kd1ltU1Z6dlIyam5GQlhGSGItdFZOb204b09QY2pHMHhGTTZ0ZjVJMkVYLXJXVFpmam5fN3lFVFZ4MjlaRXpKcUUzelRrTV9zMGVCcmZSb0dMTWJFWm5lU3NWZ0tjdkp3WUxkM1dvWGlJOVRIcHlfRzZaXzR1anV2WlJPTmNoclREaG5jS0xaM0xjVGdhVW16R1E?oc=5",
-      "published_at": "2026-11-17",
-      "query": "\"cost of living\" expat policy OR rule when:14d",
-      "band": "archive",
-      "band_reason": "score",
-      "rule_score": -25,
-      "rule_hits": [
-        {
-          "rule": "R1",
-          "points": 0,
-          "detail": "来源不在白名单（tier=media 或表外）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R3",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R4",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R5",
-          "points": 10,
-          "detail": "发布距基准 12 天（≤14 天）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R6",
-          "points": 0,
-          "detail": "未命中商业噪音",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R7",
-          "points": 0,
-          "detail": "未命中传闻表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R8",
-          "points": -35,
-          "detail": "泛新闻特征：retirement、expat",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R9",
-          "points": 0,
-          "detail": "未命中情绪化表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R10",
-          "points": 0,
-          "detail": "未命中已发布条目",
-          "duplicate": false,
-          "matches": []
-        }
-      ],
-      "contentious": false,
-      "duplicate_of": "",
-      "source_tier": "none",
-      "source_id": "",
-      "number_signal_hits": 0,
-      "number_token_count": 1,
-      "has_number": true,
-      "number_density": 0.0,
-      "age_days": 12,
-      "rank": 206
-    },
-    {
-      "id": "u488c22a8d5",
-      "title": "Ras Al Khaimah Named the World’s Best City for Expats in 2026 - WOW-RAK",
-      "source": "WOW-RAK",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBzMU5kN05IZlIyNnNDN1I0UkRYU29GVHVhNzI1bE8tbll2clIydnRaaVlPY3hlQnRQR0dla2dYamtsMUlZZ1RSS1pWcFk0cFlobHpGam9LQ1FPN1BEYktZcnp4TXd4Ykk?oc=5",
-      "published_at": "2026-11-19",
-      "query": "\"cost of living\" expat policy OR rule when:14d",
-      "band": "archive",
-      "band_reason": "score",
-      "rule_score": -25,
-      "rule_hits": [
-        {
-          "rule": "R1",
-          "points": 0,
-          "detail": "来源不在白名单（tier=media 或表外）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R3",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R4",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R5",
-          "points": 10,
-          "detail": "发布距基准 10 天（≤14 天）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R6",
-          "points": 0,
-          "detail": "未命中商业噪音",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R7",
-          "points": 0,
-          "detail": "未命中传闻表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R8",
-          "points": -35,
-          "detail": "泛新闻特征：expats",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R9",
-          "points": 0,
-          "detail": "未命中情绪化表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R10",
-          "points": 0,
-          "detail": "未命中已发布条目",
-          "duplicate": false,
-          "matches": []
-        }
-      ],
-      "contentious": false,
-      "duplicate_of": "",
-      "source_tier": "none",
-      "source_id": "",
-      "number_signal_hits": 0,
-      "number_token_count": 1,
-      "has_number": true,
-      "number_density": 0.0,
-      "age_days": 10,
-      "rank": 207
+      "rank": 223
     },
     {
       "id": "u4e9a966f88",
@@ -18981,7 +20389,7 @@
         {
           "rule": "R8",
           "points": -35,
-          "detail": "泛新闻特征：best countries、expats",
+          "detail": "泛新闻特征：best countries",
           "duplicate": false,
           "matches": []
         },
@@ -19009,95 +20417,7 @@
       "has_number": true,
       "number_density": 0.0,
       "age_days": 10,
-      "rank": 208
-    },
-    {
-      "id": "u24a323520e",
-      "title": "8 Cities in South America That Are Becoming Retirement Hot Spots - AOL.com",
-      "source": "AOL.com",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNZnRBaTlGUXJFZTNTeTlDU0lPR0FtbFNyc3k3WFhQQ0tTSXRoaTUxd01SNDF3OEY1dC03TldaaGZoX2toT0RsTVBaeVJYTGFnRDdPNGVmM29fd1o2czI5MlVTNzk2SGhkRV9zamNSa1poblBfMFYweUU4VUdPZ254dQ?oc=5",
-      "published_at": "2026-11-26",
-      "query": "\"cost of living\" expat policy OR rule when:14d",
-      "band": "archive",
-      "band_reason": "score",
-      "rule_score": -25,
-      "rule_hits": [
-        {
-          "rule": "R1",
-          "points": 0,
-          "detail": "来源不在白名单（tier=media 或表外）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R3",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R4",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R5",
-          "points": 10,
-          "detail": "发布距基准 3 天（≤14 天）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R6",
-          "points": 0,
-          "detail": "未命中商业噪音",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R7",
-          "points": 0,
-          "detail": "未命中传闻表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R8",
-          "points": -35,
-          "detail": "泛新闻特征：retirement",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R9",
-          "points": 0,
-          "detail": "未命中情绪化表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R10",
-          "points": 0,
-          "detail": "未命中已发布条目",
-          "duplicate": false,
-          "matches": []
-        }
-      ],
-      "contentious": false,
-      "duplicate_of": "",
-      "source_tier": "none",
-      "source_id": "",
-      "number_signal_hits": 0,
-      "number_token_count": 1,
-      "has_number": true,
-      "number_density": 0.0,
-      "age_days": 3,
-      "rank": 209
+      "rank": 224
     },
     {
       "id": "u717d23127f",
@@ -19157,7 +20477,7 @@
         {
           "rule": "R8",
           "points": -35,
-          "detail": "泛新闻特征：best places、retire、expats",
+          "detail": "泛新闻特征：best places",
           "duplicate": false,
           "matches": []
         },
@@ -19185,7 +20505,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 3,
-      "rank": 210
+      "rank": 225
     },
     {
       "id": "u4c2a6b5f46",
@@ -19245,7 +20565,7 @@
         {
           "rule": "R8",
           "points": -35,
-          "detail": "泛新闻特征：best and worst cities、worst、expats",
+          "detail": "泛新闻特征：best and worst cities、worst",
           "duplicate": false,
           "matches": []
         },
@@ -19273,95 +20593,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 2,
-      "rank": 211
-    },
-    {
-      "id": "u0e1b25b25e",
-      "title": "Thinking of Moving Abroad? 10 Expat-Friendly Countries – and 6 That Make It Tough - Yahoo",
-      "source": "Yahoo",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNc2FGcWdFZU1yaGFHNFJmMkJrdjcxT2pGc294R1FyZ2dLV2w1cGwxcVg2TXBBZXpYSW9OVW1jRnB1Mlk0Y0ROSXN4ZTN6aDAxNmtydFhtUE04d0tuQlBNTm9Cd0lRQkpGeG1iOEs3VndmVHpjaVdRUkdJWlY0RFJGZUxtZDItSm13MXlsY3NJTUxoV25IWVYwUzVyTFcxZw?oc=5",
-      "published_at": "2026-11-29",
-      "query": "\"cost of living\" expat policy OR rule when:14d",
-      "band": "archive",
-      "band_reason": "score",
-      "rule_score": -25,
-      "rule_hits": [
-        {
-          "rule": "R1",
-          "points": 0,
-          "detail": "来源不在白名单（tier=media 或表外）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R3",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R4",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R5",
-          "points": 10,
-          "detail": "发布距基准 0 天（≤14 天）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R6",
-          "points": 0,
-          "detail": "未命中商业噪音",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R7",
-          "points": 0,
-          "detail": "未命中传闻表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R8",
-          "points": -35,
-          "detail": "泛新闻特征：expat",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R9",
-          "points": 0,
-          "detail": "未命中情绪化表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R10",
-          "points": 0,
-          "detail": "未命中已发布条目",
-          "duplicate": false,
-          "matches": []
-        }
-      ],
-      "contentious": false,
-      "duplicate_of": "",
-      "source_tier": "none",
-      "source_id": "",
-      "number_signal_hits": 0,
-      "number_token_count": 2,
-      "has_number": true,
-      "number_density": 0.0,
-      "age_days": 0,
-      "rank": 212
+      "rank": 226
     },
     {
       "id": "ub5dab930d0",
@@ -19449,7 +20681,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 24,
-      "rank": 213
+      "rank": 227
     },
     {
       "id": "u7f0b91e5b1",
@@ -19537,887 +20769,7 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 34,
-      "rank": 214
-    },
-    {
-      "id": "u658d983fcd",
-      "title": "Bracing for midterms: Americans at the UG on voting as an expat - UKrant",
-      "source": "UKrant",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOQkNjeXNYbXdicWxRSG5qcTdnZzFsQnVpRS1LODFqWkZsS05vQXlzd2l6Ri1NUjI1QTNOTHNmMlRzRUhxYmNaQkVJV29McUY1R3BpWVdYd0FJTDFhVkJKREt4eGM0R0xPZTkzVmIxSFk2MHYzMG9OMkx5VHpndWlXMVNnU3hvd3ZkUC1IMVloQU5PZDB6NmNsMjJPYTBHOUU?oc=5",
-      "published_at": "2026-10-28",
-      "query": "\"cost of living\" expat policy OR rule when:14d",
-      "band": "archive",
-      "band_reason": "score",
-      "rule_score": -35,
-      "rule_hits": [
-        {
-          "rule": "R1",
-          "points": 0,
-          "detail": "来源不在白名单（tier=media 或表外）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R3",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R4",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R5",
-          "points": 0,
-          "detail": "发布距基准 32 天（>14 天）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R6",
-          "points": 0,
-          "detail": "未命中商业噪音",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R7",
-          "points": 0,
-          "detail": "未命中传闻表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R8",
-          "points": -35,
-          "detail": "泛新闻特征：expat",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R9",
-          "points": 0,
-          "detail": "未命中情绪化表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R10",
-          "points": 0,
-          "detail": "未命中已发布条目",
-          "duplicate": false,
-          "matches": []
-        }
-      ],
-      "contentious": false,
-      "duplicate_of": "",
-      "source_tier": "none",
-      "source_id": "",
-      "number_signal_hits": 0,
-      "number_token_count": 0,
-      "has_number": false,
-      "number_density": 0.0,
-      "age_days": 32,
-      "rank": 215
-    },
-    {
-      "id": "ubfd5db4277",
-      "title": "5 best credit cards for foreigners in Thailand (2026) - Expatica",
-      "source": "Expatica",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQLU45cUZiN3Zua1FhR2d0dzJzZ0d1S29UMWd4bEdlQ2NHSElBT05wT3d0RHVaQnFuNlBOOWtQa2NtbkFBMGc1X0VfZFhvTHNSdVdwWk1XSldMY1dpam5zX2dKYWk3RjNmVXlJRXJsRndhNnFFeHlZUXRyNXcxRmxWS1BUZVVRcWFObGdKRFNPMkhZRjBMMy02Zm1B?oc=5",
-      "published_at": "2026-10-28",
-      "query": "Thailand OR Malaysia OR Portugal OR \"United Arab Emirates\" visa rule when:14d",
-      "band": "archive",
-      "band_reason": "score",
-      "rule_score": -35,
-      "rule_hits": [
-        {
-          "rule": "R1",
-          "points": 0,
-          "detail": "来源不在白名单（tier=media 或表外）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R3",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R4",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R5",
-          "points": 0,
-          "detail": "发布距基准 32 天（>14 天）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R6",
-          "points": 0,
-          "detail": "未命中商业噪音",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R7",
-          "points": 0,
-          "detail": "未命中传闻表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R8",
-          "points": -35,
-          "detail": "泛新闻特征：expatica",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R9",
-          "points": 0,
-          "detail": "未命中情绪化表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R10",
-          "points": 0,
-          "detail": "未命中已发布条目",
-          "duplicate": false,
-          "matches": []
-        }
-      ],
-      "contentious": false,
-      "duplicate_of": "",
-      "source_tier": "media",
-      "source_id": "expatica",
-      "number_signal_hits": 0,
-      "number_token_count": 2,
-      "has_number": true,
-      "number_density": 0.0,
-      "age_days": 32,
-      "rank": 216
-    },
-    {
-      "id": "u0a14df6071",
-      "title": "Best USD accounts in Thailand for expats 2026 - Expatica",
-      "source": "Expatica",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOenRkeExHcktyb0lpMnlwT0t3MkNOS2RUYThqLWt2XzRTZkhaWGlPa3ctdkMxX0hBNjQ2c1VJU212blZHRmliMGRhUkhGa3U0bG54MW1lUlNrSjY5UVMtci0tM0Q0bTd5cXVQTzFRUWNDeks3Y0N6UkZvZmdfWXFkMl9XSF92Zw?oc=5",
-      "published_at": "2026-10-29",
-      "query": "Thailand OR Malaysia OR Portugal OR \"United Arab Emirates\" visa rule when:14d",
-      "band": "archive",
-      "band_reason": "score",
-      "rule_score": -35,
-      "rule_hits": [
-        {
-          "rule": "R1",
-          "points": 0,
-          "detail": "来源不在白名单（tier=media 或表外）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R3",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R4",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R5",
-          "points": 0,
-          "detail": "发布距基准 31 天（>14 天）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R6",
-          "points": 0,
-          "detail": "未命中商业噪音",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R7",
-          "points": 0,
-          "detail": "未命中传闻表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R8",
-          "points": -35,
-          "detail": "泛新闻特征：expats、expatica",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R9",
-          "points": 0,
-          "detail": "未命中情绪化表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R10",
-          "points": 0,
-          "detail": "未命中已发布条目",
-          "duplicate": false,
-          "matches": []
-        }
-      ],
-      "contentious": false,
-      "duplicate_of": "",
-      "source_tier": "media",
-      "source_id": "expatica",
-      "number_signal_hits": 0,
-      "number_token_count": 1,
-      "has_number": true,
-      "number_density": 0.0,
-      "age_days": 31,
-      "rank": 217
-    },
-    {
-      "id": "u201ea95024",
-      "title": "How to Retire in the Philippines: A Guide - SmartAsset",
-      "source": "SmartAsset",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE82TkU1T29iRVRHamIwTmxUUkVsNXpPMWpTdERfUE5lRDZXSDRwNXNfMVhXWDNaZmFwUm9oNHExWkN6eXdmX3ZSNVdCUWh4WDJCNWZIYkt3T0d4MlVzY25GMm9SR3EtZDRwUWVwc1ZRVlE5SzZC?oc=5",
-      "published_at": "2026-10-30",
-      "query": "\"cost of living\" expat policy OR rule when:14d",
-      "band": "archive",
-      "band_reason": "score",
-      "rule_score": -35,
-      "rule_hits": [
-        {
-          "rule": "R1",
-          "points": 0,
-          "detail": "来源不在白名单（tier=media 或表外）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R3",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R4",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R5",
-          "points": 0,
-          "detail": "发布距基准 30 天（>14 天）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R6",
-          "points": 0,
-          "detail": "未命中商业噪音",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R7",
-          "points": 0,
-          "detail": "未命中传闻表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R8",
-          "points": -35,
-          "detail": "泛新闻特征：retire",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R9",
-          "points": 0,
-          "detail": "未命中情绪化表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R10",
-          "points": 0,
-          "detail": "未命中已发布条目",
-          "duplicate": false,
-          "matches": []
-        }
-      ],
-      "contentious": false,
-      "duplicate_of": "",
-      "source_tier": "none",
-      "source_id": "",
-      "number_signal_hits": 0,
-      "number_token_count": 0,
-      "has_number": false,
-      "number_density": 0.0,
-      "age_days": 30,
-      "rank": 218
-    },
-    {
-      "id": "uc4aa4d4673",
-      "title": "UK budget brings good and bad news for British expat pensioners in Europe - Majorca Daily Bulletin",
-      "source": "Majorca Daily Bulletin",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQUFhiR0x0M0dpTnV6OTBNckFRQlFiTHJ0SFJaam82QmdoMmE2bjV5YUtSazNYQW04dXlYYThuSVZPWTNOZDE3c0lGN1FPa0VCZHZvQkZkZ3RROWU2dFR6WjM3c2pzdGQ5LWNLa21QNW9FdUxKTkFvTXlERDlBTWpNLVhpbXl1aGdaTzVvRG4xdFlWTFk2X19RYmhIYl81enRmV0Rfem1WUkNFSzd4aWdCZl9TQ2JaakYyV21ab0hMS3hCalV4RjlDTEpkSzJZcWROTlhIZtIB1AFBVV95cUxOaDY4SzBHZWJINjFjeFE3M3h1RWZVTFJMdEJwMlZSdnMxTkVQMzlqQWpaS1lwRnBlTlh6ZEhCakQza25oWl9ad2k3NldIVjNXWEF6YkNrZy1sUXlEaUZ2ZkFSVVhIVDlaMnIxRW9fbGZDcXBpTWtkQVNDaExtS0F4SmV4YjNycEhadXZTTVgwSzAzUHVtOVJDcHRINDNjZHZvNFVyT1Mzb3F6ZXY0YWMybWNjNlFsdmRneklDZjY1QlBjT0NZNDA2Ni1JUk5hLTVmMXJXXw?oc=5",
-      "published_at": "2026-10-31",
-      "query": "\"cost of living\" expat policy OR rule when:14d",
-      "band": "archive",
-      "band_reason": "score",
-      "rule_score": -35,
-      "rule_hits": [
-        {
-          "rule": "R1",
-          "points": 0,
-          "detail": "来源不在白名单（tier=media 或表外）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R3",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R4",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R5",
-          "points": 0,
-          "detail": "发布距基准 29 天（>14 天）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R6",
-          "points": 0,
-          "detail": "未命中商业噪音",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R7",
-          "points": 0,
-          "detail": "未命中传闻表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R8",
-          "points": -35,
-          "detail": "泛新闻特征：expat",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R9",
-          "points": 0,
-          "detail": "未命中情绪化表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R10",
-          "points": 0,
-          "detail": "未命中已发布条目",
-          "duplicate": false,
-          "matches": []
-        }
-      ],
-      "contentious": false,
-      "duplicate_of": "",
-      "source_tier": "none",
-      "source_id": "",
-      "number_signal_hits": 0,
-      "number_token_count": 0,
-      "has_number": false,
-      "number_density": 0.0,
-      "age_days": 29,
-      "rank": 219
-    },
-    {
-      "id": "u631cf4f8ce",
-      "title": "Malaysia to ease work restrictions on expats' spouses, but will it make a difference? - CNA",
-      "source": "CNA",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQQjlaWWRsS2JyODAwS3kwQi1ScEpvdzFIbVFEWmFHMTZSRVl6V3VPcElDQ1VRWFBLVURoMFRTZTFvNkNKU3BZM2dkcUhVcXdWY09jdm95cDhoeTZERGNreEJoTTJ0ZXppY005cm9JVWtNZEFIZmNvenkwdXNPZnZDVkNTWTBIR28?oc=5",
-      "published_at": "2026-11-01",
-      "query": "\"cost of living\" expat policy OR rule when:14d",
-      "band": "archive",
-      "band_reason": "score",
-      "rule_score": -35,
-      "rule_hits": [
-        {
-          "rule": "R1",
-          "points": 0,
-          "detail": "来源不在白名单（tier=media 或表外）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R3",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R4",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R5",
-          "points": 0,
-          "detail": "发布距基准 28 天（>14 天）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R6",
-          "points": 0,
-          "detail": "未命中商业噪音",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R7",
-          "points": 0,
-          "detail": "未命中传闻表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R8",
-          "points": -35,
-          "detail": "泛新闻特征：expats",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R9",
-          "points": 0,
-          "detail": "未命中情绪化表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R10",
-          "points": 0,
-          "detail": "未命中已发布条目",
-          "duplicate": false,
-          "matches": []
-        }
-      ],
-      "contentious": false,
-      "duplicate_of": "",
-      "source_tier": "none",
-      "source_id": "",
-      "number_signal_hits": 0,
-      "number_token_count": 0,
-      "has_number": false,
-      "number_density": 0.0,
-      "age_days": 28,
-      "rank": 220
-    },
-    {
-      "id": "u66c946fa10",
-      "title": "First Canadian winter guide for newcomers - Expatica",
-      "source": "Expatica",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNZE5QWFFpX29nRVE2dnptbGw3Q3JIcjFmeVhOSEdlenpNTXk5WVYyN2ROS3AzNy03SHFlV0F0UGYyRmdvNGlKb2tUNGFGX1g0SWx1SG5sRkJNZUdqV2dSRDhad1VYM3J0RWlULUdoSHhkcDA0Mjg1QVNuRHA3eWFIOVZrdFltZFFKMDVfTGZCWEVXVVJGU09iOEtJY2Y?oc=5",
-      "published_at": "2026-11-02",
-      "query": "\"cost of living\" expat policy OR rule when:14d",
-      "band": "archive",
-      "band_reason": "score",
-      "rule_score": -35,
-      "rule_hits": [
-        {
-          "rule": "R1",
-          "points": 0,
-          "detail": "来源不在白名单（tier=media 或表外）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R3",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R4",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R5",
-          "points": 0,
-          "detail": "发布距基准 27 天（>14 天）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R6",
-          "points": 0,
-          "detail": "未命中商业噪音",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R7",
-          "points": 0,
-          "detail": "未命中传闻表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R8",
-          "points": -35,
-          "detail": "泛新闻特征：expatica",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R9",
-          "points": 0,
-          "detail": "未命中情绪化表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R10",
-          "points": 0,
-          "detail": "未命中已发布条目",
-          "duplicate": false,
-          "matches": []
-        }
-      ],
-      "contentious": false,
-      "duplicate_of": "",
-      "source_tier": "media",
-      "source_id": "expatica",
-      "number_signal_hits": 0,
-      "number_token_count": 0,
-      "has_number": false,
-      "number_density": 0.0,
-      "age_days": 27,
-      "rank": 221
-    },
-    {
-      "id": "u8e5bef7cdc",
-      "title": "Expat Financial Planning in 2026 - WSJ",
-      "source": "WSJ",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPTUYxeGY0S1VVU1pwTkpUQTlDU1RHTWpnM2dUWXhIODJ0QzF6c2N1dmliWFdYWFR5bUxzMnQxR0hpd1NZN1QzVVBWMjlVTUdmeHBSM0pnZWZfWFlFY3BBSi16Rk52M3FkbzBGbkM4YzdPZXhhTnJYT3BUYjJwendqUHpJNzBYQ0ltZ3ZEWU8xYktzUQ?oc=5",
-      "published_at": "2026-11-04",
-      "query": "\"cost of living\" expat policy OR rule when:14d",
-      "band": "archive",
-      "band_reason": "score",
-      "rule_score": -35,
-      "rule_hits": [
-        {
-          "rule": "R1",
-          "points": 0,
-          "detail": "来源不在白名单（tier=media 或表外）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R3",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R4",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R5",
-          "points": 0,
-          "detail": "发布距基准 25 天（>14 天）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R6",
-          "points": 0,
-          "detail": "未命中商业噪音",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R7",
-          "points": 0,
-          "detail": "未命中传闻表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R8",
-          "points": -35,
-          "detail": "泛新闻特征：expat",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R9",
-          "points": 0,
-          "detail": "未命中情绪化表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R10",
-          "points": 0,
-          "detail": "未命中已发布条目",
-          "duplicate": false,
-          "matches": []
-        }
-      ],
-      "contentious": false,
-      "duplicate_of": "",
-      "source_tier": "none",
-      "source_id": "",
-      "number_signal_hits": 0,
-      "number_token_count": 1,
-      "has_number": true,
-      "number_density": 0.0,
-      "age_days": 25,
-      "rank": 222
-    },
-    {
-      "id": "ub30823562a",
-      "title": "Renting a property in Belgium - Expatica",
-      "source": "Expatica",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9vTXhqbU5fX0wtekV5MzBCdDVXbU83NHNtMWlMUlRmWnZwRXBsNHMxUHdadTA2a28wWjdRdzVKRHNMMHRfWnl2d0s4Z0pQSnVQZ1dGN0pGOTN2VFY2V21fMEM4em5jeElxUjFLemNSZWN4cU8yU3c?oc=5",
-      "published_at": "2026-11-04",
-      "query": "\"cost of living\" expat policy OR rule when:14d",
-      "band": "archive",
-      "band_reason": "score",
-      "rule_score": -35,
-      "rule_hits": [
-        {
-          "rule": "R1",
-          "points": 0,
-          "detail": "来源不在白名单（tier=media 或表外）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R3",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R4",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R5",
-          "points": 0,
-          "detail": "发布距基准 25 天（>14 天）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R6",
-          "points": 0,
-          "detail": "未命中商业噪音",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R7",
-          "points": 0,
-          "detail": "未命中传闻表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R8",
-          "points": -35,
-          "detail": "泛新闻特征：expatica",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R9",
-          "points": 0,
-          "detail": "未命中情绪化表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R10",
-          "points": 0,
-          "detail": "未命中已发布条目",
-          "duplicate": false,
-          "matches": []
-        }
-      ],
-      "contentious": false,
-      "duplicate_of": "",
-      "source_tier": "media",
-      "source_id": "expatica",
-      "number_signal_hits": 0,
-      "number_token_count": 0,
-      "has_number": false,
-      "number_density": 0.0,
-      "age_days": 25,
-      "rank": 223
-    },
-    {
-      "id": "ueae784c620",
-      "title": "Minimum wage rise not sufficient to make me stay, says Portuguese expat - Luxembourg Times",
-      "source": "Luxembourg Times",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPY2dFZVRZYThOSjdrdTYyWjNpaWs5bE14NjlGeFNGVkMwZDhiZWppeFJDcGd5Uy04U3F4aVowZ2JidmpMaG1BYXF3SHRJQ1lZRGczZDNNQ2Z0VlhIdFcwQXpEb3dwVlUteXFOdnl2dGNaUXE0YjVwZll3bXVzbVphNm9HSGtsM3c5SktzV2NocGEweFAxUDNMNW5rTS10MktpeDNqVGt1TnV6VExpTjdzenNhQlZPQ2M1b2xwSQ?oc=5",
-      "published_at": "2026-11-05",
-      "query": "\"cost of living\" expat policy OR rule when:14d",
-      "band": "archive",
-      "band_reason": "score",
-      "rule_score": -35,
-      "rule_hits": [
-        {
-          "rule": "R1",
-          "points": 0,
-          "detail": "来源不在白名单（tier=media 或表外）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R3",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R4",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R5",
-          "points": 0,
-          "detail": "发布距基准 24 天（>14 天）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R6",
-          "points": 0,
-          "detail": "未命中商业噪音",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R7",
-          "points": 0,
-          "detail": "未命中传闻表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R8",
-          "points": -35,
-          "detail": "泛新闻特征：expat",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R9",
-          "points": 0,
-          "detail": "未命中情绪化表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R10",
-          "points": 0,
-          "detail": "未命中已发布条目",
-          "duplicate": false,
-          "matches": []
-        }
-      ],
-      "contentious": false,
-      "duplicate_of": "",
-      "source_tier": "none",
-      "source_id": "",
-      "number_signal_hits": 0,
-      "number_token_count": 0,
-      "has_number": false,
-      "number_density": 0.0,
-      "age_days": 24,
-      "rank": 224
+      "rank": 228
     },
     {
       "id": "ua5231b1d5d",
@@ -20505,358 +20857,6 @@
       "has_number": false,
       "number_density": 0.0,
       "age_days": 23,
-      "rank": 225
-    },
-    {
-      "id": "u9646dde796",
-      "title": "The cost of living in the Netherlands - updated in 2026 - Expatica",
-      "source": "Expatica",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNU2VWdFFZVU9iTXlZdkFneDJLR01Rb2JyTVJ6QUlfTzRTSWpUU3g4T1NuTktGMmdObElMclVRQWxBMVhhQ1VoM0Vac0R0Q2FTQkswOG0xZjh2RFpyemx4Uk1SVXBSdk05cnNKS25EVm5kZ0R5Z3RJODN3b1diQ0gxUUVkR3BCQQ?oc=5",
-      "published_at": "2026-11-12",
-      "query": "\"cost of living\" expat policy OR rule when:14d",
-      "band": "archive",
-      "band_reason": "score",
-      "rule_score": -35,
-      "rule_hits": [
-        {
-          "rule": "R1",
-          "points": 0,
-          "detail": "来源不在白名单（tier=media 或表外）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R3",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R4",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R5",
-          "points": 0,
-          "detail": "发布距基准 17 天（>14 天）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R6",
-          "points": 0,
-          "detail": "未命中商业噪音",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R7",
-          "points": 0,
-          "detail": "未命中传闻表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R8",
-          "points": -35,
-          "detail": "泛新闻特征：expatica",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R9",
-          "points": 0,
-          "detail": "未命中情绪化表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R10",
-          "points": 0,
-          "detail": "未命中已发布条目",
-          "duplicate": false,
-          "matches": []
-        }
-      ],
-      "contentious": false,
-      "duplicate_of": "",
-      "source_tier": "media",
-      "source_id": "expatica",
-      "number_signal_hits": 0,
-      "number_token_count": 1,
-      "has_number": true,
-      "number_density": 0.0,
-      "age_days": 17,
-      "rank": 226
-    },
-    {
-      "id": "uaa88d3f43a",
-      "title": "Discover an Affordable Retirement in This Charming Panama Town - Money Talks News",
-      "source": "Money Talks News",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcms1aVRuemszekZ1VWItSy1xVVdjUHFQOG1qeFhqZ3Zjb3lyWXhPa1lSS2QtazhTREtlSF9HRjdFNG4wTDJRZmtkQnRSNkNtY1JQMTVNMFdFcVh1SXIwV3NmZllKZ1ZpLXVOcndVaVNaTnVhR1M3NzJnc3ZwcnRfLWdaOGFKUy15VDJ3ZTFjRUJOanBzYlFkYUxORVNzS2dyQ1p5N21fcG1zMV8walFDdHBn?oc=5",
-      "published_at": "2026-11-12",
-      "query": "\"cost of living\" expat policy OR rule when:14d",
-      "band": "archive",
-      "band_reason": "score",
-      "rule_score": -35,
-      "rule_hits": [
-        {
-          "rule": "R1",
-          "points": 0,
-          "detail": "来源不在白名单（tier=media 或表外）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R3",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R4",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R5",
-          "points": 0,
-          "detail": "发布距基准 17 天（>14 天）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R6",
-          "points": 0,
-          "detail": "未命中商业噪音",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R7",
-          "points": 0,
-          "detail": "未命中传闻表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R8",
-          "points": -35,
-          "detail": "泛新闻特征：retirement",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R9",
-          "points": 0,
-          "detail": "未命中情绪化表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R10",
-          "points": 0,
-          "detail": "未命中已发布条目",
-          "duplicate": false,
-          "matches": []
-        }
-      ],
-      "contentious": false,
-      "duplicate_of": "",
-      "source_tier": "none",
-      "source_id": "",
-      "number_signal_hits": 0,
-      "number_token_count": 0,
-      "has_number": false,
-      "number_density": 0.0,
-      "age_days": 17,
-      "rank": 227
-    },
-    {
-      "id": "u4240e5154f",
-      "title": "Expat Tales: The honest trade-offs of moving from Wellington to Canada - Stuff",
-      "source": "Stuff",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNTVlVT2VqUTNCQ3JiSElfakRfRHlwbGhvMmxOVHBsQUVHMFZVSjBGNTFLNmVha01VOGxWaFU5SjlJT0g2VXk4NVE4QlJvYnRwbzJDRDZsVENNNjlqUTAta1JVOVZNcXp1VE5zX1R3WnZvZVRjQWRvYnNjUkNfbmc0Qm95WjNJOVlOZlF0UGVZQ0Z6ODNfak0zcE5GTkFNZGE1UVlLVFA3Q3hTTXZtTlZMSFhDazFZdF9rMEdfY2JJcV8yWjQ?oc=5",
-      "published_at": "2026-11-14",
-      "query": "\"cost of living\" expat policy OR rule when:14d",
-      "band": "archive",
-      "band_reason": "score",
-      "rule_score": -35,
-      "rule_hits": [
-        {
-          "rule": "R1",
-          "points": 0,
-          "detail": "来源不在白名单（tier=media 或表外）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R3",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R4",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R5",
-          "points": 0,
-          "detail": "发布距基准 15 天（>14 天）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R6",
-          "points": 0,
-          "detail": "未命中商业噪音",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R7",
-          "points": 0,
-          "detail": "未命中传闻表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R8",
-          "points": -35,
-          "detail": "泛新闻特征：expat",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R9",
-          "points": 0,
-          "detail": "未命中情绪化表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R10",
-          "points": 0,
-          "detail": "未命中已发布条目",
-          "duplicate": false,
-          "matches": []
-        }
-      ],
-      "contentious": false,
-      "duplicate_of": "",
-      "source_tier": "none",
-      "source_id": "",
-      "number_signal_hits": 0,
-      "number_token_count": 0,
-      "has_number": false,
-      "number_density": 0.0,
-      "age_days": 15,
-      "rank": 228
-    },
-    {
-      "id": "u34848e1d4d",
-      "title": "'Australia, I'm out': Furious US expat calls Down Under a 'scam' - Sky News Australia",
-      "source": "Sky News Australia",
-      "url": "https://news.google.com/rss/articles/CBMisgJBVV95cUxNWGR3STJOaG9FY09tNXg0LXF6U3kzQmM4SkcwTGFOdXhMSjlPQ1R4OS1qbVN0bUIyZU1sRlA2MkM1M1Y1STJJSUZUeXhocDI5S21QZXNUWF90bnkwMUpCcUVHdTRXaVhWUnZhc3R1aWQyVXF1eE9EZE1wYlhxV3dmZE9hUm52Q1lvdjBwZkc0SmI4aWs2RkZSWXREeHFqUnRoVGY3TUEtWWtmLWtQNzQ1TW1tRzB1RV85Mk9tR2VjUS1wUVZsaVBhY3BxSVNoM0t5N1ZQRWtNRmNrVE1LZUZ1M2p5UVk1T0p6YlMwTFRrTzBVd3owdENFdS13VE9RSkNXSGhUUWQ5WHBtN2l0WlpfRDRYX2ZhYzZRZlJ4UzR2TE1yTk5PaE9LdXVhTXpUQzM0eEE?oc=5",
-      "published_at": "2026-10-27",
-      "query": "\"cost of living\" expat policy OR rule when:14d",
-      "band": "archive",
-      "band_reason": "score",
-      "rule_score": -55,
-      "rule_hits": [
-        {
-          "rule": "R1",
-          "points": 0,
-          "detail": "来源不在白名单（tier=media 或表外）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R3",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R4",
-          "points": 0,
-          "detail": "未命中",
-          "duplicate": false,
-          "matches": [],
-          "capped": false
-        },
-        {
-          "rule": "R5",
-          "points": 0,
-          "detail": "发布距基准 33 天（>14 天）",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R6",
-          "points": 0,
-          "detail": "未命中商业噪音",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R7",
-          "points": 0,
-          "detail": "未命中传闻表述",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R8",
-          "points": -35,
-          "detail": "泛新闻特征：expat",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R9",
-          "points": -20,
-          "detail": "情绪化表述：scam",
-          "duplicate": false,
-          "matches": []
-        },
-        {
-          "rule": "R10",
-          "points": 0,
-          "detail": "未命中已发布条目",
-          "duplicate": false,
-          "matches": []
-        }
-      ],
-      "contentious": true,
-      "duplicate_of": "",
-      "source_tier": "none",
-      "source_id": "",
-      "number_signal_hits": 0,
-      "number_token_count": 0,
-      "has_number": false,
-      "number_density": 0.0,
-      "age_days": 33,
       "rank": 229
     }
   ]

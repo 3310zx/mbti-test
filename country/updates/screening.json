@@ -75,8 +75,7 @@
         "\\bbest (?:and worst )?(?:cities|places|countries)\\b", "\\bworst\\b", "\\btop \\d+\\b",
         "\\branking\\b", "\\branked\\b", "\\blisticle\\b", "\\btourism\\b", "\\btourist\\b",
         "\\bflights?\\b", "\\bairlines?\\b", "\\bhotels?\\b", "\\bworld cup\\b", "\\bolympic\\w*\\b",
-        "\\btravel guide\\b", "\\bthings to know\\b", "\\bretire(?:ment)?\\b", "\\bliving abroad\\b",
-        "\\bexpat\\w*\\b",
+        "\\btravel guide\\b", "\\bthings to know\\b", "\\bliving abroad\\b",
         "榜单", "排行", "旅游", "航班", "酒店", "世界杯", "奥运", "移居故事", "生活成本排名", "攻略"
       ]
     },

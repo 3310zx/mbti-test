@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T14:48:25Z",
+  "generated_at": "2026-12-01T14:58:28Z",
   "reference_date": "2026-11-29",
   "thresholds": {
     "draft_min": 30,
@@ -303,7 +303,7 @@
     },
     "watch": {
       "label": "观察区",
-      "count": 51,
+      "count": 56,
       "items": [
         {
           "id": "uf8e09fa3f9",
@@ -390,6 +390,18 @@
           "duplicate_of": ""
         },
         {
+          "id": "uc2b0cdf406",
+          "title": "Italy Golden Visa Tax Benefits in 2026 - Expatica",
+          "source": "Expatica",
+          "published_at": "2026-10-26",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQQlRvMEl3TVRsdXYyZjZhSjlkbVg5cEttMS1TMTBnZzNhQ3ZJOU9qSHg2SVBMaE1reERWWW9sSk9qdXJjbGJuOHNZYlBVNTR1b3RCMVNibTRXeVRJRElVbTJKOXA5OGtUWWdXUnlrTzd5THhDM002bXlzNTZxWkptR0owWHRHcEtm?oc=5",
+          "rule_score": 20,
+          "rule_hits": "R3+20",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
           "id": "u3e11064a5f",
           "title": "UAE Golden Visa Holders Can Seek Free Return Document After Passport Loss Abroad - NDTV Profit",
           "source": "NDTV Profit",
@@ -431,6 +443,18 @@
           "source": "South China Morning Post",
           "published_at": "2026-11-01",
           "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUndsRjFscjQtY2V2VVoxZFFxaFd4YkEzU0pWVkNnVFVEZUQtSjlHVzlvWHVGZEw3TnpGZ01VRklFbFI5WldELVV6NXVqZnNNWE5ITzROSk5qZnozRGFIR1JlYTd6OGY3eWoyLUhfQjFmQThlZVJYN1JKYjh3LWlUc1ZHZXFlZDZSRFh1TENzdVhJQ0xibUZPSEVuOC0zT1V0WGZUVVBzSGN2YVg2Z0pEY1hBb2xqWTBoc3pHcC1EMmkwaFc5V3lwSGZ3?oc=5",
+          "rule_score": 20,
+          "rule_hits": "R3+20",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u4375e36246",
+          "title": "Digital nomad visa France: your options in 2026 - Expatica",
+          "source": "Expatica",
+          "published_at": "2026-11-02",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNWnlhUEFKWFJnNFN2SFgzc3J6N0VVOFo2R24zOEI3WGdqNEhZZ05FUEQ2SzlNXzdhemtkVTQ3VVFHTkVKMm84LUZZUXJyT0lMS0gtellEOU43dC1DYmVLazVKVXljN0h2bGdhSXZlLVRqRWNpdWNkQjQ1QlQ1a1k4Wg?oc=5",
           "rule_score": 20,
           "rule_hits": "R3+20",
           "band_reason": "score",
@@ -582,6 +606,18 @@
           "duplicate_of": ""
         },
         {
+          "id": "uefd4949229",
+          "title": "Digital Nomad Visa in Italy - Expatica",
+          "source": "Expatica",
+          "published_at": "2026-11-13",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAxdVBBbDQ0V2tocmYyUzh6N3VyeWtnQl9lUnUxc2dQWEJiQThFNVZZRUs1cTEwYmJOTWgzOWV1V1M5RFBnN3hiczktYURqMjk3cjNXTkQ3SjhIdFFNMlllZmdLODI2MW9td0x2aEpGSVpBd3VDMGRFdlhHekFxcDA?oc=5",
+          "rule_score": 20,
+          "rule_hits": "R3+20",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
           "id": "uf3e7c5e30c",
           "title": "How immigration policy plays out after Democrats sweep elections - The Washington Post",
           "source": "The Washington Post",
@@ -678,6 +714,18 @@
           "duplicate_of": ""
         },
         {
+          "id": "u14dda06d7e",
+          "title": "How to Retire in Uruguay: Costs, Visas and More - SmartAsset.com",
+          "source": "SmartAsset.com",
+          "published_at": "2026-11-19",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0xRVFLaEdURmMtS2V6Ym9hXy1wUi1CaTVWUF91Mm50UmdKUXFWQUxROC1QM0hoVk4tLWNlZ2lzUWVUeDQ1NlltckFJTHZDangzYUNjSnBrSzYzaEtKUnluTEdpVGFRQUVfWUE?oc=5",
+          "rule_score": 20,
+          "rule_hits": "R3+10 R5+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
           "id": "u657a23fc1f",
           "title": "Rep. María Elvira Salazar (R) on Trump’s immigration policy - The Washington Post",
           "source": "The Washington Post",
@@ -695,6 +743,18 @@
           "source": "ANTARA News",
           "published_at": "2026-11-19",
           "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQU1kyc2RWSEJVMldDa19QS2twMUlTYjlYeTZsRkx0cTZkZlZTYjJjczNRUmRPLXFrYkVHUDNzMk8wSTBtcDNUcHU3c2VoTjF2Wng4M3RjeGR0TjlSMWhVbnZXcXpWNHdGRzBJWndKTS01QnY5b2QzVUxFTG5ROWZQZlJna3NuRkhBY0JuWlFySEs3N29BMzdrVE5WdmdtMDc4NFIyLU9jU1dMREwtYlpWZWNJOHAxTWVsTExn0gG7AUFVX3lxTFBTWTJzZFZIQlUyV0NrX1BLa3AxSVNiOVh5NmxGTHRxNmRmVlNiMmNzM1FSZE8tcWtiRUdQM3MyTzBJMG1wM1RwdTdzZWhOMXZaeDgzdGN4ZHROOVIxaFVudldxelY0d0ZHMElad0pNLTVCdjlvZDNVTEVMblE5ZlBmUmdrc25GSEFjQm5aUXJISzc3b0EzN2tUTlZ2Z20wNzg0UjItT2NTV0xETC1iWlZlY0k4cDFNZWxMTGc?oc=5",
+          "rule_score": 20,
+          "rule_hits": "R3+10 R5+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "uc31326693d",
+          "title": "Portugal Job Search Visa: 2026 Rules and Alternatives - Expatica",
+          "source": "Expatica",
+          "published_at": "2026-11-19",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9ncUxpOVFPdlVkc01vb1lsdWZoLUZiTUFPQWRJeERHWEIxVV80ZFNacTl4UnM3S0kteE9Nd3l4LU04ZFdRRm1KOUtxQm43dDllYV9ucmNJeURTemlaWm5jYXlfNWE1YkxGb3VGMHVRNV9sNFVQU05BNG9FVDVtRlU?oc=5",
           "rule_score": 20,
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
@@ -921,7 +981,7 @@
     },
     "archive": {
       "label": "归档",
-      "count": 154,
+      "count": 149,
       "items": [
         {
           "id": "u38d711d3ce",
@@ -1668,6 +1728,30 @@
           "duplicate_of": ""
         },
         {
+          "id": "u7a2f290a0f",
+          "title": "Is Vietnam Still an Affordable Place to Live? What the 2026 Expat Index Tells Us - Vietcetera",
+          "source": "Vietcetera",
+          "published_at": "2026-11-16",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNSHd4WTI1Umt2ZnB1X2NHM083OTlLNld0RnFPck1wREFvb3VVS1NZYXg1QlV0bWMySE5yYnJIUWNfYlV1Wmh3bmQ0WmRKTDVaUzJNbENQVVBLY1VXQmYtaHZlMTY3UGF2MEpERXJxWVp4ZEdDWXFsbVlnQ0UybWRYYjljRWp4d3hWZkMwWGFyQTc1YWtGeVZqTkllYVU1YzlKbEVVQmFCT1_SAa4BQVVfeXFMTzhCeVJyMTVKR2xySnJrMDdXcWRPSll2UkRZbElOd2V0QWg0NlFZTFF4Wmh3WWRfSm9zWHZ0ZkdlbWQ3QUtyWndVWW1fTzJOWFkzcEZzNHlxSy1RekZ6V1oxRGdrcXFSMDU2VWwtNnZfRVlEdzEyTlR5aTFXNnQwSmJEb2VIOGlIY1pDaXlvS3lOX1hvWDNkUE9WUkJOU0NMX3NONTRkR1ZPQzdjUXJ3?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R5+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u1a69d2b602",
+          "title": "4 Top Asian Destinations for Retirement: Affordable, Comfortable, and Expat-Friendly Options - Investopedia",
+          "source": "Investopedia",
+          "published_at": "2026-11-17",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOV1o0SU1aMUhJOUpob1h3ZlpoWjJjTkVuaHBManJUWjJrVmhpak5XM1hLLW5kd1ltU1Z6dlIyam5GQlhGSGItdFZOb204b09QY2pHMHhGTTZ0ZjVJMkVYLXJXVFpmam5fN3lFVFZ4MjlaRXpKcUUzelRrTV9zMGVCcmZSb0dMTWJFWm5lU3NWZ0tjdkp3WUxkM1dvWGlJOVRIcHlfRzZaXzR1anV2WlJPTmNoclREaG5jS0xaM0xjVGdhVW16R1E?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R5+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
           "id": "u44f04d41bc",
           "title": "5 Places to Live in Colombia; 2 to Avoid - Where to Live in Colombia? - International Living",
           "source": "International Living",
@@ -1740,6 +1824,18 @@
           "duplicate_of": ""
         },
         {
+          "id": "u488c22a8d5",
+          "title": "Ras Al Khaimah Named the World’s Best City for Expats in 2026 - WOW-RAK",
+          "source": "WOW-RAK",
+          "published_at": "2026-11-19",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBzMU5kN05IZlIyNnNDN1I0UkRYU29GVHVhNzI1bE8tbll2clIydnRaaVlPY3hlQnRQR0dla2dYamtsMUlZZ1RSS1pWcFk0cFlobHpGam9LQ1FPN1BEYktZcnp4TXd4Ykk?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R5+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
           "id": "u7cf56529ed",
           "title": "Georgia Sports Betting: Legal Status and Best DFS Apps - FOX Sports",
           "source": "FOX Sports",
@@ -1800,11 +1896,35 @@
           "duplicate_of": ""
         },
         {
+          "id": "u24a323520e",
+          "title": "8 Cities in South America That Are Becoming Retirement Hot Spots - AOL.com",
+          "source": "AOL.com",
+          "published_at": "2026-11-26",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNZnRBaTlGUXJFZTNTeTlDU0lPR0FtbFNyc3k3WFhQQ0tTSXRoaTUxd01SNDF3OEY1dC03TldaaGZoX2toT0RsTVBaeVJYTGFnRDdPNGVmM29fd1o2czI5MlVTNzk2SGhkRV9zamNSa1poblBfMFYweUU4VUdPZ254dQ?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R5+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
           "id": "u32d63bfbc9",
           "title": "House Democrats shouldn’t repeat mistake of 1974. Take permitting deal. - The Atlanta Journal-Constitution",
           "source": "The Atlanta Journal-Constitution",
           "published_at": "2026-11-28",
           "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9FR0VxT3JsWEVDVkxIWXRuYU9lUXdpNUdoTmE3azVwdXVmQ1VWWGZjQXhlYTBfbmZxSVM3TlhqR2laVHozRTJrRWxZVkRyZWRJOE1DU1E3eUN0ZDVnLVFmWFkzZHduSTlHeTRyMWRPT3p0RmQ2Ymt0ZHlGRTJQbUk?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R5+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u0e1b25b25e",
+          "title": "Thinking of Moving Abroad? 10 Expat-Friendly Countries – and 6 That Make It Tough - Yahoo",
+          "source": "Yahoo",
+          "published_at": "2026-11-29",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNc2FGcWdFZU1yaGFHNFJmMkJrdjcxT2pGc294R1FyZ2dLV2w1cGwxcVg2TXBBZXpYSW9OVW1jRnB1Mlk0Y0ROSXN4ZTN6aDAxNmtydFhtUE04d0tuQlBNTm9Cd0lRQkpGeG1iOEs3VndmVHpjaVdRUkdJWlY0RFJGZUxtZDItSm13MXlsY3NJTUxoV25IWVYwUzVyTFcxZw?oc=5",
           "rule_score": 10,
           "rule_hits": "R5+10",
           "band_reason": "score",
@@ -1896,6 +2016,42 @@
           "duplicate_of": ""
         },
         {
+          "id": "u658d983fcd",
+          "title": "Bracing for midterms: Americans at the UG on voting as an expat - UKrant",
+          "source": "UKrant",
+          "published_at": "2026-10-28",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOQkNjeXNYbXdicWxRSG5qcTdnZzFsQnVpRS1LODFqWkZsS05vQXlzd2l6Ri1NUjI1QTNOTHNmMlRzRUhxYmNaQkVJV29McUY1R3BpWVdYd0FJTDFhVkJKREt4eGM0R0xPZTkzVmIxSFk2MHYzMG9OMkx5VHpndWlXMVNnU3hvd3ZkUC1IMVloQU5PZDB6NmNsMjJPYTBHOUU?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "ubfd5db4277",
+          "title": "5 best credit cards for foreigners in Thailand (2026) - Expatica",
+          "source": "Expatica",
+          "published_at": "2026-10-28",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQLU45cUZiN3Zua1FhR2d0dzJzZ0d1S29UMWd4bEdlQ2NHSElBT05wT3d0RHVaQnFuNlBOOWtQa2NtbkFBMGc1X0VfZFhvTHNSdVdwWk1XSldMY1dpam5zX2dKYWk3RjNmVXlJRXJsRndhNnFFeHlZUXRyNXcxRmxWS1BUZVVRcWFObGdKRFNPMkhZRjBMMy02Zm1B?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u0a14df6071",
+          "title": "Best USD accounts in Thailand for expats 2026 - Expatica",
+          "source": "Expatica",
+          "published_at": "2026-10-29",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOenRkeExHcktyb0lpMnlwT0t3MkNOS2RUYThqLWt2XzRTZkhaWGlPa3ctdkMxX0hBNjQ2c1VJU212blZHRmliMGRhUkhGa3U0bG54MW1lUlNrSjY5UVMtci0tM0Q0bTd5cXVQTzFRUWNDeks3Y0N6UkZvZmdfWXFkMl9XSF92Zw?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
           "id": "u2cb8842a77",
           "title": "EU pressure on Antigua’s ‘golden passport’ trade threatens budget cushion - The Mighty 790 KFGO",
           "source": "The Mighty 790 KFGO",
@@ -1944,6 +2100,18 @@
           "duplicate_of": ""
         },
         {
+          "id": "u201ea95024",
+          "title": "How to Retire in the Philippines: A Guide - SmartAsset",
+          "source": "SmartAsset",
+          "published_at": "2026-10-30",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE82TkU1T29iRVRHamIwTmxUUkVsNXpPMWpTdERfUE5lRDZXSDRwNXNfMVhXWDNaZmFwUm9oNHExWkN6eXdmX3ZSNVdCUWh4WDJCNWZIYkt3T0d4MlVzY25GMm9SR3EtZDRwUWVwc1ZRVlE5SzZC?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
           "id": "ubc2c7fad03",
           "title": "Serbia After the Student Victory - Transitions Online",
           "source": "Transitions Online",
@@ -1968,11 +2136,47 @@
           "duplicate_of": ""
         },
         {
+          "id": "uc4aa4d4673",
+          "title": "UK budget brings good and bad news for British expat pensioners in Europe - Majorca Daily Bulletin",
+          "source": "Majorca Daily Bulletin",
+          "published_at": "2026-10-31",
+          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQUFhiR0x0M0dpTnV6OTBNckFRQlFiTHJ0SFJaam82QmdoMmE2bjV5YUtSazNYQW04dXlYYThuSVZPWTNOZDE3c0lGN1FPa0VCZHZvQkZkZ3RROWU2dFR6WjM3c2pzdGQ5LWNLa21QNW9FdUxKTkFvTXlERDlBTWpNLVhpbXl1aGdaTzVvRG4xdFlWTFk2X19RYmhIYl81enRmV0Rfem1WUkNFSzd4aWdCZl9TQ2JaakYyV21ab0hMS3hCalV4RjlDTEpkSzJZcWROTlhIZtIB1AFBVV95cUxOaDY4SzBHZWJINjFjeFE3M3h1RWZVTFJMdEJwMlZSdnMxTkVQMzlqQWpaS1lwRnBlTlh6ZEhCakQza25oWl9ad2k3NldIVjNXWEF6YkNrZy1sUXlEaUZ2ZkFSVVhIVDlaMnIxRW9fbGZDcXBpTWtkQVNDaExtS0F4SmV4YjNycEhadXZTTVgwSzAzUHVtOVJDcHRINDNjZHZvNFVyT1Mzb3F6ZXY0YWMybWNjNlFsdmRneklDZjY1QlBjT0NZNDA2Ni1JUk5hLTVmMXJXXw?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u631cf4f8ce",
+          "title": "Malaysia to ease work restrictions on expats' spouses, but will it make a difference? - CNA",
+          "source": "CNA",
+          "published_at": "2026-11-01",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQQjlaWWRsS2JyODAwS3kwQi1ScEpvdzFIbVFEWmFHMTZSRVl6V3VPcElDQ1VRWFBLVURoMFRTZTFvNkNKU3BZM2dkcUhVcXdWY09jdm95cDhoeTZERGNreEJoTTJ0ZXppY005cm9JVWtNZEFIZmNvenkwdXNPZnZDVkNTWTBIR28?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
           "id": "u5ee3ce14ee",
           "title": "Slowing U.S. Labor Force Growth Threatens Long-Term Economic Gains - Legis1",
           "source": "Legis1",
           "published_at": "2026-11-02",
           "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBKREJsOHpPV2FRVHlHVXZWMG5URk5wWHpOeHdjNFBaU2VLekNyRURTQWtFdlhZb0pBbWVuRVhvdnMxZklIUDFDVG9pTmJLb3g1QVJiano0MDdNY281QWJpZG5zclVOTk1TSXRfVnpzRXZiU1ZNSkRF?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u66c946fa10",
+          "title": "First Canadian winter guide for newcomers - Expatica",
+          "source": "Expatica",
+          "published_at": "2026-11-02",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNZE5QWFFpX29nRVE2dnptbGw3Q3JIcjFmeVhOSEdlenpNTXk5WVYyN2ROS3AzNy03SHFlV0F0UGYyRmdvNGlKb2tUNGFGX1g0SWx1SG5sRkJNZUdqV2dSRDhad1VYM3J0RWlULUdoSHhkcDA0Mjg1QVNuRHA3eWFIOVZrdFltZFFKMDVfTGZCWEVXVVJGU09iOEtJY2Y?oc=5",
           "rule_score": 0,
           "rule_hits": "-",
           "band_reason": "score",
@@ -2009,6 +2213,30 @@
           "source": "The Japan Times",
           "published_at": "2026-11-04",
           "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPeUl1ZUNIYVFMQWhJcVNLWFlBN2ROR2JiQmZSU2h3a2RYZTVrajAxOFo4MVV4V1F0ZkI4TEZ4d3g4R0RGRVloQm1rMi0wcjJDTVphZDFxVjR6Sk5sQ2lGeXJuOEdySXdCZ1g0Ym9FTlJqdHVIZFNqelJrcFlrWGhBVg?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u8e5bef7cdc",
+          "title": "Expat Financial Planning in 2026 - WSJ",
+          "source": "WSJ",
+          "published_at": "2026-11-04",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPTUYxeGY0S1VVU1pwTkpUQTlDU1RHTWpnM2dUWXhIODJ0QzF6c2N1dmliWFdYWFR5bUxzMnQxR0hpd1NZN1QzVVBWMjlVTUdmeHBSM0pnZWZfWFlFY3BBSi16Rk52M3FkbzBGbkM4YzdPZXhhTnJYT3BUYjJwendqUHpJNzBYQ0ltZ3ZEWU8xYktzUQ?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "ub30823562a",
+          "title": "Renting a property in Belgium - Expatica",
+          "source": "Expatica",
+          "published_at": "2026-11-04",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9vTXhqbU5fX0wtekV5MzBCdDVXbU83NHNtMWlMUlRmWnZwRXBsNHMxUHdadTA2a28wWjdRdzVKRHNMMHRfWnl2d0s4Z0pQSnVQZ1dGN0pGOTN2VFY2V21fMEM4em5jeElxUjFLemNSZWN4cU8yU3c?oc=5",
           "rule_score": 0,
           "rule_hits": "-",
           "band_reason": "score",
@@ -2057,6 +2285,18 @@
           "source": "Yahoo",
           "published_at": "2026-11-05",
           "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOemJDUVZpOF8zZGZudVJvalYyUVV1TmQxemlIaC10ZXhnNHA0eWl2R2xmT0dZUnhFeWNoRndTVmZ2SGVVdFdYMWwyVHZpZklKSWNhdTBtSnNNYUdkdVFfcjRCaHVNZjlmMmVpQU1mOVBVdHVVMmFQWi1tdEY5UlJVMGRjUkR2ZV90UFhXSmVmdms?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "ueae784c620",
+          "title": "Minimum wage rise not sufficient to make me stay, says Portuguese expat - Luxembourg Times",
+          "source": "Luxembourg Times",
+          "published_at": "2026-11-05",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPY2dFZVRZYThOSjdrdTYyWjNpaWs5bE14NjlGeFNGVkMwZDhiZWppeFJDcGd5Uy04U3F4aVowZ2JidmpMaG1BYXF3SHRJQ1lZRGczZDNNQ2Z0VlhIdFcwQXpEb3dwVlUteXFOdnl2dGNaUXE0YjVwZll3bXVzbVphNm9HSGtsM3c5SktzV2NocGEweFAxUDNMNW5rTS10MktpeDNqVGt1TnV6VExpTjdzenNhQlZPQ2M1b2xwSQ?oc=5",
           "rule_score": 0,
           "rule_hits": "-",
           "band_reason": "score",
@@ -2124,6 +2364,30 @@
           "duplicate_of": ""
         },
         {
+          "id": "u9646dde796",
+          "title": "The cost of living in the Netherlands - updated in 2026 - Expatica",
+          "source": "Expatica",
+          "published_at": "2026-11-12",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNU2VWdFFZVU9iTXlZdkFneDJLR01Rb2JyTVJ6QUlfTzRTSWpUU3g4T1NuTktGMmdObElMclVRQWxBMVhhQ1VoM0Vac0R0Q2FTQkswOG0xZjh2RFpyemx4Uk1SVXBSdk05cnNKS25EVm5kZ0R5Z3RJODN3b1diQ0gxUUVkR3BCQQ?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "uaa88d3f43a",
+          "title": "Discover an Affordable Retirement in This Charming Panama Town - Money Talks News",
+          "source": "Money Talks News",
+          "published_at": "2026-11-12",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcms1aVRuemszekZ1VWItSy1xVVdjUHFQOG1qeFhqZ3Zjb3lyWXhPa1lSS2QtazhTREtlSF9HRjdFNG4wTDJRZmtkQnRSNkNtY1JQMTVNMFdFcVh1SXIwV3NmZllKZ1ZpLXVOcndVaVNaTnVhR1M3NzJnc3ZwcnRfLWdaOGFKUy15VDJ3ZTFjRUJOanBzYlFkYUxORVNzS2dyQ1p5N21fcG1zMV8walFDdHBn?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
           "id": "u1e62e81998",
           "title": "PP election manifesto: Mandatory Spanish tests to renew residency and 48-hour squatter evictions - Olive Press News Spain",
           "source": "Olive Press News Spain",
@@ -2177,6 +2441,18 @@
           "source": "Designboom",
           "published_at": "2026-11-13",
           "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOalQwUi1kaTZGdjlZMlk3bnFud0VjTHFWVFR0eGYxUW9WMEZQNElCYUQtclRWcmFDV1Brd09YXzh0RDRhR3pZRjd5U2dOVWExdHV4ajdpLTkxVWxUTzJJaXNNb0twU2l5a0VqODJkTmRRVFA1dGQ1UHRmdFhUckhzVHVINTNRNUdnMWtJczMxbkQ4UURCVV9taEp6djl3aGZNNDljUDdEeldzYUhpOU9oaGlZWHh4NGhKbmc?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u4240e5154f",
+          "title": "Expat Tales: The honest trade-offs of moving from Wellington to Canada - Stuff",
+          "source": "Stuff",
+          "published_at": "2026-11-14",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNTVlVT2VqUTNCQ3JiSElfakRfRHlwbGhvMmxOVHBsQUVHMFZVSjBGNTFLNmVha01VOGxWaFU5SjlJT0g2VXk4NVE4QlJvYnRwbzJDRDZsVENNNjlqUTAta1JVOVZNcXp1VE5zX1R3WnZvZVRjQWRvYnNjUkNfbmc0Qm95WjNJOVlOZlF0UGVZQ0Z6ODNfak0zcE5GTkFNZGE1UVlLVFA3Q3hTTXZtTlZMSFhDazFZdF9rMEdfY2JJcV8yWjQ?oc=5",
           "rule_score": 0,
           "rule_hits": "-",
           "band_reason": "score",
@@ -2268,18 +2544,6 @@
           "duplicate_of": ""
         },
         {
-          "id": "uc2b0cdf406",
-          "title": "Italy Golden Visa Tax Benefits in 2026 - Expatica",
-          "source": "Expatica",
-          "published_at": "2026-10-26",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQQlRvMEl3TVRsdXYyZjZhSjlkbVg5cEttMS1TMTBnZzNhQ3ZJOU9qSHg2SVBMaE1reERWWW9sSk9qdXJjbGJuOHNZYlBVNTR1b3RCMVNibTRXeVRJRElVbTJKOXA5OGtUWWdXUnlrTzd5THhDM002bXlzNTZxWkptR0owWHRHcEtm?oc=5",
-          "rule_score": -15,
-          "rule_hits": "R3+20 R8-35",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
           "id": "uac880ed6eb",
           "title": "Uzbekistan, Thailand considering visa-free travel agreement – News from Uzbekistan - Газета.uz",
           "source": "Газета.uz",
@@ -2287,18 +2551,6 @@
           "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE03aWRCWlhRZ2F5WnQwempDSVd3NXgyRjZsbWhJbEJMeE9fVGpyQ3g5THRhYUpwdjRGR1YtNmpYUWNGTlFBbW5GMmI5elM4TWZPS2cxdTlCVzd1VU9rRmRoUg?oc=5",
           "rule_score": -15,
           "rule_hits": "R3+10 R7-25",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u4375e36246",
-          "title": "Digital nomad visa France: your options in 2026 - Expatica",
-          "source": "Expatica",
-          "published_at": "2026-11-02",
-          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNWnlhUEFKWFJnNFN2SFgzc3J6N0VVOFo2R24zOEI3WGdqNEhZZ05FUEQ2SzlNXzdhemtkVTQ3VVFHTkVKMm84LUZZUXJyT0lMS0gtellEOU43dC1DYmVLazVKVXljN0h2bGdhSXZlLVRqRWNpdWNkQjQ1QlQ1a1k4Wg?oc=5",
-          "rule_score": -15,
-          "rule_hits": "R3+20 R8-35",
           "band_reason": "score",
           "contentious": false,
           "duplicate_of": ""
@@ -2364,39 +2616,15 @@
           "duplicate_of": ""
         },
         {
-          "id": "uefd4949229",
-          "title": "Digital Nomad Visa in Italy - Expatica",
-          "source": "Expatica",
-          "published_at": "2026-11-13",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAxdVBBbDQ0V2tocmYyUzh6N3VyeWtnQl9lUnUxc2dQWEJiQThFNVZZRUs1cTEwYmJOTWgzOWV1V1M5RFBnN3hiczktYURqMjk3cjNXTkQ3SjhIdFFNMlllZmdLODI2MW9td0x2aEpGSVpBd3VDMGRFdlhHekFxcDA?oc=5",
-          "rule_score": -15,
-          "rule_hits": "R3+20 R8-35",
+          "id": "u34848e1d4d",
+          "title": "'Australia, I'm out': Furious US expat calls Down Under a 'scam' - Sky News Australia",
+          "source": "Sky News Australia",
+          "published_at": "2026-10-27",
+          "url": "https://news.google.com/rss/articles/CBMisgJBVV95cUxNWGR3STJOaG9FY09tNXg0LXF6U3kzQmM4SkcwTGFOdXhMSjlPQ1R4OS1qbVN0bUIyZU1sRlA2MkM1M1Y1STJJSUZUeXhocDI5S21QZXNUWF90bnkwMUpCcUVHdTRXaVhWUnZhc3R1aWQyVXF1eE9EZE1wYlhxV3dmZE9hUm52Q1lvdjBwZkc0SmI4aWs2RkZSWXREeHFqUnRoVGY3TUEtWWtmLWtQNzQ1TW1tRzB1RV85Mk9tR2VjUS1wUVZsaVBhY3BxSVNoM0t5N1ZQRWtNRmNrVE1LZUZ1M2p5UVk1T0p6YlMwTFRrTzBVd3owdENFdS13VE9RSkNXSGhUUWQ5WHBtN2l0WlpfRDRYX2ZhYzZRZlJ4UzR2TE1yTk5PaE9LdXVhTXpUQzM0eEE?oc=5",
+          "rule_score": -20,
+          "rule_hits": "R9-20",
           "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u14dda06d7e",
-          "title": "How to Retire in Uruguay: Costs, Visas and More - SmartAsset.com",
-          "source": "SmartAsset.com",
-          "published_at": "2026-11-19",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0xRVFLaEdURmMtS2V6Ym9hXy1wUi1CaTVWUF91Mm50UmdKUXFWQUxROC1QM0hoVk4tLWNlZ2lzUWVUeDQ1NlltckFJTHZDangzYUNjSnBrSzYzaEtKUnluTEdpVGFRQUVfWUE?oc=5",
-          "rule_score": -15,
-          "rule_hits": "R3+10 R5+10 R8-35",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "uc31326693d",
-          "title": "Portugal Job Search Visa: 2026 Rules and Alternatives - Expatica",
-          "source": "Expatica",
-          "published_at": "2026-11-19",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9ncUxpOVFPdlVkc01vb1lsdWZoLUZiTUFPQWRJeERHWEIxVV80ZFNacTl4UnM3S0kteE9Nd3l4LU04ZFdRRm1KOUtxQm43dDllYV9ucmNJeURTemlaWm5jYXlfNWE1YkxGb3VGMHVRNV9sNFVQU05BNG9FVDVtRlU?oc=5",
-          "rule_score": -15,
-          "rule_hits": "R3+10 R5+10 R8-35",
-          "band_reason": "score",
-          "contentious": false,
+          "contentious": true,
           "duplicate_of": ""
         },
         {
@@ -2472,59 +2700,11 @@
           "duplicate_of": ""
         },
         {
-          "id": "u7a2f290a0f",
-          "title": "Is Vietnam Still an Affordable Place to Live? What the 2026 Expat Index Tells Us - Vietcetera",
-          "source": "Vietcetera",
-          "published_at": "2026-11-16",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNSHd4WTI1Umt2ZnB1X2NHM083OTlLNld0RnFPck1wREFvb3VVS1NZYXg1QlV0bWMySE5yYnJIUWNfYlV1Wmh3bmQ0WmRKTDVaUzJNbENQVVBLY1VXQmYtaHZlMTY3UGF2MEpERXJxWVp4ZEdDWXFsbVlnQ0UybWRYYjljRWp4d3hWZkMwWGFyQTc1YWtGeVZqTkllYVU1YzlKbEVVQmFCT1_SAa4BQVVfeXFMTzhCeVJyMTVKR2xySnJrMDdXcWRPSll2UkRZbElOd2V0QWg0NlFZTFF4Wmh3WWRfSm9zWHZ0ZkdlbWQ3QUtyWndVWW1fTzJOWFkzcEZzNHlxSy1RekZ6V1oxRGdrcXFSMDU2VWwtNnZfRVlEdzEyTlR5aTFXNnQwSmJEb2VIOGlIY1pDaXlvS3lOX1hvWDNkUE9WUkJOU0NMX3NONTRkR1ZPQzdjUXJ3?oc=5",
-          "rule_score": -25,
-          "rule_hits": "R5+10 R8-35",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u1a69d2b602",
-          "title": "4 Top Asian Destinations for Retirement: Affordable, Comfortable, and Expat-Friendly Options - Investopedia",
-          "source": "Investopedia",
-          "published_at": "2026-11-17",
-          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOV1o0SU1aMUhJOUpob1h3ZlpoWjJjTkVuaHBManJUWjJrVmhpak5XM1hLLW5kd1ltU1Z6dlIyam5GQlhGSGItdFZOb204b09QY2pHMHhGTTZ0ZjVJMkVYLXJXVFpmam5fN3lFVFZ4MjlaRXpKcUUzelRrTV9zMGVCcmZSb0dMTWJFWm5lU3NWZ0tjdkp3WUxkM1dvWGlJOVRIcHlfRzZaXzR1anV2WlJPTmNoclREaG5jS0xaM0xjVGdhVW16R1E?oc=5",
-          "rule_score": -25,
-          "rule_hits": "R5+10 R8-35",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u488c22a8d5",
-          "title": "Ras Al Khaimah Named the World’s Best City for Expats in 2026 - WOW-RAK",
-          "source": "WOW-RAK",
-          "published_at": "2026-11-19",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBzMU5kN05IZlIyNnNDN1I0UkRYU29GVHVhNzI1bE8tbll2clIydnRaaVlPY3hlQnRQR0dla2dYamtsMUlZZ1RSS1pWcFk0cFlobHpGam9LQ1FPN1BEYktZcnp4TXd4Ykk?oc=5",
-          "rule_score": -25,
-          "rule_hits": "R5+10 R8-35",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
           "id": "u4e9a966f88",
           "title": "These Are the 10 Best Countries for Expats and Retirees Looking to Save on Taxes—and No. 1 Has No Personal Income Tax - Travel + Leisure",
           "source": "Travel + Leisure",
           "published_at": "2026-11-19",
           "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOZDJZQVEtZzFGWWIxTnlkWUROUzVtRk9KR19WNkRXOHE4ZmthT05MWmpJRnBfeTVCUWt4UmFfOTk4NmQ2WUVSeFFlaTh5c1ZaMVhfOVZ5RXl6TmktYnQ5bTZsWEtqRlgzejdUVndsV2JHWHhHNkN4SW1QRktWU3dFSW9pdzk?oc=5",
-          "rule_score": -25,
-          "rule_hits": "R5+10 R8-35",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u24a323520e",
-          "title": "8 Cities in South America That Are Becoming Retirement Hot Spots - AOL.com",
-          "source": "AOL.com",
-          "published_at": "2026-11-26",
-          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNZnRBaTlGUXJFZTNTeTlDU0lPR0FtbFNyc3k3WFhQQ0tTSXRoaTUxd01SNDF3OEY1dC03TldaaGZoX2toT0RsTVBaeVJYTGFnRDdPNGVmM29fd1o2czI5MlVTNzk2SGhkRV9zamNSa1poblBfMFYweUU4VUdPZ254dQ?oc=5",
           "rule_score": -25,
           "rule_hits": "R5+10 R8-35",
           "band_reason": "score",
@@ -2556,18 +2736,6 @@
           "duplicate_of": ""
         },
         {
-          "id": "u0e1b25b25e",
-          "title": "Thinking of Moving Abroad? 10 Expat-Friendly Countries – and 6 That Make It Tough - Yahoo",
-          "source": "Yahoo",
-          "published_at": "2026-11-29",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNc2FGcWdFZU1yaGFHNFJmMkJrdjcxT2pGc294R1FyZ2dLV2w1cGwxcVg2TXBBZXpYSW9OVW1jRnB1Mlk0Y0ROSXN4ZTN6aDAxNmtydFhtUE04d0tuQlBNTm9Cd0lRQkpGeG1iOEs3VndmVHpjaVdRUkdJWlY0RFJGZUxtZDItSm13MXlsY3NJTUxoV25IWVYwUzVyTFcxZw?oc=5",
-          "rule_score": -25,
-          "rule_hits": "R5+10 R8-35",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
           "id": "ub5dab930d0",
           "title": "The cheapest and most expensive countries to live and work abroad | lovemoney.com - lovemoney.com",
           "source": "lovemoney.com",
@@ -2592,126 +2760,6 @@
           "duplicate_of": ""
         },
         {
-          "id": "u658d983fcd",
-          "title": "Bracing for midterms: Americans at the UG on voting as an expat - UKrant",
-          "source": "UKrant",
-          "published_at": "2026-10-28",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOQkNjeXNYbXdicWxRSG5qcTdnZzFsQnVpRS1LODFqWkZsS05vQXlzd2l6Ri1NUjI1QTNOTHNmMlRzRUhxYmNaQkVJV29McUY1R3BpWVdYd0FJTDFhVkJKREt4eGM0R0xPZTkzVmIxSFk2MHYzMG9OMkx5VHpndWlXMVNnU3hvd3ZkUC1IMVloQU5PZDB6NmNsMjJPYTBHOUU?oc=5",
-          "rule_score": -35,
-          "rule_hits": "R8-35",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "ubfd5db4277",
-          "title": "5 best credit cards for foreigners in Thailand (2026) - Expatica",
-          "source": "Expatica",
-          "published_at": "2026-10-28",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQLU45cUZiN3Zua1FhR2d0dzJzZ0d1S29UMWd4bEdlQ2NHSElBT05wT3d0RHVaQnFuNlBOOWtQa2NtbkFBMGc1X0VfZFhvTHNSdVdwWk1XSldMY1dpam5zX2dKYWk3RjNmVXlJRXJsRndhNnFFeHlZUXRyNXcxRmxWS1BUZVVRcWFObGdKRFNPMkhZRjBMMy02Zm1B?oc=5",
-          "rule_score": -35,
-          "rule_hits": "R8-35",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u0a14df6071",
-          "title": "Best USD accounts in Thailand for expats 2026 - Expatica",
-          "source": "Expatica",
-          "published_at": "2026-10-29",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOenRkeExHcktyb0lpMnlwT0t3MkNOS2RUYThqLWt2XzRTZkhaWGlPa3ctdkMxX0hBNjQ2c1VJU212blZHRmliMGRhUkhGa3U0bG54MW1lUlNrSjY5UVMtci0tM0Q0bTd5cXVQTzFRUWNDeks3Y0N6UkZvZmdfWXFkMl9XSF92Zw?oc=5",
-          "rule_score": -35,
-          "rule_hits": "R8-35",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u201ea95024",
-          "title": "How to Retire in the Philippines: A Guide - SmartAsset",
-          "source": "SmartAsset",
-          "published_at": "2026-10-30",
-          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE82TkU1T29iRVRHamIwTmxUUkVsNXpPMWpTdERfUE5lRDZXSDRwNXNfMVhXWDNaZmFwUm9oNHExWkN6eXdmX3ZSNVdCUWh4WDJCNWZIYkt3T0d4MlVzY25GMm9SR3EtZDRwUWVwc1ZRVlE5SzZC?oc=5",
-          "rule_score": -35,
-          "rule_hits": "R8-35",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "uc4aa4d4673",
-          "title": "UK budget brings good and bad news for British expat pensioners in Europe - Majorca Daily Bulletin",
-          "source": "Majorca Daily Bulletin",
-          "published_at": "2026-10-31",
-          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQUFhiR0x0M0dpTnV6OTBNckFRQlFiTHJ0SFJaam82QmdoMmE2bjV5YUtSazNYQW04dXlYYThuSVZPWTNOZDE3c0lGN1FPa0VCZHZvQkZkZ3RROWU2dFR6WjM3c2pzdGQ5LWNLa21QNW9FdUxKTkFvTXlERDlBTWpNLVhpbXl1aGdaTzVvRG4xdFlWTFk2X19RYmhIYl81enRmV0Rfem1WUkNFSzd4aWdCZl9TQ2JaakYyV21ab0hMS3hCalV4RjlDTEpkSzJZcWROTlhIZtIB1AFBVV95cUxOaDY4SzBHZWJINjFjeFE3M3h1RWZVTFJMdEJwMlZSdnMxTkVQMzlqQWpaS1lwRnBlTlh6ZEhCakQza25oWl9ad2k3NldIVjNXWEF6YkNrZy1sUXlEaUZ2ZkFSVVhIVDlaMnIxRW9fbGZDcXBpTWtkQVNDaExtS0F4SmV4YjNycEhadXZTTVgwSzAzUHVtOVJDcHRINDNjZHZvNFVyT1Mzb3F6ZXY0YWMybWNjNlFsdmRneklDZjY1QlBjT0NZNDA2Ni1JUk5hLTVmMXJXXw?oc=5",
-          "rule_score": -35,
-          "rule_hits": "R8-35",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u631cf4f8ce",
-          "title": "Malaysia to ease work restrictions on expats' spouses, but will it make a difference? - CNA",
-          "source": "CNA",
-          "published_at": "2026-11-01",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQQjlaWWRsS2JyODAwS3kwQi1ScEpvdzFIbVFEWmFHMTZSRVl6V3VPcElDQ1VRWFBLVURoMFRTZTFvNkNKU3BZM2dkcUhVcXdWY09jdm95cDhoeTZERGNreEJoTTJ0ZXppY005cm9JVWtNZEFIZmNvenkwdXNPZnZDVkNTWTBIR28?oc=5",
-          "rule_score": -35,
-          "rule_hits": "R8-35",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u66c946fa10",
-          "title": "First Canadian winter guide for newcomers - Expatica",
-          "source": "Expatica",
-          "published_at": "2026-11-02",
-          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNZE5QWFFpX29nRVE2dnptbGw3Q3JIcjFmeVhOSEdlenpNTXk5WVYyN2ROS3AzNy03SHFlV0F0UGYyRmdvNGlKb2tUNGFGX1g0SWx1SG5sRkJNZUdqV2dSRDhad1VYM3J0RWlULUdoSHhkcDA0Mjg1QVNuRHA3eWFIOVZrdFltZFFKMDVfTGZCWEVXVVJGU09iOEtJY2Y?oc=5",
-          "rule_score": -35,
-          "rule_hits": "R8-35",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u8e5bef7cdc",
-          "title": "Expat Financial Planning in 2026 - WSJ",
-          "source": "WSJ",
-          "published_at": "2026-11-04",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPTUYxeGY0S1VVU1pwTkpUQTlDU1RHTWpnM2dUWXhIODJ0QzF6c2N1dmliWFdYWFR5bUxzMnQxR0hpd1NZN1QzVVBWMjlVTUdmeHBSM0pnZWZfWFlFY3BBSi16Rk52M3FkbzBGbkM4YzdPZXhhTnJYT3BUYjJwendqUHpJNzBYQ0ltZ3ZEWU8xYktzUQ?oc=5",
-          "rule_score": -35,
-          "rule_hits": "R8-35",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "ub30823562a",
-          "title": "Renting a property in Belgium - Expatica",
-          "source": "Expatica",
-          "published_at": "2026-11-04",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9vTXhqbU5fX0wtekV5MzBCdDVXbU83NHNtMWlMUlRmWnZwRXBsNHMxUHdadTA2a28wWjdRdzVKRHNMMHRfWnl2d0s4Z0pQSnVQZ1dGN0pGOTN2VFY2V21fMEM4em5jeElxUjFLemNSZWN4cU8yU3c?oc=5",
-          "rule_score": -35,
-          "rule_hits": "R8-35",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "ueae784c620",
-          "title": "Minimum wage rise not sufficient to make me stay, says Portuguese expat - Luxembourg Times",
-          "source": "Luxembourg Times",
-          "published_at": "2026-11-05",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPY2dFZVRZYThOSjdrdTYyWjNpaWs5bE14NjlGeFNGVkMwZDhiZWppeFJDcGd5Uy04U3F4aVowZ2JidmpMaG1BYXF3SHRJQ1lZRGczZDNNQ2Z0VlhIdFcwQXpEb3dwVlUteXFOdnl2dGNaUXE0YjVwZll3bXVzbVphNm9HSGtsM3c5SktzV2NocGEweFAxUDNMNW5rTS10MktpeDNqVGt1TnV6VExpTjdzenNhQlZPQ2M1b2xwSQ?oc=5",
-          "rule_score": -35,
-          "rule_hits": "R8-35",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
           "id": "ua5231b1d5d",
           "title": "Tighter tourist rules, open doors for remote workers: how Southeast Asia is sorting its long-stay visitors - The Hype Magazine",
           "source": "The Hype Magazine",
@@ -2721,54 +2769,6 @@
           "rule_hits": "R8-35",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u9646dde796",
-          "title": "The cost of living in the Netherlands - updated in 2026 - Expatica",
-          "source": "Expatica",
-          "published_at": "2026-11-12",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNU2VWdFFZVU9iTXlZdkFneDJLR01Rb2JyTVJ6QUlfTzRTSWpUU3g4T1NuTktGMmdObElMclVRQWxBMVhhQ1VoM0Vac0R0Q2FTQkswOG0xZjh2RFpyemx4Uk1SVXBSdk05cnNKS25EVm5kZ0R5Z3RJODN3b1diQ0gxUUVkR3BCQQ?oc=5",
-          "rule_score": -35,
-          "rule_hits": "R8-35",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "uaa88d3f43a",
-          "title": "Discover an Affordable Retirement in This Charming Panama Town - Money Talks News",
-          "source": "Money Talks News",
-          "published_at": "2026-11-12",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcms1aVRuemszekZ1VWItSy1xVVdjUHFQOG1qeFhqZ3Zjb3lyWXhPa1lSS2QtazhTREtlSF9HRjdFNG4wTDJRZmtkQnRSNkNtY1JQMTVNMFdFcVh1SXIwV3NmZllKZ1ZpLXVOcndVaVNaTnVhR1M3NzJnc3ZwcnRfLWdaOGFKUy15VDJ3ZTFjRUJOanBzYlFkYUxORVNzS2dyQ1p5N21fcG1zMV8walFDdHBn?oc=5",
-          "rule_score": -35,
-          "rule_hits": "R8-35",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u4240e5154f",
-          "title": "Expat Tales: The honest trade-offs of moving from Wellington to Canada - Stuff",
-          "source": "Stuff",
-          "published_at": "2026-11-14",
-          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNTVlVT2VqUTNCQ3JiSElfakRfRHlwbGhvMmxOVHBsQUVHMFZVSjBGNTFLNmVha01VOGxWaFU5SjlJT0g2VXk4NVE4QlJvYnRwbzJDRDZsVENNNjlqUTAta1JVOVZNcXp1VE5zX1R3WnZvZVRjQWRvYnNjUkNfbmc0Qm95WjNJOVlOZlF0UGVZQ0Z6ODNfak0zcE5GTkFNZGE1UVlLVFA3Q3hTTXZtTlZMSFhDazFZdF9rMEdfY2JJcV8yWjQ?oc=5",
-          "rule_score": -35,
-          "rule_hits": "R8-35",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u34848e1d4d",
-          "title": "'Australia, I'm out': Furious US expat calls Down Under a 'scam' - Sky News Australia",
-          "source": "Sky News Australia",
-          "published_at": "2026-10-27",
-          "url": "https://news.google.com/rss/articles/CBMisgJBVV95cUxNWGR3STJOaG9FY09tNXg0LXF6U3kzQmM4SkcwTGFOdXhMSjlPQ1R4OS1qbVN0bUIyZU1sRlA2MkM1M1Y1STJJSUZUeXhocDI5S21QZXNUWF90bnkwMUpCcUVHdTRXaVhWUnZhc3R1aWQyVXF1eE9EZE1wYlhxV3dmZE9hUm52Q1lvdjBwZkc0SmI4aWs2RkZSWXREeHFqUnRoVGY3TUEtWWtmLWtQNzQ1TW1tRzB1RV85Mk9tR2VjUS1wUVZsaVBhY3BxSVNoM0t5N1ZQRWtNRmNrVE1LZUZ1M2p5UVk1T0p6YlMwTFRrTzBVd3owdENFdS13VE9RSkNXSGhUUWQ5WHBtN2l0WlpfRDRYX2ZhYzZRZlJ4UzR2TE1yTk5PaE9LdXVhTXpUQzM0eEE?oc=5",
-          "rule_score": -55,
-          "rule_hits": "R8-35 R9-20",
-          "band_reason": "score",
-          "contentious": true,
           "duplicate_of": ""
         }
       ]
