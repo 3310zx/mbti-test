@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T09:38:18Z",
+  "generated_at": "2026-12-02T10:09:44Z",
   "script": "country/scripts/screen_rules.py",
   "config": "country/updates/screening.json",
   "config_version": 1,
@@ -15,6 +15,7 @@
   },
   "input": "country/updates/raw_candidates.json",
   "input_count": 244,
+  "pool_count": 244,
   "summary": {
     "draft": 25,
     "watch": 57,
@@ -31,6 +32,7 @@
       "watch": 57,
       "archive": 162,
       "deferred": 0,
+      "exhausted": 0,
       "weekly": 14.35
     },
     "intake_weekly": 14.35
@@ -52,11 +54,44 @@
         "counted": 2,
         "accepted": 2,
         "deferred": 0,
-        "archive_not_counted": 13
+        "archive_not_counted": 13,
+        "carried": 0,
+        "replayed": 0
       }
     },
     "deferred": [],
-    "deferred_count": 0
+    "deferred_count": 0,
+    "exhausted": [],
+    "exhausted_count": 0,
+    "replay": {
+      "enabled": true,
+      "replay_limit": 3,
+      "max_attempts": 2,
+      "priority": [
+        "waiting_days_desc",
+        "deferred_rank_asc",
+        "rule_score_desc"
+      ],
+      "replay_counts_against_cap": false,
+      "batch_day": "",
+      "history_path": "../out_p3c/base/prev_scored.json",
+      "history_deferred_found": 0,
+      "eligible_count": 0,
+      "skipped_same_day": false,
+      "skip_reason": "",
+      "inherited_from_history": [],
+      "queue_waiting_ids": [],
+      "replayed": [],
+      "replayed_count": 0,
+      "carry_count": 0,
+      "replayed_this_run": [],
+      "replayed_accepted": 0,
+      "replayed_into_pool": 0,
+      "replayed_archived": 0,
+      "replayed_re_deferred": 0,
+      "replayed_exhausted": 0,
+      "deferred_remaining": 0
+    }
   },
   "rule_stats": {
     "R1": {
@@ -752,8 +787,15 @@
       "excerpt_len": 0,
       "scored_text_len": 70,
       "age_days": 22,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 1,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "uc7ea22d1c4",
@@ -875,8 +917,15 @@
       "excerpt_len": 0,
       "scored_text_len": 92,
       "age_days": 9,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 2,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "uf73bfa3926",
@@ -999,8 +1048,15 @@
       "excerpt_len": 0,
       "scored_text_len": 84,
       "age_days": 1,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 3,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u1b14a6a236",
@@ -1123,8 +1179,15 @@
       "excerpt_len": 0,
       "scored_text_len": 105,
       "age_days": 11,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 4,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u081565d420",
@@ -1245,8 +1308,15 @@
       "excerpt_len": 0,
       "scored_text_len": 97,
       "age_days": 27,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 5,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ud50b4ac460",
@@ -1367,8 +1437,15 @@
       "excerpt_len": 0,
       "scored_text_len": 70,
       "age_days": 23,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 6,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "uffaaf4bc48",
@@ -1489,8 +1566,15 @@
       "excerpt_len": 0,
       "scored_text_len": 73,
       "age_days": 23,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 7,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u150f2471ac",
@@ -1611,8 +1695,15 @@
       "excerpt_len": 0,
       "scored_text_len": 106,
       "age_days": 20,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 8,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u9441216090",
@@ -1732,8 +1823,15 @@
       "excerpt_len": 0,
       "scored_text_len": 111,
       "age_days": 12,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 9,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ub39404fe83",
@@ -1853,8 +1951,15 @@
       "excerpt_len": 0,
       "scored_text_len": 96,
       "age_days": 11,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 10,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u5108d214d7",
@@ -1976,8 +2081,15 @@
       "excerpt_len": 0,
       "scored_text_len": 86,
       "age_days": 34,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 11,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u53bc58a6db",
@@ -2099,8 +2211,15 @@
       "excerpt_len": 0,
       "scored_text_len": 110,
       "age_days": 31,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 12,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u1dc58af518",
@@ -2222,8 +2341,15 @@
       "excerpt_len": 0,
       "scored_text_len": 97,
       "age_days": 19,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 13,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u087b3231bc",
@@ -2344,8 +2470,15 @@
       "excerpt_len": 0,
       "scored_text_len": 76,
       "age_days": 14,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 14,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u103ce576e8",
@@ -2466,8 +2599,15 @@
       "excerpt_len": 0,
       "scored_text_len": 79,
       "age_days": 11,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 15,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "uba4dac6a1b",
@@ -2588,8 +2728,15 @@
       "excerpt_len": 0,
       "scored_text_len": 85,
       "age_days": 11,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 16,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ubcb4e4d813",
@@ -2710,8 +2857,15 @@
       "excerpt_len": 0,
       "scored_text_len": 76,
       "age_days": 10,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 17,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ub9f3841698",
@@ -2832,8 +2986,15 @@
       "excerpt_len": 0,
       "scored_text_len": 83,
       "age_days": 9,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 18,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "udf5cc0638d",
@@ -2954,8 +3115,15 @@
       "excerpt_len": 0,
       "scored_text_len": 60,
       "age_days": 9,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 19,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u4082c3a3f5",
@@ -3076,8 +3244,15 @@
       "excerpt_len": 0,
       "scored_text_len": 92,
       "age_days": 8,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 20,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u4853ac4345",
@@ -3198,8 +3373,15 @@
       "excerpt_len": 0,
       "scored_text_len": 79,
       "age_days": 7,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 21,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u5bea969db2",
@@ -3334,8 +3516,15 @@
       "excerpt_len": 0,
       "scored_text_len": 50,
       "age_days": 5,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 22,
-      "cap_rank_in_day": 1
+      "cap_rank_in_day": 1,
+      "cap_quota": "cap"
     },
     {
       "id": "ue5d7f26fdb",
@@ -3456,8 +3645,15 @@
       "excerpt_len": 0,
       "scored_text_len": 101,
       "age_days": 5,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 23,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u156e9ff287",
@@ -3578,8 +3774,15 @@
       "excerpt_len": 0,
       "scored_text_len": 78,
       "age_days": 3,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 24,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ua2d68cc062",
@@ -3700,8 +3903,15 @@
       "excerpt_len": 0,
       "scored_text_len": 90,
       "age_days": 2,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 25,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u88d586cb3a",
@@ -3823,8 +4033,15 @@
       "excerpt_len": 0,
       "scored_text_len": 69,
       "age_days": 6,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 26,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "uece2e1a79a",
@@ -3946,8 +4163,15 @@
       "excerpt_len": 0,
       "scored_text_len": 99,
       "age_days": 9,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 27,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u87cbabfe03",
@@ -4075,8 +4299,15 @@
       "excerpt_len": 0,
       "scored_text_len": 43,
       "age_days": 2,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 28,
-      "cap_rank_in_day": 2
+      "cap_rank_in_day": 2,
+      "cap_quota": "cap"
     },
     {
       "id": "u8aaa9cc028",
@@ -4196,8 +4427,15 @@
       "excerpt_len": 0,
       "scored_text_len": 142,
       "age_days": 33,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 29,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u086019efb1",
@@ -4317,8 +4555,15 @@
       "excerpt_len": 0,
       "scored_text_len": 91,
       "age_days": 26,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 30,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "uf3dd31cf07",
@@ -4438,8 +4683,15 @@
       "excerpt_len": 0,
       "scored_text_len": 132,
       "age_days": 20,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 31,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "uac4d540bcd",
@@ -4557,8 +4809,15 @@
       "excerpt_len": 0,
       "scored_text_len": 62,
       "age_days": 12,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 32,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u37f5d8c444",
@@ -4676,8 +4935,15 @@
       "excerpt_len": 0,
       "scored_text_len": 86,
       "age_days": 4,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 33,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u1d075553dd",
@@ -4798,8 +5064,15 @@
       "excerpt_len": 0,
       "scored_text_len": 49,
       "age_days": 34,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 34,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u16af7e435d",
@@ -4920,8 +5193,15 @@
       "excerpt_len": 0,
       "scored_text_len": 94,
       "age_days": 32,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 35,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u92641649b0",
@@ -5042,8 +5322,15 @@
       "excerpt_len": 0,
       "scored_text_len": 71,
       "age_days": 32,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 36,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ub91e2e256e",
@@ -5164,8 +5451,15 @@
       "excerpt_len": 0,
       "scored_text_len": 84,
       "age_days": 32,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 37,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u5dd0f3918c",
@@ -5286,8 +5580,15 @@
       "excerpt_len": 0,
       "scored_text_len": 96,
       "age_days": 28,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 38,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u548340af31",
@@ -5408,8 +5709,15 @@
       "excerpt_len": 0,
       "scored_text_len": 58,
       "age_days": 27,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 39,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u66d4330c7f",
@@ -5530,8 +5838,15 @@
       "excerpt_len": 0,
       "scored_text_len": 121,
       "age_days": 26,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 40,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u6bd1ce3cca",
@@ -5652,8 +5967,15 @@
       "excerpt_len": 0,
       "scored_text_len": 95,
       "age_days": 26,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 41,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u9b9f2852ba",
@@ -5774,8 +6096,15 @@
       "excerpt_len": 0,
       "scored_text_len": 75,
       "age_days": 26,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 42,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u2ec8966bc4",
@@ -5896,8 +6225,15 @@
       "excerpt_len": 0,
       "scored_text_len": 106,
       "age_days": 24,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 43,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u3fabf8ea98",
@@ -6018,8 +6354,15 @@
       "excerpt_len": 0,
       "scored_text_len": 82,
       "age_days": 24,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 44,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u7c2ded8567",
@@ -6140,8 +6483,15 @@
       "excerpt_len": 0,
       "scored_text_len": 85,
       "age_days": 24,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 45,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u80cdd7c13a",
@@ -6262,8 +6612,15 @@
       "excerpt_len": 0,
       "scored_text_len": 107,
       "age_days": 24,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 46,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ucad7fecf05",
@@ -6384,8 +6741,15 @@
       "excerpt_len": 0,
       "scored_text_len": 81,
       "age_days": 23,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 47,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u27f9fe993a",
@@ -6506,8 +6870,15 @@
       "excerpt_len": 0,
       "scored_text_len": 107,
       "age_days": 22,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 48,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u2b56f217dc",
@@ -6628,8 +6999,15 @@
       "excerpt_len": 0,
       "scored_text_len": 90,
       "age_days": 17,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 49,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u213f18fcdd",
@@ -6750,8 +7128,15 @@
       "excerpt_len": 0,
       "scored_text_len": 76,
       "age_days": 16,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 50,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u2ab7f1af49",
@@ -6872,8 +7257,15 @@
       "excerpt_len": 0,
       "scored_text_len": 38,
       "age_days": 16,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 51,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u3a1a3256a0",
@@ -6994,8 +7386,15 @@
       "excerpt_len": 0,
       "scored_text_len": 90,
       "age_days": 16,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 52,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u7aa026ef6a",
@@ -7115,8 +7514,15 @@
       "excerpt_len": 0,
       "scored_text_len": 86,
       "age_days": 14,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 53,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u62016a9f08",
@@ -7236,8 +7642,15 @@
       "excerpt_len": 0,
       "scored_text_len": 50,
       "age_days": 13,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 54,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u2ef4f89266",
@@ -7357,8 +7770,15 @@
       "excerpt_len": 0,
       "scored_text_len": 104,
       "age_days": 12,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 55,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u7f90e3702a",
@@ -7478,8 +7898,15 @@
       "excerpt_len": 0,
       "scored_text_len": 94,
       "age_days": 12,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 56,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u8613c3e982",
@@ -7599,8 +8026,15 @@
       "excerpt_len": 0,
       "scored_text_len": 109,
       "age_days": 12,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 57,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u96f38bd853",
@@ -7720,8 +8154,15 @@
       "excerpt_len": 0,
       "scored_text_len": 92,
       "age_days": 12,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 58,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ubb68581389",
@@ -7841,8 +8282,15 @@
       "excerpt_len": 0,
       "scored_text_len": 65,
       "age_days": 12,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 59,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "uca0380e620",
@@ -7962,8 +8410,15 @@
       "excerpt_len": 0,
       "scored_text_len": 90,
       "age_days": 11,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 60,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u24ef2b5c70",
@@ -8083,8 +8538,15 @@
       "excerpt_len": 0,
       "scored_text_len": 64,
       "age_days": 10,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 61,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u4236089015",
@@ -8204,8 +8666,15 @@
       "excerpt_len": 0,
       "scored_text_len": 108,
       "age_days": 10,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 62,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u503ce50f61",
@@ -8325,8 +8794,15 @@
       "excerpt_len": 0,
       "scored_text_len": 131,
       "age_days": 10,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 63,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u50795db9b1",
@@ -8446,8 +8922,15 @@
       "excerpt_len": 0,
       "scored_text_len": 81,
       "age_days": 10,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 64,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u7b6da2ff3a",
@@ -8567,8 +9050,15 @@
       "excerpt_len": 0,
       "scored_text_len": 64,
       "age_days": 10,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 65,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ub9406a2003",
@@ -8688,8 +9178,15 @@
       "excerpt_len": 0,
       "scored_text_len": 91,
       "age_days": 10,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 66,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u421122c344",
@@ -8809,8 +9306,15 @@
       "excerpt_len": 0,
       "scored_text_len": 98,
       "age_days": 9,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 67,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u3f5fc1b434",
@@ -8930,8 +9434,15 @@
       "excerpt_len": 0,
       "scored_text_len": 70,
       "age_days": 6,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 68,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u54cbece9c0",
@@ -9051,8 +9562,15 @@
       "excerpt_len": 0,
       "scored_text_len": 96,
       "age_days": 6,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 69,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u6a07ffee6b",
@@ -9172,8 +9690,15 @@
       "excerpt_len": 0,
       "scored_text_len": 76,
       "age_days": 6,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 70,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "uaeb70abd5f",
@@ -9293,8 +9818,15 @@
       "excerpt_len": 0,
       "scored_text_len": 73,
       "age_days": 6,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 71,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ue09b77da60",
@@ -9414,8 +9946,15 @@
       "excerpt_len": 0,
       "scored_text_len": 67,
       "age_days": 6,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 72,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u77df705e5d",
@@ -9535,8 +10074,15 @@
       "excerpt_len": 0,
       "scored_text_len": 135,
       "age_days": 5,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 73,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u2363033e99",
@@ -9656,8 +10202,15 @@
       "excerpt_len": 0,
       "scored_text_len": 89,
       "age_days": 4,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 74,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u56e82419d3",
@@ -9777,8 +10330,15 @@
       "excerpt_len": 0,
       "scored_text_len": 116,
       "age_days": 4,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 75,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u7072bd2590",
@@ -9898,8 +10458,15 @@
       "excerpt_len": 0,
       "scored_text_len": 91,
       "age_days": 4,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 76,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u1f10681d8a",
@@ -10019,8 +10586,15 @@
       "excerpt_len": 0,
       "scored_text_len": 83,
       "age_days": 3,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 77,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ue809feaafa",
@@ -10140,8 +10714,15 @@
       "excerpt_len": 0,
       "scored_text_len": 93,
       "age_days": 3,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 78,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u2970028bd3",
@@ -10261,8 +10842,15 @@
       "excerpt_len": 0,
       "scored_text_len": 87,
       "age_days": 2,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 79,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u7c1dd943dd",
@@ -10382,8 +10970,15 @@
       "excerpt_len": 0,
       "scored_text_len": 88,
       "age_days": 1,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 80,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u40b1d53ad4",
@@ -10505,8 +11100,15 @@
       "excerpt_len": 0,
       "scored_text_len": 109,
       "age_days": 31,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 81,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ua5b7111432",
@@ -10627,8 +11229,15 @@
       "excerpt_len": 0,
       "scored_text_len": 65,
       "age_days": 5,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 82,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u8cc5c48fe8",
@@ -10746,8 +11355,15 @@
       "excerpt_len": 0,
       "scored_text_len": 43,
       "age_days": 25,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 83,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u43e1331336",
@@ -10865,8 +11481,15 @@
       "excerpt_len": 0,
       "scored_text_len": 84,
       "age_days": 24,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 84,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u7dfc44492e",
@@ -10986,8 +11609,15 @@
       "excerpt_len": 0,
       "scored_text_len": 76,
       "age_days": 37,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 85,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u21a2469a10",
@@ -11107,8 +11737,15 @@
       "excerpt_len": 0,
       "scored_text_len": 85,
       "age_days": 34,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 86,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u404e0ccaf0",
@@ -11228,8 +11865,15 @@
       "excerpt_len": 0,
       "scored_text_len": 97,
       "age_days": 34,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 87,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u7190115e76",
@@ -11349,8 +11993,15 @@
       "excerpt_len": 0,
       "scored_text_len": 85,
       "age_days": 34,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 88,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ua66849c242",
@@ -11470,8 +12121,15 @@
       "excerpt_len": 0,
       "scored_text_len": 79,
       "age_days": 34,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 89,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "uc2d8abc877",
@@ -11591,8 +12249,15 @@
       "excerpt_len": 0,
       "scored_text_len": 83,
       "age_days": 34,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 90,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u42e90cc807",
@@ -11712,8 +12377,15 @@
       "excerpt_len": 0,
       "scored_text_len": 111,
       "age_days": 33,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 91,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u73679c177b",
@@ -11833,8 +12505,15 @@
       "excerpt_len": 0,
       "scored_text_len": 134,
       "age_days": 32,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 92,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u8844826455",
@@ -11954,8 +12633,15 @@
       "excerpt_len": 0,
       "scored_text_len": 91,
       "age_days": 32,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 93,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "uafe6bf621e",
@@ -12075,8 +12761,15 @@
       "excerpt_len": 0,
       "scored_text_len": 67,
       "age_days": 32,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 94,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u36fc47f133",
@@ -12196,8 +12889,15 @@
       "excerpt_len": 0,
       "scored_text_len": 87,
       "age_days": 31,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 95,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u679a299476",
@@ -12317,8 +13017,15 @@
       "excerpt_len": 0,
       "scored_text_len": 78,
       "age_days": 31,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 96,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ue39c803aed",
@@ -12438,8 +13145,15 @@
       "excerpt_len": 0,
       "scored_text_len": 70,
       "age_days": 31,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 97,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u291af5ef51",
@@ -12559,8 +13273,15 @@
       "excerpt_len": 0,
       "scored_text_len": 75,
       "age_days": 30,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 98,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u684ee2d694",
@@ -12680,8 +13401,15 @@
       "excerpt_len": 0,
       "scored_text_len": 86,
       "age_days": 30,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 99,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u7e894d2c55",
@@ -12801,8 +13529,15 @@
       "excerpt_len": 0,
       "scored_text_len": 69,
       "age_days": 30,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 100,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u08bb6f009a",
@@ -12922,8 +13657,15 @@
       "excerpt_len": 0,
       "scored_text_len": 125,
       "age_days": 27,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 101,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u76253d2898",
@@ -13043,8 +13785,15 @@
       "excerpt_len": 0,
       "scored_text_len": 86,
       "age_days": 27,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 102,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u9853d6f8db",
@@ -13164,8 +13913,15 @@
       "excerpt_len": 0,
       "scored_text_len": 92,
       "age_days": 27,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 103,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ude575ef166",
@@ -13285,8 +14041,15 @@
       "excerpt_len": 0,
       "scored_text_len": 88,
       "age_days": 27,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 104,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u2ed0215149",
@@ -13406,8 +14169,15 @@
       "excerpt_len": 0,
       "scored_text_len": 106,
       "age_days": 26,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 105,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u4b16814627",
@@ -13527,8 +14297,15 @@
       "excerpt_len": 0,
       "scored_text_len": 76,
       "age_days": 26,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 106,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "uae42784813",
@@ -13648,8 +14425,15 @@
       "excerpt_len": 0,
       "scored_text_len": 113,
       "age_days": 26,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 107,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ufafff2ee5d",
@@ -13769,8 +14553,15 @@
       "excerpt_len": 0,
       "scored_text_len": 109,
       "age_days": 26,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 108,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u05a3a11ef3",
@@ -13890,8 +14681,15 @@
       "excerpt_len": 0,
       "scored_text_len": 57,
       "age_days": 25,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 109,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u26ff3dfee5",
@@ -14011,8 +14809,15 @@
       "excerpt_len": 0,
       "scored_text_len": 116,
       "age_days": 25,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 110,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u860f7425cf",
@@ -14132,8 +14937,15 @@
       "excerpt_len": 0,
       "scored_text_len": 109,
       "age_days": 25,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 111,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "uc1d4ab8e09",
@@ -14253,8 +15065,15 @@
       "excerpt_len": 0,
       "scored_text_len": 119,
       "age_days": 25,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 112,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u3789214d55",
@@ -14374,8 +15193,15 @@
       "excerpt_len": 0,
       "scored_text_len": 101,
       "age_days": 24,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 113,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u4b49b2d6cb",
@@ -14495,8 +15321,15 @@
       "excerpt_len": 0,
       "scored_text_len": 92,
       "age_days": 24,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 114,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u4d352685a8",
@@ -14616,8 +15449,15 @@
       "excerpt_len": 0,
       "scored_text_len": 104,
       "age_days": 24,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 115,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u5df66ea096",
@@ -14737,8 +15577,15 @@
       "excerpt_len": 0,
       "scored_text_len": 112,
       "age_days": 24,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 116,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u9713766d55",
@@ -14858,8 +15705,15 @@
       "excerpt_len": 0,
       "scored_text_len": 95,
       "age_days": 24,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 117,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u9a29169368",
@@ -14979,8 +15833,15 @@
       "excerpt_len": 0,
       "scored_text_len": 107,
       "age_days": 24,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 118,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ua6a0440077",
@@ -15100,8 +15961,15 @@
       "excerpt_len": 0,
       "scored_text_len": 95,
       "age_days": 24,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 119,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u2581708ab0",
@@ -15221,8 +16089,15 @@
       "excerpt_len": 0,
       "scored_text_len": 108,
       "age_days": 23,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 120,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u2f9adfaed6",
@@ -15342,8 +16217,15 @@
       "excerpt_len": 0,
       "scored_text_len": 86,
       "age_days": 23,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 121,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u582dc2f09a",
@@ -15463,8 +16345,15 @@
       "excerpt_len": 0,
       "scored_text_len": 89,
       "age_days": 23,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 122,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u68991a42bb",
@@ -15584,8 +16473,15 @@
       "excerpt_len": 0,
       "scored_text_len": 107,
       "age_days": 23,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 123,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u9d4046f53f",
@@ -15705,8 +16601,15 @@
       "excerpt_len": 0,
       "scored_text_len": 66,
       "age_days": 23,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 124,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ud8aa1822bd",
@@ -15826,8 +16729,15 @@
       "excerpt_len": 0,
       "scored_text_len": 117,
       "age_days": 23,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 125,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u323862a2ee",
@@ -15947,8 +16857,15 @@
       "excerpt_len": 0,
       "scored_text_len": 104,
       "age_days": 20,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 126,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u1530b86d51",
@@ -16068,8 +16985,15 @@
       "excerpt_len": 0,
       "scored_text_len": 114,
       "age_days": 19,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 127,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u1b4e5ccca5",
@@ -16189,8 +17113,15 @@
       "excerpt_len": 0,
       "scored_text_len": 96,
       "age_days": 19,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 128,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u8eea8b7399",
@@ -16310,8 +17241,15 @@
       "excerpt_len": 0,
       "scored_text_len": 72,
       "age_days": 19,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 129,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ue1d59b8729",
@@ -16431,8 +17369,15 @@
       "excerpt_len": 0,
       "scored_text_len": 121,
       "age_days": 19,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 130,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u0196192dab",
@@ -16552,8 +17497,15 @@
       "excerpt_len": 0,
       "scored_text_len": 101,
       "age_days": 18,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 131,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u31e6681c8b",
@@ -16673,8 +17625,15 @@
       "excerpt_len": 0,
       "scored_text_len": 87,
       "age_days": 18,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 132,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u4274dab9be",
@@ -16794,8 +17753,15 @@
       "excerpt_len": 0,
       "scored_text_len": 72,
       "age_days": 18,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 133,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u80dc281c70",
@@ -16915,8 +17881,15 @@
       "excerpt_len": 0,
       "scored_text_len": 94,
       "age_days": 18,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 134,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u6296407d98",
@@ -17036,8 +18009,15 @@
       "excerpt_len": 0,
       "scored_text_len": 100,
       "age_days": 17,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 135,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u66f2596790",
@@ -17157,8 +18137,15 @@
       "excerpt_len": 0,
       "scored_text_len": 65,
       "age_days": 17,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 136,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u96a09b4ace",
@@ -17278,8 +18265,15 @@
       "excerpt_len": 0,
       "scored_text_len": 65,
       "age_days": 17,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 137,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ua3fb3c0a06",
@@ -17399,8 +18393,15 @@
       "excerpt_len": 0,
       "scored_text_len": 168,
       "age_days": 17,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 138,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ua422aa0f48",
@@ -17520,8 +18521,15 @@
       "excerpt_len": 0,
       "scored_text_len": 98,
       "age_days": 17,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 139,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ue0da5ac969",
@@ -17641,8 +18649,15 @@
       "excerpt_len": 0,
       "scored_text_len": 75,
       "age_days": 17,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 140,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u04cc295d10",
@@ -17762,8 +18777,15 @@
       "excerpt_len": 0,
       "scored_text_len": 104,
       "age_days": 16,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 141,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "uf5c4a05738",
@@ -17883,8 +18905,15 @@
       "excerpt_len": 0,
       "scored_text_len": 115,
       "age_days": 16,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 142,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u72e7aa78b4",
@@ -18004,8 +19033,15 @@
       "excerpt_len": 0,
       "scored_text_len": 78,
       "age_days": 15,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 143,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u3debef8324",
@@ -18123,8 +19159,15 @@
       "excerpt_len": 0,
       "scored_text_len": 97,
       "age_days": 13,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 144,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u8e269e1059",
@@ -18242,8 +19285,15 @@
       "excerpt_len": 0,
       "scored_text_len": 93,
       "age_days": 13,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 145,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u160ae74b33",
@@ -18361,8 +19411,15 @@
       "excerpt_len": 0,
       "scored_text_len": 92,
       "age_days": 12,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 146,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u1b15475fa8",
@@ -18480,8 +19537,15 @@
       "excerpt_len": 0,
       "scored_text_len": 92,
       "age_days": 12,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 147,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u1c7e015e77",
@@ -18599,8 +19663,15 @@
       "excerpt_len": 0,
       "scored_text_len": 87,
       "age_days": 12,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 148,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u58f353a41d",
@@ -18718,8 +19789,15 @@
       "excerpt_len": 0,
       "scored_text_len": 107,
       "age_days": 12,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 149,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u20e48aad18",
@@ -18837,8 +19915,15 @@
       "excerpt_len": 0,
       "scored_text_len": 98,
       "age_days": 11,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 150,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u335d36a3d8",
@@ -18956,8 +20041,15 @@
       "excerpt_len": 0,
       "scored_text_len": 102,
       "age_days": 11,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 151,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u89b570186f",
@@ -19075,8 +20167,15 @@
       "excerpt_len": 0,
       "scored_text_len": 85,
       "age_days": 11,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 152,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u3c15fa1911",
@@ -19194,8 +20293,15 @@
       "excerpt_len": 0,
       "scored_text_len": 71,
       "age_days": 10,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 153,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u3f95f86a91",
@@ -19313,8 +20419,15 @@
       "excerpt_len": 0,
       "scored_text_len": 67,
       "age_days": 10,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 154,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u8a37230e98",
@@ -19432,8 +20545,15 @@
       "excerpt_len": 0,
       "scored_text_len": 80,
       "age_days": 8,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 155,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ue050a08fb4",
@@ -19551,8 +20671,15 @@
       "excerpt_len": 0,
       "scored_text_len": 86,
       "age_days": 8,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 156,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u2873259da5",
@@ -19670,8 +20797,15 @@
       "excerpt_len": 0,
       "scored_text_len": 94,
       "age_days": 7,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 157,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u0b4100f88c",
@@ -19789,8 +20923,15 @@
       "excerpt_len": 0,
       "scored_text_len": 100,
       "age_days": 6,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 158,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u2fbb7e7a90",
@@ -19908,8 +21049,15 @@
       "excerpt_len": 0,
       "scored_text_len": 74,
       "age_days": 3,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 159,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ua82eabc831",
@@ -20027,8 +21175,15 @@
       "excerpt_len": 0,
       "scored_text_len": 106,
       "age_days": 1,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 160,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u44583d2222",
@@ -20146,8 +21301,15 @@
       "excerpt_len": 0,
       "scored_text_len": 89,
       "age_days": 0,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 161,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u83615d35ef",
@@ -20267,8 +21429,15 @@
       "excerpt_len": 0,
       "scored_text_len": 106,
       "age_days": 22,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 162,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u5e0882f8a6",
@@ -20389,8 +21558,15 @@
       "excerpt_len": 0,
       "scored_text_len": 101,
       "age_days": 2,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 163,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u2b95b19047",
@@ -20511,8 +21687,15 @@
       "excerpt_len": 0,
       "scored_text_len": 99,
       "age_days": 1,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 164,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u9cf25ec1c5",
@@ -20640,8 +21823,15 @@
       "excerpt_len": 0,
       "scored_text_len": 44,
       "age_days": 12,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 165,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ue3e840aecb",
@@ -20773,8 +21963,15 @@
       "excerpt_len": 0,
       "scored_text_len": 37,
       "age_days": 9,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 166,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ubde1c73306",
@@ -20892,8 +22089,15 @@
       "excerpt_len": 0,
       "scored_text_len": 131,
       "age_days": 34,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 167,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u1bd2cdc628",
@@ -21011,8 +22215,15 @@
       "excerpt_len": 0,
       "scored_text_len": 70,
       "age_days": 33,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 168,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ud69212d791",
@@ -21130,8 +22341,15 @@
       "excerpt_len": 0,
       "scored_text_len": 119,
       "age_days": 33,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 169,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "uf1d2032e0c",
@@ -21249,8 +22467,15 @@
       "excerpt_len": 0,
       "scored_text_len": 96,
       "age_days": 33,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 170,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u215276b1e6",
@@ -21368,8 +22593,15 @@
       "excerpt_len": 0,
       "scored_text_len": 64,
       "age_days": 32,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 171,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "uee5db7a55f",
@@ -21487,8 +22719,15 @@
       "excerpt_len": 0,
       "scored_text_len": 72,
       "age_days": 32,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 172,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u57fa869b79",
@@ -21606,8 +22845,15 @@
       "excerpt_len": 0,
       "scored_text_len": 95,
       "age_days": 31,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 173,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ub83629bed1",
@@ -21725,8 +22971,15 @@
       "excerpt_len": 0,
       "scored_text_len": 81,
       "age_days": 31,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 174,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ud4a9c4a37f",
@@ -21844,8 +23097,15 @@
       "excerpt_len": 0,
       "scored_text_len": 113,
       "age_days": 31,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 175,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ud88167bc11",
@@ -21963,8 +23223,15 @@
       "excerpt_len": 0,
       "scored_text_len": 56,
       "age_days": 31,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 176,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u5c1abeaee7",
@@ -22082,8 +23349,15 @@
       "excerpt_len": 0,
       "scored_text_len": 67,
       "age_days": 30,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 177,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u9270b2e567",
@@ -22201,8 +23475,15 @@
       "excerpt_len": 0,
       "scored_text_len": 53,
       "age_days": 30,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 178,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ua931b01e4f",
@@ -22320,8 +23601,15 @@
       "excerpt_len": 0,
       "scored_text_len": 78,
       "age_days": 30,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 179,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ub0e1f31fc3",
@@ -22439,8 +23727,15 @@
       "excerpt_len": 0,
       "scored_text_len": 54,
       "age_days": 30,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 180,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u4eecdf2729",
@@ -22558,8 +23853,15 @@
       "excerpt_len": 0,
       "scored_text_len": 98,
       "age_days": 29,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 181,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u43665f7213",
@@ -22677,8 +23979,15 @@
       "excerpt_len": 0,
       "scored_text_len": 91,
       "age_days": 28,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 182,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u53478f36b3",
@@ -22796,8 +24105,15 @@
       "excerpt_len": 0,
       "scored_text_len": 75,
       "age_days": 27,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 183,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u72b08d2d98",
@@ -22915,8 +24231,15 @@
       "excerpt_len": 0,
       "scored_text_len": 52,
       "age_days": 27,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 184,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ufc68328c0d",
@@ -23034,8 +24357,15 @@
       "excerpt_len": 0,
       "scored_text_len": 61,
       "age_days": 27,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 185,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u4f2544e65b",
@@ -23153,8 +24483,15 @@
       "excerpt_len": 0,
       "scored_text_len": 77,
       "age_days": 26,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 186,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u2d882ea8f6",
@@ -23272,8 +24609,15 @@
       "excerpt_len": 0,
       "scored_text_len": 89,
       "age_days": 25,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 187,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u5c7149b680",
@@ -23391,8 +24735,15 @@
       "excerpt_len": 0,
       "scored_text_len": 40,
       "age_days": 25,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 188,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "uc5f2d60c41",
@@ -23510,8 +24861,15 @@
       "excerpt_len": 0,
       "scored_text_len": 117,
       "age_days": 25,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 189,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "udf2f85f02f",
@@ -23629,8 +24987,15 @@
       "excerpt_len": 0,
       "scored_text_len": 81,
       "age_days": 25,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 190,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "uf189f8ed1b",
@@ -23748,8 +25113,15 @@
       "excerpt_len": 0,
       "scored_text_len": 38,
       "age_days": 25,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 191,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u03ff281831",
@@ -23867,8 +25239,15 @@
       "excerpt_len": 0,
       "scored_text_len": 90,
       "age_days": 24,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 192,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "uc91d3d2785",
@@ -23986,8 +25365,15 @@
       "excerpt_len": 0,
       "scored_text_len": 108,
       "age_days": 24,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 193,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ucfa9eb0b40",
@@ -24105,8 +25491,15 @@
       "excerpt_len": 0,
       "scored_text_len": 67,
       "age_days": 24,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 194,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u93332757a2",
@@ -24224,8 +25617,15 @@
       "excerpt_len": 0,
       "scored_text_len": 68,
       "age_days": 22,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 195,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ue25047ce09",
@@ -24343,8 +25743,15 @@
       "excerpt_len": 0,
       "scored_text_len": 92,
       "age_days": 22,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 196,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ub352fec0e8",
@@ -24462,8 +25869,15 @@
       "excerpt_len": 0,
       "scored_text_len": 101,
       "age_days": 20,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 197,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ucaf38c2e90",
@@ -24581,8 +25995,15 @@
       "excerpt_len": 0,
       "scored_text_len": 127,
       "age_days": 20,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 198,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u3a01df65ba",
@@ -24700,8 +26121,15 @@
       "excerpt_len": 0,
       "scored_text_len": 78,
       "age_days": 17,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 199,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u594534d5ee",
@@ -24819,8 +26247,15 @@
       "excerpt_len": 0,
       "scored_text_len": 81,
       "age_days": 17,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 200,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u74febc88e5",
@@ -24938,8 +26373,15 @@
       "excerpt_len": 0,
       "scored_text_len": 66,
       "age_days": 17,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 201,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u4d872a2be3",
@@ -25057,8 +26499,15 @@
       "excerpt_len": 0,
       "scored_text_len": 121,
       "age_days": 16,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 202,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u5e98198c14",
@@ -25176,8 +26625,15 @@
       "excerpt_len": 0,
       "scored_text_len": 88,
       "age_days": 16,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 203,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u80dd7b2612",
@@ -25295,8 +26751,15 @@
       "excerpt_len": 0,
       "scored_text_len": 91,
       "age_days": 16,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 204,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "uf8731e21ec",
@@ -25414,8 +26877,15 @@
       "excerpt_len": 0,
       "scored_text_len": 68,
       "age_days": 16,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 205,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ufecf4a53f3",
@@ -25533,8 +27003,15 @@
       "excerpt_len": 0,
       "scored_text_len": 98,
       "age_days": 16,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 206,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "uc0c7437dd7",
@@ -25652,8 +27129,15 @@
       "excerpt_len": 0,
       "scored_text_len": 78,
       "age_days": 15,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 207,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u4b187effbc",
@@ -25774,8 +27258,15 @@
       "excerpt_len": 0,
       "scored_text_len": 99,
       "age_days": 37,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 208,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ua45b04e515",
@@ -25896,8 +27387,15 @@
       "excerpt_len": 0,
       "scored_text_len": 115,
       "age_days": 31,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 209,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u46d5aaecbd",
@@ -26018,8 +27516,15 @@
       "excerpt_len": 0,
       "scored_text_len": 192,
       "age_days": 17,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 210,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u587f6df65b",
@@ -26139,8 +27644,15 @@
       "excerpt_len": 0,
       "scored_text_len": 56,
       "age_days": 14,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 211,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ubb909ece7c",
@@ -26260,8 +27772,15 @@
       "excerpt_len": 0,
       "scored_text_len": 84,
       "age_days": 10,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 212,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ud20a3849cc",
@@ -26387,8 +27906,15 @@
       "excerpt_len": 37,
       "scored_text_len": 81,
       "age_days": 10,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 213,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u50d07da65a",
@@ -26508,8 +28034,15 @@
       "excerpt_len": 0,
       "scored_text_len": 92,
       "age_days": 9,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 214,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u68697bb0cb",
@@ -26635,8 +28168,15 @@
       "excerpt_len": 0,
       "scored_text_len": 45,
       "age_days": 4,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 215,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ucbb2de52c8",
@@ -26762,8 +28302,15 @@
       "excerpt_len": 0,
       "scored_text_len": 39,
       "age_days": 4,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 216,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "uf2f347005f",
@@ -26891,8 +28438,15 @@
       "excerpt_len": 78,
       "scored_text_len": 153,
       "age_days": 4,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 217,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ua63a659e6f",
@@ -27024,8 +28578,15 @@
       "excerpt_len": 208,
       "scored_text_len": 353,
       "age_days": 3,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 218,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "udd80dfb460",
@@ -27151,8 +28712,15 @@
       "excerpt_len": 0,
       "scored_text_len": 243,
       "age_days": 3,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 219,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u5976ee25b0",
@@ -27282,8 +28850,15 @@
       "excerpt_len": 82,
       "scored_text_len": 134,
       "age_days": 2,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 220,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ub362a59890",
@@ -27411,8 +28986,15 @@
       "excerpt_len": 585,
       "scored_text_len": 710,
       "age_days": 2,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 221,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ueb91c1731f",
@@ -27544,8 +29126,15 @@
       "excerpt_len": 200,
       "scored_text_len": 337,
       "age_days": -1,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 222,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u0b6c95e7ea",
@@ -27675,8 +29264,15 @@
       "excerpt_len": 583,
       "scored_text_len": 679,
       "age_days": -2,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 223,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ufabb756171",
@@ -27799,8 +29395,15 @@
       "excerpt_len": 0,
       "scored_text_len": 121,
       "age_days": 24,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 224,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ude0d67b339",
@@ -27920,8 +29523,15 @@
       "excerpt_len": 0,
       "scored_text_len": 94,
       "age_days": 32,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 225,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u3325d60511",
@@ -28042,8 +29652,15 @@
       "excerpt_len": 0,
       "scored_text_len": 80,
       "age_days": 27,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 226,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u99b111f6f8",
@@ -28163,8 +29780,15 @@
       "excerpt_len": 0,
       "scored_text_len": 68,
       "age_days": 24,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 227,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ue02395a8b5",
@@ -28284,8 +29908,15 @@
       "excerpt_len": 0,
       "scored_text_len": 89,
       "age_days": 24,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 228,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u4c50119c0a",
@@ -28405,8 +30036,15 @@
       "excerpt_len": 0,
       "scored_text_len": 94,
       "age_days": 23,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 229,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u241455c4e1",
@@ -28526,8 +30164,15 @@
       "excerpt_len": 0,
       "scored_text_len": 79,
       "age_days": 20,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 230,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ua8bb6ec05f",
@@ -28653,8 +30298,15 @@
       "excerpt_len": 0,
       "scored_text_len": 30,
       "age_days": 18,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 231,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ub1318a1377",
@@ -28772,8 +30424,15 @@
       "excerpt_len": 0,
       "scored_text_len": 85,
       "age_days": 33,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 232,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u612d5991c4",
@@ -28891,8 +30550,15 @@
       "excerpt_len": 0,
       "scored_text_len": 90,
       "age_days": 31,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 233,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u25574865cd",
@@ -29012,8 +30678,15 @@
       "excerpt_len": 0,
       "scored_text_len": 199,
       "age_days": 33,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 234,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ue34dbf9c36",
@@ -29133,8 +30806,15 @@
       "excerpt_len": 0,
       "scored_text_len": 88,
       "age_days": 23,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 235,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u741c9e7bc3",
@@ -29254,8 +30934,15 @@
       "excerpt_len": 0,
       "scored_text_len": 115,
       "age_days": 18,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 236,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ub3c7bad7d8",
@@ -29375,8 +31062,15 @@
       "excerpt_len": 0,
       "scored_text_len": 77,
       "age_days": 18,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 237,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u8b3581ef9c",
@@ -29494,8 +31188,15 @@
       "excerpt_len": 0,
       "scored_text_len": 113,
       "age_days": 16,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 238,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u4b7de29d9a",
@@ -29613,8 +31314,15 @@
       "excerpt_len": 0,
       "scored_text_len": 136,
       "age_days": 10,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 239,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ub156ed5dad",
@@ -29732,8 +31440,15 @@
       "excerpt_len": 0,
       "scored_text_len": 54,
       "age_days": 3,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 240,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "ua7b86ea3b7",
@@ -29851,8 +31566,15 @@
       "excerpt_len": 0,
       "scored_text_len": 70,
       "age_days": 2,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 241,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u2dd61ca43f",
@@ -29970,8 +31692,15 @@
       "excerpt_len": 0,
       "scored_text_len": 97,
       "age_days": 24,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 242,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "uf4b5ac3cd9",
@@ -30089,8 +31818,15 @@
       "excerpt_len": 0,
       "scored_text_len": 74,
       "age_days": 34,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 243,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     },
     {
       "id": "u930f7b4ab3",
@@ -30208,8 +31944,15 @@
       "excerpt_len": 0,
       "scored_text_len": 126,
       "age_days": 23,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
       "rank": 244,
-      "cap_rank_in_day": null
+      "cap_rank_in_day": null,
+      "cap_quota": ""
     }
   ]
 }

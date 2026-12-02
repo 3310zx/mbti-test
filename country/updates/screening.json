@@ -147,6 +147,18 @@
     "scope": ["official"],
     "count_pool_only": true,
     "day_field": ["retrieved_at", "published_at"],
-    "note": "官方源单日入池上限（P3b 新增，可调）：同一 natural day 内 official 条目按 rule_score 降序保留前 limit 条进入草稿区/观察区，超出部分不删除、数据原样保留并标 intake_status=deferred（deferred_reason 说明原因与名次），留待次日或人工处理。limit 设为 0 或 enabled=false 即关闭；count_pool_only=true 表示只对真正入池（草稿区+观察区）的 official 条目计数，已被 R11 归档的行政通知不占名额；day_field 为取日期字段的优先级（抓取日期优先，缺失时回落发布时间）。"
+    "note": "官方源单日入池上限（P3b 新增，可调）：同一 natural day 内 official 条目按 rule_score 降序保留前 limit 条进入草稿区/观察区，超出部分不删除、数据原样保留并标 intake_status=deferred（deferred_reason 说明原因与名次），留待次日或人工处理。limit 设为 0 或 enabled=false 即关闭；count_pool_only=true 表示只对真正入池（草稿区+观察区）的 official 条目计数，已被 R11 归档的行政通知不占名额；day_field 为取日期字段的优先级（抓取日期优先，缺失时回落发布时间）。",
+    "replay": {
+      "enabled": true,
+      "replay_limit": 3,
+      "max_attempts": 2,
+      "priority": [
+        "waiting_days_desc",
+        "deferred_rank_asc",
+        "rule_score_desc"
+      ],
+      "replay_counts_against_cap": false,
+      "note": "deferred 次日重放（P3c 新增，可调）：每次运行筛选/合并时先扫描上一次分档结果中 intake_status=deferred 的 official 条目，按 priority 排序取前 replay_limit 条转回入池，写 replay_count / last_replay_at / replay_reason 并从 deferred 队列移出；未选中的条目继续留队等待下一日。priority 可选键：waiting_days_desc（等待自然日数降序，越久越优先）、deferred_rank_asc（原 deferred 当日名次升序，越靠前越优先）、rule_score_desc（分数降序）；数组顺序即优先级顺序，未列出的键不参与排序。max_attempts 为单条最多重放次数，达到上限仍被挡住的条目置 intake_status=exhausted 退出队列转人工，保证队列必然收敛。replay_counts_against_cap=false 表示重放条目走独立配额、不占当日 limit 名额（理由：若与当日新条目共享名额，回补会被新流量持续挤出、积压永不收敛；回补量已由 replay_limit 独立限流，双重限流下不会突破人力审核上限）；置 true 则重放条目与当日新条目按分数完全竞争同一 limit。"
+    }
   }
 }

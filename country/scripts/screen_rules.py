@@ -38,8 +38,12 @@ from difflib import SequenceMatcher
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(os.path.dirname(HERE))
 DEFAULT_CONFIG = os.path.join(REPO_ROOT, "country", "updates", "screening.json")
+# P3c：deferred 重放支持的排序键（取值与顺序完全由 screening.json 的 official_daily_cap.replay.priority 决定）
+REPLAY_PRIORITY_KEYS = ("waiting_days_desc", "deferred_rank_asc", "rule_score_desc")
 DEFAULT_SOURCES = os.path.join(REPO_ROOT, "country", "updates", "sources.yml")
 DEFAULT_DATA_JS = os.path.join(REPO_ROOT, "country", "updates", "data.js")
+# P3c：deferred 队列的默认历史载体（上一次分档结果）
+DEFAULT_HISTORY = os.path.join(REPO_ROOT, "country", "updates", "candidates_scored.json")
 
 NUM_TOKEN_RE = re.compile(r"\d+(?:[.,]\d+)*")
 
@@ -205,6 +209,25 @@ def load_config(path):
             raise SystemExit("official_daily_cap 缺少 limit 字段")
         if "day_field" not in cap:
             raise SystemExit("official_daily_cap 缺少 day_field 字段")
+        # P3c：deferred 次日重放配置，出现即校验必要字段（全部参数来自配置，脚本不硬编码）
+        replay = cap.get("replay")
+        if replay is not None:
+            if not isinstance(replay, dict):
+                raise SystemExit("official_daily_cap.replay 必须是对象")
+            for field in ("replay_limit", "max_attempts", "priority"):
+                if field not in replay:
+                    raise SystemExit("official_daily_cap.replay 缺少 %s 字段" % field)
+            if not isinstance(replay.get("priority"), list) or not replay["priority"]:
+                raise SystemExit("official_daily_cap.replay.priority 必须是非空数组")
+            unknown = [str(p) for p in replay["priority"] if str(p) not in REPLAY_PRIORITY_KEYS]
+            if unknown:
+                raise SystemExit(
+                    "official_daily_cap.replay.priority 含未知排序键：%s（可选：%s）"
+                    % (",".join(unknown), ",".join(REPLAY_PRIORITY_KEYS)))
+            if int(replay.get("replay_limit") or 0) < 0:
+                raise SystemExit("official_daily_cap.replay.replay_limit 不能为负")
+            if int(replay.get("max_attempts") or 0) < 1:
+                raise SystemExit("official_daily_cap.replay.max_attempts 至少为 1")
     return cfg
 
 
@@ -399,6 +422,15 @@ class RuleEngine:
         self.cap_pool_only = bool(cap.get("count_pool_only", True))
         self.cap_day_fields = [str(s) for s in
                                (cap.get("day_field") or ["retrieved_at", "published_at"])]
+
+        # P3c：deferred 次日重放。重放依附于单日上限，上限关闭时重放一并失效；参数全部来自配置。
+        rep = cap.get("replay") or {}
+        self.replay_cfg = rep
+        self.replay_enabled = bool(rep.get("enabled", False)) and self.cap_enabled
+        self.replay_limit = max(0, int(rep.get("replay_limit") or 0))
+        self.replay_max_attempts = max(1, int(rep.get("max_attempts") or 1))
+        self.replay_priority = [str(p) for p in (rep.get("priority") or list(REPLAY_PRIORITY_KEYS))]
+        self.replay_counts_against_cap = bool(rep.get("replay_counts_against_cap", False))
 
     # -- 单条打分 ---------------------------------------------------------
     def score(self, cand, reference_date):
@@ -776,14 +808,184 @@ def day_key_of(item, fields):
     return ""
 
 
-def apply_official_daily_cap(results, engine):
-    """P3b：官方源单日入池上限。
+REPLAY_QUEUE_FIELDS = ("queue_state", "replay_count", "last_replay_at", "replay_reason")
 
-    同一 natural day 内 official 条目按 rule_score 降序保留前 limit 条进入池子（草稿区+观察区），
-    超出部分不删除、不丢数据，仅标 intake_status=deferred 并写明原因，供次日或人工处理。
+
+def history_replay_batch_day(payload):
+    """历史结果里记录的「本批重放所属自然日」，用于同日后二次运行幂等保护。"""
+    cap = (payload or {}).get("official_daily_cap") or {}
+    return str((cap.get("replay") or {}).get("batch_day") or "")
+
+
+def history_queue_items(payload):
+    """从历史分档结果里取出仍在 deferred 队列的条目（要求可稳定复现 id，即必须有 url）。"""
+    items = []
+    for item in (payload or {}).get("candidates") or []:
+        if not isinstance(item, dict):
+            continue
+        if item.get("intake_status") != "deferred":
+            continue
+        if not str(item.get("url") or "").strip():
+            continue
+        items.append(item)
+    return items
+
+
+def replay_waiting_days(item, today):
+    """条目已在队列中等待的自然日数（取不到日期按 0 处理）。"""
+    day = str(item.get("cap_day") or "")[:10]
+    if not day:
+        day = day_key_of(item, ["retrieved_at", "published_at"])
+    try:
+        return max(0, (dt.date.fromisoformat(today) - dt.date.fromisoformat(day)).days)
+    except (ValueError, TypeError):
+        return 0
+
+
+def replay_sort_key(item, today, priority):
+    """按 priority 列表逐级排序：等待天数优先 → 原 deferred 名次 → 分数降序 → id 兜底。"""
+    keys = []
+    for name in priority:
+        if name == "waiting_days_desc":
+            keys.append(-replay_waiting_days(item, today))
+        elif name == "deferred_rank_asc":
+            rank = item.get("cap_rank_in_day")
+            keys.append(int(rank) if rank else 10 ** 6)
+        elif name == "rule_score_desc":
+            keys.append(-float(item.get("rule_score") or 0))
+    keys.append(str(item.get("id") or ""))
+    return tuple(keys)
+
+
+def plan_replay(history, engine, today, fresh_ids):
+    """扫描历史 deferred 队列，决定本次运行的回补批次（P3c）。
+
+    返回结构里 seeds 为本次转回入池的条目，carry 为继续排队的条目。
+    幂等：同一自然日只要已经执行过一批（历史里 batch_day == today），本次运行整体跳过。
+    收敛：单条 replay_count 达到 max_attempts 后不再进入候选，由 cap 阶段标记 exhausted 退出队列。
+    """
+    plan = {
+        "enabled": engine.replay_enabled,
+        "replay_limit": engine.replay_limit,
+        "max_attempts": engine.replay_max_attempts,
+        "priority": list(engine.replay_priority),
+        "replay_counts_against_cap": engine.replay_counts_against_cap,
+        "batch_day": "",
+        "history_path": "",
+        "history_deferred_found": 0,
+        "eligible_count": 0,
+        "skipped_same_day": False,
+        "skip_reason": "",
+        "inherited_from_history": [],
+        "queue_waiting_ids": [],
+        "replayed": [],
+        "replayed_count": 0,
+        "carry_count": 0,
+        "seeds": [],
+        "carry": [],
+    }
+    if not engine.replay_enabled:
+        plan["skip_reason"] = "official_daily_cap.replay.enabled=false，未启用次日重放"
+        plan["carry"] = [dict(i, _id_override=str(i.get("id") or ""), queue_state="carry")
+                         for i in history_queue_items(history)] if history else []
+        plan["carry_count"] = len(plan["carry"])
+        return plan
+    queue = history_queue_items(history)
+    plan["history_deferred_found"] = len(queue)
+    if not queue:
+        return plan
+    batch_day = history_replay_batch_day(history)
+    if batch_day and batch_day == today:
+        plan["skipped_same_day"] = True
+        plan["skip_reason"] = ("同一自然日（%s）已执行过一批重放，本次运行不再回补同一队列（幂等保护）"
+                               % today)
+        plan["carry"] = [dict(i, _id_override=str(i.get("id") or ""), queue_state="carry")
+                         for i in queue]
+        plan["carry_count"] = len(plan["carry"])
+        plan["queue_waiting_ids"] = [str(i.get("id") or "") for i in queue]
+        return plan
+
+    eligible = []
+    for item in queue:
+        uses = int(item.get("replay_count") or 0)
+        if uses >= engine.replay_max_attempts:
+            continue  # 次数用尽：留在 carry，交给 cap 阶段标记 exhausted
+        if str(item.get("last_replay_at") or "")[:10] == today:
+            continue  # 当日已补过，不再重复
+        if str(item.get("id") or "") in fresh_ids:
+            continue  # 今日抓取里已有同一条，以新抓取为准
+        eligible.append(item)
+    plan["eligible_count"] = len(eligible)
+    eligible.sort(key=lambda x: replay_sort_key(x, today, engine.replay_priority))
+    picked = eligible[:engine.replay_limit] if engine.replay_limit > 0 else []
+    picked_ids = set(str(item.get("id") or "") for item in picked)
+    for item in picked:
+        seed = dict(item)
+        seed["_id_override"] = str(item.get("id") or "")
+        seed["queue_state"] = "replay"
+        seed["replay_previous_day"] = str(item.get("cap_day") or "")
+        seed["replay_previous_rank"] = item.get("cap_rank_in_day")
+        seed["replay_count"] = int(item.get("replay_count") or 0) + 1
+        seed["last_replay_at"] = today
+        seed["replay_reason"] = (
+            "次日重放：首次入池 %s 当日第 %s 条被单日上限挡住，等待 %d 天后按配额转回入池（第 %d/%d 次重放）"
+            % (str(item.get("cap_day") or "") or "未知", item.get("cap_rank_in_day"),
+               replay_waiting_days(item, today), seed["replay_count"], engine.replay_max_attempts))
+        plan["seeds"].append(seed)
+        plan["replayed"].append({
+            "id": seed["_id_override"],
+            "title": str(item.get("title") or ""),
+            "previous_day": seed["replay_previous_day"],
+            "previous_rank": seed["replay_previous_rank"],
+            "previous_score": item.get("rule_score"),
+            "waiting_days": replay_waiting_days(item, today),
+            "replay_count": seed["replay_count"],
+        })
+    plan["replayed_count"] = len(plan["replayed"])
+    carry = []
+    for item in queue:
+        if str(item.get("id") or "") in picked_ids:
+            continue
+        if str(item.get("id") or "") in fresh_ids:
+            continue  # 今日已有同一条，队列副本不再保留
+        clone = dict(item)
+        clone["_id_override"] = str(item.get("id") or "")
+        clone["queue_state"] = "carry"
+        carry.append(clone)
+    plan["carry"] = carry
+    plan["carry_count"] = len(carry)
+    plan["queue_waiting_ids"] = [str(c.get("_id_override")) for c in carry]
+    if picked:
+        plan["batch_day"] = today
+    return plan
+
+
+def _cap_defer(item, key, rank_in_day, limit, quota, counts_against_cap):
+    item["intake_status"] = "deferred"
+    item["cap_quota"] = quota
+    if counts_against_cap and limit > 0:
+        reason = ("official 单日入池超限：%s 当日第 %d 条 > 上限 %d，"
+                  "按 rule_score 降序保留前 %d 条，本条转次日/人工处理（数据未丢弃）"
+                  % (key, rank_in_day, limit, limit))
+    else:
+        reason = ("重放入池后仍被单日上限挡住：%s 当日按配额定序未能入池，"
+                  "转下一日重放队列（数据未丢弃）" % key)
+    prior = str(item.get("replay_reason") or "")
+    item["deferred_reason"] = (prior + "；" + reason) if prior else reason
+    item["cap_rank_in_day"] = rank_in_day
+
+
+def apply_official_daily_cap(results, engine, replay_plan=None):
+    """P3b：官方源单日入池上限；P3c：叠加 deferred 次日重放。
+
+    三类条目的处理：
+      - fresh：当日新抓取，按 rule_score 降序竞争当日 limit 个名额；
+      - replay：本次运行按配置优先级与配额从历史 deferred 队列取出的条目，转回入池；
+      - carry：仍在队列等待的 deferred 条目，原样保留为 deferred（不占当日名额、不重复回补）。
     count_pool_only=true 时已被规则归档的 official 条目仍计入当日 official_total 观察值，
     但不占用入池名额。
     """
+    plan = dict(replay_plan or {})
     info = {
         "enabled": engine.cap_enabled,
         "limit": engine.cap_limit,
@@ -793,70 +995,178 @@ def apply_official_daily_cap(results, engine):
         "days": {},
         "deferred": [],
         "deferred_count": 0,
+        "exhausted": [],
+        "exhausted_count": 0,
+        "replay": {k: v for k, v in plan.items() if k not in ("seeds", "carry")},
     }
     for item in results:
         item["intake_status"] = "accepted"
         item["cap_day"] = ""
         item["cap_rank_in_day"] = None
         item["deferred_reason"] = ""
+        item["cap_quota"] = ""
+        item.setdefault("queue_state", "fresh")
+        item.setdefault("replay_count", 0)
+        item.setdefault("last_replay_at", "")
+        item.setdefault("replay_reason", "")
     if not engine.cap_enabled:
+        for item in results:
+            if item.get("queue_state") == "carry":
+                item["intake_status"] = "deferred"
+                item["cap_quota"] = "queue"
+                item["deferred_reason"] = "单日上限已关闭，重放队列保留待人工处理（数据未丢弃）"
+        info["deferred"] = [{"id": i["id"], "title": i["title"], "day": "",
+                             "rank_in_day": None, "rule_score": i["rule_score"],
+                             "band": i["band"], "replay_count": i.get("replay_count", 0)}
+                            for i in results if i.get("intake_status") == "deferred"]
+        info["deferred_count"] = len(info["deferred"])
+        info["replay"]["deferred_remaining"] = info["deferred_count"]
         return info
+
     groups = {}
     for item in results:
         if item["source_tier"] not in engine.cap_scope:
             continue
         day = day_key_of(item, engine.cap_day_fields)
+        if item.get("queue_state") == "replay" and plan.get("batch_day"):
+            # 重放条目按「运行当日」计入名额：是今天的入池决策，不能挂回原抓取日
+            day = plan["batch_day"]
         key = day or "(missing)"
         entry = info["days"].setdefault(key, {
-            "official_total": 0, "counted": 0, "accepted": 0,
-            "deferred": 0, "archive_not_counted": 0})
+            "official_total": 0, "counted": 0, "accepted": 0, "deferred": 0,
+            "archive_not_counted": 0, "carried": 0, "replayed": 0})
         entry["official_total"] += 1
         item["cap_day"] = key
+        if item.get("queue_state") == "carry":
+            entry["carried"] += 1
+            item["intake_status"] = "deferred"
+            item["cap_quota"] = "queue"
+            item["deferred_reason"] = (
+                "重放队列排队中：已等待 %d 个自然日，尚未排到本日回补配额（每日配额见配置 replay.replay_limit）"
+                % replay_waiting_days(item, str(plan.get("batch_day") or "")) if plan.get("batch_day")
+                else "重放队列排队中：尚未排到本日回补配额")
+            continue
         if engine.cap_pool_only and item["band"] == "archive":
             entry["archive_not_counted"] += 1
             continue
         groups.setdefault(key, []).append(item)
+
+    order = lambda x: (-x["rule_score"], x["published_at"], x["id"])
     for key in sorted(groups):
-        items = sorted(groups[key], key=lambda x: (-x["rule_score"],
-                                                   x["published_at"], x["id"]))
+        items = sorted(groups[key], key=order)
+        fresh = [i for i in items if i.get("queue_state") != "replay"]
+        replayed = [i for i in items if i.get("queue_state") == "replay"]
         entry = info["days"][key]
-        for rank_in_day, item in enumerate(items, 1):
+        if engine.replay_counts_against_cap and replayed:
+            # 重放与当日新条目共享 limit 个名额：完全按分数竞争，配额只是上限而非保底
+            for rank_in_day, item in enumerate(items, 1):
+                entry["counted"] += 1
+                if item.get("queue_state") == "replay":
+                    entry["replayed"] += 1
+                if rank_in_day <= engine.cap_limit:
+                    entry["accepted"] += 1
+                    item["cap_rank_in_day"] = rank_in_day
+                    item["cap_quota"] = "cap"
+                    continue
+                entry["deferred"] += 1
+                _cap_defer(item, key, rank_in_day, engine.cap_limit, "cap", True)
+            continue
+        for rank_in_day, item in enumerate(fresh, 1):
             entry["counted"] += 1
             item["cap_rank_in_day"] = rank_in_day
             if rank_in_day <= engine.cap_limit:
                 entry["accepted"] += 1
+                item["cap_quota"] = "cap"
                 continue
             entry["deferred"] += 1
-            item["intake_status"] = "deferred"
+            _cap_defer(item, key, rank_in_day, engine.cap_limit, "cap", True)
+        for item in replayed:
+            # 独立回补配额：已在重放选取阶段被 replay_limit 限流，此处直接入池，不占当日新名额
+            entry["replayed"] += 1
+            entry["accepted"] += 1
+            item["cap_rank_in_day"] = None
+            item["cap_quota"] = "replay"
+            item["intake_status"] = "accepted"
+
+    # 收敛保障：重放次数用尽的 deferred 条目退出队列（保留在数据里，转人工归档）
+    for item in results:
+        if item.get("intake_status") != "deferred":
+            continue
+        uses = int(item.get("replay_count") or 0)
+        if uses >= engine.replay_max_attempts:
+            item["intake_status"] = "exhausted"
+            item["cap_quota"] = "exhausted"
             item["deferred_reason"] = (
-                "official 单日入池超限：%s 当日第 %d 条 > 上限 %d，"
-                "按 rule_score 降序保留前 %d 条，本条转次日/人工处理（数据未丢弃）"
-                % (key, rank_in_day, engine.cap_limit, engine.cap_limit))
+                (str(item.get("deferred_reason") or "") + "；" if item.get("deferred_reason") else "")
+                + "重放次数已用尽（%d/%d 次），退出重放队列转人工归档（数据未丢弃）"
+                % (uses, engine.replay_max_attempts))
+
+    for item in results:
+        if item.get("intake_status") == "deferred":
             info["deferred"].append({
                 "id": item["id"],
                 "title": item["title"],
                 "source_id": item.get("source_id", ""),
-                "day": key,
-                "rank_in_day": rank_in_day,
+                "day": item.get("cap_day", ""),
+                "rank_in_day": item.get("cap_rank_in_day"),
                 "rule_score": item["rule_score"],
                 "band": item["band"],
+                "queue_state": item.get("queue_state", "fresh"),
+                "replay_count": int(item.get("replay_count") or 0),
+            })
+        elif item.get("intake_status") == "exhausted":
+            info["exhausted"].append({
+                "id": item["id"],
+                "title": item["title"],
+                "day": item.get("cap_day", ""),
+                "rule_score": item["rule_score"],
+                "band": item["band"],
+                "replay_count": int(item.get("replay_count") or 0),
             })
     info["deferred_count"] = len(info["deferred"])
+    info["exhausted_count"] = len(info["exhausted"])
+
+    replay_now = [i for i in results if i.get("queue_state") == "replay"]
+    info["replay"]["replayed_this_run"] = [{
+        "id": item["id"],
+        "title": item["title"],
+        "band": item["band"],
+        "rule_score": item["rule_score"],
+        "intake_status": item.get("intake_status"),
+        "replay_count": int(item.get("replay_count") or 0),
+        "previous_day": item.get("replay_previous_day", ""),
+        "previous_rank": item.get("replay_previous_rank"),
+    } for item in replay_now]
+    info["replay"]["replayed_accepted"] = sum(1 for i in replay_now if i.get("intake_status") == "accepted")
+    # 真正新增到草稿区/观察区的条数（归档分档通过上限后仍进归档，不计入入池增量）
+    info["replay"]["replayed_into_pool"] = sum(
+        1 for i in replay_now
+        if i.get("intake_status") == "accepted" and i.get("band") != "archive")
+    info["replay"]["replayed_archived"] = sum(1 for i in replay_now if i["band"] == "archive")
+    info["replay"]["replayed_re_deferred"] = sum(1 for i in replay_now if i.get("intake_status") == "deferred")
+    info["replay"]["replayed_exhausted"] = sum(1 for i in replay_now if i.get("intake_status") == "exhausted")
+    info["replay"]["deferred_remaining"] = info["deferred_count"]
+    info["replay"]["carry_count"] = sum(1 for i in results if i.get("queue_state") == "carry")
     return info
 
 
 def intake_counts(results):
-    """各档位实际入池条数（deferred 不计入池）。"""
-    counts = {"draft": 0, "watch": 0, "archive": 0, "deferred_total": 0}
+    """各档位实际入池条数（deferred / exhausted 不计入池）。"""
+    counts = {"draft": 0, "watch": 0, "archive": 0,
+              "deferred_total": 0, "exhausted_total": 0}
     for item in results:
-        if item.get("intake_status") == "deferred":
+        status = item.get("intake_status")
+        if status == "deferred":
             counts["deferred_total"] += 1
+            continue
+        if status == "exhausted":
+            counts["exhausted_total"] += 1
             continue
         counts[item["band"]] += 1
     return counts
 
 
-def run_scoring(candidates, engine, reference_date):
+def run_scoring(candidates, engine, reference_date, replay_plan=None):
     results = []
     for index, cand in enumerate(candidates):
         normalized = {
@@ -879,7 +1189,7 @@ def run_scoring(candidates, engine, reference_date):
         scored = engine.score(normalized, reference_date)
         band, reason = engine.band_of(scored)
         results.append({
-            "id": candidate_id(cand, index),
+            "id": cand.get("_id_override") or candidate_id(cand, index),
             "title": normalized["title"],
             "headline_orig": normalized["headline_orig"],
             "excerpt": normalized["excerpt"],
@@ -893,12 +1203,19 @@ def run_scoring(candidates, engine, reference_date):
             "band": band,
             "band_reason": reason,
             **scored,
+            # P3c：deferred 队列与重放计数（fresh 条目默认 0，重放/继承条目带历史值）
+            "queue_state": cand.get("queue_state") or "fresh",
+            "replay_count": int(cand.get("replay_count") or 0),
+            "last_replay_at": str(cand.get("last_replay_at") or ""),
+            "replay_reason": str(cand.get("replay_reason") or ""),
+            "replay_previous_day": str(cand.get("replay_previous_day") or ""),
+            "replay_previous_rank": cand.get("replay_previous_rank"),
         })
     results.sort(key=lambda r: (-r["rule_score"], r["published_at"], r["id"]))
     for rank, item in enumerate(results, 1):
         item["rank"] = rank
     # P3b：官方源单日入池上限（只打标不改档，超出条目原样保留）
-    engine.cap_result = apply_official_daily_cap(results, engine)
+    engine.cap_result = apply_official_daily_cap(results, engine, replay_plan)
     return results
 
 
@@ -1294,6 +1611,9 @@ def main():
     parser = argparse.ArgumentParser(description="country/updates 候选规则层打分（L2）")
     parser.add_argument("--input", required=True, help="候选池 JSON（candidates.json）")
     parser.add_argument("--output", required=True, help="分档结果 JSON 输出路径")
+    parser.add_argument("--history", default=DEFAULT_HISTORY,
+                        help="上一次分档结果 JSON（P3c：读取其中 deferred 队列做次日重放，"
+                             "默认 country/updates/candidates_scored.json；文件不存在即视为无积压）")
     parser.add_argument("--config", default=DEFAULT_CONFIG, help="规则配置 JSON")
     parser.add_argument("--sources", default=DEFAULT_SOURCES, help="来源白名单 YAML")
     parser.add_argument("--data-js", default=DEFAULT_DATA_JS, help="data.js（用于 R10 判重，只读）")
@@ -1318,11 +1638,38 @@ def main():
     engine = RuleEngine(cfg, index, published)
 
     candidates, _raw = load_candidates(args.input)
-    if not candidates:
-        raise SystemExit("候选池为空：%s" % args.input)
 
     reference_date = pick_reference_date(candidates, args.now)
-    results = run_scoring(candidates, engine, reference_date)
+    today = reference_date.isoformat()
+
+    # P3c：先读历史 deferred 队列，按配置决定本次回补批次（幂等/配额/优先级全部来自 screening.json）
+    history_payload = None
+    if args.history and os.path.exists(args.history):
+        with open(args.history, encoding="utf-8") as fh:
+            history_payload = json.load(fh)
+    queue_by_id = {}
+    if history_payload is not None:
+        queue_by_id = {str(i.get("id") or ""): i for i in history_queue_items(history_payload)}
+        # 同一 URL 次日被重复抓到时继承重放计数，避免计数被重置后永远排不到回补配额
+        for _idx, _cand in enumerate(candidates):
+            _hist = queue_by_id.get(candidate_id(_cand, _idx))
+            if _hist:
+                _cand["replay_count"] = int(_hist.get("replay_count") or 0)
+                _cand["last_replay_at"] = str(_hist.get("last_replay_at") or "")
+                _cand["replay_reason"] = str(_hist.get("replay_reason") or "")
+    fresh_ids = set(candidate_id(_cand, _i) for _i, _cand in enumerate(candidates))
+    replay_plan = plan_replay(history_payload, engine, today, fresh_ids)
+    if history_payload is not None:
+        replay_plan["history_path"] = os.path.relpath(args.history, REPO_ROOT)
+        replay_plan["inherited_from_history"] = sorted(
+            set(str(i.get("id") or "") for i in queue_by_id.values()) & fresh_ids)
+
+    pool_candidates = list(candidates) + list(replay_plan.get("seeds") or []) \
+        + list(replay_plan.get("carry") or [])
+    if not pool_candidates:
+        raise SystemExit("候选池为空且无重放队列：%s" % args.input)
+
+    results = run_scoring(pool_candidates, engine, reference_date, replay_plan)
     counts = band_counts(results)
     stats = count_rule_hits(results)
 
@@ -1332,7 +1679,7 @@ def main():
     if date_min and date_max:
         span_days = max(1, (dt.date.fromisoformat(date_max)
                             - dt.date.fromisoformat(date_min)).days + 1)
-    weekly_inflow = len(results) * 7.0 / span_days
+    weekly_inflow = len(candidates) * 7.0 / span_days
 
     dup_pairs, _dup_map = pool_title_duplicates(results, engine.dup_sim)
 
@@ -1344,6 +1691,7 @@ def main():
         "watch": intake_raw["watch"],
         "archive": intake_raw["archive"],
         "deferred": intake_raw["deferred_total"],
+        "exhausted": intake_raw["exhausted_total"],
         "weekly": (intake_raw["draft"] + intake_raw["watch"]) * 7.0 / span_days,
     }
 
@@ -1363,7 +1711,8 @@ def main():
             "duplicate_similarity": cfg["thresholds"]["duplicate_similarity"],
         },
         "input": os.path.relpath(args.input, REPO_ROOT),
-        "input_count": len(results),
+        "input_count": len(candidates),
+        "pool_count": len(results),
         "summary": {
             "draft": counts["draft"], "watch": counts["watch"], "archive": counts["archive"],
             "contentious": sum(1 for r in results if r["contentious"]),
@@ -1385,7 +1734,8 @@ def main():
         },
         "intake_bands": {
             key: [r["id"] for r in results
-                  if r["band"] == key and r.get("intake_status") != "deferred"]
+                  if r["band"] == key
+                  and r.get("intake_status") not in ("deferred", "exhausted")]
             for key in ("draft", "watch", "archive")
         },
         "deferred_official": cap_info.get("deferred", []),
@@ -1430,6 +1780,11 @@ def main():
                     "duplicate_of": r["duplicate_of"],
                     # P3b：入池状态（accepted / deferred）+ 软硬词命中类型
                     "intake_status": r.get("intake_status", "accepted"),
+                    "cap_quota": r.get("cap_quota", ""),
+                    "queue_state": r.get("queue_state", "fresh"),
+                    "replay_count": int(r.get("replay_count") or 0),
+                    "last_replay_at": r.get("last_replay_at", ""),
+                    "replay_previous_day": r.get("replay_previous_day", ""),
                     "cap_day": r.get("cap_day", ""),
                     "admin_hit_kind": r.get("admin_hit_kind", "none"),
                     "admin_notice": r.get("admin_notice", ""),
@@ -1437,7 +1792,7 @@ def main():
                 for r in members
             ],
             "intake_count": sum(1 for r in members
-                                if r.get("intake_status") != "deferred"),
+                                if r.get("intake_status") not in ("deferred", "exhausted")),
         }
     os.makedirs(os.path.dirname(os.path.abspath(band_output)), exist_ok=True)
     with open(band_output, "w", encoding="utf-8") as fh:
