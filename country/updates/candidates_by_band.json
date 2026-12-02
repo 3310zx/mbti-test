@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T14:58:40Z",
+  "generated_at": "2026-12-02T15:03:54Z",
   "reference_date": "2026-12-02",
   "thresholds": {
     "draft_min": 30,
@@ -1468,7 +1468,7 @@
     },
     "watch": {
       "label": "观察区",
-      "count": 101,
+      "count": 102,
       "items": [
         {
           "id": "u5e2a69f075",
@@ -2085,6 +2085,28 @@
           "cap_day": "2026-12-02",
           "admin_hit_kind": "exempt",
           "admin_notice": "exempt"
+        },
+        {
+          "id": "ufa65492f0f",
+          "title": "MDAC CAN NOW BE FILLED DIRECTLY THROUGH THE MyNIISe APP",
+          "source": "马来西亚移民局",
+          "published_at": "2026-01-21",
+          "url": "https://www.imi.gov.my/index.php/en/pengumuman/mdac-can-now-be-filled-directly-through-the-myniise-app/",
+          "rule_score": 20,
+          "rule_hits": "R1+20",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": "",
+          "intake_status": "archived",
+          "cap_quota": "archive_low_score",
+          "archive_reason": "deferred_min_score",
+          "queue_state": "fresh",
+          "replay_count": 0,
+          "last_replay_at": "",
+          "replay_previous_day": "",
+          "cap_day": "2026-12-02",
+          "admin_hit_kind": "none",
+          "admin_notice": "clean"
         },
         {
           "id": "u1b5176bf74",

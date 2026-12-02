@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T14:58:39Z",
+  "generated_at": "2026-12-02T15:03:53Z",
   "note": "P2 抓取层产物：每条候选带 headline_orig / excerpt / url_resolved / source_tier / content_hash。落 drafts 分支，不进 main。",
   "schema_version": 2,
   "field_contract": [
@@ -21,22 +21,22 @@
   ],
   "migrated_from": "",
   "stats": {
-    "total": 352,
+    "total": 353,
     "with_excerpt": 32,
-    "url_resolved": 123,
+    "url_resolved": 124,
     "by_source_tier": {
       "none": 202,
       "media": 10,
       "aggregator": 17,
-      "official": 123
+      "official": 124
     },
     "by_fetched_via": {
       "google_news": 229,
-      "html": 103,
+      "html": 104,
       "rss": 20
     },
     "by_origin": {
-      "live": 123,
+      "live": 124,
       "legacy": 229
     }
   },
@@ -7290,6 +7290,24 @@
       "source_tier": "official",
       "fetched_via": "rss",
       "content_hash": "a5b82ca65a5b7134d9a8054b4aae56b0afd9bb417209ebf6fe1f8f66199fb107",
+      "topic_queries": [],
+      "origin": "live"
+    },
+    {
+      "id": "ufa65492f0f",
+      "title": "MDAC CAN NOW BE FILLED DIRECTLY THROUGH THE MyNIISe APP",
+      "headline_orig": "MDAC CAN NOW BE FILLED DIRECTLY THROUGH THE MyNIISe APP",
+      "excerpt": "",
+      "excerpt_len": 0,
+      "url": "https://www.imi.gov.my/index.php/en/pengumuman/mdac-can-now-be-filled-directly-through-the-myniise-app/",
+      "url_resolved": true,
+      "publisher": "马来西亚移民局",
+      "published_at": "2026-01-21",
+      "retrieved_at": "2026-12-02T15:03:16Z",
+      "source_id": "my-immi",
+      "source_tier": "official",
+      "fetched_via": "html",
+      "content_hash": "64bbc07542167ec0a9d841510811dbf000d569ec9107334c6ce69088f283c1c5",
       "topic_queries": [],
       "origin": "live"
     }

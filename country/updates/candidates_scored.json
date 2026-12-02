@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T14:58:40Z",
+  "generated_at": "2026-12-02T15:03:54Z",
   "script": "country/scripts/screen_rules.py",
   "config": "country/updates/screening.json",
   "config_version": 1,
@@ -15,18 +15,18 @@
     "duplicate_similarity": 0.72
   },
   "input": "country/updates/raw_candidates.json",
-  "input_count": 352,
-  "pool_count": 352,
+  "input_count": 353,
+  "pool_count": 353,
   "summary": {
     "draft": 66,
-    "watch": 101,
+    "watch": 102,
     "archive": 185,
     "contentious": 2,
     "duplicates": 0,
     "pool_near_duplicate_pairs": 17,
     "score_max": 42,
     "score_min": -35,
-    "score_median": 10.0,
+    "score_median": 10,
     "weekly_inflow": 2.69,
     "intake": {
       "draft": 30,
@@ -34,7 +34,7 @@
       "archive": 185,
       "deferred": 36,
       "exhausted": 0,
-      "archived_low_score": 51,
+      "archived_low_score": 52,
       "weekly": 0.6106870229007634
     },
     "intake_weekly": 0.61
@@ -52,14 +52,14 @@
     ],
     "days": {
       "2026-12-02": {
-        "official_total": 123,
-        "counted": 95,
+        "official_total": 124,
+        "counted": 96,
         "accepted": 8,
         "deferred": 36,
         "archive_not_counted": 28,
         "carried": 0,
         "replayed": 0,
-        "archived_low_score": 51
+        "archived_low_score": 52
       }
     },
     "deferred": [
@@ -739,11 +739,24 @@
         "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
+        "id": "ufa65492f0f",
+        "title": "MDAC CAN NOW BE FILLED DIRECTLY THROUGH THE MyNIISe APP",
+        "source_id": "my-immi",
+        "day": "2026-12-02",
+        "rank_in_day": 66,
+        "rule_score": 20,
+        "band": "watch",
+        "source_tier": "official",
+        "queue_state": "fresh",
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
+      },
+      {
         "id": "u1b5176bf74",
         "title": "特定技能「外食業分野」における受入れ上限の運用について",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 66,
+        "rank_in_day": 67,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -756,7 +769,7 @@
         "title": "「特定技能の鉄道分野に特有の事情に鑑みて定める基準」が改正されました",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 67,
+        "rank_in_day": 68,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -769,7 +782,7 @@
         "title": "「特定技能制度の飲食料品製造業分野に特有の事情に鑑みて定める基準」が改正されました。",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 68,
+        "rank_in_day": 69,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -782,7 +795,7 @@
         "title": "在留資格「経営・管理」に係る上陸基準省令等の改正について特にお問合せが多い質問について掲載しました。",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 69,
+        "rank_in_day": 70,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -795,7 +808,7 @@
         "title": "新様式の在留カード等交付に係る１歳以上１６歳未満の方の顔写真の提出について",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 70,
+        "rank_in_day": 71,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -808,7 +821,7 @@
         "title": "「定期届出の添付書類の提出について（お知らせ）」を公開しました！",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 71,
+        "rank_in_day": 72,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -821,7 +834,7 @@
         "title": "「秩序ある共生社会の実現に向けた適正な外国人雇用推進月間」の実施について",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 72,
+        "rank_in_day": 73,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -834,7 +847,7 @@
         "title": "第二世代在留カード等及び特定在留カード等のルート認証局公開鍵証明書及びRSA配送鍵を掲載しました。",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 73,
+        "rank_in_day": 74,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -847,7 +860,7 @@
         "title": "公示送達書の掲示について",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 74,
+        "rank_in_day": 75,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -860,7 +873,7 @@
         "title": "難民認定審査の処理期間の公表について",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 75,
+        "rank_in_day": 76,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -873,7 +886,7 @@
         "title": "タイ王国との育成就労制度に関する協力覚書について",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 76,
+        "rank_in_day": 77,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -886,7 +899,7 @@
         "title": "出入国管理及び難民認定法及び出入国管理及び難民認定法第二条第五号ロの旅券を所持する外国人の上陸申請の特例に関する法律の一部を改正する法律案について",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 77,
+        "rank_in_day": 78,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -899,7 +912,7 @@
         "title": "外国人が日本語や我が国の制度・ルール等を学習するプログラムの検討に関する「法務大臣政務官ＰＴ報告書」について",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 78,
+        "rank_in_day": 79,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -912,7 +925,7 @@
         "title": "出入国在留管理行政を支える５つの柱に関する業務内容紹介、職員インタビューなどの動画を更新しました！",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 79,
+        "rank_in_day": 80,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -925,7 +938,7 @@
         "title": "「育成就労制度における日本語教育機関の講習提供状況一覧表について」を公開しました。",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 80,
+        "rank_in_day": 81,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -938,7 +951,7 @@
         "title": "「永住者」の適正化に係るパブリック・コメントの実施について",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 81,
+        "rank_in_day": 82,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -951,7 +964,7 @@
         "title": "在留カード等読取アプリケーションで「在留期間」、「許可の種類」及び「許可年月日」が確認できるようになりました。",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 82,
+        "rank_in_day": 83,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -964,7 +977,7 @@
         "title": "在留許可手数料の減額措置又は免除措置について",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 83,
+        "rank_in_day": 84,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -977,7 +990,7 @@
         "title": "「不法滞在者ゼロプラン～強力推進パッケージ～」について、解説を掲載しました！",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 84,
+        "rank_in_day": 85,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -990,7 +1003,7 @@
         "title": "第１４回特定技能制度及び育成就労制度の基本方針及び分野別運用方針に関する有識者会議を開催しました。",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 85,
+        "rank_in_day": 86,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -1003,7 +1016,7 @@
         "title": "【福岡出入国在留管理局】「天神分室」開設のお知らせ（PDF：157KB）",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 86,
+        "rank_in_day": 87,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -1016,7 +1029,7 @@
         "title": "成田空港第１ターミナル・第２ターミナルにおける共同キオスクの運用開始について",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 87,
+        "rank_in_day": 88,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -1029,7 +1042,7 @@
         "title": "出入国在留管理庁を装った詐欺にご注意ください！",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 88,
+        "rank_in_day": 89,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -1042,7 +1055,7 @@
         "title": "入国者収容所等視察委員会の活動状況について",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 89,
+        "rank_in_day": 90,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -1055,7 +1068,7 @@
         "title": "「育成就労制度Q＆A」を更新しました。",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 90,
+        "rank_in_day": 91,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -1068,7 +1081,7 @@
         "title": "第１５回特定技能制度及び育成就労制度の基本方針及び分野別運用方針に関する有識者会議を開催しました。",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 91,
+        "rank_in_day": 92,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -1081,7 +1094,7 @@
         "title": "Dành cho người Việt Nam đang gặp khó khăn （お困りのベトナム人の皆様へ）",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 92,
+        "rank_in_day": 93,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -1094,7 +1107,7 @@
         "title": "対話型オリエンテーション（シンハラ語）を実施します！",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 93,
+        "rank_in_day": 94,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -1107,7 +1120,7 @@
         "title": "生活オリエンテーション動画（ショート版）を配信しています！",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 94,
+        "rank_in_day": 95,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -1120,7 +1133,7 @@
         "title": "特定技能１号（外食業分野）の在留諸申請の審査状況について更新しました。",
         "source_id": "jp-moj-isa",
         "day": "2026-12-02",
-        "rank_in_day": 95,
+        "rank_in_day": 96,
         "rule_score": 20,
         "band": "watch",
         "source_tier": "official",
@@ -1129,7 +1142,7 @@
         "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       }
     ],
-    "archived_low_score_count": 51,
+    "archived_low_score_count": 52,
     "replay": {
       "enabled": true,
       "replay_limit": 3,
@@ -1199,8 +1212,8 @@
   },
   "rule_stats": {
     "R1": {
-      "candidates": 123,
-      "points": 2460,
+      "candidates": 124,
+      "points": 2480,
       "capped": 0,
       "duplicate": 0
     },
@@ -1363,6 +1376,7 @@
       "uc3dfd240f6",
       "uedb0cd6828",
       "ub76d79db25",
+      "ufa65492f0f",
       "u1b5176bf74",
       "ubad3790375",
       "u31e1241ef5",
@@ -2571,11 +2585,24 @@
       "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
+      "id": "ufa65492f0f",
+      "title": "MDAC CAN NOW BE FILLED DIRECTLY THROUGH THE MyNIISe APP",
+      "source_id": "my-immi",
+      "day": "2026-12-02",
+      "rank_in_day": 66,
+      "rule_score": 20,
+      "band": "watch",
+      "source_tier": "official",
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
+    },
+    {
       "id": "u1b5176bf74",
       "title": "特定技能「外食業分野」における受入れ上限の運用について",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 66,
+      "rank_in_day": 67,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2588,7 +2615,7 @@
       "title": "「特定技能の鉄道分野に特有の事情に鑑みて定める基準」が改正されました",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 67,
+      "rank_in_day": 68,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2601,7 +2628,7 @@
       "title": "「特定技能制度の飲食料品製造業分野に特有の事情に鑑みて定める基準」が改正されました。",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 68,
+      "rank_in_day": 69,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2614,7 +2641,7 @@
       "title": "在留資格「経営・管理」に係る上陸基準省令等の改正について特にお問合せが多い質問について掲載しました。",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 69,
+      "rank_in_day": 70,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2627,7 +2654,7 @@
       "title": "新様式の在留カード等交付に係る１歳以上１６歳未満の方の顔写真の提出について",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 70,
+      "rank_in_day": 71,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2640,7 +2667,7 @@
       "title": "「定期届出の添付書類の提出について（お知らせ）」を公開しました！",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 71,
+      "rank_in_day": 72,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2653,7 +2680,7 @@
       "title": "「秩序ある共生社会の実現に向けた適正な外国人雇用推進月間」の実施について",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 72,
+      "rank_in_day": 73,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2666,7 +2693,7 @@
       "title": "第二世代在留カード等及び特定在留カード等のルート認証局公開鍵証明書及びRSA配送鍵を掲載しました。",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 73,
+      "rank_in_day": 74,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2679,7 +2706,7 @@
       "title": "公示送達書の掲示について",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 74,
+      "rank_in_day": 75,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2692,7 +2719,7 @@
       "title": "難民認定審査の処理期間の公表について",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 75,
+      "rank_in_day": 76,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2705,7 +2732,7 @@
       "title": "タイ王国との育成就労制度に関する協力覚書について",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 76,
+      "rank_in_day": 77,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2718,7 +2745,7 @@
       "title": "出入国管理及び難民認定法及び出入国管理及び難民認定法第二条第五号ロの旅券を所持する外国人の上陸申請の特例に関する法律の一部を改正する法律案について",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 77,
+      "rank_in_day": 78,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2731,7 +2758,7 @@
       "title": "外国人が日本語や我が国の制度・ルール等を学習するプログラムの検討に関する「法務大臣政務官ＰＴ報告書」について",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 78,
+      "rank_in_day": 79,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2744,7 +2771,7 @@
       "title": "出入国在留管理行政を支える５つの柱に関する業務内容紹介、職員インタビューなどの動画を更新しました！",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 79,
+      "rank_in_day": 80,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2757,7 +2784,7 @@
       "title": "「育成就労制度における日本語教育機関の講習提供状況一覧表について」を公開しました。",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 80,
+      "rank_in_day": 81,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2770,7 +2797,7 @@
       "title": "「永住者」の適正化に係るパブリック・コメントの実施について",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 81,
+      "rank_in_day": 82,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2783,7 +2810,7 @@
       "title": "在留カード等読取アプリケーションで「在留期間」、「許可の種類」及び「許可年月日」が確認できるようになりました。",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 82,
+      "rank_in_day": 83,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2796,7 +2823,7 @@
       "title": "在留許可手数料の減額措置又は免除措置について",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 83,
+      "rank_in_day": 84,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2809,7 +2836,7 @@
       "title": "「不法滞在者ゼロプラン～強力推進パッケージ～」について、解説を掲載しました！",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 84,
+      "rank_in_day": 85,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2822,7 +2849,7 @@
       "title": "第１４回特定技能制度及び育成就労制度の基本方針及び分野別運用方針に関する有識者会議を開催しました。",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 85,
+      "rank_in_day": 86,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2835,7 +2862,7 @@
       "title": "【福岡出入国在留管理局】「天神分室」開設のお知らせ（PDF：157KB）",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 86,
+      "rank_in_day": 87,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2848,7 +2875,7 @@
       "title": "成田空港第１ターミナル・第２ターミナルにおける共同キオスクの運用開始について",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 87,
+      "rank_in_day": 88,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2861,7 +2888,7 @@
       "title": "出入国在留管理庁を装った詐欺にご注意ください！",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 88,
+      "rank_in_day": 89,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2874,7 +2901,7 @@
       "title": "入国者収容所等視察委員会の活動状況について",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 89,
+      "rank_in_day": 90,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2887,7 +2914,7 @@
       "title": "「育成就労制度Q＆A」を更新しました。",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 90,
+      "rank_in_day": 91,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2900,7 +2927,7 @@
       "title": "第１５回特定技能制度及び育成就労制度の基本方針及び分野別運用方針に関する有識者会議を開催しました。",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 91,
+      "rank_in_day": 92,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2913,7 +2940,7 @@
       "title": "Dành cho người Việt Nam đang gặp khó khăn （お困りのベトナム人の皆様へ）",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 92,
+      "rank_in_day": 93,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2926,7 +2953,7 @@
       "title": "対話型オリエンテーション（シンハラ語）を実施します！",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 93,
+      "rank_in_day": 94,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2939,7 +2966,7 @@
       "title": "生活オリエンテーション動画（ショート版）を配信しています！",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 94,
+      "rank_in_day": 95,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -2952,7 +2979,7 @@
       "title": "特定技能１号（外食業分野）の在留諸申請の審査状況について更新しました。",
       "source_id": "jp-moj-isa",
       "day": "2026-12-02",
-      "rank_in_day": 95,
+      "rank_in_day": 96,
       "rule_score": 20,
       "band": "watch",
       "source_tier": "official",
@@ -15495,6 +15522,138 @@
       "archive_reason": "deferred_min_score"
     },
     {
+      "id": "ufa65492f0f",
+      "title": "MDAC CAN NOW BE FILLED DIRECTLY THROUGH THE MyNIISe APP",
+      "headline_orig": "MDAC CAN NOW BE FILLED DIRECTLY THROUGH THE MyNIISe APP",
+      "excerpt": "",
+      "source": "马来西亚移民局",
+      "url": "https://www.imi.gov.my/index.php/en/pengumuman/mdac-can-now-be-filled-directly-through-the-myniise-app/",
+      "url_resolved": true,
+      "published_at": "2026-01-21",
+      "query": "",
+      "fetched_via": "html",
+      "origin": "live",
+      "band": "watch",
+      "band_reason": "score",
+      "rule_score": 20,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 20,
+          "detail": "白名单官方源：马来西亚移民局（抓取层 source_tier 匹配）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false,
+          "field": "title"
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false,
+          "field": "title"
+        },
+        {
+          "rule": "R5",
+          "points": 0,
+          "detail": "发布距基准 315 天（>14 天）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R11",
+          "points": 0,
+          "detail": "未命中官方行政通知特征",
+          "duplicate": false,
+          "matches": [],
+          "state": "clean",
+          "admin_matches": [],
+          "soft_matches": [],
+          "exempt_matches": [],
+          "soft_exempt_matches": [],
+          "hard_hit": false,
+          "soft_hit": false
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "official",
+      "source_id": "my-immi",
+      "admin_notice": "clean",
+      "admin_hits": [],
+      "admin_soft_hits": [],
+      "admin_exempt_hits": [],
+      "admin_hit_kind": "none",
+      "retrieved_at": "2026-12-02",
+      "intake_status": "archived",
+      "cap_day": "2026-12-02",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
+      "number_signal_hits": 0,
+      "number_signal_hits_title": 0,
+      "number_signal_hits_excerpt": 0,
+      "number_token_count": 0,
+      "has_number": false,
+      "number_density": 0.0,
+      "excerpt_len": 0,
+      "scored_text_len": 55,
+      "age_days": 315,
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "first_deferred_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
+      "rank": 95,
+      "cap_rank_in_day": 66,
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
+    },
+    {
       "id": "u1b5176bf74",
       "title": "特定技能「外食業分野」における受入れ上限の運用について",
       "headline_orig": "特定技能「外食業分野」における受入れ上限の運用について",
@@ -15623,8 +15782,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 95,
-      "cap_rank_in_day": 66,
+      "rank": 96,
+      "cap_rank_in_day": 67,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -15761,8 +15920,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 96,
-      "cap_rank_in_day": 67,
+      "rank": 97,
+      "cap_rank_in_day": 68,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -15899,8 +16058,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 97,
-      "cap_rank_in_day": 68,
+      "rank": 98,
+      "cap_rank_in_day": 69,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -16041,8 +16200,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 98,
-      "cap_rank_in_day": 69,
+      "rank": 99,
+      "cap_rank_in_day": 70,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -16177,8 +16336,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 99,
-      "cap_rank_in_day": 70,
+      "rank": 100,
+      "cap_rank_in_day": 71,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -16309,8 +16468,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 100,
-      "cap_rank_in_day": 71,
+      "rank": 101,
+      "cap_rank_in_day": 72,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -16441,8 +16600,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 101,
-      "cap_rank_in_day": 72,
+      "rank": 102,
+      "cap_rank_in_day": 73,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -16577,8 +16736,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 102,
-      "cap_rank_in_day": 73,
+      "rank": 103,
+      "cap_rank_in_day": 74,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -16709,8 +16868,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 103,
-      "cap_rank_in_day": 74,
+      "rank": 104,
+      "cap_rank_in_day": 75,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -16841,8 +17000,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 104,
-      "cap_rank_in_day": 75,
+      "rank": 105,
+      "cap_rank_in_day": 76,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -16975,8 +17134,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 105,
-      "cap_rank_in_day": 76,
+      "rank": 106,
+      "cap_rank_in_day": 77,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -17111,8 +17270,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 106,
-      "cap_rank_in_day": 77,
+      "rank": 107,
+      "cap_rank_in_day": 78,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -17243,8 +17402,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 107,
-      "cap_rank_in_day": 78,
+      "rank": 108,
+      "cap_rank_in_day": 79,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -17375,8 +17534,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 108,
-      "cap_rank_in_day": 79,
+      "rank": 109,
+      "cap_rank_in_day": 80,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -17509,8 +17668,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 109,
-      "cap_rank_in_day": 80,
+      "rank": 110,
+      "cap_rank_in_day": 81,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -17647,8 +17806,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 110,
-      "cap_rank_in_day": 81,
+      "rank": 111,
+      "cap_rank_in_day": 82,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -17785,8 +17944,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 111,
-      "cap_rank_in_day": 82,
+      "rank": 112,
+      "cap_rank_in_day": 83,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -17921,8 +18080,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 112,
-      "cap_rank_in_day": 83,
+      "rank": 113,
+      "cap_rank_in_day": 84,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -18053,8 +18212,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 113,
-      "cap_rank_in_day": 84,
+      "rank": 114,
+      "cap_rank_in_day": 85,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -18198,8 +18357,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 114,
-      "cap_rank_in_day": 85,
+      "rank": 115,
+      "cap_rank_in_day": 86,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -18330,8 +18489,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 115,
-      "cap_rank_in_day": 86,
+      "rank": 116,
+      "cap_rank_in_day": 87,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -18462,8 +18621,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 116,
-      "cap_rank_in_day": 87,
+      "rank": 117,
+      "cap_rank_in_day": 88,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -18594,8 +18753,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 117,
-      "cap_rank_in_day": 88,
+      "rank": 118,
+      "cap_rank_in_day": 89,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -18726,8 +18885,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 118,
-      "cap_rank_in_day": 89,
+      "rank": 119,
+      "cap_rank_in_day": 90,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -18860,8 +19019,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 119,
-      "cap_rank_in_day": 90,
+      "rank": 120,
+      "cap_rank_in_day": 91,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -19005,8 +19164,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 120,
-      "cap_rank_in_day": 91,
+      "rank": 121,
+      "cap_rank_in_day": 92,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -19137,8 +19296,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 121,
-      "cap_rank_in_day": 92,
+      "rank": 122,
+      "cap_rank_in_day": 93,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -19268,7 +19427,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 122,
+      "rank": 123,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -19398,7 +19557,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 123,
+      "rank": 124,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -19528,7 +19687,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 124,
+      "rank": 125,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -19658,7 +19817,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 125,
+      "rank": 126,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -19788,7 +19947,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 126,
+      "rank": 127,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -19918,7 +20077,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 127,
+      "rank": 128,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -20048,7 +20207,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 128,
+      "rank": 129,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -20178,7 +20337,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 129,
+      "rank": 130,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -20308,7 +20467,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 130,
+      "rank": 131,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -20439,8 +20598,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 131,
-      "cap_rank_in_day": 93,
+      "rank": 132,
+      "cap_rank_in_day": 94,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -20570,7 +20729,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 132,
+      "rank": 133,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -20700,7 +20859,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 133,
+      "rank": 134,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -20830,7 +20989,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 134,
+      "rank": 135,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -20960,7 +21119,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 135,
+      "rank": 136,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -21090,7 +21249,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 136,
+      "rank": 137,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -21220,7 +21379,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 137,
+      "rank": 138,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -21351,8 +21510,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 138,
-      "cap_rank_in_day": 94,
+      "rank": 139,
+      "cap_rank_in_day": 95,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -21486,8 +21645,8 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 139,
-      "cap_rank_in_day": 95,
+      "rank": 140,
+      "cap_rank_in_day": 96,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
     },
@@ -21617,7 +21776,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 140,
+      "rank": 141,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -21747,7 +21906,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 141,
+      "rank": 142,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -21877,7 +22036,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 142,
+      "rank": 143,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -22007,7 +22166,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 143,
+      "rank": 144,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -22137,7 +22296,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 144,
+      "rank": 145,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -22266,7 +22425,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 145,
+      "rank": 146,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -22395,7 +22554,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 146,
+      "rank": 147,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -22524,7 +22683,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 147,
+      "rank": 148,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -22653,7 +22812,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 148,
+      "rank": 149,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -22782,7 +22941,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 149,
+      "rank": 150,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -22911,7 +23070,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 150,
+      "rank": 151,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -23040,7 +23199,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 151,
+      "rank": 152,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -23169,7 +23328,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 152,
+      "rank": 153,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -23298,7 +23457,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 153,
+      "rank": 154,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -23427,7 +23586,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 154,
+      "rank": 155,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -23556,7 +23715,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 155,
+      "rank": 156,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -23685,7 +23844,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 156,
+      "rank": 157,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -23814,7 +23973,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 157,
+      "rank": 158,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -23943,7 +24102,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 158,
+      "rank": 159,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -24072,7 +24231,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 159,
+      "rank": 160,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -24201,7 +24360,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 160,
+      "rank": 161,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -24330,7 +24489,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 161,
+      "rank": 162,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -24459,7 +24618,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 162,
+      "rank": 163,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -24588,7 +24747,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 163,
+      "rank": 164,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -24717,7 +24876,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 164,
+      "rank": 165,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -24846,7 +25005,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 165,
+      "rank": 166,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -24977,7 +25136,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 166,
+      "rank": 167,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -25107,7 +25266,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 167,
+      "rank": 168,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -25244,7 +25403,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 168,
+      "rank": 169,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -25371,7 +25530,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 169,
+      "rank": 170,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -25498,7 +25657,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 170,
+      "rank": 171,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -25625,7 +25784,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 171,
+      "rank": 172,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -25754,7 +25913,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 172,
+      "rank": 173,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -25883,7 +26042,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 173,
+      "rank": 174,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -26012,7 +26171,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 174,
+      "rank": 175,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -26141,7 +26300,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 175,
+      "rank": 176,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -26270,7 +26429,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 176,
+      "rank": 177,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -26399,7 +26558,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 177,
+      "rank": 178,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -26528,7 +26687,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 178,
+      "rank": 179,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -26657,7 +26816,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 179,
+      "rank": 180,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -26786,7 +26945,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 180,
+      "rank": 181,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -26915,7 +27074,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 181,
+      "rank": 182,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -27044,7 +27203,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 182,
+      "rank": 183,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -27173,7 +27332,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 183,
+      "rank": 184,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -27302,7 +27461,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 184,
+      "rank": 185,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -27431,7 +27590,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 185,
+      "rank": 186,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -27560,7 +27719,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 186,
+      "rank": 187,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -27689,7 +27848,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 187,
+      "rank": 188,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -27818,7 +27977,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 188,
+      "rank": 189,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -27947,7 +28106,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 189,
+      "rank": 190,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -28076,7 +28235,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 190,
+      "rank": 191,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -28205,7 +28364,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 191,
+      "rank": 192,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -28334,7 +28493,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 192,
+      "rank": 193,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -28463,7 +28622,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 193,
+      "rank": 194,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -28592,7 +28751,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 194,
+      "rank": 195,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -28721,7 +28880,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 195,
+      "rank": 196,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -28850,7 +29009,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 196,
+      "rank": 197,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -28979,7 +29138,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 197,
+      "rank": 198,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -29108,7 +29267,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 198,
+      "rank": 199,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -29237,7 +29396,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 199,
+      "rank": 200,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -29366,7 +29525,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 200,
+      "rank": 201,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -29495,7 +29654,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 201,
+      "rank": 202,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -29624,7 +29783,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 202,
+      "rank": 203,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -29753,7 +29912,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 203,
+      "rank": 204,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -29882,7 +30041,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 204,
+      "rank": 205,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -30011,7 +30170,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 205,
+      "rank": 206,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -30140,7 +30299,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 206,
+      "rank": 207,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -30269,7 +30428,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 207,
+      "rank": 208,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -30398,7 +30557,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 208,
+      "rank": 209,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -30527,7 +30686,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 209,
+      "rank": 210,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -30656,7 +30815,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 210,
+      "rank": 211,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -30785,7 +30944,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 211,
+      "rank": 212,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -30914,7 +31073,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 212,
+      "rank": 213,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -31043,7 +31202,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 213,
+      "rank": 214,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -31172,7 +31331,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 214,
+      "rank": 215,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -31301,7 +31460,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 215,
+      "rank": 216,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -31430,7 +31589,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 216,
+      "rank": 217,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -31559,7 +31718,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 217,
+      "rank": 218,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -31688,7 +31847,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 218,
+      "rank": 219,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -31817,7 +31976,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 219,
+      "rank": 220,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -31946,7 +32105,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 220,
+      "rank": 221,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -32075,7 +32234,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 221,
+      "rank": 222,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -32204,7 +32363,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 222,
+      "rank": 223,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -32333,7 +32492,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 223,
+      "rank": 224,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -32462,7 +32621,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 224,
+      "rank": 225,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -32591,7 +32750,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 225,
+      "rank": 226,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -32720,7 +32879,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 226,
+      "rank": 227,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -32849,7 +33008,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 227,
+      "rank": 228,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -32978,7 +33137,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 228,
+      "rank": 229,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -33107,7 +33266,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 229,
+      "rank": 230,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -33236,7 +33395,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 230,
+      "rank": 231,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -33365,7 +33524,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 231,
+      "rank": 232,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -33494,7 +33653,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 232,
+      "rank": 233,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -33623,7 +33782,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 233,
+      "rank": 234,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -33752,7 +33911,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 234,
+      "rank": 235,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -33881,7 +34040,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 235,
+      "rank": 236,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -34010,7 +34169,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 236,
+      "rank": 237,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -34139,7 +34298,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 237,
+      "rank": 238,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -34266,7 +34425,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 238,
+      "rank": 239,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -34393,7 +34552,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 239,
+      "rank": 240,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -34520,7 +34679,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 240,
+      "rank": 241,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -34647,7 +34806,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 241,
+      "rank": 242,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -34774,7 +34933,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 242,
+      "rank": 243,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -34901,7 +35060,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 243,
+      "rank": 244,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -35028,7 +35187,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 244,
+      "rank": 245,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -35155,7 +35314,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 245,
+      "rank": 246,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -35282,7 +35441,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 246,
+      "rank": 247,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -35409,7 +35568,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 247,
+      "rank": 248,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -35536,7 +35695,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 248,
+      "rank": 249,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -35663,7 +35822,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 249,
+      "rank": 250,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -35792,7 +35951,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 250,
+      "rank": 251,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -35922,7 +36081,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 251,
+      "rank": 252,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -36052,7 +36211,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 252,
+      "rank": 253,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -36193,7 +36352,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 253,
+      "rank": 254,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -36320,7 +36479,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 254,
+      "rank": 255,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -36447,7 +36606,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 255,
+      "rank": 256,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -36574,7 +36733,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 256,
+      "rank": 257,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -36701,7 +36860,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 257,
+      "rank": 258,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -36828,7 +36987,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 258,
+      "rank": 259,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -36955,7 +37114,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 259,
+      "rank": 260,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -37082,7 +37241,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 260,
+      "rank": 261,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -37209,7 +37368,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 261,
+      "rank": 262,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -37336,7 +37495,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 262,
+      "rank": 263,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -37463,7 +37622,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 263,
+      "rank": 264,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -37590,7 +37749,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 264,
+      "rank": 265,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -37717,7 +37876,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 265,
+      "rank": 266,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -37844,7 +38003,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 266,
+      "rank": 267,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -37971,7 +38130,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 267,
+      "rank": 268,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -38098,7 +38257,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 268,
+      "rank": 269,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -38225,7 +38384,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 269,
+      "rank": 270,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -38352,7 +38511,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 270,
+      "rank": 271,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -38479,7 +38638,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 271,
+      "rank": 272,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -38606,7 +38765,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 272,
+      "rank": 273,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -38733,7 +38892,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 273,
+      "rank": 274,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -38860,7 +39019,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 274,
+      "rank": 275,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -38987,7 +39146,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 275,
+      "rank": 276,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -39114,7 +39273,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 276,
+      "rank": 277,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -39241,7 +39400,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 277,
+      "rank": 278,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -39368,7 +39527,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 278,
+      "rank": 279,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -39495,7 +39654,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 279,
+      "rank": 280,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -39622,7 +39781,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 280,
+      "rank": 281,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -39749,7 +39908,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 281,
+      "rank": 282,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -39876,7 +40035,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 282,
+      "rank": 283,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -40003,7 +40162,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 283,
+      "rank": 284,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -40130,7 +40289,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 284,
+      "rank": 285,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -40257,7 +40416,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 285,
+      "rank": 286,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -40384,7 +40543,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 286,
+      "rank": 287,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -40511,7 +40670,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 287,
+      "rank": 288,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -40638,7 +40797,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 288,
+      "rank": 289,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -40765,7 +40924,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 289,
+      "rank": 290,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -40892,7 +41051,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 290,
+      "rank": 291,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -41019,7 +41178,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 291,
+      "rank": 292,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -41146,7 +41305,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 292,
+      "rank": 293,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -41273,7 +41432,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 293,
+      "rank": 294,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -41400,7 +41559,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 294,
+      "rank": 295,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -41527,7 +41686,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 295,
+      "rank": 296,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -41654,7 +41813,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 296,
+      "rank": 297,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -41781,7 +41940,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 297,
+      "rank": 298,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -41908,7 +42067,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 298,
+      "rank": 299,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -42035,7 +42194,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 299,
+      "rank": 300,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -42162,7 +42321,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 300,
+      "rank": 301,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -42292,7 +42451,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 301,
+      "rank": 302,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -42422,7 +42581,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 302,
+      "rank": 303,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -42552,7 +42711,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 303,
+      "rank": 304,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -42681,7 +42840,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 304,
+      "rank": 305,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -42816,7 +42975,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 305,
+      "rank": 306,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -42945,7 +43104,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 306,
+      "rank": 307,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -43080,7 +43239,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 307,
+      "rank": 308,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -43215,7 +43374,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 308,
+      "rank": 309,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -43352,7 +43511,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 309,
+      "rank": 310,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -43493,7 +43652,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 310,
+      "rank": 311,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -43634,7 +43793,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 311,
+      "rank": 312,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -43775,7 +43934,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 312,
+      "rank": 313,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -43916,7 +44075,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 313,
+      "rank": 314,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -44057,7 +44216,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 314,
+      "rank": 315,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -44192,7 +44351,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 315,
+      "rank": 316,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -44333,7 +44492,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 316,
+      "rank": 317,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -44472,7 +44631,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 317,
+      "rank": 318,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -44609,7 +44768,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 318,
+      "rank": 319,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -44750,7 +44909,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 319,
+      "rank": 320,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -44889,7 +45048,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 320,
+      "rank": 321,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -45026,7 +45185,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 321,
+      "rank": 322,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -45167,7 +45326,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 322,
+      "rank": 323,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -45304,7 +45463,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 323,
+      "rank": 324,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -45436,7 +45595,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 324,
+      "rank": 325,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -45573,7 +45732,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 325,
+      "rank": 326,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -45710,7 +45869,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 326,
+      "rank": 327,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -45845,7 +46004,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 327,
+      "rank": 328,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -45980,7 +46139,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 328,
+      "rank": 329,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -46109,7 +46268,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 329,
+      "rank": 330,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -46239,7 +46398,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 330,
+      "rank": 331,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -46374,7 +46533,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 331,
+      "rank": 332,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -46509,7 +46668,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 332,
+      "rank": 333,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -46638,7 +46797,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 333,
+      "rank": 334,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -46767,7 +46926,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 334,
+      "rank": 335,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -46896,7 +47055,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 335,
+      "rank": 336,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -47035,7 +47194,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 336,
+      "rank": 337,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -47164,7 +47323,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 337,
+      "rank": 338,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -47299,7 +47458,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 338,
+      "rank": 339,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -47428,7 +47587,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 339,
+      "rank": 340,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -47555,7 +47714,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 340,
+      "rank": 341,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -47682,7 +47841,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 341,
+      "rank": 342,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -47811,7 +47970,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 342,
+      "rank": 343,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -47940,7 +48099,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 343,
+      "rank": 344,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -48069,7 +48228,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 344,
+      "rank": 345,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -48198,7 +48357,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 345,
+      "rank": 346,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -48325,7 +48484,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 346,
+      "rank": 347,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -48452,7 +48611,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 347,
+      "rank": 348,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -48579,7 +48738,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 348,
+      "rank": 349,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -48706,7 +48865,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 349,
+      "rank": 350,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -48833,7 +48992,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 350,
+      "rank": 351,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -48960,7 +49119,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 351,
+      "rank": 352,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -49087,7 +49246,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 352,
+      "rank": 353,
       "cap_rank_in_day": null,
       "cap_quota": ""
     }
