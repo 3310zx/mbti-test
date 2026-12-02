@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T11:41:07Z",
+  "generated_at": "2026-12-02T12:04:23Z",
   "script": "country/scripts/screen_rules.py",
   "config": "country/updates/screening.json",
   "config_version": 1,
@@ -32,8 +32,9 @@
       "draft": 30,
       "watch": 50,
       "archive": 185,
-      "deferred": 48,
+      "deferred": 0,
       "exhausted": 0,
+      "archived_low_score": 48,
       "weekly": 1.728395061728395
     },
     "intake_weekly": 1.73
@@ -54,13 +55,19 @@
         "official_total": 84,
         "counted": 56,
         "accepted": 8,
-        "deferred": 48,
+        "deferred": 0,
         "archive_not_counted": 28,
         "carried": 0,
-        "replayed": 0
+        "replayed": 0,
+        "archived_low_score": 48
       }
     },
-    "deferred": [
+    "deferred": [],
+    "deferred_count": 0,
+    "exhausted": [],
+    "exhausted_count": 0,
+    "deferred_min_score": 30,
+    "archived_low_score": [
       {
         "id": "u5e2a69f075",
         "title": "令和７年における外国人入国者数及び日本人出国者数等について（速報値）",
@@ -69,8 +76,10 @@
         "rank_in_day": 9,
         "rule_score": 28,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u1654026347",
@@ -80,8 +89,10 @@
         "rank_in_day": 10,
         "rule_score": 28,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u296fc3441c",
@@ -91,8 +102,10 @@
         "rank_in_day": 11,
         "rule_score": 28,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u9afe88d164",
@@ -102,8 +115,10 @@
         "rank_in_day": 12,
         "rule_score": 28,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u9e64d646f2",
@@ -113,8 +128,10 @@
         "rank_in_day": 13,
         "rule_score": 28,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "ub5aacce0a9",
@@ -124,8 +141,10 @@
         "rank_in_day": 14,
         "rule_score": 28,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "ucbb5bef19e",
@@ -135,8 +154,10 @@
         "rank_in_day": 15,
         "rule_score": 28,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "uee0a0cad98",
@@ -146,8 +167,10 @@
         "rank_in_day": 16,
         "rule_score": 28,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u113b1cf048",
@@ -157,8 +180,10 @@
         "rank_in_day": 17,
         "rule_score": 28,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u9693e85899",
@@ -168,8 +193,10 @@
         "rank_in_day": 18,
         "rule_score": 28,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u7dab126902",
@@ -179,8 +206,10 @@
         "rank_in_day": 19,
         "rule_score": 28,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u405c8a9777",
@@ -190,8 +219,10 @@
         "rank_in_day": 20,
         "rule_score": 28,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "uda3998ee03",
@@ -201,8 +232,10 @@
         "rank_in_day": 21,
         "rule_score": 28,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u1670e11182",
@@ -212,8 +245,10 @@
         "rank_in_day": 22,
         "rule_score": 28,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u6690d7d1e7",
@@ -223,8 +258,10 @@
         "rank_in_day": 23,
         "rule_score": 28,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "ue5114492be",
@@ -234,8 +271,10 @@
         "rank_in_day": 24,
         "rule_score": 28,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u87cbabfe03",
@@ -245,8 +284,10 @@
         "rank_in_day": 25,
         "rule_score": 23,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 23 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "ub76d79db25",
@@ -256,8 +297,10 @@
         "rank_in_day": 26,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u1b5176bf74",
@@ -267,8 +310,10 @@
         "rank_in_day": 27,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "ubad3790375",
@@ -278,8 +323,10 @@
         "rank_in_day": 28,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u31e1241ef5",
@@ -289,8 +336,10 @@
         "rank_in_day": 29,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "ue502babd4c",
@@ -300,8 +349,10 @@
         "rank_in_day": 30,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u406768bdc7",
@@ -311,8 +362,10 @@
         "rank_in_day": 31,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u8ac5fd638d",
@@ -322,8 +375,10 @@
         "rank_in_day": 32,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "ubb1a8f85c3",
@@ -333,8 +388,10 @@
         "rank_in_day": 33,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u8885a30d25",
@@ -344,8 +401,10 @@
         "rank_in_day": 34,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u16fd9798de",
@@ -355,8 +414,10 @@
         "rank_in_day": 35,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "uaa35b9d142",
@@ -366,8 +427,10 @@
         "rank_in_day": 36,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u9edd8050be",
@@ -377,8 +440,10 @@
         "rank_in_day": 37,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u89bcd6bd0a",
@@ -388,8 +453,10 @@
         "rank_in_day": 38,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "ub9761cd745",
@@ -399,8 +466,10 @@
         "rank_in_day": 39,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u18b20d26ac",
@@ -410,8 +479,10 @@
         "rank_in_day": 40,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u739030be3d",
@@ -421,8 +492,10 @@
         "rank_in_day": 41,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u7d17aff1a8",
@@ -432,8 +505,10 @@
         "rank_in_day": 42,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u019ff53553",
@@ -443,8 +518,10 @@
         "rank_in_day": 43,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u61eb5fa038",
@@ -454,8 +531,10 @@
         "rank_in_day": 44,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u428f7e7860",
@@ -465,8 +544,10 @@
         "rank_in_day": 45,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u3103264d95",
@@ -476,8 +557,10 @@
         "rank_in_day": 46,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u9bd9f16b7d",
@@ -487,8 +570,10 @@
         "rank_in_day": 47,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u45d5d1fd1d",
@@ -498,8 +583,10 @@
         "rank_in_day": 48,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u801dd48bfb",
@@ -509,8 +596,10 @@
         "rank_in_day": 49,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u39ac5c9519",
@@ -520,8 +609,10 @@
         "rank_in_day": 50,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "uf11d3fe293",
@@ -531,8 +622,10 @@
         "rank_in_day": 51,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u3d31d3c939",
@@ -542,8 +635,10 @@
         "rank_in_day": 52,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u6c34eb7172",
@@ -553,8 +648,10 @@
         "rank_in_day": 53,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "u8fd4d65798",
@@ -564,8 +661,10 @@
         "rank_in_day": 54,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "uc7cfc57ff5",
@@ -575,8 +674,10 @@
         "rank_in_day": 55,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       },
       {
         "id": "ue0a8b26de0",
@@ -586,13 +687,13 @@
         "rank_in_day": 56,
         "rule_score": 20,
         "band": "watch",
+        "source_tier": "official",
         "queue_state": "fresh",
-        "replay_count": 0
+        "replay_count": 0,
+        "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
       }
     ],
-    "deferred_count": 48,
-    "exhausted": [],
-    "exhausted_count": 0,
+    "archived_low_score_count": 48,
     "replay": {
       "enabled": true,
       "replay_limit": 3,
@@ -605,11 +706,60 @@
       "replay_counts_against_cap": false,
       "batch_day": "",
       "history_path": "../../_temp/prev_scored.json",
-      "history_deferred_found": 0,
+      "history_deferred_found": 48,
       "eligible_count": 0,
       "skipped_same_day": false,
       "skip_reason": "",
-      "inherited_from_history": [],
+      "inherited_from_history": [
+        "u019ff53553",
+        "u113b1cf048",
+        "u1654026347",
+        "u1670e11182",
+        "u16fd9798de",
+        "u18b20d26ac",
+        "u1b5176bf74",
+        "u296fc3441c",
+        "u3103264d95",
+        "u31e1241ef5",
+        "u39ac5c9519",
+        "u3d31d3c939",
+        "u405c8a9777",
+        "u406768bdc7",
+        "u428f7e7860",
+        "u45d5d1fd1d",
+        "u5e2a69f075",
+        "u61eb5fa038",
+        "u6690d7d1e7",
+        "u6c34eb7172",
+        "u739030be3d",
+        "u7d17aff1a8",
+        "u7dab126902",
+        "u801dd48bfb",
+        "u87cbabfe03",
+        "u8885a30d25",
+        "u89bcd6bd0a",
+        "u8ac5fd638d",
+        "u8fd4d65798",
+        "u9693e85899",
+        "u9afe88d164",
+        "u9bd9f16b7d",
+        "u9e64d646f2",
+        "u9edd8050be",
+        "uaa35b9d142",
+        "ub5aacce0a9",
+        "ub76d79db25",
+        "ub9761cd745",
+        "ubad3790375",
+        "ubb1a8f85c3",
+        "uc7cfc57ff5",
+        "ucbb5bef19e",
+        "uda3998ee03",
+        "ue0a8b26de0",
+        "ue502babd4c",
+        "ue5114492be",
+        "uee0a0cad98",
+        "uf11d3fe293"
+      ],
       "queue_waiting_ids": [],
       "replayed": [],
       "replayed_count": 0,
@@ -620,7 +770,7 @@
       "replayed_archived": 0,
       "replayed_re_deferred": 0,
       "replayed_exhausted": 0,
-      "deferred_remaining": 48
+      "deferred_remaining": 0
     }
   },
   "rule_stats": {
@@ -1285,7 +1435,8 @@
       "u930f7b4ab3"
     ]
   },
-  "deferred_official": [
+  "deferred_official": [],
+  "archived_low_score_official": [
     {
       "id": "u5e2a69f075",
       "title": "令和７年における外国人入国者数及び日本人出国者数等について（速報値）",
@@ -1294,8 +1445,10 @@
       "rank_in_day": 9,
       "rule_score": 28,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u1654026347",
@@ -1305,8 +1458,10 @@
       "rank_in_day": 10,
       "rule_score": 28,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u296fc3441c",
@@ -1316,8 +1471,10 @@
       "rank_in_day": 11,
       "rule_score": 28,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u9afe88d164",
@@ -1327,8 +1484,10 @@
       "rank_in_day": 12,
       "rule_score": 28,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u9e64d646f2",
@@ -1338,8 +1497,10 @@
       "rank_in_day": 13,
       "rule_score": 28,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "ub5aacce0a9",
@@ -1349,8 +1510,10 @@
       "rank_in_day": 14,
       "rule_score": 28,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "ucbb5bef19e",
@@ -1360,8 +1523,10 @@
       "rank_in_day": 15,
       "rule_score": 28,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "uee0a0cad98",
@@ -1371,8 +1536,10 @@
       "rank_in_day": 16,
       "rule_score": 28,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u113b1cf048",
@@ -1382,8 +1549,10 @@
       "rank_in_day": 17,
       "rule_score": 28,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u9693e85899",
@@ -1393,8 +1562,10 @@
       "rank_in_day": 18,
       "rule_score": 28,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u7dab126902",
@@ -1404,8 +1575,10 @@
       "rank_in_day": 19,
       "rule_score": 28,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u405c8a9777",
@@ -1415,8 +1588,10 @@
       "rank_in_day": 20,
       "rule_score": 28,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "uda3998ee03",
@@ -1426,8 +1601,10 @@
       "rank_in_day": 21,
       "rule_score": 28,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u1670e11182",
@@ -1437,8 +1614,10 @@
       "rank_in_day": 22,
       "rule_score": 28,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u6690d7d1e7",
@@ -1448,8 +1627,10 @@
       "rank_in_day": 23,
       "rule_score": 28,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "ue5114492be",
@@ -1459,8 +1640,10 @@
       "rank_in_day": 24,
       "rule_score": 28,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u87cbabfe03",
@@ -1470,8 +1653,10 @@
       "rank_in_day": 25,
       "rule_score": 23,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 23 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "ub76d79db25",
@@ -1481,8 +1666,10 @@
       "rank_in_day": 26,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u1b5176bf74",
@@ -1492,8 +1679,10 @@
       "rank_in_day": 27,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "ubad3790375",
@@ -1503,8 +1692,10 @@
       "rank_in_day": 28,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u31e1241ef5",
@@ -1514,8 +1705,10 @@
       "rank_in_day": 29,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "ue502babd4c",
@@ -1525,8 +1718,10 @@
       "rank_in_day": 30,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u406768bdc7",
@@ -1536,8 +1731,10 @@
       "rank_in_day": 31,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u8ac5fd638d",
@@ -1547,8 +1744,10 @@
       "rank_in_day": 32,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "ubb1a8f85c3",
@@ -1558,8 +1757,10 @@
       "rank_in_day": 33,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u8885a30d25",
@@ -1569,8 +1770,10 @@
       "rank_in_day": 34,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u16fd9798de",
@@ -1580,8 +1783,10 @@
       "rank_in_day": 35,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "uaa35b9d142",
@@ -1591,8 +1796,10 @@
       "rank_in_day": 36,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u9edd8050be",
@@ -1602,8 +1809,10 @@
       "rank_in_day": 37,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u89bcd6bd0a",
@@ -1613,8 +1822,10 @@
       "rank_in_day": 38,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "ub9761cd745",
@@ -1624,8 +1835,10 @@
       "rank_in_day": 39,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u18b20d26ac",
@@ -1635,8 +1848,10 @@
       "rank_in_day": 40,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u739030be3d",
@@ -1646,8 +1861,10 @@
       "rank_in_day": 41,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u7d17aff1a8",
@@ -1657,8 +1874,10 @@
       "rank_in_day": 42,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u019ff53553",
@@ -1668,8 +1887,10 @@
       "rank_in_day": 43,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u61eb5fa038",
@@ -1679,8 +1900,10 @@
       "rank_in_day": 44,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u428f7e7860",
@@ -1690,8 +1913,10 @@
       "rank_in_day": 45,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u3103264d95",
@@ -1701,8 +1926,10 @@
       "rank_in_day": 46,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u9bd9f16b7d",
@@ -1712,8 +1939,10 @@
       "rank_in_day": 47,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u45d5d1fd1d",
@@ -1723,8 +1952,10 @@
       "rank_in_day": 48,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u801dd48bfb",
@@ -1734,8 +1965,10 @@
       "rank_in_day": 49,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u39ac5c9519",
@@ -1745,8 +1978,10 @@
       "rank_in_day": 50,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "uf11d3fe293",
@@ -1756,8 +1991,10 @@
       "rank_in_day": 51,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u3d31d3c939",
@@ -1767,8 +2004,10 @@
       "rank_in_day": 52,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u6c34eb7172",
@@ -1778,8 +2017,10 @@
       "rank_in_day": 53,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "u8fd4d65798",
@@ -1789,8 +2030,10 @@
       "rank_in_day": 54,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "uc7cfc57ff5",
@@ -1800,8 +2043,10 @@
       "rank_in_day": 55,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     },
     {
       "id": "ue0a8b26de0",
@@ -1811,8 +2056,10 @@
       "rank_in_day": 56,
       "rule_score": 20,
       "band": "watch",
+      "source_tier": "official",
       "queue_state": "fresh",
-      "replay_count": 0
+      "replay_count": 0,
+      "archive_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）"
     }
   ],
   "candidates": [
@@ -5899,9 +6146,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 9 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 1,
       "number_signal_hits_title": 1,
       "number_signal_hits_excerpt": 0,
@@ -5920,7 +6167,8 @@
       "replay_previous_rank": null,
       "rank": 31,
       "cap_rank_in_day": 9,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u1654026347",
@@ -6032,9 +6280,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 10 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 1,
       "number_signal_hits_title": 1,
       "number_signal_hits_excerpt": 0,
@@ -6053,7 +6301,8 @@
       "replay_previous_rank": null,
       "rank": 32,
       "cap_rank_in_day": 10,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u296fc3441c",
@@ -6165,9 +6414,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 11 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 1,
       "number_signal_hits_title": 1,
       "number_signal_hits_excerpt": 0,
@@ -6186,7 +6435,8 @@
       "replay_previous_rank": null,
       "rank": 33,
       "cap_rank_in_day": 11,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u9afe88d164",
@@ -6304,9 +6554,9 @@
       ],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 12 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 1,
       "number_signal_hits_title": 1,
       "number_signal_hits_excerpt": 0,
@@ -6325,7 +6575,8 @@
       "replay_previous_rank": null,
       "rank": 34,
       "cap_rank_in_day": 12,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u9e64d646f2",
@@ -6437,9 +6688,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 13 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 1,
       "number_signal_hits_title": 1,
       "number_signal_hits_excerpt": 0,
@@ -6458,7 +6709,8 @@
       "replay_previous_rank": null,
       "rank": 35,
       "cap_rank_in_day": 13,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "ub5aacce0a9",
@@ -6570,9 +6822,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 14 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 1,
       "number_signal_hits_title": 1,
       "number_signal_hits_excerpt": 0,
@@ -6591,7 +6843,8 @@
       "replay_previous_rank": null,
       "rank": 36,
       "cap_rank_in_day": 14,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "ucbb5bef19e",
@@ -6703,9 +6956,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 15 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 1,
       "number_signal_hits_title": 1,
       "number_signal_hits_excerpt": 0,
@@ -6724,7 +6977,8 @@
       "replay_previous_rank": null,
       "rank": 37,
       "cap_rank_in_day": 15,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "uee0a0cad98",
@@ -6840,9 +7094,9 @@
       ],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 16 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 1,
       "number_signal_hits_title": 1,
       "number_signal_hits_excerpt": 0,
@@ -6861,7 +7115,8 @@
       "replay_previous_rank": null,
       "rank": 38,
       "cap_rank_in_day": 16,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u113b1cf048",
@@ -6973,9 +7228,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 17 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 1,
       "number_signal_hits_title": 1,
       "number_signal_hits_excerpt": 0,
@@ -6994,7 +7249,8 @@
       "replay_previous_rank": null,
       "rank": 39,
       "cap_rank_in_day": 17,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u9693e85899",
@@ -7112,9 +7368,9 @@
       ],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 18 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 1,
       "number_signal_hits_title": 1,
       "number_signal_hits_excerpt": 0,
@@ -7133,7 +7389,8 @@
       "replay_previous_rank": null,
       "rank": 40,
       "cap_rank_in_day": 18,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u7dab126902",
@@ -7245,9 +7502,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 19 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 1,
       "number_signal_hits_title": 1,
       "number_signal_hits_excerpt": 0,
@@ -7266,7 +7523,8 @@
       "replay_previous_rank": null,
       "rank": 41,
       "cap_rank_in_day": 19,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u405c8a9777",
@@ -7378,9 +7636,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 20 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 1,
       "number_signal_hits_title": 1,
       "number_signal_hits_excerpt": 0,
@@ -7399,7 +7657,8 @@
       "replay_previous_rank": null,
       "rank": 42,
       "cap_rank_in_day": 20,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "uda3998ee03",
@@ -7511,9 +7770,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 21 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 1,
       "number_signal_hits_title": 1,
       "number_signal_hits_excerpt": 0,
@@ -7532,7 +7791,8 @@
       "replay_previous_rank": null,
       "rank": 43,
       "cap_rank_in_day": 21,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u1670e11182",
@@ -7644,9 +7904,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 22 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 1,
       "number_signal_hits_title": 1,
       "number_signal_hits_excerpt": 0,
@@ -7665,7 +7925,8 @@
       "replay_previous_rank": null,
       "rank": 44,
       "cap_rank_in_day": 22,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u6690d7d1e7",
@@ -7777,9 +8038,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 23 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 1,
       "number_signal_hits_title": 1,
       "number_signal_hits_excerpt": 0,
@@ -7798,7 +8059,8 @@
       "replay_previous_rank": null,
       "rank": 45,
       "cap_rank_in_day": 23,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "ue5114492be",
@@ -7910,9 +8172,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 24 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 28 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 1,
       "number_signal_hits_title": 1,
       "number_signal_hits_excerpt": 0,
@@ -7931,7 +8193,8 @@
       "replay_previous_rank": null,
       "rank": 46,
       "cap_rank_in_day": 24,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u88d586cb3a",
@@ -8309,9 +8572,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "soft",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 25 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 23 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 1,
       "number_signal_hits_title": 1,
       "number_signal_hits_excerpt": 0,
@@ -8330,7 +8593,8 @@
       "replay_previous_rank": null,
       "rank": 49,
       "cap_rank_in_day": 25,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u8aaa9cc028",
@@ -9096,9 +9360,9 @@
       ],
       "admin_hit_kind": "exempt",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 26 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -9117,7 +9381,8 @@
       "replay_previous_rank": null,
       "rank": 55,
       "cap_rank_in_day": 26,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u1b5176bf74",
@@ -9229,9 +9494,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 27 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -9250,7 +9515,8 @@
       "replay_previous_rank": null,
       "rank": 56,
       "cap_rank_in_day": 27,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "ubad3790375",
@@ -9366,9 +9632,9 @@
       ],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 28 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -9387,7 +9653,8 @@
       "replay_previous_rank": null,
       "rank": 57,
       "cap_rank_in_day": 28,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u31e1241ef5",
@@ -9503,9 +9770,9 @@
       ],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 29 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -9524,7 +9791,8 @@
       "replay_previous_rank": null,
       "rank": 58,
       "cap_rank_in_day": 29,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "ue502babd4c",
@@ -9644,9 +9912,9 @@
       ],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 30 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -9665,7 +9933,8 @@
       "replay_previous_rank": null,
       "rank": 59,
       "cap_rank_in_day": 30,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u406768bdc7",
@@ -9779,9 +10048,9 @@
       ],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 31 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -9800,7 +10069,8 @@
       "replay_previous_rank": null,
       "rank": 60,
       "cap_rank_in_day": 31,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u8ac5fd638d",
@@ -9910,9 +10180,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 32 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -9931,7 +10201,8 @@
       "replay_previous_rank": null,
       "rank": 61,
       "cap_rank_in_day": 32,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "ubb1a8f85c3",
@@ -10041,9 +10312,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 33 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -10062,7 +10333,8 @@
       "replay_previous_rank": null,
       "rank": 62,
       "cap_rank_in_day": 33,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u8885a30d25",
@@ -10176,9 +10448,9 @@
       ],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 34 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -10197,7 +10469,8 @@
       "replay_previous_rank": null,
       "rank": 63,
       "cap_rank_in_day": 34,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u16fd9798de",
@@ -10307,9 +10580,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 35 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -10328,7 +10601,8 @@
       "replay_previous_rank": null,
       "rank": 64,
       "cap_rank_in_day": 35,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "uaa35b9d142",
@@ -10438,9 +10712,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 36 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -10459,7 +10733,8 @@
       "replay_previous_rank": null,
       "rank": 65,
       "cap_rank_in_day": 36,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u9edd8050be",
@@ -10571,9 +10846,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 37 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -10592,7 +10867,8 @@
       "replay_previous_rank": null,
       "rank": 66,
       "cap_rank_in_day": 37,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u89bcd6bd0a",
@@ -10706,9 +10982,9 @@
       ],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 38 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -10727,7 +11003,8 @@
       "replay_previous_rank": null,
       "rank": 67,
       "cap_rank_in_day": 38,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "ub9761cd745",
@@ -10837,9 +11114,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 39 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -10858,7 +11135,8 @@
       "replay_previous_rank": null,
       "rank": 68,
       "cap_rank_in_day": 39,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u18b20d26ac",
@@ -10968,9 +11246,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 40 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -10989,7 +11267,8 @@
       "replay_previous_rank": null,
       "rank": 69,
       "cap_rank_in_day": 40,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u739030be3d",
@@ -11101,9 +11380,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 41 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -11122,7 +11401,8 @@
       "replay_previous_rank": null,
       "rank": 70,
       "cap_rank_in_day": 41,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u7d17aff1a8",
@@ -11238,9 +11518,9 @@
       ],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 42 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -11259,7 +11539,8 @@
       "replay_previous_rank": null,
       "rank": 71,
       "cap_rank_in_day": 42,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u019ff53553",
@@ -11375,9 +11656,9 @@
       ],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 43 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -11396,7 +11677,8 @@
       "replay_previous_rank": null,
       "rank": 72,
       "cap_rank_in_day": 43,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u61eb5fa038",
@@ -11510,9 +11792,9 @@
       ],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 44 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -11531,7 +11813,8 @@
       "replay_previous_rank": null,
       "rank": 73,
       "cap_rank_in_day": 44,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u428f7e7860",
@@ -11641,9 +11924,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 45 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -11662,7 +11945,8 @@
       "replay_previous_rank": null,
       "rank": 74,
       "cap_rank_in_day": 45,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u3103264d95",
@@ -11785,9 +12069,9 @@
       ],
       "admin_hit_kind": "exempt",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 46 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -11806,7 +12090,8 @@
       "replay_previous_rank": null,
       "rank": 75,
       "cap_rank_in_day": 46,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u9bd9f16b7d",
@@ -11916,9 +12201,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 47 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -11937,7 +12222,8 @@
       "replay_previous_rank": null,
       "rank": 76,
       "cap_rank_in_day": 47,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u45d5d1fd1d",
@@ -12047,9 +12333,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 48 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -12068,7 +12354,8 @@
       "replay_previous_rank": null,
       "rank": 77,
       "cap_rank_in_day": 48,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u801dd48bfb",
@@ -12178,9 +12465,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 49 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -12199,7 +12486,8 @@
       "replay_previous_rank": null,
       "rank": 78,
       "cap_rank_in_day": 49,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u39ac5c9519",
@@ -12309,9 +12597,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 50 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -12330,7 +12618,8 @@
       "replay_previous_rank": null,
       "rank": 79,
       "cap_rank_in_day": 50,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "uf11d3fe293",
@@ -12442,9 +12731,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 51 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -12463,7 +12752,8 @@
       "replay_previous_rank": null,
       "rank": 80,
       "cap_rank_in_day": 51,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u3d31d3c939",
@@ -12586,9 +12876,9 @@
       ],
       "admin_hit_kind": "exempt",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 52 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -12607,7 +12897,8 @@
       "replay_previous_rank": null,
       "rank": 81,
       "cap_rank_in_day": 52,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u6c34eb7172",
@@ -12717,9 +13008,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 53 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -12738,7 +13029,8 @@
       "replay_previous_rank": null,
       "rank": 82,
       "cap_rank_in_day": 53,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u1d075553dd",
@@ -14018,9 +14310,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 54 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -14039,7 +14331,8 @@
       "replay_previous_rank": null,
       "rank": 92,
       "cap_rank_in_day": 54,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u2ec8966bc4",
@@ -14929,9 +15222,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 55 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -14950,7 +15243,8 @@
       "replay_previous_rank": null,
       "rank": 99,
       "cap_rank_in_day": 55,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "ue0a8b26de0",
@@ -15063,9 +15357,9 @@
       "admin_exempt_hits": [],
       "admin_hit_kind": "none",
       "retrieved_at": "2026-12-02",
-      "intake_status": "deferred",
+      "intake_status": "archived",
       "cap_day": "2026-12-02",
-      "deferred_reason": "official 单日入池超限：2026-12-02 当日第 56 条 > 上限 8，按 rule_score 降序保留前 8 条，本条转次日/人工处理（数据未丢弃）",
+      "deferred_reason": "规则分 20 低于 deferred 入队门槛 30（official_daily_cap.replay.deferred_min_score），不再进入次日重放队列，直接归档（数据未丢弃）",
       "number_signal_hits": 0,
       "number_signal_hits_title": 0,
       "number_signal_hits_excerpt": 0,
@@ -15084,7 +15378,8 @@
       "replay_previous_rank": null,
       "rank": 100,
       "cap_rank_in_day": 56,
-      "cap_quota": "cap"
+      "cap_quota": "archive_low_score",
+      "archive_reason": "deferred_min_score"
     },
     {
       "id": "u2b56f217dc",

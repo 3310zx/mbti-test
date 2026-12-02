@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T11:40:55Z",
+  "generated_at": "2026-12-02T12:04:10Z",
   "branch": "drafts",
   "channel": "official",
   "cache_enabled": true,
@@ -68,13 +68,16 @@
       "transport": "curl",
       "attempts": 1,
       "items": 10,
-      "kept": 5,
-      "excerpt_ok": 5,
-      "url_resolved": 5,
+      "kept": 0,
+      "excerpt_ok": 0,
+      "url_resolved": 0,
       "history_preserved": true,
       "error": "",
       "snapshot": "country/updates/.cache/gr-migration/20261202.txt",
-      "parse_status": "verified"
+      "parse_status": "verified",
+      "max_items_per_run": 10,
+      "picked": 10,
+      "truncated": false
     },
     {
       "channel": "official",
@@ -176,13 +179,16 @@
       "transport": "curl",
       "attempts": 1,
       "items": 69,
-      "kept": 64,
+      "kept": 0,
       "excerpt_ok": 0,
-      "url_resolved": 64,
+      "url_resolved": 0,
       "history_preserved": true,
       "error": "",
       "snapshot": "country/updates/.cache/jp-moj-isa/20261202.txt",
-      "parse_status": "verified"
+      "parse_status": "verified",
+      "max_items_per_run": 10,
+      "picked": 10,
+      "truncated": true
     },
     {
       "channel": "official",
@@ -237,17 +243,27 @@
     "  [official] id-imigrasi (html) 跳过：解析规则未验证",
     "  [official] jp-moj-isa (html) https://www.moj.go.jp/isa/publications/newslist/index.html",
     "    item 选择器命中 69 个容器",
-    "    解析 69 条，采用 69 条",
+    "    解析 69 条，采用 10 条（已达单源上限 10 条，其余本轮不采用）",
     "  [official] kr-immigration (html) 跳过：解析规则未验证",
     "  [official] ae-icp (html) 跳过：解析规则未验证",
-    "写入 country/updates/raw_candidates.json（池内 313 条，本次新增 69 条）"
+    "写入 country/updates/raw_candidates.json（池内 313 条，本次新增 0 条）"
   ],
   "official": {
     "sources_tested": 12,
-    "added": 69,
-    "duplicate_dropped": 10
+    "added": 0,
+    "duplicate_dropped": 20,
+    "max_items_per_run_default": 10,
+    "truncated_sources": [
+      {
+        "source_id": "jp-moj-isa",
+        "items": 69,
+        "picked": 10,
+        "max_items_per_run": 10
+      }
+    ],
+    "truncated_source_count": 1
   },
-  "added": 69,
+  "added": 0,
   "pool": {
     "total": 313,
     "with_excerpt": 12,
@@ -264,28 +280,28 @@
       "rss": 10
     },
     "by_origin": {
-      "legacy": 229,
-      "live": 84
+      "live": 84,
+      "legacy": 229
     }
   },
   "pool_before": {
-    "total": 244,
-    "with_excerpt": 7,
-    "url_resolved": 15,
+    "total": 313,
+    "with_excerpt": 12,
+    "url_resolved": 84,
     "by_source_tier": {
       "none": 202,
       "media": 10,
       "aggregator": 17,
-      "official": 15
+      "official": 84
     },
     "by_fetched_via": {
       "google_news": 229,
-      "html": 10,
-      "rss": 5
+      "html": 74,
+      "rss": 10
     },
     "by_origin": {
-      "legacy": 229,
-      "live": 15
+      "live": 84,
+      "legacy": 229
     }
   }
 }
