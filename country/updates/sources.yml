@@ -153,6 +153,8 @@ sources:
     type: html
     url: https://www.imi.gov.my/
     channel_url: https://www.imi.gov.my/index.php/en/news-announcement/
+    # 页面 ~250KB 且服务器响应偏慢，CI 下 20s 默认超时偶发失败，单独放宽到 40s
+    timeout_seconds: 40
     interval: daily
     enabled: true
     parse_status: verified
