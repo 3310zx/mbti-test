@@ -193,6 +193,18 @@ def load_config(path):
     for rule in ("R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9"):
         if rule not in points:
             raise SystemExit("配置 points 缺少规则 %s" % rule)
+    # P3b：软行政词与官方单日入池上限均为可选配置，但出现即校验必要字段
+    r11 = (cfg.get("rules") or {}).get("R11") or {}
+    if r11.get("soft_patterns") and "R11_soft" not in points:
+        raise SystemExit("配置启用了 R11.soft_patterns，但 points 缺少 R11_soft 分值")
+    cap = cfg.get("official_daily_cap")
+    if cap is not None:
+        if not isinstance(cap, dict):
+            raise SystemExit("official_daily_cap 必须是对象")
+        if "limit" not in cap:
+            raise SystemExit("official_daily_cap 缺少 limit 字段")
+        if "day_field" not in cap:
+            raise SystemExit("official_daily_cap 缺少 day_field 字段")
     return cfg
 
 
@@ -348,6 +360,8 @@ class RuleEngine:
         self.thresholds = cfg["thresholds"]
         self.rules = cfg["rules"]
         self.bands = cfg["bands"]
+        # 顶层 official_daily_cap 配置块（P3b），缺失时视为未配置
+        self.cap_cfg = cfg.get("official_daily_cap") or {}
         self.published = published_items
         self.dup_sim = float(self.thresholds.get("duplicate_similarity", 0.72))
         self.recency_days = int(self.thresholds.get("recency_days", 14))
@@ -365,8 +379,26 @@ class RuleEngine:
         self.admin_enabled = bool(r11.get("enabled", False)) and "R11" in self.points
         self.admin_patterns = compile_patterns(r11.get("patterns"))
         self.exempt_patterns = compile_patterns(r11.get("exempt_patterns"))
+        # P3b：制度名称类弱豁免词（日本在留资格名称等）。只对软议题词生效，
+        # 命中硬行政词时不足以豁免，避免「技能実習制度に関する説明会」被放回草稿区。
+        self.soft_exempt_patterns = compile_patterns(r11.get("soft_exempt_patterns"))
         self.admin_scope = [str(s).strip().lower() for s in (r11.get("scope") or [])]
         self.admin_min_hits = int(r11.get("min_hits") or 1)
+        # P3b：软行政词组（政府议事程序类词，如 有識者会議 / ヒアリング）。命中只轻度扣分，
+        # 不归档；一旦命中 exempt_patterns 仍整体豁免。分值同样只从 points.R11_soft 读取。
+        self.admin_soft_patterns = compile_patterns(r11.get("soft_patterns"))
+        self.admin_soft_min_hits = int(r11.get("soft_min_hits") or 1)
+        soft_points = self.points.get("R11_soft")
+        self.admin_soft_points = None if soft_points is None else int(soft_points)
+
+        # P3b：官方源单日入池上限。limit<=0 或 enabled=false 即关闭；全部参数来自配置。
+        cap = self.cap_cfg
+        self.cap_enabled = bool(cap.get("enabled", False)) and int(cap.get("limit") or 0) > 0
+        self.cap_limit = int(cap.get("limit") or 0)
+        self.cap_scope = [str(s).strip().lower() for s in (cap.get("scope") or ["official"])]
+        self.cap_pool_only = bool(cap.get("count_pool_only", True))
+        self.cap_day_fields = [str(s) for s in
+                               (cap.get("day_field") or ["retrieved_at", "published_at"])]
 
     # -- 单条打分 ---------------------------------------------------------
     def score(self, cand, reference_date):
@@ -492,7 +524,17 @@ class RuleEngine:
             "source_id": cand.get("source_id") or (src or {}).get("id", ""),
             "admin_notice": r11_hit.get("state", ""),
             "admin_hits": r11_hit.get("admin_matches", []),
+            "admin_soft_hits": r11_hit.get("soft_matches", []),
             "admin_exempt_hits": r11_hit.get("exempt_matches", []),
+            "admin_hit_kind": ("hard" if r11_hit.get("hard_hit")
+                               else ("soft" if r11_hit.get("soft_hit")
+                                     else ("exempt" if r11_hit.get("state") == "exempt"
+                                           else "none"))),
+            # P3b：入池状态占位，随后由 apply_official_daily_cap() 落定
+            "retrieved_at": str(cand.get("retrieved_at") or "")[:10],
+            "intake_status": "accepted",
+            "cap_day": "",
+            "deferred_reason": "",
             "number_signal_hits": len(r4["matches"]),
             "number_signal_hits_title": len(number_hits_title),
             "number_signal_hits_excerpt": len(r4["matches"]) - len(number_hits_title),
@@ -536,42 +578,100 @@ class RuleEngine:
         state 取值（写入 rule_hits[].state 与顶层 admin_notice，便于报告与排查）：
           disabled     配置未启用 R11
           out_of_scope 来源层级不在 scope 内（默认只对 official 生效）
-          clean        未命中行政通知特征
-          exempt       命中行政特征但同时命中政策词，豁免不扣分
-          hit          命中行政特征且无政策词，按 points 反向扣分
+          clean        未命中任何行政/软行政特征
+          exempt       命中特征同时命中政策词，豁免不扣分：
+                       命中硬行政词时只认 exempt_patterns（强政策词）；
+                       命中软议题词时 exempt_patterns 或 soft_exempt_patterns
+                       （在留资格制度名称类主题词）任一命中即豁免
+          soft         仅命中 soft_patterns（有識者会議/ヒアリング 等议事程序词），
+                       按 points.R11_soft 轻度扣分，落观察区不归档
+          hit          命中 patterns（硬行政通知特征）且无强政策词，按 points 反向扣分
+        hard_hit / soft_hit 两个布尔字段供下游区分三类命中状态；hard 优先于 soft。
         """
         spec = self.points.get("R11")
         label = (self.rules.get("R11") or {}).get("label", "官方行政通知")
         if not self.admin_enabled or spec is None:
             hit = self._hit("R11", 0, "未启用")
             hit["state"] = "disabled"
+            hit["hard_hit"] = False
+            hit["soft_hit"] = False
             return hit
         if tier not in self.admin_scope:
             hit = self._hit("R11", 0, "来源层级 %s 不在 R11 scope 内，不适用"
                             % (tier or "none"))
             hit["state"] = "out_of_scope"
+            hit["hard_hit"] = False
+            hit["soft_hit"] = False
             return hit
         admin_matches = self._match_all(self.admin_patterns, wide_text)
+        soft_matches = self._match_all(self.admin_soft_patterns, wide_text)
         exempt_matches = self._match_all(self.exempt_patterns, wide_text)
-        if len(admin_matches) < self.admin_min_hits:
+        soft_exempt_matches = self._match_all(self.soft_exempt_patterns, wide_text)
+        hard_ok = len(admin_matches) >= self.admin_min_hits
+        soft_ok = (self.admin_soft_points is not None
+                   and len(soft_matches) >= self.admin_soft_min_hits)
+        if not hard_ok and not soft_ok:
             hit = self._hit("R11", 0, "未命中%s特征" % label)
             hit["state"] = "clean"
             hit["admin_matches"] = []
+            hit["soft_matches"] = []
             hit["exempt_matches"] = exempt_matches
+            hit["soft_exempt_matches"] = soft_exempt_matches
+            hit["hard_hit"] = False
+            hit["soft_hit"] = False
             return hit
-        if exempt_matches:
-            hit = self._hit("R11", 0, "命中行政词（%s）但命中政策词（%s），豁免不扣分"
-                            % ("、".join(admin_matches[:3]),
-                               "、".join(exempt_matches[:3])))
+        # 硬行政词：只有命中强政策词（exempt_patterns）才豁免。
+        # soft_exempt_patterns 内的在留资格制度名称只是主题词，不足以豁免
+        # 「説明会/採用面接/セミナー」这类行政通知，否则会把噪音放回草稿区。
+        if hard_ok and exempt_matches:
+            hit = self._hit(
+                "R11", 0, "命中硬行政词（%s）但命中政策词（%s），豁免不扣分"
+                % ("、".join(admin_matches[:3]), "、".join(exempt_matches[:3])))
             hit["state"] = "exempt"
             hit["admin_matches"] = admin_matches
+            hit["soft_matches"] = soft_matches
             hit["exempt_matches"] = exempt_matches
+            hit["soft_exempt_matches"] = soft_exempt_matches
+            hit["hard_hit"] = False
+            hit["soft_hit"] = False
             return hit
-        hit = self._hit("R11", int(spec), "%s特征 %d 处（%s），无政策词，反向扣分"
-                        % (label, len(admin_matches), "、".join(admin_matches[:4])))
-        hit["state"] = "hit"
-        hit["admin_matches"] = admin_matches
+        if hard_ok:
+            hit = self._hit("R11", int(spec), "%s硬特征 %d 处（%s），无强政策词，反向扣分"
+                            % (label, len(admin_matches),
+                               "、".join(admin_matches[:4])))
+            hit["state"] = "hit"
+            hit["admin_matches"] = admin_matches
+            hit["soft_matches"] = soft_matches
+            hit["exempt_matches"] = exempt_matches
+            hit["soft_exempt_matches"] = soft_exempt_matches
+            hit["hard_hit"] = True
+            hit["soft_hit"] = False
+            return hit
+        # 软议题词：命中强政策词或制度名称类词均视为政策线索，完全豁免
+        if exempt_matches or soft_exempt_matches:
+            hit = self._hit(
+                "R11", 0, "命中软议题词（%s）且命中政策/制度名称词（%s），豁免不扣分"
+                % ("、".join(soft_matches[:3]),
+                   "、".join((exempt_matches + soft_exempt_matches)[:3])))
+            hit["state"] = "exempt"
+            hit["admin_matches"] = admin_matches
+            hit["soft_matches"] = soft_matches
+            hit["exempt_matches"] = exempt_matches + soft_exempt_matches
+            hit["soft_exempt_matches"] = soft_exempt_matches
+            hit["hard_hit"] = False
+            hit["soft_hit"] = False
+            return hit
+        hit = self._hit("R11", int(self.admin_soft_points),
+                        "仅命中%s软议题词 %d 处（%s），无政策词，轻度扣分（不归档）"
+                        % (label, len(soft_matches),
+                           "、".join(soft_matches[:4])))
+        hit["state"] = "soft"
+        hit["admin_matches"] = []
+        hit["soft_matches"] = soft_matches
         hit["exempt_matches"] = []
+        hit["soft_exempt_matches"] = []
+        hit["hard_hit"] = False
+        hit["soft_hit"] = True
         return hit
 
     @staticmethod
@@ -667,6 +767,95 @@ def band_counts(results):
     return counts
 
 
+def day_key_of(item, fields):
+    """按配置的字段优先级取 natural day（YYYY-MM-DD），取不到返回空串。"""
+    for field in fields:
+        value = str(item.get(field) or "").strip()[:10]
+        if value:
+            return value
+    return ""
+
+
+def apply_official_daily_cap(results, engine):
+    """P3b：官方源单日入池上限。
+
+    同一 natural day 内 official 条目按 rule_score 降序保留前 limit 条进入池子（草稿区+观察区），
+    超出部分不删除、不丢数据，仅标 intake_status=deferred 并写明原因，供次日或人工处理。
+    count_pool_only=true 时已被规则归档的 official 条目仍计入当日 official_total 观察值，
+    但不占用入池名额。
+    """
+    info = {
+        "enabled": engine.cap_enabled,
+        "limit": engine.cap_limit,
+        "scope": engine.cap_scope,
+        "count_pool_only": engine.cap_pool_only,
+        "day_field": engine.cap_day_fields,
+        "days": {},
+        "deferred": [],
+        "deferred_count": 0,
+    }
+    for item in results:
+        item["intake_status"] = "accepted"
+        item["cap_day"] = ""
+        item["cap_rank_in_day"] = None
+        item["deferred_reason"] = ""
+    if not engine.cap_enabled:
+        return info
+    groups = {}
+    for item in results:
+        if item["source_tier"] not in engine.cap_scope:
+            continue
+        day = day_key_of(item, engine.cap_day_fields)
+        key = day or "(missing)"
+        entry = info["days"].setdefault(key, {
+            "official_total": 0, "counted": 0, "accepted": 0,
+            "deferred": 0, "archive_not_counted": 0})
+        entry["official_total"] += 1
+        item["cap_day"] = key
+        if engine.cap_pool_only and item["band"] == "archive":
+            entry["archive_not_counted"] += 1
+            continue
+        groups.setdefault(key, []).append(item)
+    for key in sorted(groups):
+        items = sorted(groups[key], key=lambda x: (-x["rule_score"],
+                                                   x["published_at"], x["id"]))
+        entry = info["days"][key]
+        for rank_in_day, item in enumerate(items, 1):
+            entry["counted"] += 1
+            item["cap_rank_in_day"] = rank_in_day
+            if rank_in_day <= engine.cap_limit:
+                entry["accepted"] += 1
+                continue
+            entry["deferred"] += 1
+            item["intake_status"] = "deferred"
+            item["deferred_reason"] = (
+                "official 单日入池超限：%s 当日第 %d 条 > 上限 %d，"
+                "按 rule_score 降序保留前 %d 条，本条转次日/人工处理（数据未丢弃）"
+                % (key, rank_in_day, engine.cap_limit, engine.cap_limit))
+            info["deferred"].append({
+                "id": item["id"],
+                "title": item["title"],
+                "source_id": item.get("source_id", ""),
+                "day": key,
+                "rank_in_day": rank_in_day,
+                "rule_score": item["rule_score"],
+                "band": item["band"],
+            })
+    info["deferred_count"] = len(info["deferred"])
+    return info
+
+
+def intake_counts(results):
+    """各档位实际入池条数（deferred 不计入池）。"""
+    counts = {"draft": 0, "watch": 0, "archive": 0, "deferred_total": 0}
+    for item in results:
+        if item.get("intake_status") == "deferred":
+            counts["deferred_total"] += 1
+            continue
+        counts[item["band"]] += 1
+    return counts
+
+
 def run_scoring(candidates, engine, reference_date):
     results = []
     for index, cand in enumerate(candidates):
@@ -679,6 +868,7 @@ def run_scoring(candidates, engine, reference_date):
             "url": cand.get("url", ""),
             "url_resolved": cand.get("url_resolved", None),
             "published_at": str(cand.get("published_at") or cand.get("date") or "")[:10],
+            "retrieved_at": str(cand.get("retrieved_at") or "")[:10],
             "query": cand.get("query", "") or cand.get("query_used", ""),
             "source_id": cand.get("source_id", ""),
             "source_tier": cand.get("source_tier", ""),
@@ -707,6 +897,8 @@ def run_scoring(candidates, engine, reference_date):
     results.sort(key=lambda r: (-r["rule_score"], r["published_at"], r["id"]))
     for rank, item in enumerate(results, 1):
         item["rank"] = rank
+    # P3b：官方源单日入池上限（只打标不改档，超出条目原样保留）
+    engine.cap_result = apply_official_daily_cap(results, engine)
     return results
 
 
@@ -1144,6 +1336,17 @@ def main():
 
     dup_pairs, _dup_map = pool_title_duplicates(results, engine.dup_sim)
 
+    # P3b：官方源单日入池上限结果（run_scoring 内已打标）与入池口径统计
+    cap_info = dict(getattr(engine, "cap_result", {}) or {})
+    intake_raw = intake_counts(results)
+    intake = {
+        "draft": intake_raw["draft"],
+        "watch": intake_raw["watch"],
+        "archive": intake_raw["archive"],
+        "deferred": intake_raw["deferred_total"],
+        "weekly": (intake_raw["draft"] + intake_raw["watch"]) * 7.0 / span_days,
+    }
+
     payload = {
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "script": "country/scripts/screen_rules.py",
@@ -1170,12 +1373,22 @@ def main():
             "score_min": min(r["rule_score"] for r in results),
             "score_median": _median([r["rule_score"] for r in results]),
             "weekly_inflow": round(weekly_inflow, 2),
+            # P3b：入池口径（deferred 不计入池，但档位判定不变，便于新旧对比）
+            "intake": intake,
+            "intake_weekly": round(intake["weekly"], 2),
         },
+        "official_daily_cap": cap_info,
         "rule_stats": stats,
         "bands": {
             key: [r["id"] for r in results if r["band"] == key]
             for key in ("draft", "watch", "archive")
         },
+        "intake_bands": {
+            key: [r["id"] for r in results
+                  if r["band"] == key and r.get("intake_status") != "deferred"]
+            for key in ("draft", "watch", "archive")
+        },
+        "deferred_official": cap_info.get("deferred", []),
         "candidates": results,
     }
 
@@ -1215,9 +1428,16 @@ def main():
                     "band_reason": r["band_reason"],
                     "contentious": r["contentious"],
                     "duplicate_of": r["duplicate_of"],
+                    # P3b：入池状态（accepted / deferred）+ 软硬词命中类型
+                    "intake_status": r.get("intake_status", "accepted"),
+                    "cap_day": r.get("cap_day", ""),
+                    "admin_hit_kind": r.get("admin_hit_kind", "none"),
+                    "admin_notice": r.get("admin_notice", ""),
                 }
                 for r in members
             ],
+            "intake_count": sum(1 for r in members
+                                if r.get("intake_status") != "deferred"),
         }
     os.makedirs(os.path.dirname(os.path.abspath(band_output)), exist_ok=True)
     with open(band_output, "w", encoding="utf-8") as fh:

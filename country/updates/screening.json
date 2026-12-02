@@ -19,7 +19,8 @@
     "R7": -25,
     "R8": -35,
     "R9": -20,
-    "R11": -35
+    "R11": -35,
+    "R11_soft": -15
   },
   "duplicate_action": "archive",
   "bands": {
@@ -95,10 +96,10 @@
       "scope": ["official"],
       "min_hits": 1,
       "field": "title+excerpt",
-      "note": "仅对 scope 内来源（官方源直抓）生效：命中 patterns（行政通知特征）且未命中 exempt_patterns（政策变动词）时按 points 负向扣分；一旦命中 exempt_patterns 即豁免不扣分，保证真实的签证/居留/续签/入境禁令/费用/配额/法规修订/公民身份/生活成本门槛类变动不被误杀。匹配前对标题+摘要做去变音符的小写归一化，日文/希腊文同样可命中。",
+      "note": "仅对 scope 内来源（官方源直抓）生效：命中 patterns（硬行政通知特征：招聘/面试/考试/说明会/招标/表单/名单等）且未命中 exempt_patterns（强政策变动词）时按 points 扣分（-35，直接归档）；命中 soft_patterns（政府议事程序类词：有識者会議/ヒアリング）时按 points.R11_soft 轻度扣分（-15，落观察区不归档），命中 exempt_patterns 或 soft_exempt_patterns（在留资格制度名称类主题词）即完全豁免。强/弱豁免分级的原因：制度名称只是主题词，若对硬行政词也豁免，「技能実習制度に関する説明会」这类通知会被放回草稿区。匹配前对标题+摘要做去变音符的小写归一化，日文/希腊文同样可命中。",
       "patterns": [
         "採用", "面接", "(?<!意見)募集", "試験", "説明会", "入札", "調達", "見積",
-        "セミナー", "ヒアリング", "有識者会議", "懇談会", "メンテナンス", "フォーム",
+        "セミナー", "懇談会", "メンテナンス", "フォーム",
         "招聘", "面试", "笔试", "考试", "宣讲", "说明会", "招标", "投标", "中标", "采购",
         "询价", "表单", "联系方式", "公示名单", "案件清单", "受理名单",
         "recruitment", "job vacancy", "vacanc(?:y|ies)", "hiring", "briefing session",
@@ -108,6 +109,10 @@
         "λιστα", "συναντηση", "υπουργ", "παραδοση", "παραλαβ", "διακηρυξη", "διαγωνισμ",
         "προσκληση", "δελτιο τυπου"
       ],
+      "soft_patterns": [
+        "ヒアリング", "有識者会議"
+      ],
+      "soft_min_hits": 1,
       "exempt_patterns": [
         "\\bvisas?\\b", "\\bvisa[- ]free\\b", "\\bvistos?\\b",
         "residence", "residency", "resident", "residencia", "permit", "\\bpermits?\\b",
@@ -124,7 +129,24 @@
         "收入线", "法规", "修订", "修正案", "生效", "禁令", "入境", "边境", "实施细则", "政策调整",
         "αδεια διαμονης", "αδεια παραμονης", "αδεια εργασιας", "θεωρησ", "βιζα", "νομο",
         "κανονισμ", "παραταση", "ανανεωσ", "τελη", "ποσοστωσ", "υπηκοοτητ", "μεταναστευτικη πολιτικη"
+      ],
+      "soft_exempt_patterns": [
+        "特定技能", "育成就労", "技能実習", "永住許可", "永住者", "定住者", "日本人の配偶者", "家族滞在",
+        "特定活動", "高度専門職", "高度人材", "人文知識", "国際業務", "技人国", "経営\\s*管理", "投資経営",
+        "在留資格認定証明書", "在留資格変更", "在留資格更新", "在留資格取消", "資格外活動", "就労資格",
+        "在留管理制度", "在留諸申請", "永住許可申請", "帰化許可申請",
+        "specified skilled worker", "technical intern", "highly skilled", "designated activities",
+        "status of residence", "certificate of eligibility", "long-term resident", "business manager",
+        "engineer/specialist in humanities"
       ]
     }
+  },
+  "official_daily_cap": {
+    "enabled": true,
+    "limit": 8,
+    "scope": ["official"],
+    "count_pool_only": true,
+    "day_field": ["retrieved_at", "published_at"],
+    "note": "官方源单日入池上限（P3b 新增，可调）：同一 natural day 内 official 条目按 rule_score 降序保留前 limit 条进入草稿区/观察区，超出部分不删除、数据原样保留并标 intake_status=deferred（deferred_reason 说明原因与名次），留待次日或人工处理。limit 设为 0 或 enabled=false 即关闭；count_pool_only=true 表示只对真正入池（草稿区+观察区）的 official 条目计数，已被 R11 归档的行政通知不占名额；day_field 为取日期字段的优先级（抓取日期优先，缺失时回落发布时间）。"
   }
 }

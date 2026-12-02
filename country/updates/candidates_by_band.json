@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T09:02:16Z",
+  "generated_at": "2026-12-02T09:38:18Z",
   "reference_date": "2026-11-29",
   "thresholds": {
     "draft_min": 30,
@@ -9,7 +9,7 @@
   "bands": {
     "draft": {
       "label": "草稿区",
-      "count": 24,
+      "count": 25,
       "items": [
         {
           "id": "u804dc5793f",
@@ -21,7 +21,11 @@
           "rule_hits": "R2+12 R3+30",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "uc7ea22d1c4",
@@ -33,7 +37,11 @@
           "rule_hits": "R2+12 R3+10 R4+8 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "uf73bfa3926",
@@ -45,7 +53,11 @@
           "rule_hits": "R3+30 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u1b14a6a236",
@@ -57,7 +69,11 @@
           "rule_hits": "R3+20 R4+8 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u081565d420",
@@ -69,7 +85,11 @@
           "rule_hits": "R2+12 R3+20",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ud50b4ac460",
@@ -81,7 +101,11 @@
           "rule_hits": "R2+12 R3+20",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "uffaaf4bc48",
@@ -93,7 +117,11 @@
           "rule_hits": "R2+12 R3+20",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u150f2471ac",
@@ -105,7 +133,11 @@
           "rule_hits": "R2+12 R3+20",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u9441216090",
@@ -117,7 +149,11 @@
           "rule_hits": "R2+12 R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ub39404fe83",
@@ -129,7 +165,11 @@
           "rule_hits": "R2+12 R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u5108d214d7",
@@ -141,7 +181,11 @@
           "rule_hits": "R3+30",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u53bc58a6db",
@@ -153,7 +197,11 @@
           "rule_hits": "R3+30",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u1dc58af518",
@@ -165,7 +213,11 @@
           "rule_hits": "R3+30",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u087b3231bc",
@@ -177,7 +229,11 @@
           "rule_hits": "R3+20 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u103ce576e8",
@@ -189,7 +245,11 @@
           "rule_hits": "R3+20 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "uba4dac6a1b",
@@ -201,7 +261,11 @@
           "rule_hits": "R3+20 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ubcb4e4d813",
@@ -213,7 +277,11 @@
           "rule_hits": "R3+20 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ub9f3841698",
@@ -225,7 +293,11 @@
           "rule_hits": "R3+20 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "udf5cc0638d",
@@ -237,7 +309,11 @@
           "rule_hits": "R3+20 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u4082c3a3f5",
@@ -249,7 +325,11 @@
           "rule_hits": "R3+20 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u4853ac4345",
@@ -261,7 +341,27 @@
           "rule_hits": "R3+20 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
+        },
+        {
+          "id": "u5bea969db2",
+          "title": "「特定技能制度・育成就労制度の分野別運用方針に関する有識者会議の主な御意見と対応等」を掲載しました。",
+          "source": "日本出入国在留管理厅",
+          "published_at": "2026-11-24",
+          "url": "https://www.moj.go.jp/isa/03_00207.html",
+          "rule_score": 30,
+          "rule_hits": "R1+20 R5+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "2026-12-02",
+          "admin_hit_kind": "exempt",
+          "admin_notice": "exempt"
         },
         {
           "id": "ue5d7f26fdb",
@@ -273,7 +373,11 @@
           "rule_hits": "R3+20 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u156e9ff287",
@@ -285,7 +389,11 @@
           "rule_hits": "R3+20 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ua2d68cc062",
@@ -297,13 +405,18 @@
           "rule_hits": "R3+20 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         }
-      ]
+      ],
+      "intake_count": 25
     },
     "watch": {
       "label": "观察区",
-      "count": 56,
+      "count": 57,
       "items": [
         {
           "id": "u88d586cb3a",
@@ -315,7 +428,11 @@
           "rule_hits": "R3+10 R4+8 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "uece2e1a79a",
@@ -327,7 +444,27 @@
           "rule_hits": "R2+12 R3+30 R5+10 R7-25",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
+        },
+        {
+          "id": "u87cbabfe03",
+          "title": "令和８年度に実施した出入国在留管理行政に係る関係者ヒアリングの結果概要を掲載しました。",
+          "source": "日本出入国在留管理厅",
+          "published_at": "2026-11-27",
+          "url": "https://www.moj.go.jp/isa/support/04_00003.html",
+          "rule_score": 23,
+          "rule_hits": "R1+20 R4+8 R5+10 R11-15",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "2026-12-02",
+          "admin_hit_kind": "soft",
+          "admin_notice": "soft"
         },
         {
           "id": "u8aaa9cc028",
@@ -339,7 +476,11 @@
           "rule_hits": "R2+12 R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u086019efb1",
@@ -351,7 +492,11 @@
           "rule_hits": "R2+12 R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "uf3dd31cf07",
@@ -363,7 +508,11 @@
           "rule_hits": "R2+12 R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "uac4d540bcd",
@@ -375,7 +524,11 @@
           "rule_hits": "R2+12 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u37f5d8c444",
@@ -387,7 +540,11 @@
           "rule_hits": "R2+12 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u1d075553dd",
@@ -399,7 +556,11 @@
           "rule_hits": "R3+20",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u16af7e435d",
@@ -411,7 +572,11 @@
           "rule_hits": "R3+20",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u92641649b0",
@@ -423,7 +588,11 @@
           "rule_hits": "R3+20",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ub91e2e256e",
@@ -435,7 +604,11 @@
           "rule_hits": "R3+20",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u5dd0f3918c",
@@ -447,7 +620,11 @@
           "rule_hits": "R3+20",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u548340af31",
@@ -459,7 +636,11 @@
           "rule_hits": "R3+20",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u66d4330c7f",
@@ -471,7 +652,11 @@
           "rule_hits": "R3+20",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u6bd1ce3cca",
@@ -483,7 +668,11 @@
           "rule_hits": "R3+20",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u9b9f2852ba",
@@ -495,7 +684,11 @@
           "rule_hits": "R3+20",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u2ec8966bc4",
@@ -507,7 +700,11 @@
           "rule_hits": "R3+20",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u3fabf8ea98",
@@ -519,7 +716,11 @@
           "rule_hits": "R3+20",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u7c2ded8567",
@@ -531,7 +732,11 @@
           "rule_hits": "R3+20",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u80cdd7c13a",
@@ -543,7 +748,11 @@
           "rule_hits": "R3+20",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ucad7fecf05",
@@ -555,7 +764,11 @@
           "rule_hits": "R3+20",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u27f9fe993a",
@@ -567,7 +780,11 @@
           "rule_hits": "R3+20",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u2b56f217dc",
@@ -579,7 +796,11 @@
           "rule_hits": "R3+20",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u213f18fcdd",
@@ -591,7 +812,11 @@
           "rule_hits": "R3+20",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u2ab7f1af49",
@@ -603,7 +828,11 @@
           "rule_hits": "R3+20",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u3a1a3256a0",
@@ -615,7 +844,11 @@
           "rule_hits": "R3+20",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u7aa026ef6a",
@@ -627,7 +860,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u62016a9f08",
@@ -639,7 +876,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u2ef4f89266",
@@ -651,7 +892,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u7f90e3702a",
@@ -663,7 +908,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u8613c3e982",
@@ -675,7 +924,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u96f38bd853",
@@ -687,7 +940,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ubb68581389",
@@ -699,7 +956,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "uca0380e620",
@@ -711,7 +972,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u24ef2b5c70",
@@ -723,7 +988,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u4236089015",
@@ -735,7 +1004,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u503ce50f61",
@@ -747,7 +1020,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u50795db9b1",
@@ -759,7 +1036,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u7b6da2ff3a",
@@ -771,7 +1052,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ub9406a2003",
@@ -783,7 +1068,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u421122c344",
@@ -795,7 +1084,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u3f5fc1b434",
@@ -807,7 +1100,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u54cbece9c0",
@@ -819,7 +1116,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u6a07ffee6b",
@@ -831,7 +1132,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "uaeb70abd5f",
@@ -843,7 +1148,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ue09b77da60",
@@ -855,7 +1164,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u77df705e5d",
@@ -867,7 +1180,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u2363033e99",
@@ -879,7 +1196,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u56e82419d3",
@@ -891,7 +1212,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u7072bd2590",
@@ -903,7 +1228,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u1f10681d8a",
@@ -915,7 +1244,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ue809feaafa",
@@ -927,7 +1260,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u2970028bd3",
@@ -939,7 +1276,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u7c1dd943dd",
@@ -951,7 +1292,11 @@
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u40b1d53ad4",
@@ -963,7 +1308,11 @@
           "rule_hits": "R3+10 R4+8",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ua5b7111432",
@@ -975,13 +1324,18 @@
           "rule_hits": "R2+12 R3+20 R5+10 R7-25",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         }
-      ]
+      ],
+      "intake_count": 57
     },
     "archive": {
       "label": "归档",
-      "count": 164,
+      "count": 162,
       "items": [
         {
           "id": "u8cc5c48fe8",
@@ -993,7 +1347,11 @@
           "rule_hits": "R2+12",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u43e1331336",
@@ -1005,7 +1363,11 @@
           "rule_hits": "R2+12",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u7dfc44492e",
@@ -1017,7 +1379,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u21a2469a10",
@@ -1029,7 +1395,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u404e0ccaf0",
@@ -1041,7 +1411,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u7190115e76",
@@ -1053,7 +1427,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ua66849c242",
@@ -1065,7 +1443,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "uc2d8abc877",
@@ -1077,7 +1459,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u42e90cc807",
@@ -1089,7 +1475,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u73679c177b",
@@ -1101,7 +1491,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u8844826455",
@@ -1113,7 +1507,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "uafe6bf621e",
@@ -1125,7 +1523,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u36fc47f133",
@@ -1137,7 +1539,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u679a299476",
@@ -1149,7 +1555,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ue39c803aed",
@@ -1161,7 +1571,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u291af5ef51",
@@ -1173,7 +1587,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u684ee2d694",
@@ -1185,7 +1603,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u7e894d2c55",
@@ -1197,7 +1619,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u08bb6f009a",
@@ -1209,7 +1635,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u76253d2898",
@@ -1221,7 +1651,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u9853d6f8db",
@@ -1233,7 +1667,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ude575ef166",
@@ -1245,7 +1683,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u2ed0215149",
@@ -1257,7 +1699,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u4b16814627",
@@ -1269,7 +1715,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "uae42784813",
@@ -1281,7 +1731,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ufafff2ee5d",
@@ -1293,7 +1747,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u05a3a11ef3",
@@ -1305,7 +1763,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u26ff3dfee5",
@@ -1317,7 +1779,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u860f7425cf",
@@ -1329,7 +1795,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "uc1d4ab8e09",
@@ -1341,7 +1811,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u3789214d55",
@@ -1353,7 +1827,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u4b49b2d6cb",
@@ -1365,7 +1843,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u4d352685a8",
@@ -1377,7 +1859,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u5df66ea096",
@@ -1389,7 +1875,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u9713766d55",
@@ -1401,7 +1891,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u9a29169368",
@@ -1413,7 +1907,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ua6a0440077",
@@ -1425,7 +1923,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u2581708ab0",
@@ -1437,7 +1939,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u2f9adfaed6",
@@ -1449,7 +1955,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u582dc2f09a",
@@ -1461,7 +1971,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u68991a42bb",
@@ -1473,7 +1987,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u9d4046f53f",
@@ -1485,7 +2003,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ud8aa1822bd",
@@ -1497,7 +2019,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u323862a2ee",
@@ -1509,7 +2035,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u1530b86d51",
@@ -1521,7 +2051,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u1b4e5ccca5",
@@ -1533,7 +2067,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u8eea8b7399",
@@ -1545,7 +2083,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ue1d59b8729",
@@ -1557,7 +2099,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u0196192dab",
@@ -1569,7 +2115,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u31e6681c8b",
@@ -1581,7 +2131,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u4274dab9be",
@@ -1593,7 +2147,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u80dc281c70",
@@ -1605,7 +2163,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u6296407d98",
@@ -1617,7 +2179,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u66f2596790",
@@ -1629,7 +2195,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u96a09b4ace",
@@ -1641,7 +2211,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ua3fb3c0a06",
@@ -1653,7 +2227,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ua422aa0f48",
@@ -1665,7 +2243,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ue0da5ac969",
@@ -1677,7 +2259,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u04cc295d10",
@@ -1689,7 +2275,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "uf5c4a05738",
@@ -1701,7 +2291,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u72e7aa78b4",
@@ -1713,7 +2307,11 @@
           "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u3debef8324",
@@ -1725,7 +2323,11 @@
           "rule_hits": "R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u8e269e1059",
@@ -1737,7 +2339,11 @@
           "rule_hits": "R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u160ae74b33",
@@ -1749,7 +2355,11 @@
           "rule_hits": "R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u1b15475fa8",
@@ -1761,7 +2371,11 @@
           "rule_hits": "R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u1c7e015e77",
@@ -1773,7 +2387,11 @@
           "rule_hits": "R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u58f353a41d",
@@ -1785,7 +2403,11 @@
           "rule_hits": "R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u20e48aad18",
@@ -1797,7 +2419,11 @@
           "rule_hits": "R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u335d36a3d8",
@@ -1809,7 +2435,11 @@
           "rule_hits": "R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u89b570186f",
@@ -1821,7 +2451,11 @@
           "rule_hits": "R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u3c15fa1911",
@@ -1833,7 +2467,11 @@
           "rule_hits": "R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u3f95f86a91",
@@ -1845,7 +2483,11 @@
           "rule_hits": "R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u8a37230e98",
@@ -1857,7 +2499,11 @@
           "rule_hits": "R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ue050a08fb4",
@@ -1869,7 +2515,11 @@
           "rule_hits": "R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u2873259da5",
@@ -1881,7 +2531,11 @@
           "rule_hits": "R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u0b4100f88c",
@@ -1893,7 +2547,11 @@
           "rule_hits": "R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u2fbb7e7a90",
@@ -1905,7 +2563,11 @@
           "rule_hits": "R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ua82eabc831",
@@ -1917,7 +2579,11 @@
           "rule_hits": "R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u44583d2222",
@@ -1929,7 +2595,11 @@
           "rule_hits": "R5+10",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u83615d35ef",
@@ -1941,7 +2611,11 @@
           "rule_hits": "R4+8",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u5e0882f8a6",
@@ -1953,7 +2627,11 @@
           "rule_hits": "R3+20 R5+10 R7-25",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u2b95b19047",
@@ -1965,7 +2643,11 @@
           "rule_hits": "R3+20 R5+10 R7-25",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u9cf25ec1c5",
@@ -1977,7 +2659,11 @@
           "rule_hits": "R1+20 R4+8 R5+10 R11-35",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "2026-12-02",
+          "admin_hit_kind": "hard",
+          "admin_notice": "hit"
         },
         {
           "id": "ue3e840aecb",
@@ -1989,19 +2675,11 @@
           "rule_hits": "R1+20 R4+8 R5+10 R11-35",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u87cbabfe03",
-          "title": "令和８年度に実施した出入国在留管理行政に係る関係者ヒアリングの結果概要を掲載しました。",
-          "source": "日本出入国在留管理厅",
-          "published_at": "2026-11-27",
-          "url": "https://www.moj.go.jp/isa/support/04_00003.html",
-          "rule_score": 3,
-          "rule_hits": "R1+20 R4+8 R5+10 R11-35",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "2026-12-02",
+          "admin_hit_kind": "hard",
+          "admin_notice": "hit"
         },
         {
           "id": "ubde1c73306",
@@ -2013,7 +2691,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u1bd2cdc628",
@@ -2025,7 +2707,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ud69212d791",
@@ -2037,7 +2723,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "uf1d2032e0c",
@@ -2049,7 +2739,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u215276b1e6",
@@ -2061,7 +2755,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "uee5db7a55f",
@@ -2073,7 +2771,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u57fa869b79",
@@ -2085,7 +2787,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ub83629bed1",
@@ -2097,7 +2803,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ud4a9c4a37f",
@@ -2109,7 +2819,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ud88167bc11",
@@ -2121,7 +2835,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u5c1abeaee7",
@@ -2133,7 +2851,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u9270b2e567",
@@ -2145,7 +2867,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ua931b01e4f",
@@ -2157,7 +2883,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ub0e1f31fc3",
@@ -2169,7 +2899,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u4eecdf2729",
@@ -2181,7 +2915,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u43665f7213",
@@ -2193,7 +2931,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u53478f36b3",
@@ -2205,7 +2947,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u72b08d2d98",
@@ -2217,7 +2963,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ufc68328c0d",
@@ -2229,7 +2979,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u4f2544e65b",
@@ -2241,7 +2995,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u2d882ea8f6",
@@ -2253,7 +3011,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u5c7149b680",
@@ -2265,7 +3027,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "uc5f2d60c41",
@@ -2277,7 +3043,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "udf2f85f02f",
@@ -2289,7 +3059,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "uf189f8ed1b",
@@ -2301,7 +3075,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u03ff281831",
@@ -2313,7 +3091,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "uc91d3d2785",
@@ -2325,7 +3107,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ucfa9eb0b40",
@@ -2337,7 +3123,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u93332757a2",
@@ -2349,7 +3139,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ue25047ce09",
@@ -2361,7 +3155,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ub352fec0e8",
@@ -2373,7 +3171,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ucaf38c2e90",
@@ -2385,7 +3187,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u3a01df65ba",
@@ -2397,7 +3203,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u594534d5ee",
@@ -2409,7 +3219,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u74febc88e5",
@@ -2421,7 +3235,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u4d872a2be3",
@@ -2433,7 +3251,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u5e98198c14",
@@ -2445,7 +3267,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u80dd7b2612",
@@ -2457,7 +3283,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "uf8731e21ec",
@@ -2469,7 +3299,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ufecf4a53f3",
@@ -2481,7 +3315,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "uc0c7437dd7",
@@ -2493,7 +3331,11 @@
           "rule_hits": "-",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u4b187effbc",
@@ -2505,7 +3347,11 @@
           "rule_hits": "R3+20 R7-25",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ua45b04e515",
@@ -2517,7 +3363,11 @@
           "rule_hits": "R3+20 R7-25",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u46d5aaecbd",
@@ -2529,7 +3379,11 @@
           "rule_hits": "R3+20 R7-25",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u587f6df65b",
@@ -2541,7 +3395,11 @@
           "rule_hits": "R3+10 R5+10 R7-25",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ubb909ece7c",
@@ -2553,7 +3411,11 @@
           "rule_hits": "R3+10 R5+10 R7-25",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ud20a3849cc",
@@ -2565,7 +3427,11 @@
           "rule_hits": "R1+20 R5+10 R11-35",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "2026-12-02",
+          "admin_hit_kind": "hard",
+          "admin_notice": "hit"
         },
         {
           "id": "u50d07da65a",
@@ -2577,19 +3443,11 @@
           "rule_hits": "R3+10 R5+10 R7-25",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u5bea969db2",
-          "title": "「特定技能制度・育成就労制度の分野別運用方針に関する有識者会議の主な御意見と対応等」を掲載しました。",
-          "source": "日本出入国在留管理厅",
-          "published_at": "2026-11-24",
-          "url": "https://www.moj.go.jp/isa/03_00207.html",
-          "rule_score": -5,
-          "rule_hits": "R1+20 R5+10 R11-35",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u68697bb0cb",
@@ -2601,7 +3459,11 @@
           "rule_hits": "R1+20 R5+10 R11-35",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "2026-12-02",
+          "admin_hit_kind": "hard",
+          "admin_notice": "hit"
         },
         {
           "id": "ucbb2de52c8",
@@ -2613,7 +3475,11 @@
           "rule_hits": "R1+20 R5+10 R11-35",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "2026-12-02",
+          "admin_hit_kind": "hard",
+          "admin_notice": "hit"
         },
         {
           "id": "uf2f347005f",
@@ -2625,7 +3491,11 @@
           "rule_hits": "R1+20 R5+10 R11-35",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "2026-12-02",
+          "admin_hit_kind": "hard",
+          "admin_notice": "hit"
         },
         {
           "id": "ua63a659e6f",
@@ -2637,7 +3507,11 @@
           "rule_hits": "R1+20 R5+10 R11-35",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "2026-12-02",
+          "admin_hit_kind": "hard",
+          "admin_notice": "hit"
         },
         {
           "id": "udd80dfb460",
@@ -2649,7 +3523,11 @@
           "rule_hits": "R1+20 R5+10 R11-35",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "2026-12-02",
+          "admin_hit_kind": "hard",
+          "admin_notice": "hit"
         },
         {
           "id": "u5976ee25b0",
@@ -2661,7 +3539,11 @@
           "rule_hits": "R1+20 R5+10 R11-35",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "2026-12-02",
+          "admin_hit_kind": "hard",
+          "admin_notice": "hit"
         },
         {
           "id": "ub362a59890",
@@ -2673,7 +3555,11 @@
           "rule_hits": "R1+20 R5+10 R11-35",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "2026-12-02",
+          "admin_hit_kind": "hard",
+          "admin_notice": "hit"
         },
         {
           "id": "ueb91c1731f",
@@ -2685,7 +3571,11 @@
           "rule_hits": "R1+20 R5+10 R11-35",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "2026-12-02",
+          "admin_hit_kind": "hard",
+          "admin_notice": "hit"
         },
         {
           "id": "u0b6c95e7ea",
@@ -2697,7 +3587,11 @@
           "rule_hits": "R1+20 R5+10 R11-35",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "2026-12-02",
+          "admin_hit_kind": "hard",
+          "admin_notice": "hit"
         },
         {
           "id": "ufabb756171",
@@ -2709,7 +3603,11 @@
           "rule_hits": "R3+20 R4+8 R8-35",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ude0d67b339",
@@ -2721,7 +3619,11 @@
           "rule_hits": "R3+10 R7-25",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u3325d60511",
@@ -2733,7 +3635,11 @@
           "rule_hits": "R3+20 R8-35",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u99b111f6f8",
@@ -2745,7 +3651,11 @@
           "rule_hits": "R3+10 R7-25",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ue02395a8b5",
@@ -2757,7 +3667,11 @@
           "rule_hits": "R3+10 R7-25",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u4c50119c0a",
@@ -2769,7 +3683,11 @@
           "rule_hits": "R3+10 R7-25",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u241455c4e1",
@@ -2781,7 +3699,11 @@
           "rule_hits": "R3+10 R7-25",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ua8bb6ec05f",
@@ -2793,7 +3715,11 @@
           "rule_hits": "R1+20 R11-35",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "2026-12-02",
+          "admin_hit_kind": "hard",
+          "admin_notice": "hit"
         },
         {
           "id": "ub1318a1377",
@@ -2805,7 +3731,11 @@
           "rule_hits": "R9-20",
           "band_reason": "score",
           "contentious": true,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u612d5991c4",
@@ -2817,7 +3747,11 @@
           "rule_hits": "R9-20",
           "band_reason": "score",
           "contentious": true,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u25574865cd",
@@ -2829,7 +3763,11 @@
           "rule_hits": "R3+10 R8-35",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ue34dbf9c36",
@@ -2841,7 +3779,11 @@
           "rule_hits": "R3+10 R8-35",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u741c9e7bc3",
@@ -2853,7 +3795,11 @@
           "rule_hits": "R3+10 R8-35",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ub3c7bad7d8",
@@ -2865,7 +3811,11 @@
           "rule_hits": "R3+10 R8-35",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u8b3581ef9c",
@@ -2877,7 +3827,11 @@
           "rule_hits": "R7-25",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u4b7de29d9a",
@@ -2889,7 +3843,11 @@
           "rule_hits": "R5+10 R8-35",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ub156ed5dad",
@@ -2901,7 +3859,11 @@
           "rule_hits": "R5+10 R8-35",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "ua7b86ea3b7",
@@ -2913,7 +3875,11 @@
           "rule_hits": "R5+10 R8-35",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u2dd61ca43f",
@@ -2925,7 +3891,11 @@
           "rule_hits": "R6-30",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "uf4b5ac3cd9",
@@ -2937,7 +3907,11 @@
           "rule_hits": "R8-35",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         },
         {
           "id": "u930f7b4ab3",
@@ -2949,9 +3923,14 @@
           "rule_hits": "R8-35",
           "band_reason": "score",
           "contentious": false,
-          "duplicate_of": ""
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_day": "",
+          "admin_hit_kind": "none",
+          "admin_notice": "out_of_scope"
         }
-      ]
+      ],
+      "intake_count": 162
     }
   }
 }
