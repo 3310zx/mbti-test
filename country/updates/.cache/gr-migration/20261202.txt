@@ -1,0 +1,525 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>Υπουργείο Μετανάστευσης και Ασύλου</title>
+	<atom:link href="https://migration.gov.gr/feed/" rel="self" type="application/rss+xml" />
+	<link>https://migration.gov.gr</link>
+	<description></description>
+	<lastBuildDate>Tue, 01 Dec 2026 11:23:17 +0000</lastBuildDate>
+	<language>el</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=7.1.5</generator>
+
+<image>
+	<url>https://migration.gov.gr/wp-content/uploads/2020/04/icon.jpg</url>
+	<title>Υπουργείο Μετανάστευσης και Ασύλου</title>
+	<link>https://migration.gov.gr</link>
+	<width>32</width>
+	<height>32</height>
+</image> 
+	<item>
+		<title>Τριμερής συνάντηση Ελλάδας, Τουρκίας και Βουλγαρίας στην Κωνσταντινούπολη για το μεταναστευτικό</title>
+		<link>https://migration.gov.gr/trimeris-synantisi-elladas-toyrkias-kai-voylgarias-stin-konstantinoypoli-gia-to-metanasteytiko/?utm_source=rss&#038;utm_medium=rss&#038;utm_campaign=trimeris-synantisi-elladas-toyrkias-kai-voylgarias-stin-konstantinoypoli-gia-to-metanasteytiko</link>
+		
+		<dc:creator><![CDATA[a.chalkias]]></dc:creator>
+		<pubDate>Tue, 01 Dec 2026 11:23:16 +0000</pubDate>
+				<category><![CDATA[Γραφείο Τύπου]]></category>
+		<category><![CDATA[Δελτία Τύπου]]></category>
+		<category><![CDATA[Βουλγαρία]]></category>
+		<category><![CDATA[Ελλάδα]]></category>
+		<category><![CDATA[Κωνσταντινούπολη]]></category>
+		<category><![CDATA[Μεταναστευτικό]]></category>
+		<category><![CDATA[Τουρκία]]></category>
+		<category><![CDATA[Τριμερής]]></category>
+		<guid isPermaLink="false">https://migration.gov.gr/?p=101695</guid>
+
+					<description><![CDATA[<p>Κατόπιν πρόσκλησης του Υπουργού Εσωτερικών της Δημοκρατίας της Τουρκίας, Α.Ε. Μουσταφά Τσιφτσί (Mustafa Çiftçi), ο Υπουργός Μετανάστευσης και Ασύλου της Ελλάδας, Α.Ε. Θάνος Πλεύρης, και ο Υπουργός Εσωτερικών της Βουλγαρίας, Α.Ε. Ιβάν Ντεμερτζίεφ (Ivan Demerdzhiev), συναντήθηκαν στην Κωνσταντινούπολη την 1η Δεκεμβρίου 2026. Κατά τη διάρκεια της συνάντησης, συζητήθηκαν διάφορα ζητήματα της κοινής ατζέντας, πρωτίστως η [&#8230;]</p>
+The post <a href="https://migration.gov.gr/trimeris-synantisi-elladas-toyrkias-kai-voylgarias-stin-konstantinoypoli-gia-to-metanasteytiko/">Τριμερής συνάντηση Ελλάδας, Τουρκίας και Βουλγαρίας στην Κωνσταντινούπολη για το μεταναστευτικό</a> first appeared on <a href="https://migration.gov.gr">Υπουργείο Μετανάστευσης και Ασύλου</a>.]]></description>
+										<content:encoded><![CDATA[<p class="wp-block-paragraph">Κατόπιν πρόσκλησης του Υπουργού Εσωτερικών της Δημοκρατίας της Τουρκίας, Α.Ε. Μουσταφά Τσιφτσί (Mustafa Çiftçi), ο Υπουργός Μετανάστευσης και Ασύλου της Ελλάδας, Α.Ε. Θάνος Πλεύρης, και ο Υπουργός Εσωτερικών της Βουλγαρίας, Α.Ε. Ιβάν Ντεμερτζίεφ (Ivan Demerdzhiev), συναντήθηκαν στην Κωνσταντινούπολη την 1η Δεκεμβρίου 2026. Κατά τη διάρκεια της συνάντησης, συζητήθηκαν διάφορα ζητήματα της κοινής ατζέντας, πρωτίστως η καταπολέμηση της παράτυπης μετανάστευσης.</p>
+
+
+
+<p class="wp-block-paragraph">Αξιολογήθηκαν τα αποτελέσματα που έχουν επιτευχθεί μέχρι στιγμής στο πλαίσιο του Τριμερούς Μηχανισμού και ανταλλάχθηκαν απόψεις σχετικά με πιθανές μελλοντικές κοινές προσπάθειες και την ενίσχυση της συνεργασίας.</p>
+
+
+
+<p class="wp-block-paragraph">Εκτός από την πρόοδο που έχει σημειωθεί στην καταπολέμηση της παράτυπης μετανάστευσης και της διακίνησης μεταναστών, επετεύχθη συμφωνία για την ενίσχυση των υφιστάμενων μηχανισμών συνεργασίας στην καταπολέμηση των τρομοκρατικών οργανώσεων και των συνδικάτων οργανωμένου εγκλήματος, ιδίως των εγκληματικών οργανώσεων νέας γενιάς.</p>
+
+
+
+<p class="wp-block-paragraph">Ο Υπουργός Εσωτερικών της Δημοκρατίας της Τουρκίας, Α.Ε. Μουσταφά Τσιφτσί, δήλωσε ότι η Τουρκία δεν αντιμετωπίζει τη διαχείριση της μετανάστευσης αποκλειστικά ως ζήτημα ασφάλειας, αλλά αντιθέτως τη διεξάγει μέσω μιας ολιστικής προσέγγισης που εδράζεται στο διεθνές δίκαιο, στις σχέσεις καλής γειτονίας και σε ανθρωπιστικές παραμέτρους.</p>
+
+
+
+<p class="wp-block-paragraph">Σημειώνοντας ότι οι αποφασιστικές προσπάθειες της Τουρκίας στον τομέα αυτό έχουν αποφέρει θετικά αποτελέσματα, ο Α.Ε. Τσιφτσί τόνισε ότι, χάρη στα μέτρα που ελήφθησαν, η μεταναστευτική πίεση στη χώρα μας έχει μειωθεί και ότι η Τουρκία δεν αποτελεί πλέον χώρα προορισμού ή διέλευσης στο πλαίσιο της μετανάστευσης.</p>
+
+
+
+<p class="wp-block-paragraph">Επιπλέον, σημείωσε ότι, ως αποτέλεσμα των αυστηρών μέτρων που εφαρμόζει η Τουρκία, οι διακινητές μεταναστών έχουν αναγκαστεί να απομακρυνθούν από τις διαδρομές που εμπίπτουν στην περιοχή ευθύνης της Τουρκίας.</p>
+
+
+
+<p class="wp-block-paragraph">Αναφερόμενος επίσης στους δεσμούς μεταξύ της διακίνησης μεταναστών, των τρομοκρατικών οργανώσεων και των ομάδων οργανωμένου εγκλήματος, ο Α.Ε. Τσιφτσί υπογράμμισε τη σημασία της ενεργότερης αξιοποίησης αυτού του μηχανισμού με σκοπό την ενίσχυση της συνεργασίας στους τομείς αυτούς και την αποτελεσματικότερη διεξαγωγή του κοινού αγώνα.</p>
+
+
+
+<p class="wp-block-paragraph">Ο Α.Ε. Τσιφτσί μετέφερε τις ευχαριστίες του προς τον Υπουργό Μετανάστευσης και Ασύλου της Ελλάδας, Α.Ε. Θάνο Πλεύρη, και τον Υπουργό Εσωτερικών της Βουλγαρίας, Α.Ε. Ιβάν Ντεμερτζίεφ, που αποδέχθηκαν την πρόσκλησή του και συμμετείχαν στη συνάντηση που πραγματοποιήθηκε στην Κωνσταντινούπολη.</p>
+
+
+
+<p class="wp-block-paragraph">Ο Υπουργός Εσωτερικών της Δημοκρατίας της Βουλγαρίας, Α.Ε. κ. Ιβάν Ντεμερτζίεφ, επιβεβαίωσε την ισχυρή πολιτική δέσμευση της Βουλγαρίας στον Τριμερή Μηχανισμό, τονίζοντας τη στρατηγική σημασία του για την περιφερειακή σταθερότητα και την ευρωπαϊκή ασφάλεια. Υπογράμμισε ότι, ως κράτος μέλος της ΕΕ πρώτης γραμμής επιφορτισμένο με την προστασία των εξωτερικών συνόρων της Ευρωπαϊκής Ένωσης και του χώρου Σένγκεν, η Βουλγαρία αποδίδει ιδιαίτερη σημασία στη στρατηγική της εταιρική σχέση με την Τουρκία και στη στενή της συνεργασία με την Ελλάδα.</p>
+
+
+
+<p class="wp-block-paragraph">Ο Υπουργός Ντεμερτζίεφ ανέδειξε τη σημαντική μείωση της μεταναστευτικής πίεσης ως απτό αποτέλεσμα της διαρκούς πολιτικής δέσμευσης, της αμοιβαίας εμπιστοσύνης και του αποτελεσματικού συντονισμού μεταξύ των τριών χωρών. Με φόντο ένα εξελισσόμενο γεωπολιτικό τοπίο, ο Βούλγαρος Υπουργός Εσωτερικών ζήτησε μια προληπτική και συντονισμένη προσέγγιση απέναντι στις αναδυόμενες απειλές και προκλήσεις ασφαλείας. Τάχθηκε υπέρ της περαιτέρω διεύρυνσης του πεδίου εφαρμογής της τριμερούς συνεργασίας πέρα από τη διαχείριση της μετανάστευσης, με μεγαλύτερη έμφαση στην εξάρθρωση διακρατικών εγκληματικών δικτύων, την παρεμπόδιση παράνομων χρηματοοικονομικών ροών και την καταπολέμηση της διακίνησης ναρκωτικών και πυροβόλων όπλων.</p>
+
+
+
+<p class="wp-block-paragraph">Ο Υπουργός Ντεμερτζίεφ απηύθυνε πρόσκληση στους ομολόγους του να συμμετάσχουν στην πέμπτη Τριμερή Υπουργική Συνάντηση, η οποία θα πραγματοποιηθεί στη Βουλγαρία την άνοιξη του 2027. Εξέφρασε επίσης την ετοιμότητα της Βουλγαρίας να φιλοξενήσει την επόμενη συνάντηση εμπειρογνωμόνων/υπηρεσιακών παραγόντων το 2027, με στόχο την περαιτέρω ενίσχυση της επιχειρησιακής διάστασης της τριμερούς εταιρικής σχέσης.</p>
+
+
+
+<p class="wp-block-paragraph">Ο Υπουργός Μετανάστευσης και Ασύλου της Ελλάδας, Α.Ε. Θάνος Πλεύρης, εξέφρασε την ικανοποίησή του για την ιδιαίτερα εποικοδομητική τριμερή συνεργασία, το ισχυρό κοινό έδαφος που έχει διαμορφωθεί μεταξύ των τριών χωρών και τα εντυπωσιακά αποτελέσματα που έχουν επιτευχθεί μέχρι στιγμής. Υπογραμμίζοντας την ακλόνητη αποφασιστικότητα της Ελλάδας να διαφυλάξει τα εθνικά και ευρωπαϊκά της σύνορα και να καταπολεμήσει την παράνομη μετανάστευση με μηδενική ανοχή, ο Α.Ε. Πλεύρης τόνισε ότι η προστασία των συνόρων αποτελεί αδιαπραγμάτευτο κυριαρχικό καθήκον και υπογράμμισε την επιτακτική ανάγκη εξάρθρωσης των δικτύων διακίνησης μεταναστών και πάταξης των συνδικάτων οργανωμένου εγκλήματος και των τρομοκρατικών οργανώσεων που εκμεταλλεύονται την ανθρώπινη ευαλωτότητα και απειλούν την περιφερειακή σταθερότητα. Επισήμανε επιπλέον ότι η αποφασιστική κοινή επιχειρησιακή δράση, η αυστηρή επιβολή του νόμου και ο ενισχυμένος τριμερής συντονισμός είναι απαραίτητα για την εξάλειψη των παράνομων διαδρομών διακίνησης και την πλήρη αποκατάσταση της δημόσιας τάξης και ασφάλειας σε ολόκληρη την περιοχή.</p>
+
+
+
+<p class="wp-block-paragraph">Η Τουρκία, η Ελλάδα και η Βουλγαρία επανέλαβαν τη βούληση και την αποφασιστικότητά τους να ενισχύσουν τη συνεργασία και να αυξήσουν την ικανότητά τους για κοινή δράση στην καταπολέμηση της παράτυπης μετανάστευσης, των διακινητών μεταναστών, των συνδικάτων οργανωμένου εγκλήματος και των τρομοκρατικών οργανώσεων.</p>
+
+
+
+<figure class="wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-1 is-layout-flex wp-block-gallery-is-layout-flex">
+<figure class="wp-block-image size-large"><img fetchpriority="high" decoding="async" width="768" height="1024" data-id="101700" src="https://migration.gov.gr/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-1.10.55-PM-768x1024-1.jpeg" alt="" class="wp-image-101700" srcset="https://migration.gov.gr/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-1.10.55-PM-768x1024-1.jpeg 768w, https://migration.gov.gr/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-1.10.55-PM-225x300.jpeg 225w, https://migration.gov.gr/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-1.10.55-PM-9x12.jpeg 9w, https://migration.gov.gr/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-1.10.55-PM.jpeg 900w" sizes="(max-width: 768px) 100vw, 768px" /></figure>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="768" data-id="101697" src="https://migration.gov.gr/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-10.40.28-AM-1-1024x768.jpeg" alt="" class="wp-image-101697" srcset="https://migration.gov.gr/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-10.40.28-AM-1-1024x768.jpeg 1024w, https://migration.gov.gr/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-10.40.28-AM-1-300x225.jpeg 300w, https://migration.gov.gr/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-10.40.28-AM-1-768x576.jpeg 768w, https://migration.gov.gr/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-10.40.28-AM-1-16x12.jpeg 16w, https://migration.gov.gr/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-10.40.28-AM-1-1536x1152.jpeg 1536w, https://migration.gov.gr/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-10.40.28-AM-1.jpeg 1600w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="768" data-id="101698" src="https://migration.gov.gr/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-10.40.28-AM-1024x768.jpeg" alt="" class="wp-image-101698" srcset="https://migration.gov.gr/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-10.40.28-AM-1024x768.jpeg 1024w, https://migration.gov.gr/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-10.40.28-AM-300x225.jpeg 300w, https://migration.gov.gr/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-10.40.28-AM-768x576.jpeg 768w, https://migration.gov.gr/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-10.40.28-AM-1536x1152.jpeg 1536w, https://migration.gov.gr/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-10.40.28-AM-16x12.jpeg 16w, https://migration.gov.gr/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-10.40.28-AM.jpeg 1600w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="768" height="1024" data-id="101699" src="https://migration.gov.gr/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-12.13.20-PM-768x1024-1.jpeg" alt="" class="wp-image-101699" srcset="https://migration.gov.gr/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-12.13.20-PM-768x1024-1.jpeg 768w, https://migration.gov.gr/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-12.13.20-PM-225x300.jpeg 225w, https://migration.gov.gr/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-12.13.20-PM-9x12.jpeg 9w, https://migration.gov.gr/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-12.13.20-PM.jpeg 900w" sizes="(max-width: 768px) 100vw, 768px" /></figure>
+</figure>The post <a href="https://migration.gov.gr/trimeris-synantisi-elladas-toyrkias-kai-voylgarias-stin-konstantinoypoli-gia-to-metanasteytiko/">Τριμερής συνάντηση Ελλάδας, Τουρκίας και Βουλγαρίας στην Κωνσταντινούπολη για το μεταναστευτικό</a> first appeared on <a href="https://migration.gov.gr">Υπουργείο Μετανάστευσης και Ασύλου</a>.]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>01.12.2026 Λίστα ταξιδιωτικών εγγράφων τα οποία έχουν ανανεωθεί και είναι έτοιμα προς παράδοση στους δικαιούχους (Παραλαβή από ΠΓΑ Χίου)</title>
+		<link>https://migration.gov.gr/01-12-2026-lista-taxidiotikon-eggrafon-ta-opoia-echoyn-ananeothei-kai-einai-etoima-pros-paradosi-stoys-dikaioychoys-paralavi-apo-pga-chioy/?utm_source=rss&#038;utm_medium=rss&#038;utm_campaign=01-12-2026-lista-taxidiotikon-eggrafon-ta-opoia-echoyn-ananeothei-kai-einai-etoima-pros-paradosi-stoys-dikaioychoys-paralavi-apo-pga-chioy</link>
+		
+		<dc:creator><![CDATA[d.seretis]]></dc:creator>
+		<pubDate>Mon, 30 Nov 2026 10:03:10 +0000</pubDate>
+				<category><![CDATA[Έγγραφα]]></category>
+		<category><![CDATA[Ανανεώσεις Ταξιδιωτικών Εγγράφων]]></category>
+		<category><![CDATA[Αρχείο]]></category>
+		<guid isPermaLink="false">https://migration.gov.gr/?p=101677</guid>
+
+					<description><![CDATA[<p> </p>
+The post <a href="https://migration.gov.gr/01-12-2026-lista-taxidiotikon-eggrafon-ta-opoia-echoyn-ananeothei-kai-einai-etoima-pros-paradosi-stoys-dikaioychoys-paralavi-apo-pga-chioy/">01.12.2026 Λίστα ταξιδιωτικών εγγράφων τα οποία έχουν ανανεωθεί και είναι έτοιμα προς παράδοση στους δικαιούχους (Παραλαβή από ΠΓΑ Χίου)</a> first appeared on <a href="https://migration.gov.gr">Υπουργείο Μετανάστευσης και Ασύλου</a>.]]></description>
+			<style id="elementor-post-101677">.elementor-101677 .elementor-element.elementor-element-2d3a0b2b{--display:flex;}.elementor-widget-text-editor{font-family:var( --e-global-typography-text-font-family ), Sans-serif;font-size:var( --e-global-typography-text-font-size );font-weight:var( --e-global-typography-text-font-weight );color:var( --e-global-color-text );}.elementor-widget-text-editor.elementor-drop-cap-view-stacked .elementor-drop-cap{background-color:var( --e-global-color-primary );}.elementor-widget-text-editor.elementor-drop-cap-view-framed .elementor-drop-cap, .elementor-widget-text-editor.elementor-drop-cap-view-default .elementor-drop-cap{color:var( --e-global-color-primary );border-color:var( --e-global-color-primary );}@media(max-width:1024px){.elementor-widget-text-editor{font-size:var( --e-global-typography-text-font-size );}}@media(max-width:767px){.elementor-widget-text-editor{font-size:var( --e-global-typography-text-font-size );}}</style>							<content:encoded><![CDATA[<div data-elementor-type="wp-post" data-elementor-id="101677" class="elementor elementor-101677" data-elementor-post-type="post">
+				<div class="elementor-element elementor-element-2d3a0b2b e-flex e-con-boxed e-con e-parent" data-id="2d3a0b2b" data-element_type="container" data-e-type="container">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-440c1c86 elementor-widget elementor-widget-text-editor" data-id="440c1c86" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									
+<p><a href="https://migration.gov.gr/wp-content/uploads/2026/11/ΕΝΗΜΕΡΩΤΙΚΟ-ΑΝΑΝΕΩΜΕΝΕΣ-TDV-ΠΡΟΣ-ΠΑΡΑΔΟΣΗ-01.12.2026.xlsx">01.12.2026-TDV Download</a></p>
+
+<p class="wp-block-paragraph"> </p>
+								</div>
+				</div>
+					</div>
+				</div>
+				</div>The post <a href="https://migration.gov.gr/01-12-2026-lista-taxidiotikon-eggrafon-ta-opoia-echoyn-ananeothei-kai-einai-etoima-pros-paradosi-stoys-dikaioychoys-paralavi-apo-pga-chioy/">01.12.2026 Λίστα ταξιδιωτικών εγγράφων τα οποία έχουν ανανεωθεί και είναι έτοιμα προς παράδοση στους δικαιούχους (Παραλαβή από ΠΓΑ Χίου)</a> first appeared on <a href="https://migration.gov.gr">Υπουργείο Μετανάστευσης και Ασύλου</a>.]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>Συνάντηση του Υπουργού Μετανάστευσης και Ασύλου κ. Θάνου Πλεύρη με αντιπροσωπεία της Εθνικής Σχολής Άμυνας του Ισραήλ (INDC)</title>
+		<link>https://migration.gov.gr/synantisi-toy-ypoyrgoy-metanasteysis-kai-asyloy-k-thanoy-pleyri-me-antiprosopeia-tis-ethnikis-scholis-amynas-toy-israil-indc/?utm_source=rss&#038;utm_medium=rss&#038;utm_campaign=synantisi-toy-ypoyrgoy-metanasteysis-kai-asyloy-k-thanoy-pleyri-me-antiprosopeia-tis-ethnikis-scholis-amynas-toy-israil-indc</link>
+		
+		<dc:creator><![CDATA[a.chalkias]]></dc:creator>
+		<pubDate>Fri, 27 Nov 2026 12:07:54 +0000</pubDate>
+				<category><![CDATA[Γραφείο Τύπου]]></category>
+		<category><![CDATA[Δελτία Τύπου]]></category>
+		<category><![CDATA[Θάνος Πλεύρης]]></category>
+		<category><![CDATA[Υπουργός Μετανάστευσης και Ασύλου]]></category>
+		<guid isPermaLink="false">https://migration.gov.gr/?p=101645</guid>
+
+					<description><![CDATA[<p>Συνάντηση εργασίας με αντιπροσωπεία ανώτατων στελεχών των Ενόπλων Δυνάμεων, των υπηρεσιών ασφαλείας και κυβερνητικών φορέων της Εθνικής Σχολής Άμυνας του Ισραήλ (Israel National Defense College &#8211; INDC) πραγματοποίησε ο Υπουργός Μετανάστευσης και Ασύλου, κ. Θάνος Πλεύρης. Στο επίκεντρο της συζήτησης, η οποία διεξήχθη στο πλαίσιο της εκπαιδευτικής αποστολής της Σχολής στη χώρα μας, βρέθηκε η [&#8230;]</p>
+The post <a href="https://migration.gov.gr/synantisi-toy-ypoyrgoy-metanasteysis-kai-asyloy-k-thanoy-pleyri-me-antiprosopeia-tis-ethnikis-scholis-amynas-toy-israil-indc/">Συνάντηση του Υπουργού Μετανάστευσης και Ασύλου κ. Θάνου Πλεύρη με αντιπροσωπεία της Εθνικής Σχολής Άμυνας του Ισραήλ (INDC)</a> first appeared on <a href="https://migration.gov.gr">Υπουργείο Μετανάστευσης και Ασύλου</a>.]]></description>
+										<content:encoded><![CDATA[<p class="wp-block-paragraph">Συνάντηση εργασίας με αντιπροσωπεία ανώτατων στελεχών των Ενόπλων Δυνάμεων, των υπηρεσιών ασφαλείας και κυβερνητικών φορέων της Εθνικής Σχολής Άμυνας του Ισραήλ (Israel National Defense College &#8211; INDC) πραγματοποίησε ο Υπουργός Μετανάστευσης και Ασύλου, κ. Θάνος Πλεύρης.</p>
+
+
+
+<p class="wp-block-paragraph">Στο επίκεντρο της συζήτησης, η οποία διεξήχθη στο πλαίσιο της εκπαιδευτικής αποστολής της Σχολής στη χώρα μας, βρέθηκε η διαχείριση του μεταναστευτικού ζητήματος και οι σύγχρονες προκλήσεις ασφαλείας στην ευρύτερη περιοχή της Ανατολικής Μεσογείου.</p>
+
+
+
+<p class="wp-block-paragraph">Κατά την τοποθέτησή του, ο κ. Πλεύρης ανέλυσε διεξοδικά τη σκληρή, αποτρεπτική μεταναστευτική πολιτική που εφαρμόζει με συνέπεια η ελληνική κυβέρνηση για την αποτελεσματική φύλαξη των εθνικών και ευρωπαϊκών συνόρων. Ο Υπουργός υπογράμμισε την αυστηροποίηση του νομοθετικού πλαισίου, δίνοντας ιδιαίτερη έμφαση στην ποινικοποίηση της παράνομης παραμονής στη χώρα, καθώς και στην εφαρμογή ταχύτατων διαδικασιών στα σύνορα για την άμεση εξέταση των αιτημάτων ασύλου και την αποτροπή καταχρηστικών πρακτικών.</p>
+
+
+
+<p class="wp-block-paragraph">Παράλληλα, ο κ. Πλεύρης παρουσίασε τις καίριες πρωτοβουλίες που έχει αναλάβει η ελληνική πολιτεία σε ευρωπαϊκό επίπεδο. Ειδικότερα, αναφέρθηκε στην πρόταση για τη συγκρότηση ενός έκτακτου μηχανισμού ανταπόκρισης σε περιπτώσεις αιφνίδιων και μαζικών πιέσεων στα εξωτερικά σύνορα, με αφορμή και τα γεγονότα στη Θέουτα. Επιπλέον, ανέδειξε τη συμμετοχή και τον ενεργό ρόλο της Ελλάδας στο σχήμα «Core Group» κρατών-μελών της ΕΕ, το οποίο εργάζεται εντατικά για τη δημιουργία κόμβων επιστροφής (return hubs) σε τρίτες χώρες, με στόχο την ουσιαστική ενίσχυση των απελάσεων όσων δεν δικαιούνται διεθνή προστασία.</p>
+
+
+
+<p class="wp-block-paragraph">Μετά την ολοκλήρωση της ενημέρωσης, ακολούθησε ουσιαστικός διάλογος με τα μέλη της ισραηλινής αντιπροσωπείας, κατά τον οποίο αντηλλάγησαν απόψεις και τεχνογνωσία γύρω από τις γεωπολιτικές εξελίξεις και τη θωράκιση της εθνικής ασφάλειας.</p>
+
+
+
+<figure class="wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-2 is-layout-flex wp-block-gallery-is-layout-flex">
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="768" data-id="101648" src="https://migration.gov.gr/wp-content/uploads/2026/11/2-4-1024x768.jpeg" alt="" class="wp-image-101648" srcset="https://migration.gov.gr/wp-content/uploads/2026/11/2-4-1024x768.jpeg 1024w, https://migration.gov.gr/wp-content/uploads/2026/11/2-4-300x225.jpeg 300w, https://migration.gov.gr/wp-content/uploads/2026/11/2-4-768x576.jpeg 768w, https://migration.gov.gr/wp-content/uploads/2026/11/2-4-16x12.jpeg 16w, https://migration.gov.gr/wp-content/uploads/2026/11/2-4-1536x1152.jpeg 1536w, https://migration.gov.gr/wp-content/uploads/2026/11/2-4.jpeg 1600w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="768" data-id="101647" src="https://migration.gov.gr/wp-content/uploads/2026/11/3-3-1024x768.jpeg" alt="" class="wp-image-101647" srcset="https://migration.gov.gr/wp-content/uploads/2026/11/3-3-1024x768.jpeg 1024w, https://migration.gov.gr/wp-content/uploads/2026/11/3-3-300x225.jpeg 300w, https://migration.gov.gr/wp-content/uploads/2026/11/3-3-768x576.jpeg 768w, https://migration.gov.gr/wp-content/uploads/2026/11/3-3-16x12.jpeg 16w, https://migration.gov.gr/wp-content/uploads/2026/11/3-3-1536x1152.jpeg 1536w, https://migration.gov.gr/wp-content/uploads/2026/11/3-3.jpeg 1600w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+</figure>The post <a href="https://migration.gov.gr/synantisi-toy-ypoyrgoy-metanasteysis-kai-asyloy-k-thanoy-pleyri-me-antiprosopeia-tis-ethnikis-scholis-amynas-toy-israil-indc/">Συνάντηση του Υπουργού Μετανάστευσης και Ασύλου κ. Θάνου Πλεύρη με αντιπροσωπεία της Εθνικής Σχολής Άμυνας του Ισραήλ (INDC)</a> first appeared on <a href="https://migration.gov.gr">Υπουργείο Μετανάστευσης και Ασύλου</a>.]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>Διευκρινίσεις στο πλαίσιο της Διακήρυξης για τη Σύναψη Συμφωνίας-Πλαίσιο για την «Παροχή Υπηρεσιών παρασκευής, μεταφοράς και διανομής γευμάτων σε δομές και χώρους φιλοξενίας πολιτών τρίτων χωρών ή ανιθαγενών που έχουν αιτηθεί διεθνή προστασία»</title>
+		<link>https://migration.gov.gr/dieykriniseis-sto-plaisio-tis-diakiryxis-gia-ti-synapsi-symfonias-plaisio-gia-tin-parochi-ypiresion-paraskeyis-metaforas-kai-dianomis-geymaton-se-domes-kai-choroys-filoxenias-politon-triton-cho/?utm_source=rss&#038;utm_medium=rss&#038;utm_campaign=dieykriniseis-sto-plaisio-tis-diakiryxis-gia-ti-synapsi-symfonias-plaisio-gia-tin-parochi-ypiresion-paraskeyis-metaforas-kai-dianomis-geymaton-se-domes-kai-choroys-filoxenias-politon-triton-cho</link>
+		
+		<dc:creator><![CDATA[d.seretis]]></dc:creator>
+		<pubDate>Thu, 26 Nov 2026 15:58:12 +0000</pubDate>
+				<category><![CDATA[Διακηρύξεις]]></category>
+		<category><![CDATA[Προκηρύξεις]]></category>
+		<category><![CDATA[Διαγωνισμοί]]></category>
+		<category><![CDATA[Σημαντικά]]></category>
+		<guid isPermaLink="false">https://migration.gov.gr/?p=101637</guid>
+
+					<description><![CDATA[]]></description>
+			<style id="elementor-post-101637">.elementor-101637 .elementor-element.elementor-element-b167cb3 .embedpress-document-embed iframe, , .elementor-101637 .elementor-element.elementor-element-b167cb3 .ep-share-position-bottom .ep-embed-content-wraper{width:600%!important;max-width:600%!important;}.elementor-101637 .elementor-element.elementor-element-b167cb3 .embedpress-document-embed iframe{height:600px!important;}.elementor-101637 .elementor-element.elementor-element-b167cb3 .embedpress-document-embed .pdfobject-container{height:600px!important;}.elementor-101637 .elementor-element.elementor-element-3ec75b0{--spacer-size:50px;}.elementor-101637 .elementor-element.elementor-element-fa6f122{--spacer-size:50px;}.elementor-101637 .elementor-element.elementor-element-db6d116{--spacer-size:50px;}.elementor-101637 .elementor-element.elementor-element-0072559{--spacer-size:50px;}.elementor-101637 .elementor-element.elementor-element-b73543e{--spacer-size:50px;}@media(max-width:1024px){.elementor-101637 .elementor-element.elementor-element-b167cb3 .embedpress-document-embed iframe, , .elementor-101637 .elementor-element.elementor-element-b167cb3 .ep-share-position-bottom .ep-embed-content-wraper{width:400px!important;max-width:400px!important;}.elementor-101637 .elementor-element.elementor-element-b167cb3 .embedpress-document-embed iframe{height:400px!important;}.elementor-101637 .elementor-element.elementor-element-b167cb3 .embedpress-document-embed .pdfobject-container{height:400px!important;}}@media(max-width:767px){.elementor-101637 .elementor-element.elementor-element-b167cb3 .embedpress-document-embed iframe, , .elementor-101637 .elementor-element.elementor-element-b167cb3 .ep-share-position-bottom .ep-embed-content-wraper{width:300px!important;max-width:300px!important;}.elementor-101637 .elementor-element.elementor-element-b167cb3 .embedpress-document-embed iframe{height:300px!important;}.elementor-101637 .elementor-element.elementor-element-b167cb3 .embedpress-document-embed .pdfobject-container{height:300px!important;}}</style>							<content:encoded><![CDATA[<div data-elementor-type="wp-post" data-elementor-id="101637" class="elementor elementor-101637" data-elementor-post-type="post">
+						<section class="elementor-section elementor-top-section elementor-element elementor-element-4c95a9a elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="4c95a9a" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-8585293" data-id="8585293" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap">
+							</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-d2c06b9 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="d2c06b9" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-387378f" data-id="387378f" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-b167cb3 elementor-widget elementor-widget-embedpress_pdf" data-id="b167cb3" data-element_type="widget" data-e-type="widget" data-widget_type="embedpress_pdf.default">
+				<div class="elementor-widget-container">
+					    <div class="embedpress-document-embed ep-doc-7f2372dcdab97557a9057cd45efb0b29 ose-document emebedpress-unit-percent " data-thememode="default" data-customcolor="" data-toolbar="yes" data-toolbar-position="top" data-open="no" data-presentation-mode="yes" data-download="yes" data-copy="yes" data-add-image="yes" data-rotate="yes" data-details="yes" data-id="embedpress-pdf-b167cb3" data-selection-tool="0" data-scrolling="0" data-spreads="-1" style=" max-width:100%; display: inline-block">
+
+        
+                <div >
+
+                    <div id="ep-elementor-content-b167cb3" class="ep-elementor-content   ep-percentage-width   ep-content-protection-disabled">
+                        <div id="b167cb3" class="ep-embed-content-wraper">
+                            <div><iframe title="Διευκρινίσεις Σίτιση_20261125" class="embedpress-embed-document-pdf embedpress-pdf-b167cb3" style="width: 600%!important;height: 600px;; max-width:100%; display: inline-block" src="https://migration.gov.gr/wp-content/plugins/embedpress/assets/pdf/web/viewer.html?&#038;file=https%3A%2F%2Fmigration.gov.gr%2Fwp-content%2Fuploads%2F2026%2F11%2F%CE%94%CE%B9%CE%B5%CF%85%CE%BA%CF%81%CE%B9%CE%BD%CE%AF%CF%83%CE%B5%CE%B9%CF%82-%CE%A3%CE%AF%CF%84%CE%B9%CF%83%CE%B7_20261125.pdf&#038;scrolling=0&#038;selection_tool=0&#038;spreads=-1#key=dGhlbWVNb2RlPWRlZmF1bHQmdG9vbGJhcj10cnVlJnBvc2l0aW9uPXRvcCZwcmVzZW50YXRpb249dHJ1ZSZsYXp5TG9hZD1mYWxzZSZkb3dubG9hZD10cnVlJmNvcHlfdGV4dD10cnVlJmFkZF90ZXh0PXRydWUmZHJhdz10cnVlJmFkZF9pbWFnZT10cnVlJnBkZl9yb3RhdGlvbj10cnVlJnBkZl9kZXRhaWxzPXRydWUmem9vbV9pbj10cnVlJnpvb21fb3V0PXRydWUmZml0X3ZpZXc9dHJ1ZSZib29rbWFyaz10cnVlJnNvdW5kPXRydWUmZmxpcGJvb2tfdG9vbGJhcl9wb3NpdGlvbj1ib3R0b20mZmxpcGJvb2tfcnRsPWZhbHNlJmZsaXBib29rX2hpZ2hsaWdodF9saW5rcz1mYWxzZSZmbGlwYm9va19oaWdobGlnaHRfY29sb3I9cmdiYSUyODI1NSUyQysyNTUlMkMrMCUyQyswLjElMjkmc2VsZWN0aW9uX3Rvb2w9MCZzY3JvbGxpbmc9LTEmc3ByZWFkcz0tMSZwYWdlTnVtYmVyPTEmd2F0ZXJtYXJrX3RleHQ9JndhdGVybWFya19mb250X3NpemU9NDgmd2F0ZXJtYXJrX2NvbG9yPSUyMzAwMDAwMCZ3YXRlcm1hcmtfb3BhY2l0eT0xNSZ3YXRlcm1hcmtfc3R5bGU9Y2VudGVyJmV4dD0=&#038;zoom=auto" class="embedpress-embed-document-pdf embedpress-pdf-b167cb3" data-emid="embedpress-pdf-b167cb3" data-embed-type="PDF" data-ep-views="off" data-ep-downloads="off" frameborder="0"></iframe></div>                        </div>
+
+                    </div>
+
+
+                   
+                </div>
+            
+    </div>
+
+				</div>
+				</div>
+				<div class="elementor-element elementor-element-3ec75b0 elementor-widget elementor-widget-spacer" data-id="3ec75b0" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-spacer">
+			<div class="elementor-spacer-inner"></div>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-fa6f122 elementor-widget elementor-widget-spacer" data-id="fa6f122" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-spacer">
+			<div class="elementor-spacer-inner"></div>
+		</div>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-a3696c0 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="a3696c0" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-92eb01a" data-id="92eb01a" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-db6d116 elementor-widget elementor-widget-spacer" data-id="db6d116" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-spacer">
+			<div class="elementor-spacer-inner"></div>
+		</div>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-fb28da8 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="fb28da8" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-2bc3347" data-id="2bc3347" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-0072559 elementor-widget elementor-widget-spacer" data-id="0072559" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-spacer">
+			<div class="elementor-spacer-inner"></div>
+		</div>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-8eacfc9 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="8eacfc9" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-902f3d7" data-id="902f3d7" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap">
+							</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-66dbf1a elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="66dbf1a" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-f413783" data-id="f413783" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-b73543e elementor-widget elementor-widget-spacer" data-id="b73543e" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-spacer">
+			<div class="elementor-spacer-inner"></div>
+		</div>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-f4135d9 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="f4135d9" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-3bc5608" data-id="3bc5608" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap">
+							</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-5814ca5 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="5814ca5" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-1f3bd47" data-id="1f3bd47" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap">
+							</div>
+		</div>
+					</div>
+		</section>
+				</div>The post <a href="https://migration.gov.gr/dieykriniseis-sto-plaisio-tis-diakiryxis-gia-ti-synapsi-symfonias-plaisio-gia-tin-parochi-ypiresion-paraskeyis-metaforas-kai-dianomis-geymaton-se-domes-kai-choroys-filoxenias-politon-triton-cho/">Διευκρινίσεις στο πλαίσιο της Διακήρυξης για τη Σύναψη Συμφωνίας-Πλαίσιο για την «Παροχή Υπηρεσιών παρασκευής, μεταφοράς και διανομής γευμάτων σε δομές και χώρους φιλοξενίας πολιτών τρίτων χωρών ή ανιθαγενών που έχουν αιτηθεί διεθνή προστασία»</a> first appeared on <a href="https://migration.gov.gr">Υπουργείο Μετανάστευσης και Ασύλου</a>.]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>04.12.2026: Λίστα υποθέσεων ασύλου των οποίων τα ταξιδιωτικά έγγραφα είναι έτοιμα προς παράδοση στους δικαιούχους (ΠΑΡΑΛΑΒΗ ΑΠΟ ΤΟ ΠΓΑ ATTIKHΣ).</title>
+		<link>https://migration.gov.gr/04-12-2026-lista-ypotheseon-asyloy-ton-opoion-ta-taxidiotika-eggrafa-einai-etoima-pros-paradosi-stoys-dikaioychoys-paralavi-apo-to-pga-attikhs/?utm_source=rss&#038;utm_medium=rss&#038;utm_campaign=04-12-2026-lista-ypotheseon-asyloy-ton-opoion-ta-taxidiotika-eggrafa-einai-etoima-pros-paradosi-stoys-dikaioychoys-paralavi-apo-to-pga-attikhs</link>
+		
+		<dc:creator><![CDATA[Περικλής Μέρης]]></dc:creator>
+		<pubDate>Thu, 26 Nov 2026 10:34:50 +0000</pubDate>
+				<category><![CDATA[Έγγραφα]]></category>
+		<category><![CDATA[Έτοιμα ταξιδιωτικά έγγραφα]]></category>
+		<guid isPermaLink="false">https://migration.gov.gr/?p=101608</guid>
+
+					<description><![CDATA[<p>   </p>
+The post <a href="https://migration.gov.gr/04-12-2026-lista-ypotheseon-asyloy-ton-opoion-ta-taxidiotika-eggrafa-einai-etoima-pros-paradosi-stoys-dikaioychoys-paralavi-apo-to-pga-attikhs/">04.12.2026: Λίστα υποθέσεων ασύλου των οποίων τα ταξιδιωτικά έγγραφα είναι έτοιμα προς παράδοση στους δικαιούχους (ΠΑΡΑΛΑΒΗ ΑΠΟ ΤΟ ΠΓΑ ATTIKHΣ).</a> first appeared on <a href="https://migration.gov.gr">Υπουργείο Μετανάστευσης και Ασύλου</a>.]]></description>
+			<style id="elementor-post-101608">.elementor-101608 .elementor-element.elementor-element-64440d79{--display:flex;}.elementor-widget-text-editor{font-family:var( --e-global-typography-text-font-family ), Sans-serif;font-size:var( --e-global-typography-text-font-size );font-weight:var( --e-global-typography-text-font-weight );color:var( --e-global-color-text );}.elementor-widget-text-editor.elementor-drop-cap-view-stacked .elementor-drop-cap{background-color:var( --e-global-color-primary );}.elementor-widget-text-editor.elementor-drop-cap-view-framed .elementor-drop-cap, .elementor-widget-text-editor.elementor-drop-cap-view-default .elementor-drop-cap{color:var( --e-global-color-primary );border-color:var( --e-global-color-primary );}@media(max-width:1024px){.elementor-widget-text-editor{font-size:var( --e-global-typography-text-font-size );}}@media(max-width:767px){.elementor-widget-text-editor{font-size:var( --e-global-typography-text-font-size );}}</style>							<content:encoded><![CDATA[<div data-elementor-type="wp-post" data-elementor-id="101608" class="elementor elementor-101608" data-elementor-post-type="post">
+				<div class="elementor-element elementor-element-64440d79 e-flex e-con-boxed e-con e-parent" data-id="64440d79" data-element_type="container" data-e-type="container">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-1a564942 elementor-widget elementor-widget-text-editor" data-id="1a564942" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									
+<p><a id="wp-block-file--media-a7f1f904-1594-4116-b4b6-3197eda3243c" href="https://migration.gov.gr/wp-content/uploads/2026/11/TDV-PARASKEVI-04.12.2026.pdf">TDV ΠΑΡΑΣΚΕΥΗ 04-12-2026 Download </a></p>
+
+<p class="wp-block-paragraph"> </p>
+
+<p class="wp-block-paragraph"> </p>
+								</div>
+				</div>
+					</div>
+				</div>
+				</div>The post <a href="https://migration.gov.gr/04-12-2026-lista-ypotheseon-asyloy-ton-opoion-ta-taxidiotika-eggrafa-einai-etoima-pros-paradosi-stoys-dikaioychoys-paralavi-apo-to-pga-attikhs/">04.12.2026: Λίστα υποθέσεων ασύλου των οποίων τα ταξιδιωτικά έγγραφα είναι έτοιμα προς παράδοση στους δικαιούχους (ΠΑΡΑΛΑΒΗ ΑΠΟ ΤΟ ΠΓΑ ATTIKHΣ).</a> first appeared on <a href="https://migration.gov.gr">Υπουργείο Μετανάστευσης και Ασύλου</a>.]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>03.12.2026: Λίστα υποθέσεων ασύλου των οποίων τα ταξιδιωτικά έγγραφα είναι έτοιμα προς παράδοση στους δικαιούχους (ΠΑΡΑΛΑΒΗ ΑΠΟ ΤΟ ΠΓΑ ATTIKHΣ).</title>
+		<link>https://migration.gov.gr/03-12-2026-lista-ypotheseon-asyloy-ton-opoion-ta-taxidiotika-eggrafa-einai-etoima-pros-paradosi-stoys-dikaioychoys-paralavi-apo-to-pga-attikhs/?utm_source=rss&#038;utm_medium=rss&#038;utm_campaign=03-12-2026-lista-ypotheseon-asyloy-ton-opoion-ta-taxidiotika-eggrafa-einai-etoima-pros-paradosi-stoys-dikaioychoys-paralavi-apo-to-pga-attikhs</link>
+		
+		<dc:creator><![CDATA[Περικλής Μέρης]]></dc:creator>
+		<pubDate>Thu, 26 Nov 2026 10:34:45 +0000</pubDate>
+				<category><![CDATA[Έγγραφα]]></category>
+		<category><![CDATA[Έτοιμα ταξιδιωτικά έγγραφα]]></category>
+		<guid isPermaLink="false">https://migration.gov.gr/?p=101607</guid>
+
+					<description><![CDATA[<p>   </p>
+The post <a href="https://migration.gov.gr/03-12-2026-lista-ypotheseon-asyloy-ton-opoion-ta-taxidiotika-eggrafa-einai-etoima-pros-paradosi-stoys-dikaioychoys-paralavi-apo-to-pga-attikhs/">03.12.2026: Λίστα υποθέσεων ασύλου των οποίων τα ταξιδιωτικά έγγραφα είναι έτοιμα προς παράδοση στους δικαιούχους (ΠΑΡΑΛΑΒΗ ΑΠΟ ΤΟ ΠΓΑ ATTIKHΣ).</a> first appeared on <a href="https://migration.gov.gr">Υπουργείο Μετανάστευσης και Ασύλου</a>.]]></description>
+			<style id="elementor-post-101607">.elementor-101607 .elementor-element.elementor-element-64440d79{--display:flex;}.elementor-widget-text-editor{font-family:var( --e-global-typography-text-font-family ), Sans-serif;font-size:var( --e-global-typography-text-font-size );font-weight:var( --e-global-typography-text-font-weight );color:var( --e-global-color-text );}.elementor-widget-text-editor.elementor-drop-cap-view-stacked .elementor-drop-cap{background-color:var( --e-global-color-primary );}.elementor-widget-text-editor.elementor-drop-cap-view-framed .elementor-drop-cap, .elementor-widget-text-editor.elementor-drop-cap-view-default .elementor-drop-cap{color:var( --e-global-color-primary );border-color:var( --e-global-color-primary );}@media(max-width:1024px){.elementor-widget-text-editor{font-size:var( --e-global-typography-text-font-size );}}@media(max-width:767px){.elementor-widget-text-editor{font-size:var( --e-global-typography-text-font-size );}}</style>							<content:encoded><![CDATA[<div data-elementor-type="wp-post" data-elementor-id="101607" class="elementor elementor-101607" data-elementor-post-type="post">
+				<div class="elementor-element elementor-element-64440d79 e-flex e-con-boxed e-con e-parent" data-id="64440d79" data-element_type="container" data-e-type="container">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-1a564942 elementor-widget elementor-widget-text-editor" data-id="1a564942" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									
+<p><a id="wp-block-file--media-a7f1f904-1594-4116-b4b6-3197eda3243c" href="https://migration.gov.gr/wp-content/uploads/2026/11/TDV-PEMPTH-03.12.2026.pdf">TDV ΠΕΜΠΤΗ 03-12-2026 Download </a></p>
+
+<p class="wp-block-paragraph"> </p>
+
+<p class="wp-block-paragraph"> </p>
+								</div>
+				</div>
+					</div>
+				</div>
+				</div>The post <a href="https://migration.gov.gr/03-12-2026-lista-ypotheseon-asyloy-ton-opoion-ta-taxidiotika-eggrafa-einai-etoima-pros-paradosi-stoys-dikaioychoys-paralavi-apo-to-pga-attikhs/">03.12.2026: Λίστα υποθέσεων ασύλου των οποίων τα ταξιδιωτικά έγγραφα είναι έτοιμα προς παράδοση στους δικαιούχους (ΠΑΡΑΛΑΒΗ ΑΠΟ ΤΟ ΠΓΑ ATTIKHΣ).</a> first appeared on <a href="https://migration.gov.gr">Υπουργείο Μετανάστευσης και Ασύλου</a>.]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>02.12.2026: Λίστα υποθέσεων ασύλου των οποίων τα ταξιδιωτικά έγγραφα είναι έτοιμα προς παράδοση στους δικαιούχους (ΠΑΡΑΛΑΒΗ ΑΠΟ ΤΟ ΠΓΑ ATTIKHΣ).</title>
+		<link>https://migration.gov.gr/02-12-2026-lista-ypotheseon-asyloy-ton-opoion-ta-taxidiotika-eggrafa-einai-etoima-pros-paradosi-stoys-dikaioychoys-paralavi-apo-to-pga-attikhs/?utm_source=rss&#038;utm_medium=rss&#038;utm_campaign=02-12-2026-lista-ypotheseon-asyloy-ton-opoion-ta-taxidiotika-eggrafa-einai-etoima-pros-paradosi-stoys-dikaioychoys-paralavi-apo-to-pga-attikhs</link>
+		
+		<dc:creator><![CDATA[Περικλής Μέρης]]></dc:creator>
+		<pubDate>Thu, 26 Nov 2026 10:34:39 +0000</pubDate>
+				<category><![CDATA[Έγγραφα]]></category>
+		<category><![CDATA[Έτοιμα ταξιδιωτικά έγγραφα]]></category>
+		<guid isPermaLink="false">https://migration.gov.gr/?p=101606</guid>
+
+					<description><![CDATA[<p>   </p>
+The post <a href="https://migration.gov.gr/02-12-2026-lista-ypotheseon-asyloy-ton-opoion-ta-taxidiotika-eggrafa-einai-etoima-pros-paradosi-stoys-dikaioychoys-paralavi-apo-to-pga-attikhs/">02.12.2026: Λίστα υποθέσεων ασύλου των οποίων τα ταξιδιωτικά έγγραφα είναι έτοιμα προς παράδοση στους δικαιούχους (ΠΑΡΑΛΑΒΗ ΑΠΟ ΤΟ ΠΓΑ ATTIKHΣ).</a> first appeared on <a href="https://migration.gov.gr">Υπουργείο Μετανάστευσης και Ασύλου</a>.]]></description>
+			<style id="elementor-post-101606">.elementor-101606 .elementor-element.elementor-element-64440d79{--display:flex;}.elementor-widget-text-editor{font-family:var( --e-global-typography-text-font-family ), Sans-serif;font-size:var( --e-global-typography-text-font-size );font-weight:var( --e-global-typography-text-font-weight );color:var( --e-global-color-text );}.elementor-widget-text-editor.elementor-drop-cap-view-stacked .elementor-drop-cap{background-color:var( --e-global-color-primary );}.elementor-widget-text-editor.elementor-drop-cap-view-framed .elementor-drop-cap, .elementor-widget-text-editor.elementor-drop-cap-view-default .elementor-drop-cap{color:var( --e-global-color-primary );border-color:var( --e-global-color-primary );}@media(max-width:1024px){.elementor-widget-text-editor{font-size:var( --e-global-typography-text-font-size );}}@media(max-width:767px){.elementor-widget-text-editor{font-size:var( --e-global-typography-text-font-size );}}</style>							<content:encoded><![CDATA[<div data-elementor-type="wp-post" data-elementor-id="101606" class="elementor elementor-101606" data-elementor-post-type="post">
+				<div class="elementor-element elementor-element-64440d79 e-flex e-con-boxed e-con e-parent" data-id="64440d79" data-element_type="container" data-e-type="container">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-1a564942 elementor-widget elementor-widget-text-editor" data-id="1a564942" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									
+<p><a id="wp-block-file--media-a7f1f904-1594-4116-b4b6-3197eda3243c" href="https://migration.gov.gr/wp-content/uploads/2026/11/TDV-TETARTH-02.12.2026.pdf">TDV ΤΡΙΤΗ 02-12-2026 Download </a></p>
+
+<p class="wp-block-paragraph"> </p>
+
+<p class="wp-block-paragraph"> </p>
+								</div>
+				</div>
+					</div>
+				</div>
+				</div>The post <a href="https://migration.gov.gr/02-12-2026-lista-ypotheseon-asyloy-ton-opoion-ta-taxidiotika-eggrafa-einai-etoima-pros-paradosi-stoys-dikaioychoys-paralavi-apo-to-pga-attikhs/">02.12.2026: Λίστα υποθέσεων ασύλου των οποίων τα ταξιδιωτικά έγγραφα είναι έτοιμα προς παράδοση στους δικαιούχους (ΠΑΡΑΛΑΒΗ ΑΠΟ ΤΟ ΠΓΑ ATTIKHΣ).</a> first appeared on <a href="https://migration.gov.gr">Υπουργείο Μετανάστευσης και Ασύλου</a>.]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>01.12.2026: Λίστα υποθέσεων ασύλου των οποίων τα ταξιδιωτικά έγγραφα είναι έτοιμα προς παράδοση στους δικαιούχους (ΠΑΡΑΛΑΒΗ ΑΠΟ ΤΟ ΠΓΑ ATTIKHΣ).</title>
+		<link>https://migration.gov.gr/01-12-2026-lista-ypotheseon-asyloy-ton-opoion-ta-taxidiotika-eggrafa-einai-etoima-pros-paradosi-stoys-dikaioychoys-paralavi-apo-to-pga-attikhs/?utm_source=rss&#038;utm_medium=rss&#038;utm_campaign=01-12-2026-lista-ypotheseon-asyloy-ton-opoion-ta-taxidiotika-eggrafa-einai-etoima-pros-paradosi-stoys-dikaioychoys-paralavi-apo-to-pga-attikhs</link>
+		
+		<dc:creator><![CDATA[Περικλής Μέρης]]></dc:creator>
+		<pubDate>Thu, 26 Nov 2026 10:34:31 +0000</pubDate>
+				<category><![CDATA[Έγγραφα]]></category>
+		<category><![CDATA[Έτοιμα ταξιδιωτικά έγγραφα]]></category>
+		<guid isPermaLink="false">https://migration.gov.gr/?p=101605</guid>
+
+					<description><![CDATA[<p>   </p>
+The post <a href="https://migration.gov.gr/01-12-2026-lista-ypotheseon-asyloy-ton-opoion-ta-taxidiotika-eggrafa-einai-etoima-pros-paradosi-stoys-dikaioychoys-paralavi-apo-to-pga-attikhs/">01.12.2026: Λίστα υποθέσεων ασύλου των οποίων τα ταξιδιωτικά έγγραφα είναι έτοιμα προς παράδοση στους δικαιούχους (ΠΑΡΑΛΑΒΗ ΑΠΟ ΤΟ ΠΓΑ ATTIKHΣ).</a> first appeared on <a href="https://migration.gov.gr">Υπουργείο Μετανάστευσης και Ασύλου</a>.]]></description>
+			<style id="elementor-post-101605">.elementor-101605 .elementor-element.elementor-element-64440d79{--display:flex;}.elementor-widget-text-editor{font-family:var( --e-global-typography-text-font-family ), Sans-serif;font-size:var( --e-global-typography-text-font-size );font-weight:var( --e-global-typography-text-font-weight );color:var( --e-global-color-text );}.elementor-widget-text-editor.elementor-drop-cap-view-stacked .elementor-drop-cap{background-color:var( --e-global-color-primary );}.elementor-widget-text-editor.elementor-drop-cap-view-framed .elementor-drop-cap, .elementor-widget-text-editor.elementor-drop-cap-view-default .elementor-drop-cap{color:var( --e-global-color-primary );border-color:var( --e-global-color-primary );}@media(max-width:1024px){.elementor-widget-text-editor{font-size:var( --e-global-typography-text-font-size );}}@media(max-width:767px){.elementor-widget-text-editor{font-size:var( --e-global-typography-text-font-size );}}</style>							<content:encoded><![CDATA[<div data-elementor-type="wp-post" data-elementor-id="101605" class="elementor elementor-101605" data-elementor-post-type="post">
+				<div class="elementor-element elementor-element-64440d79 e-flex e-con-boxed e-con e-parent" data-id="64440d79" data-element_type="container" data-e-type="container">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-1a564942 elementor-widget elementor-widget-text-editor" data-id="1a564942" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									
+<p><a id="wp-block-file--media-a7f1f904-1594-4116-b4b6-3197eda3243c" href="https://migration.gov.gr/wp-content/uploads/2026/11/TDV-TRITH-01.12.2026.pdf">TDV ΤΡΙΤΗ 01-12-2026 Download </a></p>
+
+<p class="wp-block-paragraph"> </p>
+
+<p class="wp-block-paragraph"> </p>
+								</div>
+				</div>
+					</div>
+				</div>
+				</div>The post <a href="https://migration.gov.gr/01-12-2026-lista-ypotheseon-asyloy-ton-opoion-ta-taxidiotika-eggrafa-einai-etoima-pros-paradosi-stoys-dikaioychoys-paralavi-apo-to-pga-attikhs/">01.12.2026: Λίστα υποθέσεων ασύλου των οποίων τα ταξιδιωτικά έγγραφα είναι έτοιμα προς παράδοση στους δικαιούχους (ΠΑΡΑΛΑΒΗ ΑΠΟ ΤΟ ΠΓΑ ATTIKHΣ).</a> first appeared on <a href="https://migration.gov.gr">Υπουργείο Μετανάστευσης και Ασύλου</a>.]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>30.11.2026: Λίστα υποθέσεων ασύλου των οποίων τα ταξιδιωτικά έγγραφα είναι έτοιμα προς παράδοση στους δικαιούχους (ΠΑΡΑΛΑΒΗ ΑΠΟ ΤΟ ΠΓΑ ATTIKHΣ).</title>
+		<link>https://migration.gov.gr/30-11-2026-lista-ypotheseon-asyloy-ton-opoion-ta-taxidiotika-eggrafa-einai-etoima-pros-paradosi-stoys-dikaioychoys-paralavi-apo-to-pga-attikhs/?utm_source=rss&#038;utm_medium=rss&#038;utm_campaign=30-11-2026-lista-ypotheseon-asyloy-ton-opoion-ta-taxidiotika-eggrafa-einai-etoima-pros-paradosi-stoys-dikaioychoys-paralavi-apo-to-pga-attikhs</link>
+		
+		<dc:creator><![CDATA[Περικλής Μέρης]]></dc:creator>
+		<pubDate>Thu, 26 Nov 2026 10:34:26 +0000</pubDate>
+				<category><![CDATA[Έγγραφα]]></category>
+		<category><![CDATA[Έτοιμα ταξιδιωτικά έγγραφα]]></category>
+		<guid isPermaLink="false">https://migration.gov.gr/?p=101604</guid>
+
+					<description><![CDATA[<p>   </p>
+The post <a href="https://migration.gov.gr/30-11-2026-lista-ypotheseon-asyloy-ton-opoion-ta-taxidiotika-eggrafa-einai-etoima-pros-paradosi-stoys-dikaioychoys-paralavi-apo-to-pga-attikhs/">30.11.2026: Λίστα υποθέσεων ασύλου των οποίων τα ταξιδιωτικά έγγραφα είναι έτοιμα προς παράδοση στους δικαιούχους (ΠΑΡΑΛΑΒΗ ΑΠΟ ΤΟ ΠΓΑ ATTIKHΣ).</a> first appeared on <a href="https://migration.gov.gr">Υπουργείο Μετανάστευσης και Ασύλου</a>.]]></description>
+			<style id="elementor-post-101604">.elementor-101604 .elementor-element.elementor-element-64440d79{--display:flex;}.elementor-widget-text-editor{font-family:var( --e-global-typography-text-font-family ), Sans-serif;font-size:var( --e-global-typography-text-font-size );font-weight:var( --e-global-typography-text-font-weight );color:var( --e-global-color-text );}.elementor-widget-text-editor.elementor-drop-cap-view-stacked .elementor-drop-cap{background-color:var( --e-global-color-primary );}.elementor-widget-text-editor.elementor-drop-cap-view-framed .elementor-drop-cap, .elementor-widget-text-editor.elementor-drop-cap-view-default .elementor-drop-cap{color:var( --e-global-color-primary );border-color:var( --e-global-color-primary );}@media(max-width:1024px){.elementor-widget-text-editor{font-size:var( --e-global-typography-text-font-size );}}@media(max-width:767px){.elementor-widget-text-editor{font-size:var( --e-global-typography-text-font-size );}}</style>							<content:encoded><![CDATA[<div data-elementor-type="wp-post" data-elementor-id="101604" class="elementor elementor-101604" data-elementor-post-type="post">
+				<div class="elementor-element elementor-element-64440d79 e-flex e-con-boxed e-con e-parent" data-id="64440d79" data-element_type="container" data-e-type="container">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-1a564942 elementor-widget elementor-widget-text-editor" data-id="1a564942" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									
+<p><a id="wp-block-file--media-a7f1f904-1594-4116-b4b6-3197eda3243c" href="https://migration.gov.gr/wp-content/uploads/2026/11/TDV-DEUTERA-30.11.2026.pdf">TDV ΔΕΥΤΕΡΑ 30-11-2026 Download </a></p>
+
+<p class="wp-block-paragraph"> </p>
+
+<p class="wp-block-paragraph"> </p>
+								</div>
+				</div>
+					</div>
+				</div>
+				</div>The post <a href="https://migration.gov.gr/30-11-2026-lista-ypotheseon-asyloy-ton-opoion-ta-taxidiotika-eggrafa-einai-etoima-pros-paradosi-stoys-dikaioychoys-paralavi-apo-to-pga-attikhs/">30.11.2026: Λίστα υποθέσεων ασύλου των οποίων τα ταξιδιωτικά έγγραφα είναι έτοιμα προς παράδοση στους δικαιούχους (ΠΑΡΑΛΑΒΗ ΑΠΟ ΤΟ ΠΓΑ ATTIKHΣ).</a> first appeared on <a href="https://migration.gov.gr">Υπουργείο Μετανάστευσης και Ασύλου</a>.]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>04.12.2026. Λίστα υποθέσεων ασύλου των οποίων οι άδειες διαμονής είναι έτοιμες προς παράδοση στους δικαιούχους (Παραλαβή από το ΠΓΑ Αττικής)</title>
+		<link>https://migration.gov.gr/04-12-2026-lista-ypotheseon-asyloy-ton-opoion-oi-adeies-diamonis-einai-etoimes-pros-paradosi-stoys-dikaioychoys-paralavi-apo-to-pga-attikis/?utm_source=rss&#038;utm_medium=rss&#038;utm_campaign=04-12-2026-lista-ypotheseon-asyloy-ton-opoion-oi-adeies-diamonis-einai-etoimes-pros-paradosi-stoys-dikaioychoys-paralavi-apo-to-pga-attikis</link>
+		
+		<dc:creator><![CDATA[Περικλής Μέρης]]></dc:creator>
+		<pubDate>Thu, 26 Nov 2026 10:28:23 +0000</pubDate>
+				<category><![CDATA[Έγγραφα]]></category>
+		<category><![CDATA[Έτοιμες Άδειες Διαμονής]]></category>
+		<guid isPermaLink="false">https://migration.gov.gr/?p=101578</guid>
+
+					<description><![CDATA[<p> </p>
+The post <a href="https://migration.gov.gr/04-12-2026-lista-ypotheseon-asyloy-ton-opoion-oi-adeies-diamonis-einai-etoimes-pros-paradosi-stoys-dikaioychoys-paralavi-apo-to-pga-attikis/">04.12.2026. Λίστα υποθέσεων ασύλου των οποίων οι άδειες διαμονής είναι έτοιμες προς παράδοση στους δικαιούχους (Παραλαβή από το ΠΓΑ Αττικής)</a> first appeared on <a href="https://migration.gov.gr">Υπουργείο Μετανάστευσης και Ασύλου</a>.]]></description>
+			<style id="elementor-post-101578">.elementor-101578 .elementor-element.elementor-element-303a6cbd{--display:flex;}.elementor-widget-text-editor{font-family:var( --e-global-typography-text-font-family ), Sans-serif;font-size:var( --e-global-typography-text-font-size );font-weight:var( --e-global-typography-text-font-weight );color:var( --e-global-color-text );}.elementor-widget-text-editor.elementor-drop-cap-view-stacked .elementor-drop-cap{background-color:var( --e-global-color-primary );}.elementor-widget-text-editor.elementor-drop-cap-view-framed .elementor-drop-cap, .elementor-widget-text-editor.elementor-drop-cap-view-default .elementor-drop-cap{color:var( --e-global-color-primary );border-color:var( --e-global-color-primary );}@media(max-width:1024px){.elementor-widget-text-editor{font-size:var( --e-global-typography-text-font-size );}}@media(max-width:767px){.elementor-widget-text-editor{font-size:var( --e-global-typography-text-font-size );}}</style>							<content:encoded><![CDATA[<div data-elementor-type="wp-post" data-elementor-id="101578" class="elementor elementor-101578" data-elementor-post-type="post">
+				<div class="elementor-element elementor-element-303a6cbd e-flex e-con-boxed e-con e-parent" data-id="303a6cbd" data-element_type="container" data-e-type="container">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-7876ab81 elementor-widget elementor-widget-text-editor" data-id="7876ab81" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									
+<p><a id="wp-block-file--media-fcc36265-eec5-4c37-a546-5d2135450996" href="https://migration.gov.gr/wp-content/uploads/2026/11/ADET-PARASKEVI-04.12.2026.pdf">ADET ΠΑΡΑΣΚΕΥΗ 04-12-2026 Download </a></p>
+
+<p class="wp-block-paragraph"> </p>
+								</div>
+				</div>
+					</div>
+				</div>
+				</div>The post <a href="https://migration.gov.gr/04-12-2026-lista-ypotheseon-asyloy-ton-opoion-oi-adeies-diamonis-einai-etoimes-pros-paradosi-stoys-dikaioychoys-paralavi-apo-to-pga-attikis/">04.12.2026. Λίστα υποθέσεων ασύλου των οποίων οι άδειες διαμονής είναι έτοιμες προς παράδοση στους δικαιούχους (Παραλαβή από το ΠΓΑ Αττικής)</a> first appeared on <a href="https://migration.gov.gr">Υπουργείο Μετανάστευσης και Ασύλου</a>.]]></content:encoded>
+					
+		
+		
+			</item>
+	</channel>
+</rss>

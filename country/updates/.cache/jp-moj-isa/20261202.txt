@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>更新情報 | 出入国在留管理庁</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="">
+<meta name="keywords" content="">
+<link rel="shortcut icon" href="/isa/content/001361132.png">
+<link rel="stylesheet" type="text/css" href="/isa/reset.css">
+<link rel="stylesheet" type="text/css" href="/isa/style.css">
+<link rel="stylesheet" type="text/css" href="/isa/common.css">
+<link rel="stylesheet" type="text/css" href="/isa/layout_new.css">
+<link rel="stylesheet" type="text/css" href="/isa/print.css" media="print">
+<link rel="stylesheet" type="text/css" href="/isa/aly.css">
+<script src="/isa/html5shiv.js"></script>
+<!---
+<script src="https://api.welltranser.com/js/trsNew.js?lang=ja" charset="utf-8"></script>
+--->
+</head>
+
+<body>
+<div id="wrapper">
+<noscript>
+<p>このページではJavaScriptを使用しています。</p>
+</noscript>
+
+<div class="mf_finder_container">
+<header class="headerArea">
+	<div class="inner">
+		<div class="headerLogo"><a href="/isa/index.html"><img src="/isa/content/910000042.png" alt="出入国在留管理庁 Immigration Services Agency of Japan"></a></div>
+		<div class="headerGroup">
+			<div class="headerGroupA">
+				<div class="headerSkip"><a href="#contentsArea">本文へ</a></div>
+				<div class="headerLanguage"><a href="/isa/other_languages.html">Multi language</a></div>
+			</div>
+			<div class="headerGroupB">
+				<div class="headerSearch">
+					<div class="mars_wrap">
+
+<!-- ↓検索窓　カスタムエレメント -->
+<mf-search-box ajax-url="//mf2ap004.marsflag.com/moj__isa__ja/x_search.x" doctype-csv="html,pdf,doc,xls,ppt" doctype-hidden="" imgsize-default="1" options-hidden="" serp-url="/isa/search_result.html#/" submit-text="検索" placeholder="キーワードを入力してください。" :suggest-max="0" ></mf-search-box>
+</div>
+				</div>
+				<div class="headerFontsize">
+					<dl>
+						<dt>文字サイズ</dt>
+						<dd class="standard"><a href="javascript:textSizeReset();">標準</a></dd>
+						<dd class="large"><a href="javascript:textSizeUp();">拡大</a></dd>
+					</dl>
+				</div>
+			</div>
+		</div>
+		<div class="headerBtn"><span></span><span></span><span></span><em>MENU</em></div>
+	</div>
+	<div class="headerIllust"><img src="/isa/content/001345705.png" alt=""></div>
+</header>
+
+<div class="headerNav">
+	<div class="inner" role="navigation">
+		<ul class="headerNavList">
+			<li class="headerNavItem navItem01"><a href="/isa/about/index.html">組織・採用</a>
+				<div class="subNav">
+					<div class="inner">
+						<ul>
+
+			<li><a href="/isa/about/organization/index.html">出入国在留管理庁の概要</a></li>
+
+			<li><a href="/isa/about/organization/chart.html">機構図</a></li>
+
+			<li><a href="/isa/about/organization/executive.html">幹部一覧</a></li>
+
+			<li><a href="/isa/about/region/index.html">地方出入国在留管理官署</a></li>
+
+			<li><a href="/isa/about/recruitment/index.html">採用案内</a></li>
+						</ul>
+					</div>
+				</div>
+			</li>
+			<li class="headerNavItem navItem02"><a href="/isa/immigration/index.html">出入国手続</a>
+				<div class="subNav">
+					<div class="inner">
+						<ul>
+
+			<li><a href="/isa/immigration/procedures/tetuduki_index1_1.html">出入（帰）国手続について（解説）</a></li>
+
+			<li><a href="/isa/immigration/procedures/16-5.html">再入国許可申請</a></li>
+
+			<li><a href="/isa/immigration/procedures/ttp2_index.html">トラスティド・トラベラー・プログラム（TTP）</a></li>
+
+			<li><a href="/isa/immigration/procedures/06_00005.html">乗員上陸許可申請（NACCS）</a></li>
+
+			<li><a href="/isa/immigration/resources/index.html">各種公表資料</a></li>
+
+			<li><a href="/isa/immigration/faq/kanri_qa.html">出入国審査・在留審査Q&A</a></li>
+						</ul>
+					</div>
+				</div>
+			</li>
+			<li class="headerNavItem navItem03"><a href="/isa/applications/index.html">在留手続</a>
+				<div class="subNav">
+					<div class="inner">
+						<ul>
+
+			<li><a href="/isa/applications/status/index.html">在留資格から探す</a></li>
+
+			<li><a href="/isa/applications/procedures/index.html">手続の種類から探す</a></li>
+
+			<li><a href="/isa/applications/online/onlineprocedures.html">オンライン手続</a></li>
+
+			<li><a href="/isa/applications/index_00005.html">育成就労制度</a></li>
+
+			<li><a href="/isa/applications/ssw/index.html">特定技能制度</a></li>
+
+			<li><a href="/isa/applications/titp/nyuukokukanri05_00014.html">外国人技能実習制度</a></li>
+
+			<li><a href="/isa/applications/resources/newimmiact_3_index.html">高度人材ポイント制</a></li>
+
+			<li><a href="/isa/applications/resources/nyukan_nyukan50_00002.html">J-Skip/J-Find</a></li>
+
+			<li><a href="/isa/applications/resources/03_00070.html">スタートアップ関連施策</a></li>
+
+			<li><a href="/isa/applications/resources/10_00015.html">留学生の就職</a></li>
+
+			<li><a href="/isa/applications/resources/index.html">各種公表資料</a></li>
+						</ul>
+					</div>
+				</div>
+			</li>
+			<li class="headerNavItem navItem04"><a href="/isa/support/index.html">在留支援</a>
+				<div class="subNav">
+					<div class="inner">
+						<ul>
+
+			<li><a href="/isa/support/coexistence/04_00033.html">ロードマップ</a></li>
+
+			<li><a href="/isa/support/coexistence/nyuukokukanri01_00140.html">総合的対応策</a></li>
+
+
+			<li><a href="/isa/support/coexistence/04_00070.html">HarmoniUP!</a></li>
+
+			<li><a href="/isa/support/guidance/index.html">新規入国者向けガイダンスページ</a></li>
+
+			<li><a href="/isa/support/portal/index.html">外国人生活支援ポータルサイト</a></li>
+
+			<li><a href="/isa/support/portal/guidebook_all.html">生活・就労ガイドブック</a></li>
+
+
+			<li><a href="/isa/support/fresc/fresc01.html">外国人在留支援センター(FRESC／フレスク）</a></li>
+
+
+
+			<li><a href="/isa/support/consultation/index.html">相談窓口</a></li>
+
+
+
+
+
+
+			<li><a href="/isa/support/opinion.html">外国人との共生施策に係る御意見・御要望（御意見箱）</a></li>
+						</ul>
+					</div>
+				</div>
+			</li>
+			<li class="headerNavItem navItem05"><a href="/isa/deportation/index.html">退去強制手続</a>
+				<div class="subNav">
+					<div class="inner">
+						<ul>
+
+			<li><a href="/isa/deportation/procedures/tetuduki_index5_00002.html">退去強制手続と出国命令制度</a></li>
+
+			<li><a href="/isa/08_00045.html">監理措置制度</a></li>
+
+			<li><a href="/isa/08_00050.html">仮放免制度</a></li>
+
+			<li><a href="/isa/deportation/application.html">各種申請</a></li>
+
+			<li><a href="/isa/consultation/report/index.html">入管法違反者に関する情報提供</a></li>
+
+			<li><a href="/isa/deportation/resources/index.html">各種公表資料</a></li>
+
+			<li><a href="/isa/deportation/guide/tetuduki_taikyo_qa.html">退去強制手続・出国命令制度・上陸拒否期間の短縮決定Q&A</a></li>
+						</ul>
+					</div>
+				</div>
+			</li>
+			<li class="headerNavItem navItem06"><a href="/isa/refugee/index.html">難民の認定等</a>
+				<div class="subNav">
+					<div class="inner">
+						<ul>
+
+			<li><a href="/isa/refugee/procedures/16-6.html">難民認定手続・補完的保護対象者認定手続</a></li>
+
+			<li><a href="/isa/refugee/procedures/16-7.html">難民旅行証明書交付申請手続</a></li>
+
+			<li><a href="/isa/refugee/procedures/07_00046.html">第三国定住による難民の受入れ</a></li>
+
+			<li><a href="/isa/refugee/procedures/higo_00001.html">一時庇護上陸許可</a></li>
+
+			<li><a href="/isa/refugee/resources/index.html">各種公表資料</a></li>
+						</ul>
+					</div>
+				</div>
+			</li>
+			<li class="headerNavItem navItem07"><a href="/isa/policies/index.html">政策情報（会議・統計等）</a>
+				<div class="subNav">
+					<div class="inner">
+						<ul>
+
+			<li><a href="/isa/policies/conference/seisaku_index.html">会議・委員会等</a></li>
+
+			<li><a href="/isa/policies/statistics/index.html">統計</a></li>
+
+			<li><a href="/isa/policies/policies/index.html">基本計画・白書・パンフレット</a></li>
+
+			<li><a href="/isa/policies/bill/01_00442.html">関係法令</a></li>
+
+			<li><a href="/isa/policies/others/index.html">その他政策情報</a></li>
+						</ul>
+					</div>
+				</div>
+			</li>
+			<li class="headerNavItem navItem08"><a href="/isa/publications/index.html" class="current">広報・情報公開等</a>
+				<div class="subNav">
+					<div class="inner">
+						<ul>
+
+			<li><a href="/isa/publications/press/index.html">プレスリリース</a></li>
+
+			<li><a href="/isa/publications/newslist/index.html">更新情報</a></li>
+
+			<li><a href="/isa/publications/publications/index.html">広報</a></li>
+
+			<li><a href="/isa/publications/procurement/index.html">調達情報</a></li>
+
+			<li><a href="/isa/disclosure_privacy.html">情報公開・個人情報保護</a></li>
+
+			<li><a href="/isa/publications/record/index.html">公文書管理</a></li>
+
+			<li><a href="/isa/publications/contact/index.html">ご意見・情報提供</a></li>
+
+			<li><a href="/isa/publications/others/index.html">その他の公表情報</a></li>
+
+			<li><a href="/isa/publications/faq.html">よくあるお問い合わせ（FAQ）</a></li>
+						</ul>
+					</div>
+				</div>
+			</li>
+		</ul>
+	</div>
+</div>
+
+<div class="spNav">
+	<div class="inner">
+		<ul class="spNavList">
+			<li class="spNavItem navItem01"><a href="/isa/about/index.html">組織・採用</a>
+						<ul>
+
+			<li><a href="/isa/about/organization/index.html">出入国在留管理庁の概要</a></li>
+
+			<li><a href="/isa/about/organization/chart.html">機構図</a></li>
+
+			<li><a href="/isa/about/organization/executive.html">幹部一覧</a></li>
+
+			<li><a href="/isa/about/region/index.html">地方出入国在留管理官署</a></li>
+
+			<li><a href="/isa/about/recruitment/index.html">採用案内</a></li>
+						</ul>
+			</li>
+			<li class="spNavItem navItem02"><a href="/isa/immigration/index.html">出入国手続</a>
+						<ul>
+
+			<li><a href="/isa/immigration/procedures/tetuduki_index1_1.html">出入（帰）国手続について（解説）</a></li>
+
+			<li><a href="/isa/immigration/procedures/16-5.html">再入国許可申請</a></li>
+
+			<li><a href="/isa/immigration/procedures/ttp2_index.html">トラスティド・トラベラー・プログラム（TTP）</a></li>
+
+			<li><a href="/isa/immigration/procedures/06_00005.html">乗員上陸許可申請（NACCS）</a></li>
+
+			<li><a href="/isa/immigration/resources/index.html">各種公表資料</a></li>
+
+			<li><a href="/isa/immigration/faq/kanri_qa.html">出入国審査・在留審査Q&A</a></li>
+						</ul>
+			</li>
+			<li class="spNavItem navItem03"><a href="/isa/applications/index.html">在留手続</a>
+						<ul>
+
+			<li><a href="/isa/applications/status/index.html">在留資格から探す</a></li>
+
+			<li><a href="/isa/applications/procedures/index.html">手続の種類から探す</a></li>
+
+			<li><a href="/isa/applications/online/onlineprocedures.html">オンライン手続</a></li>
+
+			<li><a href="/isa/applications/index_00005.html">育成就労制度</a></li>
+
+			<li><a href="/isa/applications/ssw/index.html">特定技能制度</a></li>
+
+			<li><a href="/isa/applications/titp/nyuukokukanri05_00014.html">外国人技能実習制度</a></li>
+
+			<li><a href="/isa/applications/resources/newimmiact_3_index.html">高度人材ポイント制</a></li>
+
+			<li><a href="/isa/applications/resources/nyukan_nyukan50_00002.html">J-Skip/J-Find</a></li>
+
+			<li><a href="/isa/applications/resources/03_00070.html">スタートアップ関連施策</a></li>
+
+			<li><a href="/isa/applications/resources/10_00015.html">留学生の就職</a></li>
+
+			<li><a href="/isa/applications/resources/index.html">各種公表資料</a></li>
+						</ul>
+			</li>
+			<li class="spNavItem navItem04"><a href="/isa/support/index.html">在留支援</a>
+						<ul>
+
+			<li><a href="/isa/support/coexistence/04_00033.html">ロードマップ</a></li>
+
+			<li><a href="/isa/support/coexistence/nyuukokukanri01_00140.html">総合的対応策</a></li>
+
+
+			<li><a href="/isa/support/coexistence/04_00070.html">HarmoniUP!</a></li>
+
+			<li><a href="/isa/support/guidance/index.html">新規入国者向けガイダンスページ</a></li>
+
+			<li><a href="/isa/support/portal/index.html">外国人生活支援ポータルサイト</a></li>
+
+			<li><a href="/isa/support/portal/guidebook_all.html">生活・就労ガイドブック</a></li>
+
+
+			<li><a href="/isa/support/fresc/fresc01.html">外国人在留支援センター(FRESC／フレスク）</a></li>
+
+
+
+			<li><a href="/isa/support/consultation/index.html">相談窓口</a></li>
+
+
+
+
+
+
+			<li><a href="/isa/support/opinion.html">外国人との共生施策に係る御意見・御要望（御意見箱）</a></li>
+						</ul>
+			</li>
+			<li class="spNavItem navItem05"><a href="/isa/deportation/index.html">退去強制手続</a>
+						<ul>
+
+			<li><a href="/isa/deportation/procedures/tetuduki_index5_00002.html">退去強制手続と出国命令制度</a></li>
+
+			<li><a href="/isa/08_00045.html">監理措置制度</a></li>
+
+			<li><a href="/isa/08_00050.html">仮放免制度</a></li>
+
+			<li><a href="/isa/deportation/application.html">各種申請</a></li>
+
+			<li><a href="/isa/consultation/report/index.html">入管法違反者に関する情報提供</a></li>
+
+			<li><a href="/isa/deportation/resources/index.html">各種公表資料</a></li>
+
+			<li><a href="/isa/deportation/guide/tetuduki_taikyo_qa.html">退去強制手続・出国命令制度・上陸拒否期間の短縮決定Q&A</a></li>
+						</ul>
+			</li>
+			<li class="spNavItem navItem06"><a href="/isa/refugee/index.html">難民の認定等</a>
+						<ul>
+
+			<li><a href="/isa/refugee/procedures/16-6.html">難民認定手続・補完的保護対象者認定手続</a></li>
+
+			<li><a href="/isa/refugee/procedures/16-7.html">難民旅行証明書交付申請手続</a></li>
+
+			<li><a href="/isa/refugee/procedures/07_00046.html">第三国定住による難民の受入れ</a></li>
+
+			<li><a href="/isa/refugee/procedures/higo_00001.html">一時庇護上陸許可</a></li>
+
+			<li><a href="/isa/refugee/resources/index.html">各種公表資料</a></li>
+						</ul>
+			</li>
+			<li class="spNavItem navItem07"><a href="/isa/policies/index.html">政策情報（会議・統計等）</a>
+						<ul>
+
+			<li><a href="/isa/policies/conference/seisaku_index.html">会議・委員会等</a></li>
+
+			<li><a href="/isa/policies/statistics/index.html">統計</a></li>
+
+			<li><a href="/isa/policies/policies/index.html">基本計画・白書・パンフレット</a></li>
+
+			<li><a href="/isa/policies/bill/01_00442.html">関係法令</a></li>
+
+			<li><a href="/isa/policies/others/index.html">その他政策情報</a></li>
+						</ul>
+			</li>
+			<li class="spNavItem navItem08"><a href="/isa/publications/index.html">広報・情報公開等</a>
+						<ul>
+
+			<li><a href="/isa/publications/press/index.html">プレスリリース</a></li>
+
+			<li><a href="/isa/publications/newslist/index.html">更新情報</a></li>
+
+			<li><a href="/isa/publications/publications/index.html">広報</a></li>
+
+			<li><a href="/isa/publications/procurement/index.html">調達情報</a></li>
+
+			<li><a href="/isa/disclosure_privacy.html">情報公開・個人情報保護</a></li>
+
+			<li><a href="/isa/publications/record/index.html">公文書管理</a></li>
+
+			<li><a href="/isa/publications/contact/index.html">ご意見・情報提供</a></li>
+
+			<li><a href="/isa/publications/others/index.html">その他の公表情報</a></li>
+
+			<li><a href="/isa/publications/faq.html">よくあるお問い合わせ（FAQ）</a></li>
+						</ul>
+			</li>
+		</ul>
+		<div class="spNavGroup">
+			<div class="spNavLanguage"><a href="/isa/other_languages.html">Multi language</a></div>
+			<div class="spNavSearch">
+				<div class="mars_wrap">
+
+<!-- ↓検索窓　カスタムエレメント -->
+<mf-search-box ajax-url="//mf2ap004.marsflag.com/moj__isa__ja/x_search.x" doctype-csv="html,pdf,doc,xls,ppt" doctype-hidden="" imgsize-default="1" options-hidden="" serp-url="/isa/search_result.html#/" submit-text="検索" placeholder="キーワードを入力してください。" :suggest-max="0"></mf-search-box>
+
+</div>
+			</div>
+		</div>
+	</div>
+</div>
+</div>
+
+<div class="topicpathArea">
+	<div class="inner">
+		<ul>
+			<li>
+				<a href="/isa/index.html">
+					トップページ
+				</a>
+			</li>
+			<li>
+				<a href="/isa/publications/index.html">
+					広報・情報公開等
+				</a>
+			</li>
+			<li>更新情報</li>
+		</ul>
+	</div>
+</div>
+
+
+
+<div id="contentsArea" class="contentsArea">
+	<div class="inner">
+
+		<h1 class="titlePage">更新情報</h1>
+
+
+
+		<ul class="dateList02">
+			<li>
+				<div class="date">2026年11月27日</div>
+				<div class="cat"><span class="cat02">その他</span></div>
+				<div class="txt">
+					<a href="/isa/support/04_00003.html">令和８年度に実施した出入国在留管理行政に係る関係者ヒアリングの結果概要を掲載しました。</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年11月24日</div>
+				<div class="cat"><span class="cat02">その他</span></div>
+				<div class="txt">
+					<a href="/isa/03_00207.html">「特定技能制度・育成就労制度の分野別運用方針に関する有識者会議の主な御意見と対応等」を掲載しました。</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年11月20日</div>
+				<div class="cat"><span class="cat01">調達・採用情報</span></div>
+				<div class="txt">
+					<a href="/isa/about/region/osaka/recruit.html">【大阪出入国在留管理局】令和８年度採用面接のご案内（一般職試験（高卒者））</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年11月17日</div>
+				<div class="cat"><span class="cat01">調達・採用情報</span></div>
+				<div class="txt">
+					<a href="/isa/about/region/sapporo/recruit.html">【札幌出入国在留管理局】２０２６年度一般職各府省合同業務説明会開催の案内を掲載しました。</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年11月11日</div>
+				<div class="cat"><span class="cat01">調達・採用情報</span></div>
+				<div class="txt">
+					<a href="/isa/about/region/fukuoka/recruit.html">【福岡出入国在留管理局】採用に関するお知らせを更新しました。</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年11月11日</div>
+				<div class="cat"><span class="cat01">調達・採用情報</span></div>
+				<div class="txt">
+					<a href="/isa/about/region/sendai/recruit.html">【仙台出入国在留管理局】令和８年度国家公務員一般職試験（高卒）官庁訪問開催の御案内を掲載しました。</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年11月10日</div>
+				<div class="cat"><span class="cat03">制度・手続案内</span></div>
+				<div class="txt">
+					<a href="/isa/10_00259.html">特定技能１号（外食業分野）の在留諸申請の審査状況について更新しました。</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年11月10日</div>
+				<div class="cat"><span class="cat05">在留支援</span></div>
+				<div class="txt">
+					<a href="/isa/support/coexistence/04_00125.html">生活オリエンテーション動画（ショート版）を配信しています！</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年11月6日</div>
+				<div class="cat"><span class="cat01">調達・採用情報</span></div>
+				<div class="txt">
+					<a href="/isa/about/region/nagoya/recruit.html">【名古屋出入国在留管理局】国家公務員採用一般職試験（高卒者試験）の採用面接の御案内</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年11月4日</div>
+				<div class="cat"><span class="cat05">在留支援</span></div>
+				<div class="txt">
+					<a href="/isa/support/fresc/01_00234.html">最新のウクライナ避難民に関する情報を更新しました。</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年11月4日</div>
+				<div class="cat"><span class="cat03">制度・手続案内</span></div>
+				<div class="txt">
+					<a href="/isa/applications/resources/newimmiact_3_evaluate_index.html">世界大学ランキングに基づき加点対象となる大学一覧（令和８年１0月時点）を更新しました。</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年11月4日</div>
+				<div class="cat"><span class="cat03">制度・手続案内</span></div>
+				<div class="txt">
+					<a href="/isa/applications/status/designatedactivities51.html">未来創造人材制度の対象となる大学一覧（令和８年10月時点）を更新しました。</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年11月4日</div>
+				<div class="cat"><span class="cat02">その他</span></div>
+				<div class="txt">
+					<a href="/isa/support/coexistence/06_00005.html">対話型オリエンテーション（シンハラ語）を実施します！</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年11月4日</div>
+				<div class="cat"><span class="cat01">調達・採用情報</span></div>
+				<div class="txt">
+					<a href="/isa/about/recruitment/juken6.html">業務説明会の情報を更新しました！</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年11月2日</div>
+				<div class="cat"><span class="cat01">調達・採用情報</span></div>
+				<div class="txt">
+					<a href="/isa/about/region/hiroshima/recruit.html">【広島出入国在留管理局】令和８年度官庁訪問の御案内</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年11月2日</div>
+				<div class="cat"><span class="cat01">調達・採用情報</span></div>
+				<div class="txt">
+					<a href="/isa/about/region/takamatsu/recruit.html">【高松出入国在留管理局】採用情報を更新しました。</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年10月23日</div>
+				<div class="cat"><span class="cat02">その他</span></div>
+				<div class="txt">
+					<a href="/isa/09_00050.html">Dành cho người Việt Nam đang gặp khó khăn （お困りのベトナム人の皆様へ）</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年10月19日</div>
+				<div class="cat"><span class="cat02">その他</span></div>
+				<div class="txt">
+					<a href="/isa/03_00204.html">第１５回特定技能制度及び育成就労制度の基本方針及び分野別運用方針に関する有識者会議を開催しました。</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年10月16日</div>
+				<div class="cat"><span class="cat04">報道・公表資料</span></div>
+				<div class="txt">
+					<a href="/isa/publications/press/13_00071.html">本邦における不法残留者数について（令和８年７月１日現在）</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年10月16日</div>
+				<div class="cat"><span class="cat04">報道・公表資料</span></div>
+				<div class="txt">
+					<a href="/isa/publications/press/13_00070.html">令和８年６月末における在留外国人数について</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年10月16日</div>
+				<div class="cat"><span class="cat04">報道・公表資料</span></div>
+				<div class="txt">
+					<a href="/isa/publications/press/13_00069.html">令和８年上半期における外国人入国者数及び日本人出国者数等について</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年10月15日</div>
+				<div class="cat"><span class="cat03">制度・手続案内</span></div>
+				<div class="txt">
+					<a href="/isa/applications/faq/ikusei_qa_00002.html">「育成就労制度Q＆A」を更新しました。</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年10月5日</div>
+				<div class="cat"><span class="cat01">調達・採用情報</span></div>
+				<div class="txt">
+					<a href="/isa/about/recruitment/01_00310.html">【出入国在留管理庁】令和８年度選考採用（総合職相当・課長補佐級）の案内を掲載しました。</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年10月1日</div>
+				<div class="cat"><span class="cat01">調達・採用情報</span></div>
+				<div class="txt">
+					<a href="/isa/about/region/osaka/22_00148.html">【大阪出入国在留管理局】職員の募集について（係員級・行政職）</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年10月1日</div>
+				<div class="cat"><span class="cat03">制度・手続案内</span></div>
+				<div class="txt">
+					<a href="/isa/10_00279.html">令和８年１０月１日付け永住許可に関するガイドラインを改定しました。</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年10月1日</div>
+				<div class="cat"><span class="cat03">制度・手続案内</span></div>
+				<div class="txt">
+					<a href="/isa/deportation/resources/nyukan_nyukan85_00002.html">令和８年１０月１日付け永住者の在留資格の取消しに関するガイドラインを策定しました。</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年9月30日</div>
+				<div class="cat"><span class="cat04">報道・公表資料</span></div>
+				<div class="txt">
+					<a href="/isa/30_00160.html">入国者収容所等視察委員会の活動状況について</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年9月25日</div>
+				<div class="cat"><span class="cat01">調達・採用情報</span></div>
+				<div class="txt">
+					<a href="/isa/supply/recruitment/tokyo202609.html">【東京出入国在留管理局】２０２６年度国家公務員中途採用者選考試験（就職氷河期世代）第２次選考（面接等）を実施します。</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年9月24日</div>
+				<div class="cat"><span class="cat02">その他</span></div>
+				<div class="txt">
+					<a href="/isa/11_00116.html">出入国在留管理庁を装った詐欺にご注意ください！</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年9月18日</div>
+				<div class="cat"><span class="cat04">報道・公表資料</span></div>
+				<div class="txt">
+					<a href="/isa/publications/press/06_00003.html">成田空港第１ターミナル・第２ターミナルにおける共同キオスクの運用開始について</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年9月11日</div>
+				<div class="cat"><span class="cat02">その他</span></div>
+				<div class="txt">
+					<a href="/isa/content/001470102.pdf" target="_blank">
+						【福岡出入国在留管理局】「天神分室」開設のお知らせ（PDF：157KB）
+						<span class="icnPdf"><img src="/isa/content/910000045.png" alt="PDFファイル（別ウィンドウで開く）"></span>
+					</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年9月9日</div>
+				<div class="cat"><span class="cat02">その他</span></div>
+				<div class="txt">
+					<a href="/isa/03_00202.html">第１４回特定技能制度及び育成就労制度の基本方針及び分野別運用方針に関する有識者会議を開催しました。</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年8月31日</div>
+				<div class="cat"><span class="cat02">その他</span></div>
+				<div class="txt">
+					<a href="/isa/09_00048.html">「不法滞在者ゼロプラン～強力推進パッケージ～」について、解説を掲載しました！</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年8月28日</div>
+				<div class="cat"><span class="cat03">制度・手続案内</span></div>
+				<div class="txt">
+					<a href="/isa/10_00273.html">在留許可手数料の減額措置又は免除措置について</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年8月28日</div>
+				<div class="cat"><span class="cat02">その他</span></div>
+				<div class="txt">
+					<a href="/isa/11_00107.html">オンライン申請における手数料額及び手数料納付方法について(２０２６年１０月１日以降の申請分のみに適用)</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年8月28日</div>
+				<div class="cat"><span class="cat03">制度・手続案内</span></div>
+				<div class="txt">
+					<a href="/isa/01_00644.html">令和８年１０月１日付け在留許可手数料の額の改定がされます。</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年8月19日</div>
+				<div class="cat"><span class="cat02">その他</span></div>
+				<div class="txt">
+					<a href="/isa/applications/procedures/rcc-support.html">在留カード等読取アプリケーションで「在留期間」、「許可の種類」及び「許可年月日」が確認できるようになりました。</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年8月7日</div>
+				<div class="cat"><span class="cat02">その他</span></div>
+				<div class="txt">
+					<a href="/isa/publications/materials/2026obon.html">2026年お盆期間における開閉庁日案内</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年8月4日</div>
+				<div class="cat"><span class="cat03">制度・手続案内</span></div>
+				<div class="txt">
+					<a href="/isa/11_00112.html">「永住者」の適正化に係るパブリック・コメントの実施について</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年7月27日</div>
+				<div class="cat"><span class="cat03">制度・手続案内</span></div>
+				<div class="txt">
+					<a href="/isa/03_00195.html">「育成就労制度における日本語教育機関の講習提供状況一覧表について」を公開しました。</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年7月10日</div>
+				<div class="cat"><span class="cat01">調達・採用情報</span></div>
+				<div class="txt">
+					<a href="/isa/about/recruitment/01_00148.html">出入国在留管理行政を支える５つの柱に関する業務内容紹介、職員インタビューなどの動画を更新しました！</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年7月9日</div>
+				<div class="cat"><span class="cat02">その他</span></div>
+				<div class="txt">
+					<a href="/isa/support/04_00091.html">令和７年度に実施した出入国在留管理行政に係る関係者ヒアリング（第１２回）の結果概要を掲載しました。</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年7月3日</div>
+				<div class="cat"><span class="cat02">その他</span></div>
+				<div class="txt">
+					<a href="/isa/policies/others/04_00118.html">外国人が日本語や我が国の制度・ルール等を学習するプログラムの検討に関する「法務大臣政務官ＰＴ報告書」について</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年6月10日</div>
+				<div class="cat"><span class="cat02">その他</span></div>
+				<div class="txt">
+					<a href="/isa/policies/bill/05_00001.html">令和８年入管法等改正について</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年6月10日</div>
+				<div class="cat"><span class="cat04">報道・公表資料</span></div>
+				<div class="txt">
+					<a href="/isa/05_00054.html">出入国管理及び難民認定法及び出入国管理及び難民認定法第二条第五号ロの旅券を所持する外国人の上陸申請の特例に関する法律の一部を改正する法律案について</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年6月4日</div>
+				<div class="cat"><span class="cat04">報道・公表資料</span></div>
+				<div class="txt">
+					<a href="/isa/01_00642.html">タイ王国との育成就労制度に関する協力覚書について</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年5月27日</div>
+				<div class="cat"><span class="cat02">その他</span></div>
+				<div class="txt">
+					<a href="/isa/11_00087.html">公示送達書の掲示について</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年5月27日</div>
+				<div class="cat"><span class="cat03">制度・手続案内</span></div>
+				<div class="txt">
+					<a href="/isa/refugee/resources/nyuukokukanri03_00029.html">難民認定審査の処理期間の公表について</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年5月21日</div>
+				<div class="cat"><span class="cat02">その他</span></div>
+				<div class="txt">
+					<a href="/isa/publications/resources/120424_01_00003.html">第二世代在留カード等及び特定在留カード等のルート認証局公開鍵証明書及びRSA配送鍵を掲載しました。</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年5月20日</div>
+				<div class="cat"><span class="cat04">報道・公表資料</span></div>
+				<div class="txt">
+					<a href="/isa/01_00638.html">「秩序ある共生社会の実現に向けた適正な外国人雇用推進月間」の実施について</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年5月19日</div>
+				<div class="cat"><span class="cat02">その他</span></div>
+				<div class="txt">
+					<a href="/isa/11_00093.html">新様式の在留カード等交付に係る１歳以上１６歳未満の方の顔写真の提出について</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年5月19日</div>
+				<div class="cat"><span class="cat03">制度・手続案内</span></div>
+				<div class="txt">
+					<a href="/isa/applications/ssw/nyuukokukanri10_00002.html">「定期届出の添付書類の提出について（お知らせ）」を公開しました！</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年5月18日</div>
+				<div class="cat"><span class="cat04">報道・公表資料</span></div>
+				<div class="txt">
+					<a href="/isa/applications/resources/10_00237.html">在留資格「経営・管理」に係る上陸基準省令等の改正について特にお問合せが多い質問について掲載しました。</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年4月24日</div>
+				<div class="cat"><span class="cat02">その他</span></div>
+				<div class="txt">
+					<a href="/isa/publications/materials/01_00005.html">2026年ゴールデンウィークにおける開閉庁日案内</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年4月15日</div>
+				<div class="cat"><span class="cat03">制度・手続案内</span></div>
+				<div class="txt">
+					<a href="/isa/03_00179.html">「特定技能制度の飲食料品製造業分野に特有の事情に鑑みて定める基準」が改正されました。</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年4月2日</div>
+				<div class="cat"><span class="cat03">制度・手続案内</span></div>
+				<div class="txt">
+					<a href="/isa/03_00175.html">「特定技能の鉄道分野に特有の事情に鑑みて定める基準」が改正されました</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年4月1日</div>
+				<div class="cat"><span class="cat01">調達・採用情報</span></div>
+				<div class="txt">
+					<a href="/isa/about/recruitment/nyuukokukanri01_00117.html">２０２６年版採用パンフレットを掲載しました！</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年3月27日</div>
+				<div class="cat"><span class="cat04">報道・公表資料</span></div>
+				<div class="txt">
+					<a href="/isa/publications/materials/13_00065.html">令和７年の出入国在留管理業務の状況（ダイジェスト）</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年3月27日</div>
+				<div class="cat"><span class="cat04">報道・公表資料</span></div>
+				<div class="txt">
+					<a href="/isa/08_00060.html">令和７年における外国人の上陸拒否について</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年3月27日</div>
+				<div class="cat"><span class="cat04">報道・公表資料</span></div>
+				<div class="txt">
+					<a href="/isa/publications/press/13_00063.html">令和７年における外国人入国者数及び日本人出国者数等について</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年3月27日</div>
+				<div class="cat"><span class="cat04">報道・公表資料</span></div>
+				<div class="txt">
+					<a href="/isa/publications/press/13_00062.html">令和７年末現在における在留外国人数について</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年3月27日</div>
+				<div class="cat"><span class="cat04">報道・公表資料</span></div>
+				<div class="txt">
+					<a href="/isa/publications/press/13_00061.html">本邦における不法残留者数について（令和８年１月１日現在）</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年3月27日</div>
+				<div class="cat"><span class="cat04">報道・公表資料</span></div>
+				<div class="txt">
+					<a href="/isa/11_00085.html">令和７年の「在留資格取消件数」について</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年3月27日</div>
+				<div class="cat"><span class="cat04">報道・公表資料</span></div>
+				<div class="txt">
+					<a href="/isa/publications/press/07_00058.html">令和７年における難民認定者数等について</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年3月27日</div>
+				<div class="cat"><span class="cat04">報道・公表資料</span></div>
+				<div class="txt">
+					<a href="/isa/publications/press/13_00011.html">令和７年における入管法違反事件について</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年3月27日</div>
+				<div class="cat"><span class="cat03">制度・手続案内</span></div>
+				<div class="txt">
+					<a href="/isa/applications/ssw/03_00001.html">特定技能「外食業分野」における受入れ上限の運用について</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年1月30日</div>
+				<div class="cat"><span class="cat04">報道・公表資料</span></div>
+				<div class="txt">
+					<a href="/isa/publications/press/13_00060.html"> 令和７年における外国人入国者数及び日本人出国者数等について（速報値）</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年1月16日</div>
+				<div class="cat"><span class="cat02">その他</span></div>
+				<div class="txt">
+					<a href="/isa/03_00168.html">「特定技能制度・育成就労制度の分野別運⽤⽅針に関する有識者会議の主な御意見と対応」を掲載しました。</a>
+				</div>
+			</li>
+			<li>
+				<div class="date">2026年1月13日</div>
+				<div class="cat"><span class="cat01">調達・採用情報</span></div>
+				<div class="txt">
+					<a href="/isa/about/region/takamatsu/seminar.html">【高松出入国在留管理局】学生セミナー開催のお知らせを掲載しました。</a>
+				</div>
+			</li>
+		</ul>
+
+
+		<h2 class="titleStyle01">アーカイブ</h2>
+		<ul class="menuList01">
+			<li>			<a href="/isa/publications/newslist/info2026.html">2026年</a>
+</li>
+			<li>			<a href="/isa/01_00523.html">2025年</a>
+</li>
+			<li>			<a href="/isa/publications/newslist/info2024.html">2024年</a>
+</li>
+			<li>			<a href="/isa/publications/newslist/info2023.html">2023年</a>
+</li>
+			<li>			<a href="/isa/publications/newslist/info2022.html">2022年</a>
+</li>
+			<li>			<a href="/isa/publications/newslist/info2021.html">2021年</a>
+</li>
+		</ul>
+
+
+		<div class="bannerBox adobe">
+			<div class="banner"><a href="http://www.adobe.com/jp/products/acrobat/readstep2.html" target="_blank"><img src="/isa/content/910000044.png" alt="Adobe Reader（別ウィンドウで開く）"></a></div>
+			<p>pdf書類をご覧になる場合は、<a href="http://www.adobe.com/jp/products/acrobat/readstep2.html" target="_blank">Adobe Reader<span class="icnBlank"><img src="/isa/content/910000046.png" alt="別ウィンドウで開く"></span></a>が必要です。<br>
+			正しく表示されない場合は、最新バージョンをご利用ください。</p>
+		</div>
+
+	</div>
+</div>
+
+<div class="pagetopArea"><a href="#">ページトップ</a></div>
+
+<footer class="footerArea">
+	<div class="footerGroupB">
+		<div class="inner">
+			<div class="footerMenu">
+				<ul>
+					<li><a href="/isa/sitemap.html">サイトマップ</a></li>
+					<li><a href="/isa/copyright/index.html">リンク・著作権等について</a></li>
+					<li><a href="/isa/publications/contact/index.html">ご意見・情報提供</a></li>
+				</ul>
+			</div>
+			<div class="footerAddress">
+				<div class="logo"><p><img src="/isa/content/001358753.png" alt=""></p><br><br><br><p><img src="/isa/content/001358759.png" alt=""></p></div>
+				<div class="group">
+					<div class="ttl">出入国在留管理庁</div>
+					<p>〒100-8973　東京都千代田区霞が関1-1-1　中央合同庁舎６号館<br>
+					℡045-370-9755（代表） （法人番号：7000012030004）<br>
+					※開示請求等の手続については<a href="/isa/disclosure_privacy.html">こちら</a>をご確認ください。<br>
+					</p>
+					<br>
+					<br>
+					<div class="ttl">外国人在留支援センター（ＦＲＥＳＣ）</div>
+					<p>〒160-0004　東京都新宿区四谷1-6-1　四谷タワー13階<br>
+					℡0570-011000（代表）</p>
+				</div>
+			</div>
+			<div class="footerCopyright">Copyright &copy; Immigration Services Agency of Japan All Rights Reserved.</div>
+		</div>
+	</div>
+</footer>
+
+</div><!-- / #wrapper -->
+
+<script src="/isa/jquery-3.5.1.min.js"></script>
+<script src="/isa/jquery-accessibleMegaMenu.js"></script>
+<script src="/isa/fontsize.js"></script>
+<script src="/isa/common_new.js"></script>
+
+<script src="//c.marsflag.com/mf/mfx/1.0-latest/js/mfx-sbox.js" charset="UTF-8"></script>
+</body>
+</html>
