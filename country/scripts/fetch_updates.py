@@ -646,10 +646,18 @@ def load_pool(path):
     return payload.get("candidates", []), payload
 
 
-def merge_pool(existing, new_items):
-    seen_hash = set(c.get("content_hash", "") for c in existing if c.get("content_hash"))
-    seen_url = set(norm_url(c.get("url", "")) for c in existing if c.get("url"))
-    seen_id = set(c.get("id", "") for c in existing if c.get("id"))
+def merge_pool(existing, new_items, stats=None):
+    seen_hash = {}
+    seen_url = {}
+    seen_id = {}
+    for c in existing:
+        if c.get("content_hash"):
+            seen_hash.setdefault(c["content_hash"], c)
+        u = norm_url(c.get("url", ""))
+        if u:
+            seen_url.setdefault(u, c)
+        if c.get("id"):
+            seen_id.setdefault(c["id"], c)
     added, dup = [], 0
     for item in new_items:
         if not item:
@@ -658,10 +666,22 @@ def merge_pool(existing, new_items):
         u = norm_url(item.get("url", ""))
         if (h and h in seen_hash) or (u and u in seen_url) or (item["id"] and item["id"] in seen_id):
             dup += 1
+            # 命中已存在条目时，若旧条目缺发布日期而本次解析到了，则回填（不改变 added/去重口径）。
+            # 用于补齐历史上只抓到标题、日期字段为空的老条目（如 my-immi 表格日期补齐后的存量）。
+            old = seen_hash.get(h) or seen_url.get(u) if (h or u) else None
+            if old is None:
+                old = seen_id.get(item["id"])
+            if old is not None and not old.get("published_at") and item.get("published_at"):
+                old["published_at"] = item["published_at"]
+                if stats is not None:
+                    stats["date_backfilled"] = stats.get("date_backfilled", 0) + 1
             continue
-        seen_hash.add(h)
-        seen_url.add(u)
-        seen_id.add(item["id"])
+        if h:
+            seen_hash.setdefault(h, item)
+        if u:
+            seen_url.setdefault(u, item)
+        if item["id"]:
+            seen_id.setdefault(item["id"], item)
         existing.append(item)
         added.append(item)
     return existing, added, dup
@@ -834,7 +854,8 @@ def run_official_channel(sources, source_index, cfg, min_gap_default, timeout_de
             % (len(raws), order_mode, picked,
                ("（已达单源上限 %d 条，其余本轮不采用）" % item_cap) if stat["truncated"] else ""))
         report["requests"].append(stat)
-    merged, added, dup = merge_pool(existing, new_items)
+    bf = {}
+    merged, added, dup = merge_pool(existing, new_items, stats=bf)
     per_source = {}
     for item in added:
         per_source[item.get("source_id", "")] = per_source.get(item.get("source_id", ""), 0) + 1
@@ -864,6 +885,8 @@ def run_official_channel(sources, source_index, cfg, min_gap_default, timeout_de
                        if s.get("order_mode") == "raw_order"]
     report["official"] = {"sources_tested": len(official), "added": len(added),
                           "duplicate_dropped": dup,
+                          # 去重命中时对存量条目补回缺失的发布日期（不改变 added 口径）
+                          "date_backfilled": bf.get("date_backfilled", 0),
                           # A 方案：单源单次抓取条数上限生效情况（默认值 + 被截断的源）
                           "max_items_per_run_default": (int(item_cap_default)
                                                         if item_cap_default is not None

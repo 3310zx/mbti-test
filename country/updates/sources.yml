@@ -176,8 +176,8 @@ sources:
     channel_url: https://www.imigrasi.go.id/berita
     interval: daily
     enabled: true
-    parse_status: verified
-    parse_note: 2026-12-02 复测：条目容器须用 a.col-12.col-md-6.h-100.text-decoration-none（整卡即链接，需 fetch_updates 的 item 自身 href 兜底），h6 为标题、p.text-muted.mb-2 为日期，格式印尼语月份（13 Nov 2026 / 1 Mei 2026 / 11 Des 2025），首屏 6 条 6/6 可解析且全为 2025-12～2026-11 新稿，无旧闻混排（上一轮用 div.col-12 会混入侧栏/相关区块导致 2020-2024 旧闻与重复）。分页参数 /berita?page=N 有效（至少 10 页、每页 6 条、按时间倒序），但首屏已覆盖全部最新稿且站点更新稀疏，故只抓首屏、不加多页抓取（加分页需改抓取主干循环，收益不成比例）
+    parse_status: unverified
+    parse_note: "2026-12-02 复测：结构可低成本解析但 CI 出口 IP 被拦，暂不启用。①列表结构：/berita 首屏 6 张卡片均为 a.col-12.col-md-6.h-100.text-decoration-none（整卡即链接，需 item 自身 href 兜底），内层 h6 为标题、p.text-muted.mb-2 为日期（13 Nov 2026 / 1 Mei 2026 等印尼语月份，parse_date 可解析），本地 6/6 条 published_at 正确、全为 2025-12~2026-11 新稿，不含 2020-2024 旧闻（早期用 div.col-12 会混入侧栏区块才出现旧闻，已弃）；②分页：/berita?page=N 有效（至少 10 页、每页 6 条、时间倒序），但抓取层单源只取一个 channel_url，加分页需改主干循环，且首屏已覆盖最新稿、站点更新稀疏，收益不成比例故不加；③不启用原因：线上两次 workflow_dispatch（run 46908581042 / 46909858169）对 /berita 均稳定返回 HTTP 403（重试 2/2 后失败），同一请求头（浏览器 UA + Accept/Accept-Language）在本机为 200，判定为站点 WAF 拦截数据中心出口 IP，非 UA/选择器问题，低成本无法绕过；待站点放行 CI 出口或接入代理/镜像后再按上述规则启用，届时可直接置 verified"
     parse:
       item: "a.col-12.col-md-6.h-100.text-decoration-none"
       title: "h6"
