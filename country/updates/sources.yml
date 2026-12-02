@@ -62,7 +62,7 @@ sources:
     interval: weekly
     enabled: true
     parse_status: unverified
-    parse_note: 直连返回 HTTP 403（WAF 拦截），暂不配置选择器，抓取时跳过并记入失败清单
+    parse_note: 2026-12-02 复测：/ 、/es/index.html 、www.inclusion.gob.es/ 三个入口均 HTTP 403，返回约 709 bytes 的「Acceso no permitido」WAF 拒绝页，直抓不可用；建议后续改用 BOE 官方公报（boe.es 有公开 RSS）或维护人工镜像入口，否则保持禁用
     aliases:
       - Extranjería
       - Ministerio de Inclusión, Seguridad Social y Migraciones
@@ -72,10 +72,17 @@ sources:
     tier: official
     type: html
     url: https://vistoperitalia.esteri.it/
+    channel_url: https://www.esteri.it/it/sala_stampa/comunicati-stampa/
     interval: weekly
     enabled: true
-    parse_status: unverified
-    parse_note: 首页可访问但公告列表页与条目结构未验证，暂不配置选择器
+    parse_status: verified
+    parse_note: 2026-12-02 实测：vistoperitalia 签证门户首页无公告列表结构，改抓外交部新闻稿栏目；item 命中 10 条，标题/链接/摘要/日期（意大利语月份如「2 Dicembre 2026」）均可解析
+    parse:
+      item: "div.card.card-big"
+      title: "h5.card-title"
+      link: "a::attr(href)"
+      summary: "p.card-text"
+      date: "span.data"
     aliases:
       - Visto per l'Italia
       - Ministero degli Affari Esteri
@@ -102,7 +109,7 @@ sources:
     interval: daily
     enabled: true
     parse_status: unverified
-    parse_note: sitemap.xml 与 /oj/direct-access.html 均返回 HTTP 202 空响应（反爬校验页），暂不可直抓
+    parse_note: 2026-12-02 复测：sitemap.xml 与 homepage.html 均 HTTP 202，正文约 2 KB 为 AWS WAF JS challenge（window.gokuProps / awsWafCookieDomainList），需执行 JS 才能取正文，静态直抓不可用；建议改用 EUR-Lex 的 SPARQL/API 或 OP Portal 公开订阅，需人工确认后再启用
     aliases:
       - EUR-Lex
       - Official Journal of the European Union
@@ -116,7 +123,7 @@ sources:
     interval: weekly
     enabled: true
     parse_status: unverified
-    parse_note: 首页返回 960 bytes 的跳转/占位页，未定位可用公告列表页
+    parse_note: 2026-12-02 复测：/ 、/en/news 、index.php?page=news 三个入口 body 均约 960 bytes、href 0、无标题，实际为 Incapsula 反机器人 challenge（NOINDEX iframe，incident ID），直抓不可用；建议禁用或改用 BOI 官方 RSS/公告 PDF 索引等可直连入口
     aliases:
       - Thailand BOI
       - Board of Investment of Thailand
@@ -126,10 +133,16 @@ sources:
     tier: official
     type: html
     url: https://www.mfa.go.th/
+    channel_url: https://www.mfa.go.th/en/content-category/5d5bcb4e15e39c306000683c
     interval: weekly
     enabled: true
-    parse_status: unverified
-    parse_note: 首页可访问（约 21KB），新闻列表页与条目结构未验证
+    parse_status: verified
+    parse_note: 2026-12-02 实测：/en/ 首页为 React 渲染且卡片 class 带哈希，改用英文资讯栏目页；item 命中 9 条，标题/链接/日期（如「2 Dec 2026」）可解析，无独立摘要
+    parse:
+      item: "div.p-3.col-md-4"
+      title: "a"
+      link: "a::attr(href)"
+      date: "div.row"
     aliases:
       - Ministry of Foreign Affairs of Thailand
       - 泰国外交部
@@ -139,10 +152,15 @@ sources:
     tier: official
     type: html
     url: https://www.imi.gov.my/
+    channel_url: https://www.imi.gov.my/index.php/en/news-announcement/
     interval: daily
     enabled: true
-    parse_status: unverified
-    parse_note: 猜测的 /index.php/en/latest-news/ 返回 HTTP 404，公告列表页未定位
+    parse_status: verified
+    parse_note: 2026-12-02 实测：公告列表为 WordPress + Ninja Table 静态表格（47 行），标题与详情链接可解析；日期在表格第二列，当前 html_mini 不支持列索引/兄弟选择器，published_at 为空（页面本身无 RSS，/?feed=rss2 仅含 2022-2023 年旧文章）
+    parse:
+      item: "tbody tr"
+      title: "td"
+      link: "a::attr(href)"
     aliases:
       - Jabatan Imigresen Malaysia
       - Immigration Department of Malaysia
@@ -155,7 +173,7 @@ sources:
     interval: daily
     enabled: true
     parse_status: unverified
-    parse_note: 首页可访问（约 146KB），公告列表页与条目结构未验证
+    parse_note: 2026-12-02 实测：/berita/ 列表结构可解析（标题/链接/日期可取，6 条中 5 条唯一），但同页混排 2020-2024 年旧闻与重复条目、无稳定分页，每次抓取几乎全部命中池内已有内容；/sitemap.xml 为静态服务页、/feed/ 与 /rss.xml 404、/siaran-pers/ 404。因内容陈旧且更新稀疏，暂不为启用（保留 unverified 即跳过），待站点提供分页/新闻专页后再说
     aliases:
       - Direktorat Jenderal Imigrasi
       - Ditjen Imigrasi
@@ -187,7 +205,7 @@ sources:
     interval: weekly
     enabled: true
     parse_status: unverified
-    parse_note: 首页仅返回 292 bytes（SPA 外壳），需浏览器渲染，直抓不可用
+    parse_note: 2026-12-02 复测：主页 286 bytes 为 프레임/SPA 外壳；/immigration/1500/subview.do 仅 12 KB 无新闻列表；/bbs/immigration/78/artclList.do 与 /immigration/1577/subview.do 均返回「관리모드 > 알림메세지」（管理提示页，需会话/权限），sitemap.xml 为告警页；站内无直抓列表，建议改用 법무부 www.moj.go.kr 新闻或 hikorea 公告（需登录态，暂不启用）
     aliases:
       - 하이코리아
       - Korea Immigration Service
@@ -195,13 +213,13 @@ sources:
   - id: ae-icp
     name: 阿联酋身份、公民身份、海关与港口安全局（ICP）
     tier: official
-    type: html
+    type: rss
     url: https://icp.gov.ae/
-    channel_url: https://icp.gov.ae/media/icp-news/
+    channel_url: https://icp.gov.ae/en/feed/
     interval: weekly
     enabled: true
-    parse_status: unverified
-    parse_note: /media/ 页 8 个 card 均为栏目导航（无日期、无正文），/media-center/news-and-announcements 返回 404，新闻条目结构未验证
+    parse_status: verified
+    parse_note: 2026-12-02 实测：HTML 媒体中心页无可复用条目结构，改用官方英文 RSS（HTTP 200，application/rss+xml）；10 条，标题/链接/发布日期均可解析（最新 2026-09-30），摘要为英文正文摘录
     aliases:
       - Federal Authority for Identity and Citizenship
       - ICP UAE

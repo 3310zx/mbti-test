@@ -128,6 +128,19 @@ DATE_PATTERNS = [
 MONTHS = {m: i for i, m in enumerate(
     ["january", "february", "march", "april", "may", "june", "july", "august",
      "september", "october", "november", "december"], 1)}
+# 英文缩写与意大利语 / 印尼语 / 马来语月份别名（官方源页面常见写法，如 "2 Dec 2026"、
+# "13 Nov 2026"、"2 Dicembre 2026"）。仅扩充可识别词表，不改变既有英文全名与数字日期行为。
+MONTHS.update({
+    "jan": 1, "feb": 2, "mar": 3, "apr": 4, "jun": 6, "jul": 7, "aug": 8,
+    "sep": 9, "sept": 9, "oct": 10, "nov": 11, "dec": 12,
+    "gen": 1, "mag": 5, "giu": 6, "lug": 7, "ago": 8, "set": 9, "ott": 10, "dic": 12,
+    "mei": 5, "agu": 8, "agt": 8, "okt": 10, "des": 12, "dis": 12,
+    "ogos": 8, "julai": 7, "januari": 1, "februari": 2, "maret": 3, "april": 4,
+    "juni": 6, "juli": 7, "agustus": 8, "oktober": 10, "desember": 12,
+    "gennaio": 1, "febbraio": 2, "marzo": 3, "aprile": 4, "maggio": 5,
+    "giugno": 6, "luglio": 7, "agosto": 8, "settembre": 9, "ottobre": 10,
+    "novembre": 11, "dicembre": 12,
+})
 
 
 # --------------------------------------------------------------------------
