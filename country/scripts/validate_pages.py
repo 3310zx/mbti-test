@@ -18,6 +18,10 @@ FORBIDDEN_FILES_ON_MAIN = [
     'country/updates/candidates.json',
     'country/updates/raw_candidates.json',
     'country/updates/candidates_scored.json',
+    # P3e 补齐：分档结果与 exhausted 清单同样是运行时状态产物，
+    # 只应存在于 drafts，误入 main 会连同候选池一起公开。
+    'country/updates/candidates_by_band.json',
+    'country/updates/exhausted.json',
 ]
 FORBIDDEN_DIRS_ON_MAIN = [
     'country/updates/_drafts',
