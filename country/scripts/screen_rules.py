@@ -44,6 +44,9 @@ DEFAULT_SOURCES = os.path.join(REPO_ROOT, "country", "updates", "sources.yml")
 DEFAULT_DATA_JS = os.path.join(REPO_ROOT, "country", "updates", "data.js")
 # P3c：deferred 队列的默认历史载体（上一次分档结果）
 DEFAULT_HISTORY = os.path.join(REPO_ROOT, "country", "updates", "candidates_scored.json")
+# P3d：exhausted（重放次数用尽、转人工归档）条目的默认可见清单出口。
+# 每次运行都会重写该文件；无积压时写出 total=0 的空清单，而不是跳过不写。
+DEFAULT_EXHAUSTED_OUTPUT = os.path.join(REPO_ROOT, "country", "updates", "exhausted.json")
 
 NUM_TOKEN_RE = re.compile(r"\d+(?:[.,]\d+)*")
 
@@ -963,6 +966,9 @@ def plan_replay(history, engine, today, fresh_ids):
 def _cap_defer(item, key, rank_in_day, limit, quota, counts_against_cap):
     item["intake_status"] = "deferred"
     item["cap_quota"] = quota
+    # P3d：首次被单日上限挡下的日期（后续重放/排队一律沿用，不覆盖）
+    if not str(item.get("first_deferred_at") or "").strip():
+        item["first_deferred_at"] = key if key and key != "(missing)" else ""
     if counts_against_cap and limit > 0:
         reason = ("official 单日入池超限：%s 当日第 %d 条 > 上限 %d，"
                   "按 rule_score 降序保留前 %d 条，本条转次日/人工处理（数据未丢弃）"
@@ -1115,13 +1121,21 @@ def apply_official_daily_cap(results, engine, replay_plan=None):
                 "replay_count": int(item.get("replay_count") or 0),
             })
         elif item.get("intake_status") == "exhausted":
+            # P3d：exhausted 条目需要能被人工直接看到，字段与 exhausted.json 的 items[] 对齐
             info["exhausted"].append({
                 "id": item["id"],
                 "title": item["title"],
+                "url": item.get("url", ""),
+                "publisher": item.get("source", "") or item.get("publisher", ""),
+                "source_tier": item.get("source_tier", ""),
                 "day": item.get("cap_day", ""),
+                "rank_in_day": item.get("cap_rank_in_day"),
                 "rule_score": item["rule_score"],
                 "band": item["band"],
                 "replay_count": int(item.get("replay_count") or 0),
+                "first_deferred_at": str(item.get("first_deferred_at") or ""),
+                "last_replay_at": str(item.get("last_replay_at") or ""),
+                "exhausted_reason": str(item.get("deferred_reason") or ""),
             })
     info["deferred_count"] = len(info["deferred"])
     info["exhausted_count"] = len(info["exhausted"])
@@ -1166,6 +1180,41 @@ def intake_counts(results):
     return counts
 
 
+def build_exhausted_payload(cap_info, generated_at):
+    """P3d：把 exhausted（重放次数用尽、退出自动队列）条目落成独立可见清单。
+
+    作用：P3c 的 exhausted 只写在 candidates_scored.json 的
+    official_daily_cap.exhausted 里，人工审核不会主动翻到，等于新的黑洞。
+    这里单独输出一份 `{generated_at, total, items[]}` 供人工直接查看；
+    无积压时 total=0、items 为空数组，仍然写出文件，避免「文件缺失」被误判成「机制没跑」。
+    只做展示与流转提示，不删除、不改写任何候选数据。
+    """
+    items = []
+    for raw in (cap_info or {}).get("exhausted") or []:
+        items.append({
+            "id": raw.get("id", ""),
+            "title": raw.get("title", ""),
+            "url": raw.get("url", ""),
+            "publisher": raw.get("publisher", ""),
+            "source_tier": raw.get("source_tier", ""),
+            "rule_score": raw.get("rule_score"),
+            "band": raw.get("band", ""),
+            "replay_count": int(raw.get("replay_count") or 0),
+            "first_deferred_at": raw.get("first_deferred_at", ""),
+            "last_replay_at": raw.get("last_replay_at", ""),
+            "exhausted_reason": raw.get("exhausted_reason", ""),
+        })
+    items.sort(key=lambda x: (str(x.get("band") or ""), -(x.get("rule_score") or 0),
+                              str(x.get("first_deferred_at") or ""), str(x.get("id") or "")))
+    return {
+        "generated_at": generated_at,
+        "total": len(items),
+        "note": ("exhausted 表示官方源单日入池上限与次日重放配额均已用尽，"
+                 "该条不会再进入自动队列，需人工判定是否归档或手动采纳（数据未丢弃）"),
+        "items": items,
+    }
+
+
 def run_scoring(candidates, engine, reference_date, replay_plan=None):
     results = []
     for index, cand in enumerate(candidates):
@@ -1207,6 +1256,8 @@ def run_scoring(candidates, engine, reference_date, replay_plan=None):
             "queue_state": cand.get("queue_state") or "fresh",
             "replay_count": int(cand.get("replay_count") or 0),
             "last_replay_at": str(cand.get("last_replay_at") or ""),
+            # P3d：首次被单日上限挡下的日期，重放/排队过程跨天沿用
+            "first_deferred_at": str(cand.get("first_deferred_at") or ""),
             "replay_reason": str(cand.get("replay_reason") or ""),
             "replay_previous_day": str(cand.get("replay_previous_day") or ""),
             "replay_previous_rank": cand.get("replay_previous_rank"),
@@ -1621,6 +1672,10 @@ def main():
     parser.add_argument("--band-output", default="",
                         help="分档结果 JSON 输出路径（草稿区/观察区/归档），"
                              "默认与 --output 同目录的 candidates_by_band.json")
+    parser.add_argument("--exhausted-output", default=DEFAULT_EXHAUSTED_OUTPUT,
+                        help="P3d：exhausted（重放次数用尽、转人工归档）可见清单输出路径，"
+                             "默认 country/updates/exhausted.json；每次运行都会重写，"
+                             "无积压时输出 total=0 的空清单；传空字符串则跳过写盘")
     parser.add_argument("--annotate-csv", default="", help="人工标注集 CSV 输出路径")
     parser.add_argument("--annotate-size", type=int, default=100, help="标注集条数")
     parser.add_argument("--now", default="", help="打分基准日 YYYY-MM-DD（默认取池内最新发布时间）")
@@ -1657,6 +1712,7 @@ def main():
                 _cand["replay_count"] = int(_hist.get("replay_count") or 0)
                 _cand["last_replay_at"] = str(_hist.get("last_replay_at") or "")
                 _cand["replay_reason"] = str(_hist.get("replay_reason") or "")
+                _cand["first_deferred_at"] = str(_hist.get("first_deferred_at") or "")
     fresh_ids = set(candidate_id(_cand, _i) for _i, _cand in enumerate(candidates))
     replay_plan = plan_replay(history_payload, engine, today, fresh_ids)
     if history_payload is not None:
@@ -1701,6 +1757,9 @@ def main():
         "config": os.path.relpath(args.config, REPO_ROOT),
         "config_version": cfg.get("version"),
         "sources": os.path.relpath(args.sources, REPO_ROOT),
+        # P3d：exhausted 可见清单路径（每次运行重写；条目明细见该文件）
+        "exhausted_output": (os.path.relpath(args.exhausted_output, REPO_ROOT)
+                             if getattr(args, "exhausted_output", "") else ""),
         "reference_date": reference_date.isoformat(),
         "thresholds": {
             "draft_min": cfg["thresholds"]["draft_min"],
@@ -1798,6 +1857,16 @@ def main():
     with open(band_output, "w", encoding="utf-8") as fh:
         json.dump(band_payload, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
+
+    # P3d：exhausted 可见清单（每次运行都重写；无积压时 total=0，仍写文件）
+    exhausted_output = getattr(args, "exhausted_output", DEFAULT_EXHAUSTED_OUTPUT)
+    exhausted_payload = None
+    if exhausted_output:
+        exhausted_payload = build_exhausted_payload(cap_info, payload["generated_at"])
+        os.makedirs(os.path.dirname(os.path.abspath(exhausted_output)), exist_ok=True)
+        with open(exhausted_output, "w", encoding="utf-8") as fh:
+            json.dump(exhausted_payload, fh, ensure_ascii=False, indent=2)
+            fh.write("\n")
 
     csv_count, csv_mix = 0, {}
     if args.annotate_csv:
