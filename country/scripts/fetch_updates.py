@@ -82,6 +82,26 @@ def resolve_item_cap(src, cap_default, cli_limit):
         return max(0, def_val)
     return DEFAULT_MAX_ITEMS_PER_RUN
 
+
+def sort_raws_by_published(raws):
+    """截断前排序：按发布时间从新到旧，保证新条目先进前 N 条。
+
+    - 有可解析 published_at 的条目按日期降序（同日保持源返回顺序，稳定排序）
+    - 无日期的条目保留原有相对顺序，排在日期条目之后
+    - 全部无日期时退化为原返回顺序（raw_order），由报告标记以便后续接游标
+    返回 (排序后列表, order_mode, 有日期条数, 无日期条数)。
+    """
+    dated, undated = [], []
+    for i, raw in enumerate(raws or []):
+        (dated if (raw.get("published_at") or "").strip() else undated).append((i, raw))
+    if not dated:
+        return list(raws or []), "raw_order", 0, len(undated)
+    dated.sort(key=lambda pair: pair[1].get("published_at") or "", reverse=True)
+    ordered = [raw for _, raw in dated] + [raw for _, raw in undated]
+    mode = "published_desc" if not undated else "published_desc_partial"
+    return ordered, mode, len(dated), len(undated)
+
+
 GOOGLE_QUERIES = [
     '"digital nomad visa" OR "residence permit" when:14d',
     '"golden visa" OR "citizenship by investment" when:14d',
@@ -749,13 +769,22 @@ def run_official_channel(sources, source_index, cfg, min_gap_default, timeout_de
         else:
             raws = parse_html_list(res.body, src, parse_cfg, target, log=log)
         stat["items"] = len(raws)
+        # 截断修复：先按发布时间从新到旧排序，再取前 N 条。
+        # 原先按源返回顺序取前 N，源列表若把新条目排在深处（分类区块/追加式列表），新条目永远进不来。
+        raws, order_mode, dated_n, undated_n = sort_raws_by_published(raws)
+        stat["order_mode"] = order_mode
+        stat["dated_items"] = dated_n
+        stat["undated_items"] = undated_n
         # A 方案：单源单次抓取条数上限（默认 10，源级/默认配置可覆盖），防止单源一次灌爆候选池
         item_cap = resolve_item_cap(src, item_cap_default, limit_items)
         stat["max_items_per_run"] = item_cap
         picked = 0
-        for raw in raws:
+        consumed_end = 0
+        for idx, raw in enumerate(raws):
             if item_cap and picked >= item_cap:
+                consumed_end = idx
                 break
+            consumed_end = idx + 1
             cand = build_candidate(raw, src, source_index, cfg, stype if stype != "google_news" else "rss",
                                    [], retrieved_at, log=log)
             if not cand:
@@ -765,10 +794,15 @@ def run_official_channel(sources, source_index, cfg, min_gap_default, timeout_de
             new_items.append(cand)
             picked += 1
         stat["picked"] = picked
+        dropped = raws[consumed_end:]
+        # 被截断丢弃条目里的最新发布时间：用于观察是否仍有新条目被挡在上限之外
+        dropped_dates = [r.get("published_at") or "" for r in dropped]
+        stat["dropped_items"] = len(dropped)
+        stat["dropped_newest_published"] = max([d for d in dropped_dates if d] or [""]) if dropped else ""
         # 达上限且仍有未采用条目 → 记 truncated，报告里可看出被截断的源
-        stat["truncated"] = bool(item_cap and picked >= item_cap and len(raws) > picked)
-        log("    解析 %d 条，采用 %d 条%s"
-            % (len(raws), picked,
+        stat["truncated"] = bool(item_cap and picked >= item_cap and len(raws) > consumed_end)
+        log("    解析 %d 条（排序=%s），采用 %d 条%s"
+            % (len(raws), order_mode, picked,
                ("（已达单源上限 %d 条，其余本轮不采用）" % item_cap) if stat["truncated"] else ""))
         report["requests"].append(stat)
     merged, added, dup = merge_pool(existing, new_items)
@@ -785,9 +819,20 @@ def run_official_channel(sources, source_index, cfg, min_gap_default, timeout_de
         if stat["items"] == 0:
             stat["history_preserved"] = True
     truncated = [{"source_id": s.get("source_id", ""), "items": s.get("items", 0),
-                  "picked": s.get("picked", 0), "max_items_per_run": s.get("max_items_per_run")}
+                  "picked": s.get("picked", 0), "max_items_per_run": s.get("max_items_per_run"),
+                  "order_mode": s.get("order_mode", ""),
+                  "dropped_items": s.get("dropped_items", 0),
+                  "dropped_newest_published": s.get("dropped_newest_published", "")}
                  for s in report["requests"]
                  if s.get("channel") == "official" and s.get("truncated")]
+    official_stats = [s for s in report["requests"] if s.get("channel") == "official"]
+    order_modes = {}
+    for s in official_stats:
+        mode = s.get("order_mode") or "not_fetched"
+        order_modes[mode] = order_modes.get(mode, 0) + 1
+    # 无时间戳源：排序无从生效，本轮退化为返回顺序（后续可接游标/轮转窗口）
+    no_date_sources = [s.get("source_id", "") for s in official_stats
+                       if s.get("order_mode") == "raw_order"]
     report["official"] = {"sources_tested": len(official), "added": len(added),
                           "duplicate_dropped": dup,
                           # A 方案：单源单次抓取条数上限生效情况（默认值 + 被截断的源）
@@ -795,7 +840,11 @@ def run_official_channel(sources, source_index, cfg, min_gap_default, timeout_de
                                                         if item_cap_default is not None
                                                         else DEFAULT_MAX_ITEMS_PER_RUN),
                           "truncated_sources": truncated,
-                          "truncated_source_count": len(truncated)}
+                          "truncated_source_count": len(truncated),
+                          # 截断修复：排序策略与实际生效情况
+                          "truncate_order": "published_desc",
+                          "order_mode_counts": order_modes,
+                          "no_date_sources": no_date_sources}
     return merged, added
 
 
