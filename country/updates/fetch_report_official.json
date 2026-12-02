@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T12:04:10Z",
+  "generated_at": "2026-12-02T13:55:47Z",
   "branch": "drafts",
   "channel": "official",
   "cache_enabled": true,
@@ -75,8 +75,13 @@
       "error": "",
       "snapshot": "country/updates/.cache/gr-migration/20261202.txt",
       "parse_status": "verified",
+      "order_mode": "published_desc",
+      "dated_items": 10,
+      "undated_items": 0,
       "max_items_per_run": 10,
       "picked": 10,
+      "dropped_items": 0,
+      "dropped_newest_published": "",
       "truncated": false
     },
     {
@@ -186,8 +191,13 @@
       "error": "",
       "snapshot": "country/updates/.cache/jp-moj-isa/20261202.txt",
       "parse_status": "verified",
+      "order_mode": "published_desc",
+      "dated_items": 69,
+      "undated_items": 0,
       "max_items_per_run": 10,
       "picked": 10,
+      "dropped_items": 59,
+      "dropped_newest_published": "2026-11-04",
       "truncated": true
     },
     {
@@ -235,7 +245,7 @@
     "  [official] es-extranjeria (html) 跳过：解析规则未验证",
     "  [official] it-esteri-visto (html) 跳过：解析规则未验证",
     "  [official] gr-migration (rss) https://migration.gov.gr/feed/",
-    "    解析 10 条，采用 10 条",
+    "    解析 10 条（排序=published_desc），采用 10 条",
     "  [official] eu-eurlex (sitemap) 跳过：解析规则未验证",
     "  [official] th-boi (html) 跳过：解析规则未验证",
     "  [official] th-mfa (html) 跳过：解析规则未验证",
@@ -243,7 +253,7 @@
     "  [official] id-imigrasi (html) 跳过：解析规则未验证",
     "  [official] jp-moj-isa (html) https://www.moj.go.jp/isa/publications/newslist/index.html",
     "    item 选择器命中 69 个容器",
-    "    解析 69 条，采用 10 条（已达单源上限 10 条，其余本轮不采用）",
+    "    解析 69 条（排序=published_desc），采用 10 条（已达单源上限 10 条，其余本轮不采用）",
     "  [official] kr-immigration (html) 跳过：解析规则未验证",
     "  [official] ae-icp (html) 跳过：解析规则未验证",
     "写入 country/updates/raw_candidates.json（池内 313 条，本次新增 0 条）"
@@ -258,10 +268,19 @@
         "source_id": "jp-moj-isa",
         "items": 69,
         "picked": 10,
-        "max_items_per_run": 10
+        "max_items_per_run": 10,
+        "order_mode": "published_desc",
+        "dropped_items": 59,
+        "dropped_newest_published": "2026-11-04"
       }
     ],
-    "truncated_source_count": 1
+    "truncated_source_count": 1,
+    "truncate_order": "published_desc",
+    "order_mode_counts": {
+      "not_fetched": 10,
+      "published_desc": 2
+    },
+    "no_date_sources": []
   },
   "added": 0,
   "pool": {
