@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T14:34:10Z",
+  "generated_at": "2026-12-02T14:57:00Z",
   "branch": "drafts",
   "channel": "official",
   "cache_enabled": true,
@@ -50,9 +50,9 @@
       "transport": "curl",
       "attempts": 1,
       "items": 10,
-      "kept": 10,
-      "excerpt_ok": 10,
-      "url_resolved": 10,
+      "kept": 0,
+      "excerpt_ok": 0,
+      "url_resolved": 0,
       "history_preserved": true,
       "error": "",
       "snapshot": "country/updates/.cache/it-esteri-visto/20261202.txt",
@@ -138,9 +138,9 @@
       "transport": "curl",
       "attempts": 1,
       "items": 9,
-      "kept": 9,
+      "kept": 0,
       "excerpt_ok": 0,
-      "url_resolved": 9,
+      "url_resolved": 0,
       "history_preserved": true,
       "error": "",
       "snapshot": "country/updates/.cache/th-mfa/20261202.txt",
@@ -160,43 +160,35 @@
       "name": "马来西亚移民局",
       "type": "html",
       "url": "https://www.imi.gov.my/index.php/en/news-announcement/",
-      "http_status": 200,
+      "http_status": 0,
       "transport": "curl",
-      "attempts": 1,
-      "items": 47,
-      "kept": 10,
+      "attempts": 3,
+      "items": 0,
+      "kept": 0,
       "excerpt_ok": 0,
-      "url_resolved": 10,
+      "url_resolved": 0,
       "history_preserved": true,
-      "error": "",
-      "snapshot": "country/updates/.cache/my-immi/20261202.txt",
-      "parse_status": "verified",
-      "order_mode": "raw_order",
-      "dated_items": 0,
-      "undated_items": 47,
-      "max_items_per_run": 10,
-      "picked": 10,
-      "dropped_items": 37,
-      "dropped_newest_published": "",
-      "truncated": true
+      "error": "curl: (28) Connection timed out after 20001 milliseconds",
+      "snapshot": "",
+      "parse_status": "verified"
     },
     {
       "channel": "official",
       "source_id": "id-imigrasi",
       "name": "印度尼西亚移民总局",
       "type": "html",
-      "url": "https://www.imigrasi.go.id/",
-      "http_status": null,
-      "transport": "",
-      "attempts": 0,
+      "url": "https://www.imigrasi.go.id/berita",
+      "http_status": 403,
+      "transport": "curl",
+      "attempts": 3,
       "items": 0,
       "kept": 0,
       "excerpt_ok": 0,
       "url_resolved": 0,
       "history_preserved": true,
+      "error": "HTTP 403",
       "snapshot": "",
-      "parse_status": "unverified",
-      "error": "解析规则未验证（parse_status=unverified）：2026-12-02 实测：/berita/ 列表结构可解析（标题/链接/日期可取，6 条中 5 条唯一），但同页混排 2020-2024 年旧闻与重复条目、无稳定分页，每次抓取几乎全部命中池内已有内容；/sitemap.xml 为静态服务页、/feed/ 与 /rss.xml 404、/siaran-pers/ 404。因内容陈旧且更新稀疏，暂不为启用（保留 unverified 即跳过），待站点提供分页/新闻专页后再说"
+      "parse_status": "verified"
     },
     {
       "channel": "official",
@@ -252,9 +244,9 @@
       "transport": "curl",
       "attempts": 1,
       "items": 10,
-      "kept": 10,
-      "excerpt_ok": 10,
-      "url_resolved": 10,
+      "kept": 0,
+      "excerpt_ok": 0,
+      "url_resolved": 0,
       "history_preserved": true,
       "error": "",
       "snapshot": "country/updates/.cache/ae-icp/20261202.txt",
@@ -286,32 +278,27 @@
     "    item 选择器命中 9 个容器",
     "    解析 9 条（排序=published_desc），采用 9 条",
     "  [official] my-immi (html) https://www.imi.gov.my/index.php/en/news-announcement/",
-    "    item 选择器命中 47 个容器",
-    "    解析 47 条（排序=raw_order），采用 10 条（已达单源上限 10 条，其余本轮不采用）",
-    "  [official] id-imigrasi (html) 跳过：解析规则未验证",
+    "    重试 1/2：https://www.imi.gov.my/index.php/en/news-announcement/（curl: (28) Connection timed out after 20000 milliseconds）→ 等 1s",
+    "    重试 2/2：https://www.imi.gov.my/index.php/en/news-announcement/（curl: (28) Connection timed out after 20001 milliseconds）→ 等 2s",
+    "    失败：curl: (28) Connection timed out after 20001 milliseconds（保留历史，不写入新条目）",
+    "  [official] id-imigrasi (html) https://www.imigrasi.go.id/berita",
+    "    重试 1/2：https://www.imigrasi.go.id/berita（HTTP 403）→ 等 1s",
+    "    重试 2/2：https://www.imigrasi.go.id/berita（HTTP 403）→ 等 2s",
+    "    失败：HTTP 403（保留历史，不写入新条目）",
     "  [official] jp-moj-isa (html) https://www.moj.go.jp/isa/publications/newslist/index.html",
     "    item 选择器命中 69 个容器",
     "    解析 69 条（排序=published_desc），采用 10 条（已达单源上限 10 条，其余本轮不采用）",
     "  [official] kr-immigration (html) 跳过：解析规则未验证",
     "  [official] ae-icp (rss) https://icp.gov.ae/en/feed/",
     "    解析 10 条（排序=published_desc），采用 10 条",
-    "写入 country/updates/raw_candidates.json（池内 352 条，本次新增 39 条）"
+    "写入 country/updates/raw_candidates.json（池内 352 条，本次新增 0 条）"
   ],
   "official": {
     "sources_tested": 12,
-    "added": 39,
-    "duplicate_dropped": 20,
+    "added": 0,
+    "duplicate_dropped": 49,
     "max_items_per_run_default": 10,
     "truncated_sources": [
-      {
-        "source_id": "my-immi",
-        "items": 47,
-        "picked": 10,
-        "max_items_per_run": 10,
-        "order_mode": "raw_order",
-        "dropped_items": 37,
-        "dropped_newest_published": ""
-      },
       {
         "source_id": "jp-moj-isa",
         "items": 69,
@@ -322,18 +309,15 @@
         "dropped_newest_published": "2026-11-04"
       }
     ],
-    "truncated_source_count": 2,
+    "truncated_source_count": 1,
     "truncate_order": "published_desc",
     "order_mode_counts": {
-      "not_fetched": 6,
-      "published_desc": 5,
-      "raw_order": 1
+      "not_fetched": 7,
+      "published_desc": 5
     },
-    "no_date_sources": [
-      "my-immi"
-    ]
+    "no_date_sources": []
   },
-  "added": 39,
+  "added": 0,
   "pool": {
     "total": 352,
     "with_excerpt": 32,
@@ -350,28 +334,28 @@
       "rss": 20
     },
     "by_origin": {
-      "legacy": 229,
-      "live": 123
+      "live": 123,
+      "legacy": 229
     }
   },
   "pool_before": {
-    "total": 313,
-    "with_excerpt": 12,
-    "url_resolved": 84,
+    "total": 352,
+    "with_excerpt": 32,
+    "url_resolved": 123,
     "by_source_tier": {
       "none": 202,
       "media": 10,
       "aggregator": 17,
-      "official": 84
+      "official": 123
     },
     "by_fetched_via": {
       "google_news": 229,
-      "html": 74,
-      "rss": 10
+      "html": 103,
+      "rss": 20
     },
     "by_origin": {
-      "legacy": 229,
-      "live": 84
+      "live": 123,
+      "legacy": 229
     }
   }
 }
