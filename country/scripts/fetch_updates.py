@@ -490,6 +490,13 @@ def parse_html_list(text, source, parse_cfg, base_url, log=None):
     link_sel = parse_cfg.get("link", "")
     summary_sel = parse_cfg.get("summary", "")
     date_sel = parse_cfg.get("date", "")
+    # 表格型列表（如 WordPress 插件渲染的公告表）无法用 html_mini 表达列选择器，
+    # 用 date_index 按列序号取日期：date_cells 选中该行所有单元格，date_index 为 1-based 列号。
+    date_cells = parse_cfg.get("date_cells", "td")
+    try:
+        date_index = int(parse_cfg.get("date_index", 0) or 0)
+    except (TypeError, ValueError):
+        date_index = 0
     if not item_sel or not link_sel:
         if log:
             log("    解析规则不全（需要 item + link），跳过")
@@ -512,6 +519,10 @@ def parse_html_list(text, source, parse_cfg, base_url, log=None):
         title = collapse(strip_tags(take(title_sel)))
         href = collapse(take(link_sel))
         if not href:
+            # 部分站点把整张卡片本身写成 <a>（如 imigrasi.go.id 的 div 卡片行），
+            # 此时 item 自身即链接，优先取自身 href。
+            href = collapse(node.attr("href") or "") if hasattr(node, "attr") else ""
+        if not href:
             anchors = [n for n, _ in select(node, "a")]
             for a in anchors:
                 if a.attr("href"):
@@ -524,6 +535,11 @@ def parse_html_list(text, source, parse_cfg, base_url, log=None):
         if summary and summary == title:
             summary = ""
         date_raw = take(date_sel) if date_sel else ""
+        if not date_raw and date_index > 0:
+            cells = [n for n, _ in select(node, str(date_cells))]
+            idx = date_index - 1
+            if 0 <= idx < len(cells):
+                date_raw = collapse(cells[idx].text() if hasattr(cells[idx], "text") else "")
         published = parse_date(date_raw)
         if not title:
             anchors = [n.text() for n, _ in select(node, "a")]

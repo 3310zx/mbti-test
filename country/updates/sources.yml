@@ -156,11 +156,12 @@ sources:
     interval: daily
     enabled: true
     parse_status: verified
-    parse_note: 2026-12-02 实测：公告列表为 WordPress + Ninja Table 静态表格（47 行），标题与详情链接可解析；日期在表格第二列，当前 html_mini 不支持列索引/兄弟选择器，published_at 为空（页面本身无 RSS，/?feed=rss2 仅含 2022-2023 年旧文章）
+    parse_note: 2026-12-02 实测：公告列表为 WordPress + Ninja Table 静态表格（47 行），表头 Tajuk/Tarikh，标题与详情链接可解析；日期为表格第二列、格式 DD/MM/YYYY（如 30/11/2026），现用 parse.date_index=2 按列序号取日期，47/47 行可解析（页面本身无 RSS，/?feed=rss2 仅含 2022-2023 年旧文章）
     parse:
       item: "tbody tr"
       title: "td"
       link: "a::attr(href)"
+      date_index: 2
     aliases:
       - Jabatan Imigresen Malaysia
       - Immigration Department of Malaysia
@@ -170,10 +171,16 @@ sources:
     tier: official
     type: html
     url: https://www.imigrasi.go.id/
+    channel_url: https://www.imigrasi.go.id/berita
     interval: daily
     enabled: true
-    parse_status: unverified
-    parse_note: 2026-12-02 实测：/berita/ 列表结构可解析（标题/链接/日期可取，6 条中 5 条唯一），但同页混排 2020-2024 年旧闻与重复条目、无稳定分页，每次抓取几乎全部命中池内已有内容；/sitemap.xml 为静态服务页、/feed/ 与 /rss.xml 404、/siaran-pers/ 404。因内容陈旧且更新稀疏，暂不为启用（保留 unverified 即跳过），待站点提供分页/新闻专页后再说
+    parse_status: verified
+    parse_note: 2026-12-02 复测：条目容器须用 a.col-12.col-md-6.h-100.text-decoration-none（整卡即链接，需 fetch_updates 的 item 自身 href 兜底），h6 为标题、p.text-muted.mb-2 为日期，格式印尼语月份（13 Nov 2026 / 1 Mei 2026 / 11 Des 2025），首屏 6 条 6/6 可解析且全为 2025-12～2026-11 新稿，无旧闻混排（上一轮用 div.col-12 会混入侧栏/相关区块导致 2020-2024 旧闻与重复）。分页参数 /berita?page=N 有效（至少 10 页、每页 6 条、按时间倒序），但首屏已覆盖全部最新稿且站点更新稀疏，故只抓首屏、不加多页抓取（加分页需改抓取主干循环，收益不成比例）
+    parse:
+      item: "a.col-12.col-md-6.h-100.text-decoration-none"
+      title: "h6"
+      link: "a::attr(href)"
+      date: "p.text-muted.mb-2"
     aliases:
       - Direktorat Jenderal Imigrasi
       - Ditjen Imigrasi
