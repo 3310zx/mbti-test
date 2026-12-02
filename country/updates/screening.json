@@ -18,7 +18,8 @@
     "R6": { "single": -30, "multi": -40 },
     "R7": -25,
     "R8": -35,
-    "R9": -20
+    "R9": -20,
+    "R11": -35
   },
   "duplicate_action": "archive",
   "bands": {
@@ -86,6 +87,43 @@
         "\\bscandal\\w*\\b", "\\bfury\\b", "\\boutrage\\b", "\\bpanic\\b", "\\bcrackdown\\b",
         "\\bexodus\\b", "\\bbacklash\\b", "\\bnightmare\\b",
         "最差", "灾难", "崩盘", "大逃亡", "收割", "骗局", "愤怒", "恐慌", "抛售", "怒斥"
+      ]
+    },
+    "R11": {
+      "label": "官方行政通知",
+      "enabled": true,
+      "scope": ["official"],
+      "min_hits": 1,
+      "field": "title+excerpt",
+      "note": "仅对 scope 内来源（官方源直抓）生效：命中 patterns（行政通知特征）且未命中 exempt_patterns（政策变动词）时按 points 负向扣分；一旦命中 exempt_patterns 即豁免不扣分，保证真实的签证/居留/续签/入境禁令/费用/配额/法规修订/公民身份/生活成本门槛类变动不被误杀。匹配前对标题+摘要做去变音符的小写归一化，日文/希腊文同样可命中。",
+      "patterns": [
+        "採用", "面接", "(?<!意見)募集", "試験", "説明会", "入札", "調達", "見積",
+        "セミナー", "ヒアリング", "有識者会議", "懇談会", "メンテナンス", "フォーム",
+        "招聘", "面试", "笔试", "考试", "宣讲", "说明会", "招标", "投标", "中标", "采购",
+        "询价", "表单", "联系方式", "公示名单", "案件清单", "受理名单",
+        "recruitment", "job vacancy", "vacanc(?:y|ies)", "hiring", "briefing session",
+        "information session", "webinar", "tender", "procurement", "request for proposal",
+        "contact form", "web form", "feedback form",
+        "formulario", "contacto", "indisponivel", "candidaturas", "visita",
+        "λιστα", "συναντηση", "υπουργ", "παραδοση", "παραλαβ", "διακηρυξη", "διαγωνισμ",
+        "προσκληση", "δελτιο τυπου"
+      ],
+      "exempt_patterns": [
+        "\\bvisas?\\b", "\\bvisa[- ]free\\b", "\\bvistos?\\b",
+        "residence", "residency", "resident", "residencia", "permit", "\\bpermits?\\b",
+        "renewal", "renew", "renovacao", "renovacion", "extension", "extend",
+        "\\bfees?\\b", "\\bcharges?\\b", "\\btaxas?\\b", "\\bquotas?\\b", "\\bcaps?\\b",
+        "regulation", "regulamento", "\\blaws?\\b", "\\bleis?\\b", "\\blegal\\b",
+        "decreto", "decree", "amend", "legislation", "\\bprazos?\\b",
+        "citizenship", "naturali[sz]ation", "naturali[sz]e", "nacionalidade",
+        "\\bpassports?\\b", "\\bbans?\\b", "border", "threshold", "minimum income",
+        "income requirement", "work permit", "blue card", "asylum", "deport", "prorrogac",
+        "在留資格", "在留カード", "在留期間", "在留特別許可", "永住", "ビザ", "査証", "手数料",
+        "改正", "改定", "施行", "省令", "政令", "告示", "入管法", "法改正", "制度改正", "帰化",
+        "签证", "居留", "永居", "绿卡", "入籍", "归化", "费用", "手续费", "配额", "门槛",
+        "收入线", "法规", "修订", "修正案", "生效", "禁令", "入境", "边境", "实施细则", "政策调整",
+        "αδεια διαμονης", "αδεια παραμονης", "αδεια εργασιας", "θεωρησ", "βιζα", "νομο",
+        "κανονισμ", "παραταση", "ανανεωσ", "τελη", "ποσοστωσ", "υπηκοοτητ", "μεταναστευτικη πολιτικη"
       ]
     }
   }

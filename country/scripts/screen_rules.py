@@ -4,7 +4,7 @@
 
 职责：
   1. 读取候选池 JSON（fetch_updates.py 产出或历史 candidates.json）；
-  2. 按 R1-R10 规则做确定性打分（单条 < 1ms），输出 rule_score / rule_hits /
+  2. 按 R1-R11 规则做确定性打分（单条 < 1ms），输出 rule_score / rule_hits /
      contentious / duplicate_of / 数字密度；
   3. 按配置阈值三档分流：草稿区 / 观察区 / 归档；
   4. 按需生成分层抽样的 100 条人工标注集 CSV；
@@ -270,6 +270,22 @@ def normalize_text(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
+def normalize_wide(text):
+    """R11 专用宽口径归一化：保留全部文字体系（含希腊文/日文假名），统一小写并去变音符。
+
+    与 normalize_text 的差异：normalize_text 只保留 [0-9a-z] 与 CJK，希腊文会被整段
+    剥离，导致希腊语官方公告的行政词/政策词完全无法匹配。R11 词表跨语种，故单独
+    提供本函数：NFD 分解后去掉拉丁/希腊变音符号（U+0300-U+036F），再 NFC 合成——
+    日文浊音符 U+3099 不在剥离区间内，合成后日文原样保留；希腊文重音被去掉后，
+    大写无重音与小写带重音两种写法归一到同一形态（如 ΛΙΣΤΑ / λίστα → λιστα）。
+    """
+    text = unicodedata.normalize("NFD", text or "")
+    text = "".join(ch for ch in text if not ("\u0300" <= ch <= "\u036f"))
+    text = unicodedata.normalize("NFC", text).casefold()
+    text = re.sub(r"[^\w\u4e00-\u9fff]+", " ", text, flags=re.UNICODE)
+    return re.sub(r"\s+", " ", text).strip()
+
+
 def norm_url(url):
     url = (url or "").strip().lower()
     url = re.sub(r"^[a-z]+://", "", url)
@@ -342,6 +358,15 @@ class RuleEngine:
         self.rumor_patterns = compile_patterns(self.rules["R7"].get("patterns"))
         self.generic_patterns = compile_patterns(self.rules["R8"].get("patterns"))
         self.emotion_patterns = compile_patterns(self.rules["R9"].get("patterns"))
+
+        # R11：官方行政通知（P3 新增）。词表、分值、生效范围全部来自配置文件，
+        # 脚本内只保留“读不到配置就不启用”的兜底语义，不含任何硬编码分值/词条。
+        r11 = self.rules.get("R11") or {}
+        self.admin_enabled = bool(r11.get("enabled", False)) and "R11" in self.points
+        self.admin_patterns = compile_patterns(r11.get("patterns"))
+        self.exempt_patterns = compile_patterns(r11.get("exempt_patterns"))
+        self.admin_scope = [str(s).strip().lower() for s in (r11.get("scope") or [])]
+        self.admin_min_hits = int(r11.get("min_hits") or 1)
 
     # -- 单条打分 ---------------------------------------------------------
     def score(self, cand, reference_date):
@@ -439,6 +464,11 @@ class RuleEngine:
         else:
             hits.append(self._hit("R9", 0, "未命中情绪化表述"))
 
+        # R11：官方行政通知（仅 scope 内来源生效；命中政策词豁免）
+        wide_blob = normalize_wide((title + " " + excerpt).strip())
+        r11_hit = self._r11(tier, wide_blob)
+        hits.append(r11_hit)
+
         # R10：与已发布条目判重（headline_orig 与 title 都参与，二者取最大相似度）
         dup_of, dup_detail = self._check_duplicate(cand, blob, orig_blob)
         if dup_of:
@@ -460,6 +490,9 @@ class RuleEngine:
             "duplicate_of": dup_of,
             "source_tier": tier or "none",
             "source_id": cand.get("source_id") or (src or {}).get("id", ""),
+            "admin_notice": r11_hit.get("state", ""),
+            "admin_hits": r11_hit.get("admin_matches", []),
+            "admin_exempt_hits": r11_hit.get("exempt_matches", []),
             "number_signal_hits": len(r4["matches"]),
             "number_signal_hits_title": len(number_hits_title),
             "number_signal_hits_excerpt": len(r4["matches"]) - len(number_hits_title),
@@ -495,6 +528,50 @@ class RuleEngine:
         hit = self._hit(rule, points, detail)
         hit["matches"] = matches
         hit["capped"] = bool(matches) and len(matches) * per > cap
+        return hit
+
+    def _r11(self, tier, wide_text):
+        """R11 官方行政通知：scope 条件生效 + 政策词豁免。
+
+        state 取值（写入 rule_hits[].state 与顶层 admin_notice，便于报告与排查）：
+          disabled     配置未启用 R11
+          out_of_scope 来源层级不在 scope 内（默认只对 official 生效）
+          clean        未命中行政通知特征
+          exempt       命中行政特征但同时命中政策词，豁免不扣分
+          hit          命中行政特征且无政策词，按 points 反向扣分
+        """
+        spec = self.points.get("R11")
+        label = (self.rules.get("R11") or {}).get("label", "官方行政通知")
+        if not self.admin_enabled or spec is None:
+            hit = self._hit("R11", 0, "未启用")
+            hit["state"] = "disabled"
+            return hit
+        if tier not in self.admin_scope:
+            hit = self._hit("R11", 0, "来源层级 %s 不在 R11 scope 内，不适用"
+                            % (tier or "none"))
+            hit["state"] = "out_of_scope"
+            return hit
+        admin_matches = self._match_all(self.admin_patterns, wide_text)
+        exempt_matches = self._match_all(self.exempt_patterns, wide_text)
+        if len(admin_matches) < self.admin_min_hits:
+            hit = self._hit("R11", 0, "未命中%s特征" % label)
+            hit["state"] = "clean"
+            hit["admin_matches"] = []
+            hit["exempt_matches"] = exempt_matches
+            return hit
+        if exempt_matches:
+            hit = self._hit("R11", 0, "命中行政词（%s）但命中政策词（%s），豁免不扣分"
+                            % ("、".join(admin_matches[:3]),
+                               "、".join(exempt_matches[:3])))
+            hit["state"] = "exempt"
+            hit["admin_matches"] = admin_matches
+            hit["exempt_matches"] = exempt_matches
+            return hit
+        hit = self._hit("R11", int(spec), "%s特征 %d 处（%s），无政策词，反向扣分"
+                        % (label, len(admin_matches), "、".join(admin_matches[:4])))
+        hit["state"] = "hit"
+        hit["admin_matches"] = admin_matches
+        hit["exempt_matches"] = []
         return hit
 
     @staticmethod
@@ -648,7 +725,7 @@ def pick_reference_date(candidates, explicit):
 
 def count_rule_hits(results):
     stats = {}
-    for rule in ("R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10"):
+    for rule in ("R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R11", "R10"):
         stats[rule] = {"candidates": 0, "points": 0, "capped": 0, "duplicate": 0}
     for item in results:
         for hit in item["rule_hits"]:
@@ -938,8 +1015,9 @@ def build_report(results, stats, meta):
         "R8": "泛新闻 %d" % meta["points"]["R8"],
         "R9": "情绪化 %d" % meta["points"]["R9"],
         "R10": "已发布条目判重（强制归档）",
+        "R11": "官方行政通知 %d（仅 official，政策词豁免）" % meta["points"].get("R11", 0),
     }
-    for rule in ("R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10"):
+    for rule in ("R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R11", "R10"):
         row = stats[rule]
         add("| %s | %d | %s | %+d | %d | %s |"
             % (rule, row["candidates"], _pct(row["candidates"], total), row["points"],
