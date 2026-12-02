@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T15:03:16Z",
+  "generated_at": "2026-12-02T15:13:37Z",
   "branch": "drafts",
   "channel": "official",
   "cache_enabled": true,
@@ -50,9 +50,9 @@
       "transport": "curl",
       "attempts": 1,
       "items": 10,
-      "kept": 0,
-      "excerpt_ok": 0,
-      "url_resolved": 0,
+      "kept": 1,
+      "excerpt_ok": 1,
+      "url_resolved": 1,
       "history_preserved": true,
       "error": "",
       "snapshot": "country/updates/.cache/it-esteri-visto/20261202.txt",
@@ -164,9 +164,9 @@
       "transport": "curl",
       "attempts": 1,
       "items": 47,
-      "kept": 1,
+      "kept": 0,
       "excerpt_ok": 0,
-      "url_resolved": 1,
+      "url_resolved": 0,
       "history_preserved": true,
       "error": "",
       "snapshot": "country/updates/.cache/my-immi/20261202.txt",
@@ -186,17 +186,17 @@
       "name": "印度尼西亚移民总局",
       "type": "html",
       "url": "https://www.imigrasi.go.id/berita",
-      "http_status": 403,
-      "transport": "curl",
-      "attempts": 3,
+      "http_status": null,
+      "transport": "",
+      "attempts": 0,
       "items": 0,
       "kept": 0,
       "excerpt_ok": 0,
       "url_resolved": 0,
       "history_preserved": true,
-      "error": "HTTP 403",
       "snapshot": "",
-      "parse_status": "verified"
+      "parse_status": "unverified",
+      "error": "解析规则未验证（parse_status=unverified）：2026-12-02 复测：结构可低成本解析但 CI 出口 IP 被拦，暂不启用。①列表结构：/berita 首屏 6 张卡片均为 a.col-12.col-md-6.h-100.text-decoration-none（整卡即链接，需 item 自身 href 兜底），内层 h6 为标题、p.text-muted.mb-2 为日期（13 Nov 2026 / 1 Mei 2026 等印尼语月份，parse_date 可解析），本地 6/6 条 published_at 正确、全为 2025-12~2026-11 新稿，不含 2020-2024 旧闻（早期用 div.col-12 会混入侧栏区块才出现旧闻，已弃）；②分页：/berita?page=N 有效（至少 10 页、每页 6 条、时间倒序），但抓取层单源只取一个 channel_url，加分页需改主干循环，且首屏已覆盖最新稿、站点更新稀疏，收益不成比例故不加；③不启用原因：线上两次 workflow_dispatch（run 46908581042 / 46909858169）对 /berita 均稳定返回 HTTP 403（重试 2/2 后失败），同一请求头（浏览器 UA + Accept/Accept-Language）在本机为 200，判定为站点 WAF 拦截数据中心出口 IP，非 UA/选择器问题，低成本无法绕过；待站点放行 CI 出口或接入代理/镜像后再按上述规则启用，届时可直接置 verified"
     },
     {
       "channel": "official",
@@ -288,22 +288,20 @@
     "  [official] my-immi (html) https://www.imi.gov.my/index.php/en/news-announcement/",
     "    item 选择器命中 47 个容器",
     "    解析 47 条（排序=published_desc），采用 10 条（已达单源上限 10 条，其余本轮不采用）",
-    "  [official] id-imigrasi (html) https://www.imigrasi.go.id/berita",
-    "    重试 1/2：https://www.imigrasi.go.id/berita（HTTP 403）→ 等 1s",
-    "    重试 2/2：https://www.imigrasi.go.id/berita（HTTP 403）→ 等 2s",
-    "    失败：HTTP 403（保留历史，不写入新条目）",
+    "  [official] id-imigrasi (html) 跳过：解析规则未验证",
     "  [official] jp-moj-isa (html) https://www.moj.go.jp/isa/publications/newslist/index.html",
     "    item 选择器命中 69 个容器",
     "    解析 69 条（排序=published_desc），采用 10 条（已达单源上限 10 条，其余本轮不采用）",
     "  [official] kr-immigration (html) 跳过：解析规则未验证",
     "  [official] ae-icp (rss) https://icp.gov.ae/en/feed/",
     "    解析 10 条（排序=published_desc），采用 10 条",
-    "写入 country/updates/raw_candidates.json（池内 353 条，本次新增 1 条）"
+    "写入 country/updates/raw_candidates.json（池内 354 条，本次新增 1 条）"
   ],
   "official": {
     "sources_tested": 12,
     "added": 1,
     "duplicate_dropped": 58,
+    "date_backfilled": 9,
     "max_items_per_run_default": 10,
     "truncated_sources": [
       {
@@ -335,6 +333,26 @@
   },
   "added": 1,
   "pool": {
+    "total": 354,
+    "with_excerpt": 33,
+    "url_resolved": 125,
+    "by_source_tier": {
+      "none": 202,
+      "media": 10,
+      "aggregator": 17,
+      "official": 125
+    },
+    "by_fetched_via": {
+      "google_news": 229,
+      "html": 105,
+      "rss": 20
+    },
+    "by_origin": {
+      "legacy": 229,
+      "live": 125
+    }
+  },
+  "pool_before": {
     "total": 353,
     "with_excerpt": 32,
     "url_resolved": 124,
@@ -350,28 +368,8 @@
       "rss": 20
     },
     "by_origin": {
-      "live": 124,
-      "legacy": 229
-    }
-  },
-  "pool_before": {
-    "total": 352,
-    "with_excerpt": 32,
-    "url_resolved": 123,
-    "by_source_tier": {
-      "none": 202,
-      "media": 10,
-      "aggregator": 17,
-      "official": 123
-    },
-    "by_fetched_via": {
-      "google_news": 229,
-      "html": 103,
-      "rss": 20
-    },
-    "by_origin": {
-      "live": 123,
-      "legacy": 229
+      "legacy": 229,
+      "live": 124
     }
   }
 }
