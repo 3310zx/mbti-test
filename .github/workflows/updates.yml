@@ -1,27 +1,40 @@
 name: 国际动态候选抓取
 
-# 方案 B 半自动：每周抓一批候选新闻，人工核对后再并入 data.js
-# 本 workflow 只更新候选池 country/updates/candidates.json，不会改动线上 data.js
+# 方案 B 半自动：抓一批候选新闻，人工核对后再并入 data.js
+# 本 workflow 只更新候选池 country/updates/raw_candidates.json，不会改动线上 data.js
 # P0：候选池与草稿一律写在 drafts 分支。main 是 Pages 发布源，只允许出现
 # 已审核通过的 data.js / index.html，未核对内容与草稿不得进入 main。
+# P2：拆成两条互不影响的通道
+#   - google：周更，走 Google News RSS（覆盖聚合/媒体来源，量在，但拿不到官方原始链接）
+#   - official：日更，走 sources.yml 白名单直抓（rss / html / sitemap），补齐 official 来源
+# 两条通道各自独立 job，任一条失败不影响另一条，产物都只提交到 drafts。
 
 on:
   schedule:
-    # 每周一 01:00 UTC = 北京时间周一 09:00
+    # 周更通道：每周一 01:00 UTC = 北京时间周一 09:00
     - cron: '0 1 * * 1'
-  workflow_dispatch: {}   # 支持在 Actions 页面手动点一次
+    # 日更通道：每天 22:10 UTC = 北京时间次日 06:10
+    - cron: '10 22 * * *'
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: '要跑哪条通道（google / official / all）'
+        required: false
+        default: 'all'
 
 permissions:
   contents: write
 
 concurrency:
-  group: updates-fetch
+  group: updates-fetch-${{ github.event.schedule || inputs.channel || 'manual' }}
   cancel-in-progress: false
 
 jobs:
-  fetch:
+  # ---------------------------------------------------------------- 周更 RSS
+  fetch-google:
+    if: github.event.schedule != '10 22 * * *' && (inputs.channel == '' || inputs.channel == 'google' || inputs.channel == 'all')
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: 检出仓库（drafts 分支）
         uses: actions/checkout@v4
@@ -34,17 +47,60 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: 抓取候选
-        run: python3 country/scripts/fetch_updates.py
+      - name: 抓取候选（Google News 通道）
+        run: |
+          python3 country/scripts/fetch_updates.py \
+            --channel google \
+            --out country/updates/raw_candidates.json \
+            --report country/updates/fetch_report_google.json
 
       - name: 提交候选文件到 drafts 分支
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add country/updates/candidates.json
+          git add country/updates/raw_candidates.json country/updates/fetch_report_google.json
           if git diff --staged --quiet; then
             echo "候选无变化，跳过提交"
           else
-            git commit -m "chore(updates): 抓取国际动态候选 $(date -u +%Y-%m-%d)"
+            git commit -m "chore(updates): 周更抓取 Google News 候选 $(date -u +%Y-%m-%d)"
             git push origin HEAD:refs/heads/drafts
+          fi
+
+  # ------------------------------------------------------- 日更 官方源直抓
+  fetch-official:
+    if: github.event.schedule == '10 22 * * *' || inputs.channel == 'official' || inputs.channel == 'all'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: 检出仓库（drafts 分支）
+        uses: actions/checkout@v4
+        with:
+          ref: drafts
+          fetch-depth: 1
+
+      - name: 准备 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # parse_status 未验证的源由脚本自身跳过（不猜测选择器），
+      # 因此这一步只访问 sources.yml 里标记 verified 的官方源。
+      - name: 抓取候选（官方源直抓通道）
+        run: |
+          python3 country/scripts/fetch_updates.py \
+            --channel official \
+            --out country/updates/raw_candidates.json \
+            --min-gap 3 \
+            --report country/updates/fetch_report_official.json
+
+      - name: 提交候选文件到 drafts 分支
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add country/updates/raw_candidates.json country/updates/fetch_report_official.json
+          if git diff --staged --quiet; then
+            echo "候选无变化，跳过提交"
+          else
+            git commit -m "chore(updates): 日更抓取官方源候选 $(date -u +%Y-%m-%d)"
+            git push origin refs/heads/drafts
           fi

@@ -349,26 +349,44 @@ class RuleEngine:
         title = cand.get("title") or ""
         blob = normalize_text(title)
 
-        # R1 / R2：白名单来源
-        src, matched_by = lookup_source(self.index, cand.get("source", ""), cand.get("url", ""))
-        tier = (src or {}).get("tier", "")
+        # P2：摘要参与 R3/R4；headline_orig 参与 R10
+        excerpt = cand.get("excerpt") or ""
+        excerpt_blob = normalize_text(excerpt)
+        context_blob = (blob + " " + excerpt_blob).strip() if excerpt_blob else blob
+        orig_blob = normalize_text(cand.get("headline_orig") or "")
+
+        # R1 / R2：来源分级。P2 起优先采信抓取层写入的 source_tier，
+        # 缺失或为 none 时再回落到 sources.yml 的 name/alias/host 匹配。
+        tier = (cand.get("source_tier") or "").strip().lower()
+        declared = tier in ("official", "aggregator", "media")
+        src, matched_by = lookup_source(
+            self.index, cand.get("source") or cand.get("publisher") or "", cand.get("url", ""))
+        if declared:
+            matched_by = "抓取层 source_tier"
+            tier_name = cand.get("source_name") or (src or {}).get("name") or cand.get("publisher") or cand.get("source_id") or "抓取层标记"
+        else:
+            tier = (src or {}).get("tier", "")
+            tier_name = (src or {}).get("name", "")
         if tier == "official":
             hits.append(self._hit("R1", self.points["R1"],
-                                  "白名单官方源：%s（%s 匹配）" % (src["name"], matched_by)))
+                                  "白名单官方源：%s（%s 匹配）" % (tier_name, matched_by)))
         elif tier == "aggregator":
             hits.append(self._hit("R2", self.points["R2"],
-                                  "白名单汇总源：%s（%s 匹配）" % (src["name"], matched_by)))
+                                  "白名单汇总源：%s（%s 匹配）" % (tier_name, matched_by)))
         else:
             hits.append(self._hit("R1", 0, "来源不在白名单（tier=media 或表外）"))
 
-        # R3：主题词
-        topic_hits = self._match_all(self.topic_patterns, blob)
+        # R3：主题词（标题 + 摘要）
+        topic_hits = self._match_all(self.topic_patterns, context_blob)
         r3 = self._per_hit("R3", topic_hits, self.points["R3"])
+        r3["field"] = "title+excerpt" if excerpt_blob else "title"
         hits.append(r3)
 
-        # R4：数字信号
-        number_hits = self._match_all(self.number_patterns, blob)
+        # R4：数字信号（标题 + 摘要）
+        number_hits = self._match_all(self.number_patterns, context_blob)
+        number_hits_title = self._match_all(self.number_patterns, blob)
         r4 = self._per_hit("R4", number_hits, self.points["R4"])
+        r4["field"] = "title+excerpt" if excerpt_blob else "title"
         hits.append(r4)
 
         # R5：时效
@@ -421,18 +439,19 @@ class RuleEngine:
         else:
             hits.append(self._hit("R9", 0, "未命中情绪化表述"))
 
-        # R10：与已发布条目判重
-        dup_of, dup_detail = self._check_duplicate(cand, blob)
+        # R10：与已发布条目判重（headline_orig 与 title 都参与，二者取最大相似度）
+        dup_of, dup_detail = self._check_duplicate(cand, blob, orig_blob)
         if dup_of:
             hits.append(self._hit("R10", 0, dup_detail, duplicate=True))
         else:
             hits.append(self._hit("R10", 0, "未命中已发布条目"))
 
         total = sum(h["points"] for h in hits)
-        number_token_count = len(NUM_TOKEN_RE.findall(title))
+        scored_text = (title + " " + excerpt).strip()
+        number_token_count = len(NUM_TOKEN_RE.findall(scored_text))
         density = 0.0
-        if title:
-            density = round(len(r4["matches"]) * 100.0 / len(title), 2)
+        if scored_text:
+            density = round(len(r4["matches"]) * 100.0 / len(scored_text), 2)
 
         return {
             "rule_score": total,
@@ -440,11 +459,15 @@ class RuleEngine:
             "contentious": contentious,
             "duplicate_of": dup_of,
             "source_tier": tier or "none",
-            "source_id": (src or {}).get("id", ""),
+            "source_id": cand.get("source_id") or (src or {}).get("id", ""),
             "number_signal_hits": len(r4["matches"]),
+            "number_signal_hits_title": len(number_hits_title),
+            "number_signal_hits_excerpt": len(r4["matches"]) - len(number_hits_title),
             "number_token_count": number_token_count,
             "has_number": number_token_count > 0,
             "number_density": density,
+            "excerpt_len": len(excerpt),
+            "scored_text_len": len(scored_text),
             "age_days": age_days,
         }
 
@@ -495,8 +518,9 @@ class RuleEngine:
             return None
         return (reference_date - day).days
 
-    def _check_duplicate(self, cand, norm_title):
-        if not norm_title:
+    def _check_duplicate(self, cand, norm_title, norm_orig=""):
+        variants = [v for v in (norm_title, norm_orig) if v]
+        if not variants:
             return "", ""
         cand_url = norm_url(cand.get("url", ""))
         published_at = str(cand.get("published_at") or "")[:10]
@@ -511,9 +535,15 @@ class RuleEngine:
                     gap = 0
                 if gap > self.band_window_days:
                     continue
-            sim = similarity(norm_title, item["norm_headline"])
-            if sim >= self.dup_sim:
-                return item["headline"], "标题相似度 %.2f：%s" % (sim, item["headline"][:40])
+            best, best_src = 0.0, ""
+            for variant in variants:
+                cand_sim = similarity(variant, item["norm_headline"])
+                if cand_sim > best:
+                    best, best_src = cand_sim, variant
+            if best >= self.dup_sim:
+                label = "标题" if best_src == norm_title else "原文标题"
+                return item["headline"], "%s相似度 %.2f：%s" % (
+                    label, best, item["headline"][:40])
         return "", ""
 
 
@@ -529,6 +559,8 @@ def load_candidates(path):
 
 
 def candidate_id(cand, index):
+    if cand.get("id"):
+        return cand["id"]
     base = norm_url(cand.get("url", "")) or normalize_text(cand.get("title", ""))
     if not base:
         return "cand-%03d" % (index + 1)
@@ -563,20 +595,34 @@ def run_scoring(candidates, engine, reference_date):
     for index, cand in enumerate(candidates):
         normalized = {
             "title": cand.get("title", ""),
-            "source": cand.get("source", ""),
+            "headline_orig": cand.get("headline_orig", ""),
+            "excerpt": cand.get("excerpt", ""),
+            "source": cand.get("source", "") or cand.get("publisher", ""),
+            "publisher": cand.get("publisher", ""),
             "url": cand.get("url", ""),
+            "url_resolved": cand.get("url_resolved", None),
             "published_at": str(cand.get("published_at") or cand.get("date") or "")[:10],
             "query": cand.get("query", "") or cand.get("query_used", ""),
+            "source_id": cand.get("source_id", ""),
+            "source_tier": cand.get("source_tier", ""),
+            "fetched_via": cand.get("fetched_via", ""),
+            "content_hash": cand.get("content_hash", ""),
+            "origin": cand.get("origin", ""),
         }
         scored = engine.score(normalized, reference_date)
         band, reason = engine.band_of(scored)
         results.append({
             "id": candidate_id(cand, index),
             "title": normalized["title"],
+            "headline_orig": normalized["headline_orig"],
+            "excerpt": normalized["excerpt"],
             "source": normalized["source"],
             "url": normalized["url"],
+            "url_resolved": normalized["url_resolved"],
             "published_at": normalized["published_at"],
             "query": normalized["query"],
+            "fetched_via": normalized["fetched_via"],
+            "origin": normalized["origin"],
             "band": band,
             "band_reason": reason,
             **scored,
@@ -742,7 +788,8 @@ def build_report(results, stats, meta):
     lines = []
     add = lines.append
 
-    add("# country/updates 半自动流水线 P1：规则层与调阈报告")
+    add("# %s" % meta.get("report_title",
+                          "country/updates 半自动流水线 P1：规则层与调阈报告"))
     add("")
     add("- 生成时间：%s" % meta["generated_at"])
     add("- 输入候选池：`%s`（%d 条，发布时间 %s ~ %s）"
@@ -759,24 +806,46 @@ def build_report(results, stats, meta):
     base_counts = band_counts_at(results, meta["baseline_draft_min"], meta["baseline_watch_min"])
     add("## 0. 结论摘要")
     add("")
-    add("1. **方案原阈值 %d 分在本池命中 %d 条**（池内最高分 %d），说明该阈值是按“有摘要正文 + 官方源直接抓取”的理想输入设定的，对当前只有标题、且来源全部经 Google News 转发的存量池偏高；"
-        "直接沿用会让 P1 的分档结果全空，无法用于后续审核与调参。"
-        % (meta["baseline_draft_min"], base_counts["draft"], max(r["rule_score"] for r in results)))
+    if base_counts["draft"] == 0:
+        add("1. **方案原阈值 %d 分在本池命中 0 条**（池内最高分 %d），说明该阈值是按“有摘要正文 + 官方源直接抓取”的理想输入设定的，对当前输入偏高；"
+            "直接沿用会让分档结果全空，无法用于后续审核与调参。"
+            % (meta["baseline_draft_min"], max(r["rule_score"] for r in results)))
+    else:
+        add("1. **方案原阈值 %d 分在本池命中 %d 条**（池内最高分 %d）。"
+            % (meta["baseline_draft_min"], base_counts["draft"],
+               max(r["rule_score"] for r in results)))
     tier_cnt = {"official": 0, "aggregator": 0, "media": 0, "none": 0}
     for r in results:
         _t = r.get("source_tier") or "none"
         tier_cnt[_t] = tier_cnt.get(_t, 0) + 1
-    add("2. **来源分级（R1/R2）在存量池上几乎不生效**：R1 官方源命中 %d 条、R2 汇总源命中 %d 条；"
-        "来源分级实测为 official %d 条 / aggregator %d 条 / media %d 条 / tier=none %d 条。"
-        "原因是 %d 条全部来自 Google News RSS，只返回媒体发布者，官方部门站点不会出现在该通道；"
-        "R1 的 +%d 分实际要等 P2 启用 `sources.yml` 直抓官方源后才会生效。"
-        % (stats["R1"]["candidates"], stats["R2"]["candidates"],
-           tier_cnt.get("official", 0), tier_cnt.get("aggregator", 0),
-           tier_cnt.get("media", 0), tier_cnt.get("none", 0), total,
-           meta["points"]["R1"]))
-    add("3. **数字信号（R4）只命中 %d 条**：本池仅标题可用，而 R4 要求金额/期限/百分比/日期形态；"
-        "标题里的裸数字（如“10 Countries”）不计分，这是有意为之——裸数字不是可追溯事实。P2 接入 ≤600 字摘要后需重跑。"
-        % stats["R4"]["candidates"])
+    if tier_cnt.get("official", 0) == 0:
+        add("2. **来源分级（R1/R2）在本池上几乎不生效**：R1 官方源命中 %d 条、R2 汇总源命中 %d 条；"
+            "来源分级实测为 official %d 条 / aggregator %d 条 / media %d 条 / tier=none %d 条。"
+            "原因是候选全部来自 Google News RSS，只返回媒体发布者，官方部门站点不会出现在该通道；"
+            "R1 的 +%d 分要等启用 `sources.yml` 直抓官方源后才会生效。"
+            % (stats["R1"]["candidates"], stats["R2"]["candidates"],
+               tier_cnt.get("official", 0), tier_cnt.get("aggregator", 0),
+               tier_cnt.get("media", 0), tier_cnt.get("none", 0), meta["points"]["R1"]))
+    else:
+        add("2. **来源分级（R1/R2）已生效**：R1 官方源命中 %d 条、R2 汇总源命中 %d 条；"
+            "来源分级实测为 official %d 条 / aggregator %d 条 / media %d 条 / tier=none %d 条；"
+            "其中 official %d 条由 `sources.yml` 白名单直抓通道提供，R1 的 +%d 分不再空转。"
+            % (stats["R1"]["candidates"], stats["R2"]["candidates"],
+               tier_cnt.get("official", 0), tier_cnt.get("aggregator", 0),
+               tier_cnt.get("media", 0), tier_cnt.get("none", 0),
+               tier_cnt.get("official", 0), meta["points"]["R1"]))
+    _ex_with = meta.get("with_excerpt", 0)
+    _num_ex = sum(r.get("number_signal_hits_excerpt", 0) for r in results)
+    if _ex_with == 0:
+        add("3. **数字信号（R4）只命中 %d 条**：本池仅标题可用，而 R4 要求金额/期限/百分比/日期形态；"
+            "标题里的裸数字（如“10 Countries”）不计分，这是有意为之——裸数字不是可追溯事实。"
+            "接入 ≤600 字摘要后需重跑。"
+            % stats["R4"]["candidates"])
+    else:
+        add("3. **数字信号（R4）命中 %d 条**：本池 %d 条带摘要（覆盖率 %s），R4 在摘要上额外命中 %d 处，"
+            "带摘要条目平均 %d 条；标题里的裸数字（如“10 Countries”）仍不计分，因为裸数字不是可追溯事实。"
+            % (stats["R4"]["candidates"], _ex_with, _pct(_ex_with, total), _num_ex,
+               stats["R4"]["candidates"]))
     add("4. **噪音侧规则有效但需标注集验证**：R8 泛新闻命中 %d 条、R7 传闻命中 %d 条、R6 商业噪音命中 %d 条、R9 争议命中 %d 条；"
         "人工抽看 ≥%d 分区间仍混入“导购/榜单/家庭选择指南”类稿件，说明商业噪音与泛新闻词表偏窄，"
         "但本次**只调阈值、不改词表**——词表改动需 100 条标注集的证据支撑，留到 P1 回标之后。"
@@ -790,7 +859,7 @@ def build_report(results, stats, meta):
            meta["weekly_inflow"] * counts["watch"] / float(total)))
     add("")
 
-    add("## 1. 229 条实测分档")
+    add("## 1. %d 条实测分档" % total)
     add("")
     scores = [r["rule_score"] for r in results]
     base_draft, base_watch = meta["baseline_draft_min"], meta["baseline_watch_min"]
@@ -969,6 +1038,8 @@ def main():
                         help="报告中对比用的基线草稿区阈值（方案原值）")
     parser.add_argument("--baseline-watch-min", type=int, default=25,
                         help="报告中对比用的基线观察区阈值（方案原值）")
+    parser.add_argument("--report-title", default="",
+                        help="报告一级标题（默认沿用 P1 标题）")
     args = parser.parse_args()
 
     cfg = load_config(args.config)
@@ -1108,6 +1179,8 @@ def main():
             "duplicates": payload["summary"]["duplicates"],
             "recommendations": recommendations,
             "limitations": limitations,
+            "report_title": args.report_title,
+            "with_excerpt": sum(1 for r in results if (r.get("excerpt_len") or 0) > 0),
             "band_output": os.path.relpath(band_output, REPO_ROOT),
             "input_scored": os.path.relpath(args.output, REPO_ROOT),
             "csv_path": args.annotate_csv or "（本次未生成）",
@@ -1255,18 +1328,35 @@ def build_recommendations(results, stats, counts, weekly_inflow, cfg, source_ena
 def build_limitations(results, stats, cfg, dup_pairs):
     total = len(results)
     notes = []
-    notes.append(
-        "R10 目前只能与 `data.js` 的 13 条中文标题比对，而候选标题为英文原文："
-        "实测相似度均 <%.2f，本池判重命中 %d 条。判重能力实际由“URL 归一化 + 后续抓取时保留原文标题/摘要”承担，"
-        "建议 P2 在 `raw_candidates.json` 中增加 `headline_orig` 与 `excerpt` 字段后再复用本规则。"
-        % (cfg["thresholds"]["duplicate_similarity"],
-           sum(1 for r in results if r["duplicate_of"]))
-    )
-    notes.append(
-        "候选池只有标题、没有摘要正文，R3/R4 只能在标题上计分，"
-        "因此“数字密度”系统性偏低（%d 条含数字）。P2 接入 600 字摘要后需重跑一遍调阈。"
-        % sum(1 for r in results if r["has_number"])
-    )
+    dup_hits = sum(1 for r in results if r["duplicate_of"])
+    with_ex = sum(1 for r in results if (r.get("excerpt_len") or 0) > 0)
+    with_orig = sum(1 for r in results if (r.get("headline_orig") or "").strip())
+    if with_orig == 0:
+        notes.append(
+            "R10 只能与 `data.js` 已发布条目的中文标题比对，而候选标题为英文原文："
+            "本池判重命中 %d 条（阈值 %.2f）。判重实际由“URL 归一化 + content_hash 幂等”承担，"
+            "后续新增条目需带 `headline_orig` 才能让相似度在中英标题间可比。"
+            % (dup_hits, cfg["thresholds"]["duplicate_similarity"])
+        )
+    else:
+        notes.append(
+            "R10 用 `title` 与 `headline_orig` 双路与 `data.js` 已发布条目比对（取最大相似度，阈值 %.2f）："
+            "%d 条带原文标题，本池判重命中 %d 条。仍无法与中文标题跨语言比对，跨语言判重继续依赖 URL 归一化与 content_hash。"
+            % (cfg["thresholds"]["duplicate_similarity"], with_orig, dup_hits)
+        )
+    if with_ex == 0:
+        notes.append(
+            "候选池只有标题、没有摘要正文，R3/R4 只能在标题上计分，"
+            "因此“数字密度”系统性偏低（%d 条含数字）。接入 600 字摘要后需重跑一遍调阈。"
+            % sum(1 for r in results if r["has_number"])
+        )
+    else:
+        notes.append(
+            "R3/R4 已在“标题 + 摘要”上计分：%d/%d 条带非空摘要，R4 在摘要上额外命中 %d 处；"
+            "剩余 %d 条无摘要（官方列表页本身不提供摘要），其 R4 得分仍受标题长度限制。"
+            % (with_ex, total, sum(r.get("number_signal_hits_excerpt", 0) for r in results),
+               total - with_ex)
+        )
     notes.append(
         "池内近似重复（相似度 ≥%.2f）共 %d 对，说明 Google News 同一事件会被多家转载；"
         "在 P2 建草稿前必须按事件聚合，否则单事件会占满草稿区名额。"

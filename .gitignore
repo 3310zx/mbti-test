@@ -1,1 +1,6 @@
 .github/
+
+# P2 抓取快照（滚动保留 14 份，属运行时草稿产物，不入库）
+country/updates/.cache/
+__pycache__/
+*.pyc

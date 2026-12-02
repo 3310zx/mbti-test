@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-01T14:58:28Z",
-  "reference_date": "2026-11-29",
+  "generated_at": "2026-12-02T06:37:19Z",
+  "reference_date": "2026-12-02",
   "thresholds": {
     "draft_min": 30,
     "watch_min": 15,
@@ -9,10 +9,10 @@
   "bands": {
     "draft": {
       "label": "草稿区",
-      "count": 24,
+      "count": 22,
       "items": [
         {
-          "id": "uf20b1a3d5c",
+          "id": "u804dc5793f",
           "title": "Golden Visa and Citizenship by Investment Processing Times - IMI Daily",
           "source": "IMI Daily",
           "published_at": "2026-11-07",
@@ -24,7 +24,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "uc96ae12d17",
+          "id": "uc7ea22d1c4",
           "title": "Panama Investor and Retiree Visa Approvals Hit All-Time High With 2 Months to Go - IMI Daily",
           "source": "IMI Daily",
           "published_at": "2026-11-20",
@@ -36,7 +36,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u2889c385c9",
+          "id": "uf73bfa3926",
           "title": "Golden Visa Routes Tighten As EU Urges Changes To Some Citizenship Programs - Forbes",
           "source": "Forbes",
           "published_at": "2026-11-28",
@@ -48,7 +48,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u9d308d5beb",
+          "id": "u1b14a6a236",
           "title": "San Diego officials call for immigration policy changes after 8-year-old’s detention - Times of San Diego",
           "source": "Times of San Diego",
           "published_at": "2026-11-18",
@@ -60,7 +60,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u027c6f0e37",
+          "id": "u081565d420",
           "title": "Mexico: Online Immigration Appointment System Expanded to Additional Application Types - Fragomen",
           "source": "Fragomen",
           "published_at": "2026-11-02",
@@ -72,19 +72,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u2709ecc7af",
-          "title": "Hungary Proposes to Abolish Its Golden Visa Program from 2027 - IMI Daily",
-          "source": "IMI Daily",
-          "published_at": "2026-11-06",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQRGw1LTdtSTdiamNLcy1HVHh1S1JPNmVQNlVvV0VseFZzVl84UmlPaUNxNWRkV2loWVRrS1B4OWJ1TFJKNnMtdUV1SEpUU3NtVEMtNjBKZjBucVEwdlc5ZmRBZmMzb1oyaG9vSm5mMFJGQ3hiVGFoWUNjVXJ0U2hpcENOUG5GcGYxTV9XZzFSV2NKMlpPQWJ1S1JB?oc=5",
-          "rule_score": 32,
-          "rule_hits": "R2+12 R3+20",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u9b29099d6f",
+          "id": "ud50b4ac460",
           "title": "Spain Golden Visa Alternatives With and Without Relocating - IMI Daily",
           "source": "IMI Daily",
           "published_at": "2026-11-06",
@@ -96,7 +84,19 @@
           "duplicate_of": ""
         },
         {
-          "id": "uf7716850d7",
+          "id": "uffaaf4bc48",
+          "title": "Hungary Proposes to Abolish Its Golden Visa Program from 2027 - IMI Daily",
+          "source": "IMI Daily",
+          "published_at": "2026-11-06",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQRGw1LTdtSTdiamNLcy1HVHh1S1JPNmVQNlVvV0VseFZzVl84UmlPaUNxNWRkV2loWVRrS1B4OWJ1TFJKNnMtdUV1SEpUU3NtVEMtNjBKZjBucVEwdlc5ZmRBZmMzb1oyaG9vSm5mMFJGQ3hiVGFoWUNjVXJ0U2hpcENOUG5GcGYxTV9XZzFSV2NKMlpPQWJ1S1JB?oc=5",
+          "rule_score": 32,
+          "rule_hits": "R2+12 R3+20",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u150f2471ac",
           "title": "Portugal's Governing Parties Propose Tighter Golden Visa Fund Rules, New €250,000 Social Route - IMI Daily",
           "source": "IMI Daily",
           "published_at": "2026-11-09",
@@ -108,19 +108,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u95157375bc",
-          "title": "Christmas Travel While Your German Residence Permit Is Pending: Do You Need a Fiktionsbescheinigung? - Fragomen",
-          "source": "Fragomen",
-          "published_at": "2026-11-17",
-          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNYV8xNFB1NmFSVUwxcEo0WUVsUjVGb1VRcTA1WTIwM3pEOXNGMUtUMnNRZzBSWUpQX3o4V2p4ZG14M3VrVFY4TlhWbHNuUUp3cUdPa2l2bzZDbnRMTUtlVy1Kd3pROUxjR1k0cmJYeHI5TFlsNVpPbGlJUHhVOE9kYkNBbUZ3cHhNUzN1REl1bDh5a1g0?oc=5",
-          "rule_score": 32,
-          "rule_hits": "R2+12 R3+10 R5+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u3a4b79f77a",
+          "id": "ub39404fe83",
           "title": "Turkey Launches Investor Residence Permit From $150,000, No Property Purchase Needed - IMI Daily",
           "source": "IMI Daily",
           "published_at": "2026-11-18",
@@ -132,7 +120,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "uc15b5615b2",
+          "id": "u5108d214d7",
           "title": "9 Changes to Portugal's Golden Visa Citizenship Timeline Explained - The Portugal News",
           "source": "The Portugal News",
           "published_at": "2026-10-26",
@@ -144,7 +132,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u1aad15630b",
+          "id": "u53bc58a6db",
           "title": "Canada Visa Targets Digital Nomads To Work Remotely | Canada Immigration and Visa Information - Immigration.ca",
           "source": "Immigration.ca",
           "published_at": "2026-10-29",
@@ -156,7 +144,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "ue8eebdd576",
+          "id": "u1dc58af518",
           "title": "Czech Digital Nomad Visa 2026: Eligible Countries, Income, Routes and Application - Around Prague",
           "source": "Around Prague",
           "published_at": "2026-11-10",
@@ -168,19 +156,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u89c60f0e50",
-          "title": "AD to facilitate Golden Visa investment in social funds - Essential Business",
-          "source": "Essential Business",
-          "published_at": "2026-11-15",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPYlBXUW0yQnBtYU5NOEZ1d2lXQ0I4QUw2Rnp1YlhCa3VER3BrZ19FYmp5eUM3eVdKSDNyTFJ5MlFMVG1Ya0g5aDVzbk5zSVlyUFh3bzVCU2s0TXh2ODk1OXhNQTZQZkRfV2kzR05vSGV1SnZVNDc3N3BmWERNS2NrcHFjdFNLTDlwM0pzSkdzZ2dVY0EtUU5CaTdxdE91SHk0bWVR?oc=5",
-          "rule_score": 30,
-          "rule_hits": "R3+20 R5+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u353b8d8b92",
+          "id": "u103ce576e8",
           "title": "Portugal to Redirect Golden Visa Investments to Local Companies - Bloomberg.com",
           "source": "Bloomberg.com",
           "published_at": "2026-11-18",
@@ -192,7 +168,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "ub8013f92e8",
+          "id": "uba4dac6a1b",
           "title": "Italy Adds Accreditation Step for Investor Visa Platform - Erickson Immigration Group",
           "source": "Erickson Immigration Group",
           "published_at": "2026-11-18",
@@ -204,7 +180,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u2b3b36a2f9",
+          "id": "ubcb4e4d813",
           "title": "Portugal proposes tighter Golden Visa rules for investment funds - Idealista",
           "source": "Idealista",
           "published_at": "2026-11-19",
@@ -216,19 +192,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u12cca9dffe",
-          "title": "Government Proposes New Golden Visa Rules - portugal decoded",
-          "source": "portugal decoded",
-          "published_at": "2026-11-20",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE15OUFLUzA5Y1VEV2I5T1U5ejkwSVNkRXRjS3VNZ1pJaldQZzFEeUNwb215Y3lua0JkME01ZFUxWnV4RjVMU0dZT1Zhbk5KT2RQWE9MMmFNdzRYSk5ucGc3MWd4WWNTZXY5TkVrY0dmbXFVb21aOC0wWkVlS3cxZk0?oc=5",
-          "rule_score": 30,
-          "rule_hits": "R3+20 R5+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "uad0e95c0ce",
+          "id": "ub9f3841698",
           "title": "Türkiye Just Announced a New Golden Visa Starting at $150,000 - Condé Nast Traveler",
           "source": "Condé Nast Traveler",
           "published_at": "2026-11-20",
@@ -240,7 +204,19 @@
           "duplicate_of": ""
         },
         {
-          "id": "u733f9614d2",
+          "id": "udf5cc0638d",
+          "title": "Government Proposes New Golden Visa Rules - portugal decoded",
+          "source": "portugal decoded",
+          "published_at": "2026-11-20",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE15OUFLUzA5Y1VEV2I5T1U5ejkwSVNkRXRjS3VNZ1pJaldQZzFEeUNwb215Y3lua0JkME01ZFUxWnV4RjVMU0dZT1Zhbk5KT2RQWE9MMmFNdzRYSk5ucGc3MWd4WWNTZXY5TkVrY0dmbXFVb21aOC0wWkVlS3cxZk0?oc=5",
+          "rule_score": 30,
+          "rule_hits": "R3+20 R5+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u4082c3a3f5",
           "title": "D7 & Digital Nomad Visa Health Insurance Requirements in Portugal (2026) - The Portugal News",
           "source": "The Portugal News",
           "published_at": "2026-11-21",
@@ -252,7 +228,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "ubd26e41132",
+          "id": "u4853ac4345",
           "title": "Is Portugal's Golden Visa the right choice for your family? - The Portugal News",
           "source": "The Portugal News",
           "published_at": "2026-11-22",
@@ -264,7 +240,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u912b8e0791",
+          "id": "ue5d7f26fdb",
           "title": "Navigating International Mobility: A Complete Guide to the Mercan Greece Golden Visa - timesdaily.com",
           "source": "timesdaily.com",
           "published_at": "2026-11-24",
@@ -276,7 +252,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u32cab96281",
+          "id": "u156e9ff287",
           "title": "Croatia Digital Nomad Visa: Costs and Planning Guide - Global Advisory Experts",
           "source": "Global Advisory Experts",
           "published_at": "2026-11-26",
@@ -288,7 +264,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "uc05b845489",
+          "id": "ua2d68cc062",
           "title": "Korea to tighten visa checks on foreign entertainers to curb trafficking - The Korea Times",
           "source": "The Korea Times",
           "published_at": "2026-11-27",
@@ -303,10 +279,10 @@
     },
     "watch": {
       "label": "观察区",
-      "count": 56,
+      "count": 50,
       "items": [
         {
-          "id": "uf8e09fa3f9",
+          "id": "u88d586cb3a",
           "title": "5 Years Residence Permit Greece: 2026 Guide - Global Advisory Experts",
           "source": "Global Advisory Experts",
           "published_at": "2026-11-23",
@@ -318,7 +294,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u9c1689aebf",
+          "id": "uece2e1a79a",
           "title": "Americans May Have Only Five Months Before Portugal Tightens Its Golden Visa Fund Rules - IMI Daily",
           "source": "IMI Daily",
           "published_at": "2026-11-20",
@@ -330,7 +306,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u10c4cf8305",
+          "id": "u8aaa9cc028",
           "title": "Latvia: Wide-ranging Reforms Include Changing Temporary Residence Permit Grant Periods, Ending Two Residence-by-Investment Pathways - Fragomen",
           "source": "Fragomen",
           "published_at": "2026-10-27",
@@ -342,7 +318,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u7a9c2fcfdc",
+          "id": "u086019efb1",
           "title": "IMI Exclusive: Demand for Italy’s Investor Visa Has Nearly Tripled in Two Years - IMI Daily",
           "source": "IMI Daily",
           "published_at": "2026-11-03",
@@ -354,7 +330,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "uef9a13eaaf",
+          "id": "uf3dd31cf07",
           "title": "Oman: New Residence Permit and Workforce Rules for Investors and Property Owners in Special Economic Zones and Free Zones - Fragomen",
           "source": "Fragomen",
           "published_at": "2026-11-09",
@@ -366,19 +342,19 @@
           "duplicate_of": ""
         },
         {
-          "id": "uc1238c7b0b",
-          "title": "Greece 15% Property Transfer Tax for Non-EU Buyers - IMI Daily",
-          "source": "IMI Daily",
+          "id": "u9441216090",
+          "title": "Christmas Travel While Your German Residence Permit Is Pending: Do You Need a Fiktionsbescheinigung? - Fragomen",
+          "source": "Fragomen",
           "published_at": "2026-11-17",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxON1ZlbGY1dVBjRlVhWlpLYmZXZ3VZUExkd1d5UlNpVldvR1FzLVprVTVPTmhpdmliY3BYekZxVEdyNUNRSkRUTnJKUXRHNHkwZHZYYXEwcm5TczJ4RnVOUzN5SjdFZkVmb0dGV2ZuSHpvaExVUVM5MS1DYVhObmhuczY0MHQxaTFzblVGcktZRmtwSnRIdmNQb0F6cmFJeVRfOVRFMG1PaS0tYlN0WjhHRXpoa0N6QWpfNjI3aXl3?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNYV8xNFB1NmFSVUwxcEo0WUVsUjVGb1VRcTA1WTIwM3pEOXNGMUtUMnNRZzBSWUpQX3o4V2p4ZG14M3VrVFY4TlhWbHNuUUp3cUdPa2l2bzZDbnRMTUtlVy1Kd3pROUxjR1k0cmJYeHI5TFlsNVpPbGlJUHhVOE9kYkNBbUZ3cHhNUzN1REl1bDh5a1g0?oc=5",
           "rule_score": 22,
-          "rule_hits": "R2+12 R5+10",
+          "rule_hits": "R2+12 R3+10",
           "band_reason": "score",
           "contentious": false,
           "duplicate_of": ""
         },
         {
-          "id": "ueec38609e0",
+          "id": "u37f5d8c444",
           "title": "South Korea: ‘Visit Korea Year’ Temporarily Exempts 22 Countries from K-ETA - Fragomen",
           "source": "Fragomen",
           "published_at": "2026-11-25",
@@ -390,7 +366,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "uc2b0cdf406",
+          "id": "u1d075553dd",
           "title": "Italy Golden Visa Tax Benefits in 2026 - Expatica",
           "source": "Expatica",
           "published_at": "2026-10-26",
@@ -402,7 +378,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u3e11064a5f",
+          "id": "u16af7e435d",
           "title": "UAE Golden Visa Holders Can Seek Free Return Document After Passport Loss Abroad - NDTV Profit",
           "source": "NDTV Profit",
           "published_at": "2026-10-28",
@@ -414,19 +390,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "udb33017c4f",
-          "title": "Iceland Government Approves Major Residence Permit Bill - Erickson Immigration Group",
-          "source": "Erickson Immigration Group",
-          "published_at": "2026-10-28",
-          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZE1JWVdCWnFaV0V5eDBRUTNqZ3k3TUt3d0hqRFRtSUg3VzNUakU0QWtLUEZaOVhVcTBsMzBZUnhkVDJweHZLNFhZMGMzTmw5X3EyNFlsSldnLUNJakRZemhPWjdvdFhyNG91R3QzSXVVZU82cy03TWtnZ205dWJkdA?oc=5",
-          "rule_score": 20,
-          "rule_hits": "R3+20",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "ue9b26406b7",
+          "id": "u92641649b0",
           "title": "ANALYSIS: A New \"Golden Visa\" – The Argentina Version - Wealth Briefing",
           "source": "Wealth Briefing",
           "published_at": "2026-10-28",
@@ -438,7 +402,19 @@
           "duplicate_of": ""
         },
         {
-          "id": "u10cb7b81bb",
+          "id": "ub91e2e256e",
+          "title": "Iceland Government Approves Major Residence Permit Bill - Erickson Immigration Group",
+          "source": "Erickson Immigration Group",
+          "published_at": "2026-10-28",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZE1JWVdCWnFaV0V5eDBRUTNqZ3k3TUt3d0hqRFRtSUg3VzNUakU0QWtLUEZaOVhVcTBsMzBZUnhkVDJweHZLNFhZMGMzTmw5X3EyNFlsSldnLUNJakRZemhPWjdvdFhyNG91R3QzSXVVZU82cy03TWtnZ205dWJkdA?oc=5",
+          "rule_score": 20,
+          "rule_hits": "R3+20",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u5dd0f3918c",
           "title": "Argentina’s golden visa scheme aims to lure wealthy Chinese investors - South China Morning Post",
           "source": "South China Morning Post",
           "published_at": "2026-11-01",
@@ -450,7 +426,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u4375e36246",
+          "id": "u548340af31",
           "title": "Digital nomad visa France: your options in 2026 - Expatica",
           "source": "Expatica",
           "published_at": "2026-11-02",
@@ -462,7 +438,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u16042e0313",
+          "id": "u66d4330c7f",
           "title": "Belarusians should not expect faster processing of Polish residence permit applications, but the validity per - Наша Ніва",
           "source": "Наша Ніва",
           "published_at": "2026-11-03",
@@ -474,7 +450,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u6880dd1eb7",
+          "id": "u6bd1ce3cca",
           "title": "How much will I need to earn to apply for Spain's Digital Nomad Visa in 2027? - The Local Spain",
           "source": "The Local Spain",
           "published_at": "2026-11-03",
@@ -486,7 +462,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u8112f0fa66",
+          "id": "u9b9f2852ba",
           "title": "Digital Nomad Visa Portugal 2026: D8 Requirements, Simplified - Portugalist",
           "source": "Portugalist",
           "published_at": "2026-11-03",
@@ -498,31 +474,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u76bb43a49f",
-          "title": "International students face anxiety over visa policy changes - The Miscellany News",
-          "source": "The Miscellany News",
-          "published_at": "2026-11-05",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMUhVd2s3bHhseUdabW05dHdqMktYR0VYSmdZMEQzRXJmb0ROT2ExeHFtaTRtVGFfanFoalk5REFiTnFtNGdqaEtYWnFRYWtQMXowTUhXXzNGM0pSX2NYWW1lQXBwa1kwSEw3MTFFZ01ybGJRMlVVcFNnNUdLSkRFeF9XZ2k0REhOYTRGUGJxbDBmdHBGRUV2VXduTDJtX2lyTHZheFNBdw?oc=5",
-          "rule_score": 20,
-          "rule_hits": "R3+20",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "ua5bad57b5b",
-          "title": "Philippines embassy in Washington hopes for immigration policy changes - Philstar.com",
-          "source": "Philstar.com",
-          "published_at": "2026-11-05",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPa19jOTdLWm9Sd0hkS2x3Uml3MW1FUjFmXzV1dkUwODR4aDhSZWZMM0cyTm9BTmZ4QjRpdTA3MUlNQ0JxbTl2WGY3RGZ5V1MzSC1wdGxvVGlIc1JzdFJOamhJd3FKckNfOWQ2WkM5bm9OazBJdmNvXy1qaUwxZkpqVnctdDFXaTdISUFxUjdZVVdiQk9MaHo5b0tDMHlSNFlneldIRVB2MHpaYjZoQ0VQU0NzRF9SbFlP0gG_AUFVX3lxTE84dUY4enhIVENMMnF2Vmx1R0dWRDFxdENvX0JpQW9IQWkwOGJLZnh0NWpVdFJqRzBxeWd2ZnZ2emJERlhrZ1NuZlVULTZFY2ZYRzY3aVM2aVNuYmlVTUFXY0g2dGtCXzRZNVZrcTV0VVpKRFRTRncyZnFlRnBVMmZ0Sl9jeTlmdC1wUW5neHJUSGdkWlNWTFU4bUxGb1ROcG9zRU1uTURkWm1Dd3F4bUw5dk1XSmd5Z09lTW13dU9N?oc=5",
-          "rule_score": 20,
-          "rule_hits": "R3+20",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "ude955bdf21",
+          "id": "u2ec8966bc4",
           "title": "Japan – Revised Eligibility Criteria for Permanent Residence to Take Effect in April 2027 - WR Immigration",
           "source": "WR Immigration",
           "published_at": "2026-11-05",
@@ -534,7 +486,31 @@
           "duplicate_of": ""
         },
         {
-          "id": "ue9b4f9e7fd",
+          "id": "u3fabf8ea98",
+          "title": "International students face anxiety over visa policy changes - The Miscellany News",
+          "source": "The Miscellany News",
+          "published_at": "2026-11-05",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMUhVd2s3bHhseUdabW05dHdqMktYR0VYSmdZMEQzRXJmb0ROT2ExeHFtaTRtVGFfanFoalk5REFiTnFtNGdqaEtYWnFRYWtQMXowTUhXXzNGM0pSX2NYWW1lQXBwa1kwSEw3MTFFZ01ybGJRMlVVcFNnNUdLSkRFeF9XZ2k0REhOYTRGUGJxbDBmdHBGRUV2VXduTDJtX2lyTHZheFNBdw?oc=5",
+          "rule_score": 20,
+          "rule_hits": "R3+20",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u7c2ded8567",
+          "title": "Philippines embassy in Washington hopes for immigration policy changes - Philstar.com",
+          "source": "Philstar.com",
+          "published_at": "2026-11-05",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPa19jOTdLWm9Sd0hkS2x3Uml3MW1FUjFmXzV1dkUwODR4aDhSZWZMM0cyTm9BTmZ4QjRpdTA3MUlNQ0JxbTl2WGY3RGZ5V1MzSC1wdGxvVGlIc1JzdFJOamhJd3FKckNfOWQ2WkM5bm9OazBJdmNvXy1qaUwxZkpqVnctdDFXaTdISUFxUjdZVVdiQk9MaHo5b0tDMHlSNFlneldIRVB2MHpaYjZoQ0VQU0NzRF9SbFlP0gG_AUFVX3lxTE84dUY4enhIVENMMnF2Vmx1R0dWRDFxdENvX0JpQW9IQWkwOGJLZnh0NWpVdFJqRzBxeWd2ZnZ2emJERlhrZ1NuZlVULTZFY2ZYRzY3aVM2aVNuYmlVTUFXY0g2dGtCXzRZNVZrcTV0VVpKRFRTRncyZnFlRnBVMmZ0Sl9jeTlmdC1wUW5neHJUSGdkWlNWTFU4bUxGb1ROcG9zRU1uTURkWm1Dd3F4bUw5dk1XSmd5Z09lTW13dU9N?oc=5",
+          "rule_score": 20,
+          "rule_hits": "R3+20",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u80cdd7c13a",
           "title": "Greece’s property market in 2026: Prices, investment locations and Golden Visa opportunities - AZ Big Media",
           "source": "AZ Big Media",
           "published_at": "2026-11-05",
@@ -546,7 +522,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "ub064222533",
+          "id": "ucad7fecf05",
           "title": "Barbados – Immigration Policy Rules Out Citizenship by Investment - NY Carib News",
           "source": "NY Carib News",
           "published_at": "2026-11-06",
@@ -558,7 +534,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u4c2e14f33d",
+          "id": "u27f9fe993a",
           "title": "Portugal Golden Visa: What U.S. investors should know about funds and cultural contributions - AZ Big Media",
           "source": "AZ Big Media",
           "published_at": "2026-11-07",
@@ -570,7 +546,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u6ed58389f0",
+          "id": "u2b56f217dc",
           "title": "India simplifies visa rules, cuts application fields by up to 70% - Human Resources Online",
           "source": "Human Resources Online",
           "published_at": "2026-11-12",
@@ -582,7 +558,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u6772a006b0",
+          "id": "u213f18fcdd",
           "title": "Portugal Golden Visa 2026 : Complete Guide to EU Residency - Get Golden Visa",
           "source": "Get Golden Visa",
           "published_at": "2026-11-13",
@@ -594,19 +570,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u686008b05d",
-          "title": "Thousands of Finnish residence permit applications exceed legal deadlines - Helsinki Times",
-          "source": "Helsinki Times",
-          "published_at": "2026-11-13",
-          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOSjdIam5lRnc5SlRtbnFURTFCbXhrMm82aVJQcU5NQVdUZEVxdVJHUTZGbkhldVRZXzllQ3liQ3M5NzVXV3UwYU5ZbGFoVmdXaGNCckZXZXVvQ3I3bVUzc1p0VkFUNVB0SmxTWF9NUDdXNEtzdjRwTW5vWnFmZVpkeU1sTkJWZWV5aUZ4T1M2MWs1STBKZTcxSjFJZU9fZi1KcEM2S0VWdmtzWDlsSXJIbE9WZHhUaEpYT2RHb3pmNjVnWWljeGsydXpYWUxZZW9BeFpudDN0RVk0SzQ?oc=5",
-          "rule_score": 20,
-          "rule_hits": "R3+20",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "uefd4949229",
+          "id": "u2ab7f1af49",
           "title": "Digital Nomad Visa in Italy - Expatica",
           "source": "Expatica",
           "published_at": "2026-11-13",
@@ -618,91 +582,31 @@
           "duplicate_of": ""
         },
         {
-          "id": "uf3e7c5e30c",
-          "title": "How immigration policy plays out after Democrats sweep elections - The Washington Post",
-          "source": "The Washington Post",
+          "id": "u3a1a3256a0",
+          "title": "Thousands of Finnish residence permit applications exceed legal deadlines - Helsinki Times",
+          "source": "Helsinki Times",
+          "published_at": "2026-11-13",
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOSjdIam5lRnc5SlRtbnFURTFCbXhrMm82aVJQcU5NQVdUZEVxdVJHUTZGbkhldVRZXzllQ3liQ3M5NzVXV3UwYU5ZbGFoVmdXaGNCckZXZXVvQ3I3bVUzc1p0VkFUNVB0SmxTWF9NUDdXNEtzdjRwTW5vWnFmZVpkeU1sTkJWZWV5aUZ4T1M2MWs1STBKZTcxSjFJZU9fZi1KcEM2S0VWdmtzWDlsSXJIbE9WZHhUaEpYT2RHb3pmNjVnWWljeGsydXpYWUxZZW9BeFpudDN0RVk0SzQ?oc=5",
+          "rule_score": 20,
+          "rule_hits": "R3+20",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u087b3231bc",
+          "title": "AD to facilitate Golden Visa investment in social funds - Essential Business",
+          "source": "Essential Business",
           "published_at": "2026-11-15",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQRmM0cW1WVkhWaWlPV0Jkd2lNNTNjbG0xak5CQUpueEoxOVpuSktaLWFkZTc5dVdpOVdobGY4OE8tVnNKdW1yQzBMS3Rvbjc1am5idW1XZlJRQ3Y2ZlBMeE9Ba2x4WU1icDNvazBGOUNTMTQ5eVJoZWxEcXNhSE84cjVPQTNJb1ZQZUNxZHJCNE5HMkNRV2pUUi0yVEpCdzhpT0YwQW9BS0tBdlRuS3lTV3VCWkRac3ZwdVJJ?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPYlBXUW0yQnBtYU5NOEZ1d2lXQ0I4QUw2Rnp1YlhCa3VER3BrZ19FYmp5eUM3eVdKSDNyTFJ5MlFMVG1Ya0g5aDVzbk5zSVlyUFh3bzVCU2s0TXh2ODk1OXhNQTZQZkRfV2kzR05vSGV1SnZVNDc3N3BmWERNS2NrcHFjdFNLTDlwM0pzSkdzZ2dVY0EtUU5CaTdxdE91SHk0bWVR?oc=5",
           "rule_score": 20,
-          "rule_hits": "R3+10 R5+10",
+          "rule_hits": "R3+20",
           "band_reason": "score",
           "contentious": false,
           "duplicate_of": ""
         },
         {
-          "id": "ud427db6378",
-          "title": "Do US Citizens Need a Visa for Europe? - Kiplinger",
-          "source": "Kiplinger",
-          "published_at": "2026-11-16",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSTQ2aV96TE83NkNZQzA0clNRZm92U01TVDRaWm5rUWM3a0QtYTY5Q2pfX1FfbWJIcnlsNDF5U29FNVF6SnpCaTVIdk03Y2Utb1owLWFDcEVDZllqU00xcWRKWnViQ0Rhai02cUlib3l3THFFTy1fVHB6ZzFMelRlU2pkdWZaRVlxVEw0VnVjQzBkd0NsVzFQYg?oc=5",
-          "rule_score": 20,
-          "rule_hits": "R3+10 R5+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u04ad1ccf9f",
-          "title": "St. Kitts and Nevis to phase out citizenship by investment program - Caribbean National Weekly",
-          "source": "Caribbean National Weekly",
-          "published_at": "2026-11-17",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNMDFJazRMczlmc0x1eExVbHRNejhfSWJjOVVYOFNLZDhtUlRqS0xKVWE4ZzEyUF85aFF5cU8wYkRxY0JVTnlNWlNBS2JSRnFZYzZPWVBrcThfaktQX2xneVpsUkVLUEJ5MzFkQ09pVS1BdXFqVWY5SUVoR2tBanVFeUtoOGtXRnd3Wml1bGVxWmlPUW1JNzNlTHp1bVpnbWNpNWRnREhFVi1xV1gwOUQzMg?oc=5",
-          "rule_score": 20,
-          "rule_hits": "R3+10 R5+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u34a40503c6",
-          "title": "US judge strikes down new visa rules for foreign students, journalists - Free Malaysia Today",
-          "source": "Free Malaysia Today",
-          "published_at": "2026-11-17",
-          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOLTBQVm82VW94V0Fkb1RSdG5xTlE4S3ptZTVFVVpsVUdhbTBoM1o1V0txdE4zMWwwbUFpYXJ5VzhuWXdkYUprVFhwX2JrM0RiQVNwQURZZWJ5MWhWYy15OV82S3ZPOUVJdjlzdUt0NlRfT0N6bEJZdUV6bV9SZng1Si1pNFJuMURpekZxLTRmMlZ5akoyV1k3d2xpQmVTVEtNcTdoUXNveG1XMzVIZ1NNemY4SEl4cUV0WU1aMEVHTHZyQUxGS0VXM2xDejFLUQ?oc=5",
-          "rule_score": 20,
-          "rule_hits": "R3+10 R5+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u6f97162a56",
-          "title": "Caribbean nations fear economic impact of shuttering citizenship program after EU threats - The Guardian",
-          "source": "The Guardian",
-          "published_at": "2026-11-17",
-          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNTXV1SnAtdEs4M3pWSFB6NlV0clZPR1VNWWNSSWlZMHd6c1RONEtCRnFCWUc5dFI3WW81QUt1WVNrUDZCMm42RWMzWmR4dVViZHBZM2ZOQkZmMnZUWWJPd1R6anpxUkQ5SkJSaWV4czN0ZlZyX0taa2hUUC1hZ2tVb2lFTXg2Mm5ObVh3?oc=5",
-          "rule_score": 20,
-          "rule_hits": "R3+10 R5+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "uab150830da",
-          "title": "What the Au Pair Program Reveals About America’s Changing Immigration System - International Relations Review",
-          "source": "International Relations Review",
-          "published_at": "2026-11-17",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOai0wZ0V5TXVRdUFwQl82NWJVOVlDeTVlUDdheEFIcDRDd2E0RjNKT3loMDRVYUU1NkdsQjJvS1BCWk1NTlhDalRjcDJoS1BPMEhVbDc0MjZQOFBEVzVydFVLMnltaVE5YmhFOExXWkgweUhVbGEwa1pucXpKUlc4VWJJMzcwVnpUTWZpWWpwaUxwLTdEclVxSzFjbjNoNHV1X0loZzcxQ3hHdFFjMVVSX2hYS01MV1FQczcxQQ?oc=5",
-          "rule_score": 20,
-          "rule_hits": "R3+10 R5+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "ud78e9fb58c",
-          "title": "Norfolk holidaymaker says visa error blocked entry to Italy - BBC",
-          "source": "BBC",
-          "published_at": "2026-11-17",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1nNDdjSzZnM05YTWhIOUNiUmR3clZzTEJidUoxemZReURGSHd0YU42OE8xR0ZQdkREVnhQTzdzYWRCQ3pHMWllVHlxVU9iREFwcHFUTmtWdU1HNHc?oc=5",
-          "rule_score": 20,
-          "rule_hits": "R3+10 R5+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u2c8f26d4ea",
+          "id": "uca0380e620",
           "title": "Trump Administration Blocked from Ending ‘Duration of Status’ Immigration Policy - AIP.ORG",
           "source": "AIP.ORG",
           "published_at": "2026-11-18",
@@ -714,7 +618,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u14dda06d7e",
+          "id": "u24ef2b5c70",
           "title": "How to Retire in Uruguay: Costs, Visas and More - SmartAsset.com",
           "source": "SmartAsset.com",
           "published_at": "2026-11-19",
@@ -726,43 +630,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u657a23fc1f",
-          "title": "Rep. María Elvira Salazar (R) on Trump’s immigration policy - The Washington Post",
-          "source": "The Washington Post",
-          "published_at": "2026-11-19",
-          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPNUhWLXBQLUtoSldudElYcGJudVloallETkxuMHVTcnByLVFscVJtcllwUlV4YXJWRnJuUkVQSlN5bjZzcnlVbFJhTjNxaVlEYkZVclBDaWxNei1HREtzUHhJVXpNbHVnSi1ybzJJaW52ZFRxNWV3OGVjeDJGTmMxVGlPOXhLWFdkR1YxOW5IblBPQzB2OU1nU2xaeGZhTjJBVm9RUXBYZ0FmeGo3dWpLOTNZbzdPeEhQbTAzdmZITTk4QzlqZk5FdThpeWczX1dCUVlEbDNWbUtTUkNDMklBX1daWHk3NGZ5ejNHYk1vQ1dkZw?oc=5",
-          "rule_score": 20,
-          "rule_hits": "R3+10 R5+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u8f6bdd9e47",
-          "title": "Visa Brings the Future of Commerce to Life at Singapore FinTech Festival 2026 - ANTARA News",
-          "source": "ANTARA News",
-          "published_at": "2026-11-19",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQU1kyc2RWSEJVMldDa19QS2twMUlTYjlYeTZsRkx0cTZkZlZTYjJjczNRUmRPLXFrYkVHUDNzMk8wSTBtcDNUcHU3c2VoTjF2Wng4M3RjeGR0TjlSMWhVbnZXcXpWNHdGRzBJWndKTS01QnY5b2QzVUxFTG5ROWZQZlJna3NuRkhBY0JuWlFySEs3N29BMzdrVE5WdmdtMDc4NFIyLU9jU1dMREwtYlpWZWNJOHAxTWVsTExn0gG7AUFVX3lxTFBTWTJzZFZIQlUyV0NrX1BLa3AxSVNiOVh5NmxGTHRxNmRmVlNiMmNzM1FSZE8tcWtiRUdQM3MyTzBJMG1wM1RwdTdzZWhOMXZaeDgzdGN4ZHROOVIxaFVudldxelY0d0ZHMElad0pNLTVCdjlvZDNVTEVMblE5ZlBmUmdrc25GSEFjQm5aUXJISzc3b0EzN2tUTlZ2Z20wNzg0UjItT2NTV0xETC1iWlZlY0k4cDFNZWxMTGc?oc=5",
-          "rule_score": 20,
-          "rule_hits": "R3+10 R5+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "uc31326693d",
-          "title": "Portugal Job Search Visa: 2026 Rules and Alternatives - Expatica",
-          "source": "Expatica",
-          "published_at": "2026-11-19",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9ncUxpOVFPdlVkc01vb1lsdWZoLUZiTUFPQWRJeERHWEIxVV80ZFNacTl4UnM3S0kteE9Nd3l4LU04ZFdRRm1KOUtxQm43dDllYV9ucmNJeURTemlaWm5jYXlfNWE1YkxGb3VGMHVRNV9sNFVQU05BNG9FVDVtRlU?oc=5",
-          "rule_score": 20,
-          "rule_hits": "R3+10 R5+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "ucf98002cd8",
+          "id": "u4236089015",
           "title": "JD Vance slams GOP governor’s call for immigration reform as ‘morally and electorally disastrous’ - Politico",
           "source": "Politico",
           "published_at": "2026-11-19",
@@ -774,7 +642,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "ue08bd1e2b8",
+          "id": "u503ce50f61",
           "title": "New Policy Brief Finds Major Health Care Policy Changes Already Affecting Community Health Centers Nationwide | Newswise - Newswise",
           "source": "Newswise",
           "published_at": "2026-11-19",
@@ -786,7 +654,43 @@
           "duplicate_of": ""
         },
         {
-          "id": "u535a3560bf",
+          "id": "u50795db9b1",
+          "title": "Rep. María Elvira Salazar (R) on Trump’s immigration policy - The Washington Post",
+          "source": "The Washington Post",
+          "published_at": "2026-11-19",
+          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPNUhWLXBQLUtoSldudElYcGJudVloallETkxuMHVTcnByLVFscVJtcllwUlV4YXJWRnJuUkVQSlN5bjZzcnlVbFJhTjNxaVlEYkZVclBDaWxNei1HREtzUHhJVXpNbHVnSi1ybzJJaW52ZFRxNWV3OGVjeDJGTmMxVGlPOXhLWFdkR1YxOW5IblBPQzB2OU1nU2xaeGZhTjJBVm9RUXBYZ0FmeGo3dWpLOTNZbzdPeEhQbTAzdmZITTk4QzlqZk5FdThpeWczX1dCUVlEbDNWbUtTUkNDMklBX1daWHk3NGZ5ejNHYk1vQ1dkZw?oc=5",
+          "rule_score": 20,
+          "rule_hits": "R3+10 R5+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u7b6da2ff3a",
+          "title": "Portugal Job Search Visa: 2026 Rules and Alternatives - Expatica",
+          "source": "Expatica",
+          "published_at": "2026-11-19",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9ncUxpOVFPdlVkc01vb1lsdWZoLUZiTUFPQWRJeERHWEIxVV80ZFNacTl4UnM3S0kteE9Nd3l4LU04ZFdRRm1KOUtxQm43dDllYV9ucmNJeURTemlaWm5jYXlfNWE1YkxGb3VGMHVRNV9sNFVQU05BNG9FVDVtRlU?oc=5",
+          "rule_score": 20,
+          "rule_hits": "R3+10 R5+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "ub9406a2003",
+          "title": "Visa Brings the Future of Commerce to Life at Singapore FinTech Festival 2026 - ANTARA News",
+          "source": "ANTARA News",
+          "published_at": "2026-11-19",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQU1kyc2RWSEJVMldDa19QS2twMUlTYjlYeTZsRkx0cTZkZlZTYjJjczNRUmRPLXFrYkVHUDNzMk8wSTBtcDNUcHU3c2VoTjF2Wng4M3RjeGR0TjlSMWhVbnZXcXpWNHdGRzBJWndKTS01QnY5b2QzVUxFTG5ROWZQZlJna3NuRkhBY0JuWlFySEs3N29BMzdrVE5WdmdtMDc4NFIyLU9jU1dMREwtYlpWZWNJOHAxTWVsTExn0gG7AUFVX3lxTFBTWTJzZFZIQlUyV0NrX1BLa3AxSVNiOVh5NmxGTHRxNmRmVlNiMmNzM1FSZE8tcWtiRUdQM3MyTzBJMG1wM1RwdTdzZWhOMXZaeDgzdGN4ZHROOVIxaFVudldxelY0d0ZHMElad0pNLTVCdjlvZDNVTEVMblE5ZlBmUmdrc25GSEFjQm5aUXJISzc3b0EzN2tUTlZ2Z20wNzg0UjItT2NTV0xETC1iWlZlY0k4cDFNZWxMTGc?oc=5",
+          "rule_score": 20,
+          "rule_hits": "R3+10 R5+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u421122c344",
           "title": "Malaysia to end visa-free entry for Indians from January 2027: New rules and key dates - Gulf News",
           "source": "Gulf News",
           "published_at": "2026-11-20",
@@ -798,19 +702,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u3e98eea564",
-          "title": "Immigration Law Greece: Law 5275/2026 Explained - Global Advisory Experts",
-          "source": "Global Advisory Experts",
-          "published_at": "2026-11-23",
-          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOeTU4dDA0ZlJJLXVUSXplRVBTcEVXbURlN0p3enFvTFBHWTVyRFdIUHlDSFVsLXNQcTc5SHJaLWZuQ3dNQ0F3cnNHRGxLN0NkZVVfczZLa2lScnFuVGlDMU56dThoSlVIZzN0VUY2bzU5bi1tSTNULW1Ia1J1MkN5aw?oc=5",
-          "rule_score": 20,
-          "rule_hits": "R3+10 R5+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u71e1c66e73",
+          "id": "u3f5fc1b434",
           "title": "Indian nationals need a visa to enter Malaysia from 2027 - KarloBag.eu",
           "source": "KarloBag.eu",
           "published_at": "2026-11-23",
@@ -822,31 +714,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u9a9130da05",
-          "title": "Visa links agentic risk with resilience in Singapore - QA Financial",
-          "source": "QA Financial",
-          "published_at": "2026-11-23",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMUsyc1RTTnRVUW9QdWFDbkt5NXVGRFJiRHFLeFl6dkROSDR3NUNnVFNoRkZyRGk1OW96dm40LUk3QWZTOWRmNXdIV3ZDNjlRRDlCaDBRRmdiWUl0RkduM1hDVmRFVTdnbWJZQnRtTkpMZ1VQYmQ0Rmg2LWo2WGdvSWtuSV9CMW1PNGxGZ0Vhc0hYZw?oc=5",
-          "rule_score": 20,
-          "rule_hits": "R3+10 R5+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "ua2ded46839",
-          "title": "Liechtenstein Residence Permit Lottery: How the Draw Works - deeparrival.com",
-          "source": "deeparrival.com",
-          "published_at": "2026-11-23",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPRW1WVV9tQzNPX3NzNjhRaEVCR1JBU0dtNFBOYWVIQkkxTGVMc1pjZVY0d043bUNsSUJKcjNDOWlDWUNJUldLY25qQlZaUS1XZVo1RkdkTnduMW9YbXN6VU82TktqM3kyVEo1emNtNGhCVkRGOGtaZFlxMkhMd0V1dzg2OUJKQWlGSmFJcUlJMDY0Z01sblUza1VwWEdsMDAxcFRsOEpTVDBKN3ZoMGNDZg?oc=5",
-          "rule_score": 20,
-          "rule_hits": "R3+10 R5+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "ua76167b0a0",
+          "id": "u54cbece9c0",
           "title": "How Do I Apply for a Residence Permit in Portugal? 2026 Business Guide - Global Advisory Experts",
           "source": "Global Advisory Experts",
           "published_at": "2026-11-23",
@@ -858,7 +726,43 @@
           "duplicate_of": ""
         },
         {
-          "id": "ue89e1e63b0",
+          "id": "u6a07ffee6b",
+          "title": "Liechtenstein Residence Permit Lottery: How the Draw Works - deeparrival.com",
+          "source": "deeparrival.com",
+          "published_at": "2026-11-23",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPRW1WVV9tQzNPX3NzNjhRaEVCR1JBU0dtNFBOYWVIQkkxTGVMc1pjZVY0d043bUNsSUJKcjNDOWlDWUNJUldLY25qQlZaUS1XZVo1RkdkTnduMW9YbXN6VU82TktqM3kyVEo1emNtNGhCVkRGOGtaZFlxMkhMd0V1dzg2OUJKQWlGSmFJcUlJMDY0Z01sblUza1VwWEdsMDAxcFRsOEpTVDBKN3ZoMGNDZg?oc=5",
+          "rule_score": 20,
+          "rule_hits": "R3+10 R5+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "uaeb70abd5f",
+          "title": "Immigration Law Greece: Law 5275/2026 Explained - Global Advisory Experts",
+          "source": "Global Advisory Experts",
+          "published_at": "2026-11-23",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOeTU4dDA0ZlJJLXVUSXplRVBTcEVXbURlN0p3enFvTFBHWTVyRFdIUHlDSFVsLXNQcTc5SHJaLWZuQ3dNQ0F3cnNHRGxLN0NkZVVfczZLa2lScnFuVGlDMU56dThoSlVIZzN0VUY2bzU5bi1tSTNULW1Ia1J1MkN5aw?oc=5",
+          "rule_score": 20,
+          "rule_hits": "R3+10 R5+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "ue09b77da60",
+          "title": "Visa links agentic risk with resilience in Singapore - QA Financial",
+          "source": "QA Financial",
+          "published_at": "2026-11-23",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMUsyc1RTTnRVUW9QdWFDbkt5NXVGRFJiRHFLeFl6dkROSDR3NUNnVFNoRkZyRGk1OW96dm40LUk3QWZTOWRmNXdIV3ZDNjlRRDlCaDBRRmdiWUl0RkduM1hDVmRFVTdnbWJZQnRtTkpMZ1VQYmQ0Rmg2LWo2WGdvSWtuSV9CMW1PNGxGZ0Vhc0hYZw?oc=5",
+          "rule_score": 20,
+          "rule_hits": "R3+10 R5+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u77df705e5d",
           "title": "Spain Tops the Global Digital Nomad Index as the Race for Remote Workers Shifts From Attracting Them to Keeping Them - The Detroit News",
           "source": "The Detroit News",
           "published_at": "2026-11-24",
@@ -870,31 +774,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u03619050ca",
-          "title": "Visa Korea: \"South Korea Leads in Digital Payments, but Global Interoperability Remains a Challenge\" - BigGo Finance",
-          "source": "BigGo Finance",
-          "published_at": "2026-11-25",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1HYVBnNVcyX016YVE4T2x5akxtWnNPQUdtYU5rMzRQcEktbHRfUzIwWGo5d09WY2xZR0s4UG1LM3VvN2c1ZWNITmprZGEyS3ZkX1NWb1NwTGJHNDgtTDBmcmQ3ckwwWHJXTHVBbUNGcV8yVUsySmc?oc=5",
-          "rule_score": 20,
-          "rule_hits": "R3+10 R5+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u5637d1a6b3",
-          "title": "Congress will need to ‘force’ changes to immigration policy, says House Democrat - NBC News",
-          "source": "NBC News",
-          "published_at": "2026-11-25",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNGNpS0VqT1MzN3o1TmVTeDcwRk9HZ01MbERuVDZQVV9EaHBBcnczLUdYdHk5NXc5RG5GNloyR01Sak1VRThrcUVsWVo2d3loazN1aXVLcW1URFhfakZYWWVWS3I3akdWUEI1Snh5amVYd1BveGptNldDRDdWY2RtUHQ5THV2R2IwUm1uVkRaQnQta0RvcXEyMmZueWFPb210YzRMeUthZThZcll5cEg4LTEtZmwxZ29TQmJENzA5NHBFa0FtOFpjXzZIVzU0d1Br?oc=5",
-          "rule_score": 20,
-          "rule_hits": "R3+10 R5+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u9ff3f6ebef",
+          "id": "u2363033e99",
           "title": "These three countries offer long-term stays to Egyptians without visa - Egypt Independent",
           "source": "Egypt Independent",
           "published_at": "2026-11-25",
@@ -906,11 +786,11 @@
           "duplicate_of": ""
         },
         {
-          "id": "u5a952fd0c8",
-          "title": "Greece Ranks Fourth Among the World’s Top Destinations for Digital Nomads - GreekReporter.com",
-          "source": "GreekReporter.com",
-          "published_at": "2026-11-26",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1fSkRFY1VSYTJhT085SjAzaUxEX3I5b1lhbUlKT0tia09ieGlsQWtpMEt3TTltWnltZWt4NkZlQTY5VlpXcHQzc0QwZ1RMXzNISGRKVGJFZE5mZjNCajJJYVk0aHEwRUZvSlBtbUhjcTdDN1JqdkE?oc=5",
+          "id": "u56e82419d3",
+          "title": "Visa Korea: \"South Korea Leads in Digital Payments, but Global Interoperability Remains a Challenge\" - BigGo Finance",
+          "source": "BigGo Finance",
+          "published_at": "2026-11-25",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1HYVBnNVcyX016YVE4T2x5akxtWnNPQUdtYU5rMzRQcEktbHRfUzIwWGo5d09WY2xZR0s4UG1LM3VvN2c1ZWNITmprZGEyS3ZkX1NWb1NwTGJHNDgtTDBmcmQ3ckwwWHJXTHVBbUNGcV8yVUsySmc?oc=5",
           "rule_score": 20,
           "rule_hits": "R3+10 R5+10",
           "band_reason": "score",
@@ -918,7 +798,19 @@
           "duplicate_of": ""
         },
         {
-          "id": "u655fc615bf",
+          "id": "u7072bd2590",
+          "title": "Congress will need to ‘force’ changes to immigration policy, says House Democrat - NBC News",
+          "source": "NBC News",
+          "published_at": "2026-11-25",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNGNpS0VqT1MzN3o1TmVTeDcwRk9HZ01MbERuVDZQVV9EaHBBcnczLUdYdHk5NXc5RG5GNloyR01Sak1VRThrcUVsWVo2d3loazN1aXVLcW1URFhfakZYWWVWS3I3akdWUEI1Snh5amVYd1BveGptNldDRDdWY2RtUHQ5THV2R2IwUm1uVkRaQnQta0RvcXEyMmZueWFPb210YzRMeUthZThZcll5cEg4LTEtZmwxZ29TQmJENzA5NHBFa0FtOFpjXzZIVzU0d1Br?oc=5",
+          "rule_score": 20,
+          "rule_hits": "R3+10 R5+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u1f10681d8a",
           "title": "Belarus extends visa-free travel for 38 European countries through 2027 - VisasNews",
           "source": "VisasNews",
           "published_at": "2026-11-26",
@@ -930,7 +822,19 @@
           "duplicate_of": ""
         },
         {
-          "id": "u3d47b515b0",
+          "id": "ue809feaafa",
+          "title": "Greece Ranks Fourth Among the World’s Top Destinations for Digital Nomads - GreekReporter.com",
+          "source": "GreekReporter.com",
+          "published_at": "2026-11-26",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1fSkRFY1VSYTJhT085SjAzaUxEX3I5b1lhbUlKT0tia09ieGlsQWtpMEt3TTltWnltZWt4NkZlQTY5VlpXcHQzc0QwZ1RMXzNISGRKVGJFZE5mZjNCajJJYVk0aHEwRUZvSlBtbUhjcTdDN1JqdkE?oc=5",
+          "rule_score": 20,
+          "rule_hits": "R3+10 R5+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u2970028bd3",
           "title": "Trump effectively ended asylum. Advocates look to the Supreme Court to restore it - NPR",
           "source": "NPR",
           "published_at": "2026-11-27",
@@ -942,7 +846,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u4c0c4b362e",
+          "id": "u7c1dd943dd",
           "title": "Visa uncertainty leaves AU international students rethinking their futures - thewash.org",
           "source": "thewash.org",
           "published_at": "2026-11-28",
@@ -954,7 +858,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u5b35dbda8c",
+          "id": "u40b1d53ad4",
           "title": "\"Newcomers are given a short visa — 15-30 days.\" Belarusians share how Italy is now issuing visas - Наша Ніва",
           "source": "Наша Ніва",
           "published_at": "2026-10-29",
@@ -966,7 +870,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u7148399a9a",
+          "id": "ua5b7111432",
           "title": "Portugal Golden Visa Fund Rules Approved for May 2027 - IMI Daily",
           "source": "IMI Daily",
           "published_at": "2026-11-24",
@@ -981,10 +885,10 @@
     },
     "archive": {
       "label": "归档",
-      "count": 149,
+      "count": 157,
       "items": [
         {
-          "id": "u38d711d3ce",
+          "id": "u8cc5c48fe8",
           "title": "Minimum Salary Changes Announced - Fragomen",
           "source": "Fragomen",
           "published_at": "2026-11-04",
@@ -996,7 +900,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u4c1d103b5a",
+          "id": "u43e1331336",
           "title": "Worldwide/Ukraine: Temporary Protection Status - Country-Specific Updates - Fragomen",
           "source": "Fragomen",
           "published_at": "2026-11-05",
@@ -1008,7 +912,19 @@
           "duplicate_of": ""
         },
         {
-          "id": "ua058bc076e",
+          "id": "uac4d540bcd",
+          "title": "Greece 15% Property Transfer Tax for Non-EU Buyers - IMI Daily",
+          "source": "IMI Daily",
+          "published_at": "2026-11-17",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxON1ZlbGY1dVBjRlVhWlpLYmZXZ3VZUExkd1d5UlNpVldvR1FzLVprVTVPTmhpdmliY3BYekZxVEdyNUNRSkRUTnJKUXRHNHkwZHZYYXEwcm5TczJ4RnVOUzN5SjdFZkVmb0dGV2ZuSHpvaExVUVM5MS1DYVhObmhuczY0MHQxaTFzblVGcktZRmtwSnRIdmNQb0F6cmFJeVRfOVRFMG1PaS0tYlN0WjhHRXpoa0N6QWpfNjI3aXl3?oc=5",
+          "rule_score": 12,
+          "rule_hits": "R2+12",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u7dfc44492e",
           "title": "Reform eyes keeping skilled int'l workers at jobs via visa perks - Korea.net",
           "source": "Korea.net",
           "published_at": "2026-10-23",
@@ -1020,19 +936,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u4637a3440d",
-          "title": "The Easiest and Hardest Schengen Countries to Get a Visa in 2026 - SchengenVisaInfo",
-          "source": "SchengenVisaInfo",
-          "published_at": "2026-10-26",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPWXJjWXM1V0dLQ2lxSUtZVWphMnowSnBrVnljVmFYZmJXN3k0QThldVpCN19qM2NsLTZUV0RFdDJFa2lhZjJrb2pZc2l0N29CZHhFUzdTUGlOcmV6c003QjVhei0tM0pHLTFCcUVHRFBUOFY3RXNtcWQ3ME1JT3JiMEVQamNtSGc?oc=5",
-          "rule_score": 10,
-          "rule_hits": "R3+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u4edee1716f",
+          "id": "u21a2469a10",
           "title": "U.S. rejects record one in four Korean visitor visa applicants - Korea JoongAng Daily",
           "source": "Korea JoongAng Daily",
           "published_at": "2026-10-26",
@@ -1044,19 +948,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "ub928eff9e5",
-          "title": "AIMA opens early residence permit renewals for expiring documents - The Portugal News",
-          "source": "The Portugal News",
-          "published_at": "2026-10-26",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNR1FHVlVvbWtTTmN3X2d6QkpDejhqTWNjdGZvWDE2MVFZSUh6NkJzSWpGVmtTZ091WnN2WWxLZVVnbzAxM2NZa3Q4QWJmVjBkZktvd1lpalhvRDBuNXpYVFIzNC10MlljTXE0UUNSUHl4S2xmNHQxTTVwRlVoSzRJUUxOaXR3bmNtM2kzaEVaamJleW1JSDB2Uml3VEIwdjBwT3otQmNyMWUydkhnaGFxUGd6RHNBX3plM1J3V19B?oc=5",
-          "rule_score": 10,
-          "rule_hits": "R3+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "uc4b37ee9e2",
+          "id": "u404e0ccaf0",
           "title": "Visa and STB join forces to put Singapore on Visa Destinations platform - Asian Banking & Finance",
           "source": "Asian Banking & Finance",
           "published_at": "2026-10-26",
@@ -1068,7 +960,19 @@
           "duplicate_of": ""
         },
         {
-          "id": "uf8d4cfc5cf",
+          "id": "u7190115e76",
+          "title": "AIMA opens early residence permit renewals for expiring documents - The Portugal News",
+          "source": "The Portugal News",
+          "published_at": "2026-10-26",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNR1FHVlVvbWtTTmN3X2d6QkpDejhqTWNjdGZvWDE2MVFZSUh6NkJzSWpGVmtTZ091WnN2WWxLZVVnbzAxM2NZa3Q4QWJmVjBkZktvd1lpalhvRDBuNXpYVFIzNC10MlljTXE0UUNSUHl4S2xmNHQxTTVwRlVoSzRJUUxOaXR3bmNtM2kzaEVaamJleW1JSDB2Uml3VEIwdjBwT3otQmNyMWUydkhnaGFxUGd6RHNBX3plM1J3V19B?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R3+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "ua66849c242",
           "title": "US visitor visa refusal rate for Koreans jumps to nearly 25% - The Korea Herald",
           "source": "The Korea Herald",
           "published_at": "2026-10-26",
@@ -1080,7 +984,19 @@
           "duplicate_of": ""
         },
         {
-          "id": "uc13f11c4d5",
+          "id": "uc2d8abc877",
+          "title": "The Easiest and Hardest Schengen Countries to Get a Visa in 2026 - SchengenVisaInfo",
+          "source": "SchengenVisaInfo",
+          "published_at": "2026-10-26",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPWXJjWXM1V0dLQ2lxSUtZVWphMnowSnBrVnljVmFYZmJXN3k0QThldVpCN19qM2NsLTZUV0RFdDJFa2lhZjJrb2pZc2l0N29CZHhFUzdTUGlOcmV6c003QjVhei0tM0pHLTFCcUVHRFBUOFY3RXNtcWQ3ME1JT3JiMEVQamNtSGc?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R3+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u42e90cc807",
           "title": "Austria has changed the rules for transitioning from temporary protection to a residence permit - Visit Ukraine",
           "source": "Visit Ukraine",
           "published_at": "2026-10-27",
@@ -1092,7 +1008,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u24c6ea4e3d",
+          "id": "u73679c177b",
           "title": "Despite Their Obvious Flaws and Documented Problems, Why Do Citizenship-by-Investment Programmes Retain Their Allure? - Markets Herald",
           "source": "Markets Herald",
           "published_at": "2026-10-28",
@@ -1104,19 +1020,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u8622cdb082",
-          "title": "US to grant Bolsonaro visa as he flees Brazil - Hürriyet Daily News",
-          "source": "Hürriyet Daily News",
-          "published_at": "2026-10-28",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNdFVPZlprOC1qamdzd1FQeHlibXBNNS1MUEZYZzFUSlowRUp0T2VoY2p5NGM4QmNpOVQyMGo1TEFnZVR5bV9hdnp2U1ZQUVZmazlkb1ZDenhLZlpYRThDczhRU0lrS2FYcUk5VkxCdGhSSjVnbHFaaWlmM05SNnJraERRblhDSWowR0Z0a2drWQ?oc=5",
-          "rule_score": 10,
-          "rule_hits": "R3+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "ud2faf5542e",
+          "id": "u8844826455",
           "title": "Immigration Policy in 2026: Implications for Global Business and Investment - EB-5 Insights",
           "source": "EB-5 Insights",
           "published_at": "2026-10-28",
@@ -1128,11 +1032,11 @@
           "duplicate_of": ""
         },
         {
-          "id": "u3310a83473",
-          "title": "Company executives and Chinese national held over visa fraud - The Japan Times",
-          "source": "The Japan Times",
-          "published_at": "2026-10-29",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPQkpWRTlEN3V4UmhUb25UT0ZFU282V0pqb0QyYjQwNDI3Z1FWNDJpb09qUTJNNlpodkJPa3N0VzhvUUVKMzBaTWpjc3pVdmk2T3hBb3JOeUR0V1J2azMxRFQ2VWVTZHRIVE1ySHZhS0M3UDh4ZmM2cENJaE11eWhKOFFMQ0owTm11UTdhLWhQSENFdW9RS05N?oc=5",
+          "id": "uafe6bf621e",
+          "title": "US to grant Bolsonaro visa as he flees Brazil - Hürriyet Daily News",
+          "source": "Hürriyet Daily News",
+          "published_at": "2026-10-28",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNdFVPZlprOC1qamdzd1FQeHlibXBNNS1MUEZYZzFUSlowRUp0T2VoY2p5NGM4QmNpOVQyMGo1TEFnZVR5bV9hdnp2U1ZQUVZmazlkb1ZDenhLZlpYRThDczhRU0lrS2FYcUk5VkxCdGhSSjVnbHFaaWlmM05SNnJraERRblhDSWowR0Z0a2drWQ?oc=5",
           "rule_score": 10,
           "rule_hits": "R3+10",
           "band_reason": "score",
@@ -1140,19 +1044,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "ub77dc48a7c",
-          "title": "New changes to immigration policy harmful to young workers - Rabble.ca",
-          "source": "Rabble.ca",
-          "published_at": "2026-10-29",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNdlpQWDBHRzZfOUJRMlM5VmxvaTlKc1NRODl3dHNSTFI5QzFfemhJUEVjRWRsZnkzY3I3MUhsNVlNUnQ3b1hmTW5rZDQ3QS1ZYmEzRFRoYk1HYTBsdFY2RVRZeUZUbGIzTTFjaDFyTjJfbVVfSXlEOENxbzQ2ZHNxX2R5azRURFVmODdJSg?oc=5",
-          "rule_score": 10,
-          "rule_hits": "R3+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "ue7ec2c1a33",
+          "id": "u36fc47f133",
           "title": "ETIAS and EES - visa's for Italy: what applies now, and what doesn't yet - Dolcevia.com",
           "source": "Dolcevia.com",
           "published_at": "2026-10-29",
@@ -1164,11 +1056,11 @@
           "duplicate_of": ""
         },
         {
-          "id": "u32e281e94c",
-          "title": "The Rising Trend of Citizenship by Investment Programmes - Prestige Online - Singapore",
-          "source": "Prestige Online - Singapore",
-          "published_at": "2026-10-30",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNODFERlhmNXlJbWo2MUdGdFFaa3RINlZoWEl3WHU0aTBGdFRFckNMY1kzaG1zTVFxLXBOdEU3YlUtdTRrRXNIeHdoU0FvbFlhQW1TbUJCcU9nV3U0X3FmV0Z5THJ2SEhhMUI4SkVva2VZTC0wR2o0azFGa3BPdE84cC10SXl6ZWpuOFVrQzRlcmx5X3lhZ294QTRVOTI2cksxRGFN0gGoAUFVX3lxTE9NZDNKSEx4YTlwVDh4TEZNak80elQwdjhqMlQ2SHRSRVNQMFJCVFF1dmp4ZFNMUFNQdHhwbDNlNTdiSUE2MmYtYVFPeTNqQjdRZHdMemNmOWtFbkZneTU2MV9Pc1dLOHcwc1cyUEZ1RkdUYmJITFlzRGF6NS15REo3eWNobGtKbGFSRl8zR1JCYU9SN2MyNk5iUm5WRGtIZXpQSUx1anZnOQ?oc=5",
+          "id": "u679a299476",
+          "title": "Company executives and Chinese national held over visa fraud - The Japan Times",
+          "source": "The Japan Times",
+          "published_at": "2026-10-29",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPQkpWRTlEN3V4UmhUb25UT0ZFU282V0pqb0QyYjQwNDI3Z1FWNDJpb09qUTJNNlpodkJPa3N0VzhvUUVKMzBaTWpjc3pVdmk2T3hBb3JOeUR0V1J2azMxRFQ2VWVTZHRIVE1ySHZhS0M3UDh4ZmM2cENJaE11eWhKOFFMQ0owTm11UTdhLWhQSENFdW9RS05N?oc=5",
           "rule_score": 10,
           "rule_hits": "R3+10",
           "band_reason": "score",
@@ -1176,7 +1068,19 @@
           "duplicate_of": ""
         },
         {
-          "id": "u7e3007764d",
+          "id": "ue39c803aed",
+          "title": "New changes to immigration policy harmful to young workers - Rabble.ca",
+          "source": "Rabble.ca",
+          "published_at": "2026-10-29",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNdlpQWDBHRzZfOUJRMlM5VmxvaTlKc1NRODl3dHNSTFI5QzFfemhJUEVjRWRsZnkzY3I3MUhsNVlNUnQ3b1hmTW5rZDQ3QS1ZYmEzRFRoYk1HYTBsdFY2RVRZeUZUbGIzTTFjaDFyTjJfbVVfSXlEOENxbzQ2ZHNxX2R5azRURFVmODdJSg?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R3+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u291af5ef51",
           "title": "[ED] US visa rejections risk damaging alliance with Korea - The Korea Times",
           "source": "The Korea Times",
           "published_at": "2026-10-30",
@@ -1188,7 +1092,19 @@
           "duplicate_of": ""
         },
         {
-          "id": "ue3ab8d2e40",
+          "id": "u684ee2d694",
+          "title": "The Rising Trend of Citizenship by Investment Programmes - Prestige Online - Singapore",
+          "source": "Prestige Online - Singapore",
+          "published_at": "2026-10-30",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNODFERlhmNXlJbWo2MUdGdFFaa3RINlZoWEl3WHU0aTBGdFRFckNMY1kzaG1zTVFxLXBOdEU3YlUtdTRrRXNIeHdoU0FvbFlhQW1TbUJCcU9nV3U0X3FmV0Z5THJ2SEhhMUI4SkVva2VZTC0wR2o0azFGa3BPdE84cC10SXl6ZWpuOFVrQzRlcmx5X3lhZ294QTRVOTI2cksxRGFN0gGoAUFVX3lxTE9NZDNKSEx4YTlwVDh4TEZNak80elQwdjhqMlQ2SHRSRVNQMFJCVFF1dmp4ZFNMUFNQdHhwbDNlNTdiSUE2MmYtYVFPeTNqQjdRZHdMemNmOWtFbkZneTU2MV9Pc1dLOHcwc1cyUEZ1RkdUYmJITFlzRGF6NS15REo3eWNobGtKbGFSRl8zR1JCYU9SN2MyNk5iUm5WRGtIZXpQSUx1anZnOQ?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R3+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u7e894d2c55",
           "title": "Mexico Residency in 2026: Tighter Criteria, Higher Fees - Mexperience",
           "source": "Mexperience",
           "published_at": "2026-10-30",
@@ -1200,31 +1116,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u2d58bd36f2",
-          "title": "New rules for obtaining a residence permit in Armenia have come into force. - Caucasian Knot",
-          "source": "Caucasian Knot",
-          "published_at": "2026-11-02",
-          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9FVjR4c3Z5LU94UjlDNWEzbXZlNjRCNmJnT3l1aGtyWHpmWFUyajRPM29QOEx2dGlGVDVzbm5yUzdUV1FKY2FrX1psYWs1bUwtUFAzNjdCanI?oc=5",
-          "rule_score": 10,
-          "rule_hits": "R3+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u4e9344305a",
-          "title": "Denmark Extends Ukraine Special Act Permits to March 2028 - Erickson Immigration Group",
-          "source": "Erickson Immigration Group",
-          "published_at": "2026-11-02",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNSTdreWVrd0Y1NjR5bWs4ZWZtbUp6dU1pSGUzLWNVRi1MdFZ0VlFRclpnM05yS21PRlpqT1B1RFBXNnJsMDdTakh0TURhSHRrWTZBSFNLTTZnM3hENzQwM0VyUnU1UmNmR2d2QXc2YS1JN1lWRnN0bzlLczBhb2RzOWRkOA?oc=5",
-          "rule_score": 10,
-          "rule_hits": "R3+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "ud4932ec9e2",
+          "id": "u08bb6f009a",
           "title": "Lawmakers' visa hurdles expose a wider problem in Korea-U.S. alliance as usual channels no longer work - Korea JoongAng Daily",
           "source": "Korea JoongAng Daily",
           "published_at": "2026-11-02",
@@ -1236,7 +1128,31 @@
           "duplicate_of": ""
         },
         {
-          "id": "udcc1107dcd",
+          "id": "u76253d2898",
+          "title": "Denmark Extends Ukraine Special Act Permits to March 2028 - Erickson Immigration Group",
+          "source": "Erickson Immigration Group",
+          "published_at": "2026-11-02",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNSTdreWVrd0Y1NjR5bWs4ZWZtbUp6dU1pSGUzLWNVRi1MdFZ0VlFRclpnM05yS21PRlpqT1B1RFBXNnJsMDdTakh0TURhSHRrWTZBSFNLTTZnM3hENzQwM0VyUnU1UmNmR2d2QXc2YS1JN1lWRnN0bzlLczBhb2RzOWRkOA?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R3+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u9853d6f8db",
+          "title": "New rules for obtaining a residence permit in Armenia have come into force. - Caucasian Knot",
+          "source": "Caucasian Knot",
+          "published_at": "2026-11-02",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9FVjR4c3Z5LU94UjlDNWEzbXZlNjRCNmJnT3l1aGtyWHpmWFUyajRPM29QOEx2dGlGVDVzbm5yUzdUV1FKY2FrX1psYWs1bUwtUFAzNjdCanI?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R3+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "ude575ef166",
           "title": "Track UK's latest migration numbers - net migration, visas, asylum and small boats - BBC",
           "source": "BBC",
           "published_at": "2026-11-02",
@@ -1248,43 +1164,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u2fff6524af",
-          "title": "Thailand Approves Major Visa Rule Changes for Tourists and Visa on Arrival in 2026 - https://safariindia.com/",
-          "source": "https://safariindia.com/",
-          "published_at": "2026-11-03",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5aV1lPc0tkTGNXN2t1cjJMTHdGTGNwQjB1WnFUWE5Wd3VLSnpBeGdYdnUxenIyMmdJWWxnbXd1empJa3o2S0FYbDRJWjJxNHpiZUVDY3FZLVVObFZfQUZ4WV9uNm00cTdFZ3JqNnh3?oc=5",
-          "rule_score": 10,
-          "rule_hits": "R3+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u957f642d83",
-          "title": "D2 Visa Portugal 2026: Business & Freelancer Rules, Simplified - Portugalist",
-          "source": "Portugalist",
-          "published_at": "2026-11-03",
-          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB0WHdxcHBGM283bklXeUNOWTA5Z041NUhGZzZ1bDVPOGFnV2h4QzZ4S0NNV2hOVFo2X0hkUEdXOXNDZENtRG9nWHVqdWh4Qlo1OXhpRXE0TUpmQQ?oc=5",
-          "rule_score": 10,
-          "rule_hits": "R3+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u9c58dd3e87",
-          "title": "These Countries Let Americans Stay for Six Months or Longer—and Some Don’t Even Require a Visa - Travel + Leisure",
-          "source": "Travel + Leisure",
-          "published_at": "2026-11-03",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONUVTbEN0c1pXQ2s1TUd6SjM0OEt3a243MEhxX3hTRUJEOHRzWUJaajhaRldrdzB2YjhMV04zM00xbUZoUlFsdHI2VUd2QlEzX3hHNXI1dy1BZzZKYVdPdE1HQnV2U05tRXFVR0wzTERLbTJmODFaZkZSTkh6Q255ZnQ0alhLNi1hT0VMREkyaHZLSWlzN2c?oc=5",
-          "rule_score": 10,
-          "rule_hits": "R3+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "ud1ecb88be8",
+          "id": "u2ed0215149",
           "title": "British lobbyist in DC who overstayed visa ordered deported — but given months to leave country - Politico",
           "source": "Politico",
           "published_at": "2026-11-03",
@@ -1296,11 +1176,11 @@
           "duplicate_of": ""
         },
         {
-          "id": "u071df706da",
-          "title": "Visa Singapore Innovation Center ushers in a new era of payments - Singapore Economic Development Board (EDB)",
-          "source": "Singapore Economic Development Board (EDB)",
-          "published_at": "2026-11-04",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPbUpwOXF4dUM4bWwybGNwZngxWUIwMEM2bGhWVGlGczBLb0k1NkVIN3hnMWo1NS12OHVENmMwaWZVQW5hVW52N1pSNENsZUVsRVpQMEVKc0trWXQ5ZEUzVS1PUVFXSGhwRHpycnhyendNVDdfMkIxb3BzVWVPLWlpQWMyQjV4SERzOWJ4ZHg4RDdNSmtudGNXZ0lFdDdzQUxVZnp2Z1psQQ?oc=5",
+          "id": "u4b16814627",
+          "title": "D2 Visa Portugal 2026: Business & Freelancer Rules, Simplified - Portugalist",
+          "source": "Portugalist",
+          "published_at": "2026-11-03",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB0WHdxcHBGM283bklXeUNOWTA5Z041NUhGZzZ1bDVPOGFnV2h4QzZ4S0NNV2hOVFo2X0hkUEdXOXNDZENtRG9nWHVqdWh4Qlo1OXhpRXE0TUpmQQ?oc=5",
           "rule_score": 10,
           "rule_hits": "R3+10",
           "band_reason": "score",
@@ -1308,11 +1188,11 @@
           "duplicate_of": ""
         },
         {
-          "id": "u192051f9e3",
-          "title": "Malaysia Calls For Fewer Trade Barriers, Easier Visa Rules To Boost Commonwealth Investment - BusinessToday Malaysia",
-          "source": "BusinessToday Malaysia",
-          "published_at": "2026-11-04",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPT2pQd2RLUFkzNHp5Vm1PZmh4QVY0OG51cW9oOUl6S2JXaGJaa1ludkFzWXkwNk5NZGY0VUgzYzRva29adVBDUUFLenFsdmZ3anFhWWx4TVVYdl94bHBwNXpVOU52VGdKaGlUMDBnbFhfbm5FUGR4NGhuZEVfckV2aHZHMl9TWl9NSTR6WURONXBVQWpnQ1NnMndPV0hObWsyV0ZzbngtTTh3TWxQS09qYVh4U3dwdWhHQ1BwYzNRRjlKNVVRckxEZGVwRk5mQVVI?oc=5",
+          "id": "uae42784813",
+          "title": "These Countries Let Americans Stay for Six Months or Longer—and Some Don’t Even Require a Visa - Travel + Leisure",
+          "source": "Travel + Leisure",
+          "published_at": "2026-11-03",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONUVTbEN0c1pXQ2s1TUd6SjM0OEt3a243MEhxX3hTRUJEOHRzWUJaajhaRldrdzB2YjhMV04zM00xbUZoUlFsdHI2VUd2QlEzX3hHNXI1dy1BZzZKYVdPdE1HQnV2U05tRXFVR0wzTERLbTJmODFaZkZSTkh6Q255ZnQ0alhLNi1hT0VMREkyaHZLSWlzN2c?oc=5",
           "rule_score": 10,
           "rule_hits": "R3+10",
           "band_reason": "score",
@@ -1320,11 +1200,11 @@
           "duplicate_of": ""
         },
         {
-          "id": "u4c60cc376b",
-          "title": "Spain – Pilot Program Automatically Assigns Fingerprinting Appointments for Select TIE Card Applicants - WR Immigration",
-          "source": "WR Immigration",
-          "published_at": "2026-11-04",
-          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQSXRhTEQtQkd4NnRpT0MwNF8xUUZ4b212Vzk2bzFzQmhxTzk5ajZ2U0NrVWxBSVhjeUJfelR5VWU0RUJsb2RkUGRXOHRjYTAxaWtKd2ZRa21ZbmE3MlVrZWx5azlNSTQ3QzRaekIwakRpZjAzSGRtUFdjWDBWU3FlY1QxanFFX3lzMm14UVdNVUFXWDZ2ZHpNTTgwRy1CaDNaN0dnWVNnR3NOZmZhQ0NSQW1zczJmcDJENkNjNUk4YlM?oc=5",
+          "id": "ufafff2ee5d",
+          "title": "Thailand Approves Major Visa Rule Changes for Tourists and Visa on Arrival in 2026 - https://safariindia.com/",
+          "source": "https://safariindia.com/",
+          "published_at": "2026-11-03",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5aV1lPc0tkTGNXN2t1cjJMTHdGTGNwQjB1WnFUWE5Wd3VLSnpBeGdYdnUxenIyMmdJWWxnbXd1empJa3o2S0FYbDRJWjJxNHpiZUVDY3FZLVVObFZfQUZ4WV9uNm00cTdFZ3JqNnh3?oc=5",
           "rule_score": 10,
           "rule_hits": "R3+10",
           "band_reason": "score",
@@ -1332,7 +1212,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "ub3d12b9a4b",
+          "id": "u05a3a11ef3",
           "title": "The Election’s Impact On U.S. Immigration Policy - Forbes",
           "source": "Forbes",
           "published_at": "2026-11-04",
@@ -1344,7 +1224,43 @@
           "duplicate_of": ""
         },
         {
-          "id": "u44a3f6dafc",
+          "id": "u26ff3dfee5",
+          "title": "Malaysia Calls For Fewer Trade Barriers, Easier Visa Rules To Boost Commonwealth Investment - BusinessToday Malaysia",
+          "source": "BusinessToday Malaysia",
+          "published_at": "2026-11-04",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPT2pQd2RLUFkzNHp5Vm1PZmh4QVY0OG51cW9oOUl6S2JXaGJaa1ludkFzWXkwNk5NZGY0VUgzYzRva29adVBDUUFLenFsdmZ3anFhWWx4TVVYdl94bHBwNXpVOU52VGdKaGlUMDBnbFhfbm5FUGR4NGhuZEVfckV2aHZHMl9TWl9NSTR6WURONXBVQWpnQ1NnMndPV0hObWsyV0ZzbngtTTh3TWxQS09qYVh4U3dwdWhHQ1BwYzNRRjlKNVVRckxEZGVwRk5mQVVI?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R3+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u860f7425cf",
+          "title": "Visa Singapore Innovation Center ushers in a new era of payments - Singapore Economic Development Board (EDB)",
+          "source": "Singapore Economic Development Board (EDB)",
+          "published_at": "2026-11-04",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPbUpwOXF4dUM4bWwybGNwZngxWUIwMEM2bGhWVGlGczBLb0k1NkVIN3hnMWo1NS12OHVENmMwaWZVQW5hVW52N1pSNENsZUVsRVpQMEVKc0trWXQ5ZEUzVS1PUVFXSGhwRHpycnhyendNVDdfMkIxb3BzVWVPLWlpQWMyQjV4SERzOWJ4ZHg4RDdNSmtudGNXZ0lFdDdzQUxVZnp2Z1psQQ?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R3+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "uc1d4ab8e09",
+          "title": "Spain – Pilot Program Automatically Assigns Fingerprinting Appointments for Select TIE Card Applicants - WR Immigration",
+          "source": "WR Immigration",
+          "published_at": "2026-11-04",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQSXRhTEQtQkd4NnRpT0MwNF8xUUZ4b212Vzk2bzFzQmhxTzk5ajZ2U0NrVWxBSVhjeUJfelR5VWU0RUJsb2RkUGRXOHRjYTAxaWtKd2ZRa21ZbmE3MlVrZWx5azlNSTQ3QzRaekIwakRpZjAzSGRtUFdjWDBWU3FlY1QxanFFX3lzMm14UVdNVUFXWDZ2ZHpNTTgwRy1CaDNaN0dnWVNnR3NOZmZhQ0NSQW1zczJmcDJENkNjNUk4YlM?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R3+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u3789214d55",
           "title": "What the 2026 Midterms Means for Immigration Policy - International Legal and Business Services Group",
           "source": "International Legal and Business Services Group",
           "published_at": "2026-11-05",
@@ -1356,67 +1272,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u65cdd8e0c8",
-          "title": "Visa Establishes Global Capability Hubs in Singapore to Build the Future of Global Commerce - Yahoo Finance",
-          "source": "Yahoo Finance",
-          "published_at": "2026-11-05",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQM2M1VWlYMDZNQWs2bGxGZWx3elRWMUt2SEp2S2duVGc5VUlya0NLVVZnSTRwcVdaRzIwNjdsbWZQLXU2aV8yOVMwVlVMaGdvMm1VRFJlUlVfeEZVeEZLUmNvNGgwM1RROUVkcGkxZmFmQzR1aC1DQmhyamYwODhyODYtMElBYXhCbHFoQzdKUHhGdEdEZGxDYWg1c2dLRzFGTnhGYW53?oc=5",
-          "rule_score": 10,
-          "rule_hits": "R3+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u9e3c28f68f",
-          "title": "Visa opens 6 global capability hubs in Singapore, bringing 1,500 technology staff to Paya Lebar Green - TNGlobal",
-          "source": "TNGlobal",
-          "published_at": "2026-11-05",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQNGpBTHVJY21fUmJwNDZ6bjFKWEhTekJUaXpHQnpzSy1UaWZRQzVnRDlBemN3ZTdsQVVLbWlXYWZYYUZnU25Kdlc4RlNiMjNIOVRDUEhsVUZKdlM4TGNhbzBnUk1ZYnhKNG9Hams1Z2RydVJhQWRVa0JITHBYcFJlbFpuTHV6RzFUV25rMEN6VmlpWVdUY1BuaUV1RzdPVTdmVEdlUWtnN2FtN3ZhMFltbmNjaFBtZWpLVlpvaGRhZnE5b195Nk0wMWVqN2lWeEFm?oc=5",
-          "rule_score": 10,
-          "rule_hits": "R3+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "uc087b63870",
-          "title": "Government proposes changes to residence permit procedure to combat labour exploitation - Valtioneuvosto",
-          "source": "Valtioneuvosto",
-          "published_at": "2026-11-05",
-          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPVmFVZ1M5aHg3c2ZUTFYzNHhCSlFPM3REazdaRFhOTGcxX29wOERtWmZ0M1pRbTQ2WU5TeU1neU5tRmc4WFBsSzlYQUNqSDY1VW95emkwaFhkekV6LWx5eW9ERnNncmswN0hEMEZRcEctRkhGVEhtZ0s1WFNtc2gwWXFCWlNqNGhTcnpENHVzaC0tNmxGM09vdHg5QUk0cTlPNk51aDVfQ3dyVmItZGhMc0c3ZnJQTzlGN3BCd3lESGZLOGdj?oc=5",
-          "rule_score": 10,
-          "rule_hits": "R3+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "uc791c50404",
-          "title": "Argentina readies citizenship by investment as the EU leans on the Caribbean - Spear's Magazine",
-          "source": "Spear's Magazine",
-          "published_at": "2026-11-05",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQbTZpNVh1Z29feUp0dlRaRzZ0T3BRalotdGx0T1BQdFBQc0IwUmZPVDRkOUFNc01Fc0ZJTDlMMUNoZkR1TmNkM1VSZGlubW1UUjI3eEo2dlN0YVRRMjB0SHpLTHB5bU5mdW5JajZRTUs5UmdSZEg3dXFTU2sxNG1hcFFvdGtaZGs?oc=5",
-          "rule_score": 10,
-          "rule_hits": "R3+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "ud47df6d7b4",
-          "title": "Issa Compass, an Online Visa Platform, Hits 4.8 on Google and 4.6 on Trustpilot - StreetInsider",
-          "source": "StreetInsider",
-          "published_at": "2026-11-05",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQWGVMZlVDblZQa09oWGZUaGx4dEFCUlZiYUtyYk1BUEQtX29KV3hRc1RJeGd2TGtUdk5Yc0FWQXVDMi1MWlRwd1ZQaWFfeGZ6WFBhNnJJM20yNWZlTGk5WlFBOHhpLXNIM3g3RzY1bEZsQ1M2elU0X0JJN1hxQ1dVWVh1bFRMXzAxODNxYUt2RWVtZ1lSb19pT0l1REd4NEtrVURvbUlmX0N1NHdEbGtJYk45ZThZTHBQWmdBaF9rYWRrcUc5LWE1REh4REM1UDZG?oc=5",
-          "rule_score": 10,
-          "rule_hits": "R3+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "ud799dd9614",
+          "id": "u4b49b2d6cb",
           "title": "Democrats projected to control Congress | How they can shape immigration policies - cbs8.com",
           "source": "cbs8.com",
           "published_at": "2026-11-05",
@@ -1428,11 +1284,11 @@
           "duplicate_of": ""
         },
         {
-          "id": "u2c82b1362e",
-          "title": "This Week in Immigration: November 6, 2026 - Boundless Immigration",
-          "source": "Boundless Immigration",
-          "published_at": "2026-11-06",
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9RZUxCTVA5X1pNZllKOHAxcV9WSkQ4NGJPQ1BzMTBzZGFBbWFWdnFQcnd2dE9rS0Z2V0U5ODUyRDc1eFE1RXpES09aaEVURG5PQzJza2VuOWZsZFdYMUNSalM4b0RQa0ljMF93a09Fckctdw?oc=5",
+          "id": "u4d352685a8",
+          "title": "Government proposes changes to residence permit procedure to combat labour exploitation - Valtioneuvosto",
+          "source": "Valtioneuvosto",
+          "published_at": "2026-11-05",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPVmFVZ1M5aHg3c2ZUTFYzNHhCSlFPM3REazdaRFhOTGcxX29wOERtWmZ0M1pRbTQ2WU5TeU1neU5tRmc4WFBsSzlYQUNqSDY1VW95emkwaFhkekV6LWx5eW9ERnNncmswN0hEMEZRcEctRkhGVEhtZ0s1WFNtc2gwWXFCWlNqNGhTcnpENHVzaC0tNmxGM09vdHg5QUk0cTlPNk51aDVfQ3dyVmItZGhMc0c3ZnJQTzlGN3BCd3lESGZLOGdj?oc=5",
           "rule_score": 10,
           "rule_hits": "R3+10",
           "band_reason": "score",
@@ -1440,11 +1296,11 @@
           "duplicate_of": ""
         },
         {
-          "id": "u385adfc821",
-          "title": "Korea eases visa rules for foreign-born children seeking recognition of Korean parentage - The Korea Herald",
-          "source": "The Korea Herald",
-          "published_at": "2026-11-06",
-          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBlYTdvYVdkNGV6YmtjaEdqTkJzN19FX2RYQ01LSTV3TTF2WGxlUGRWU0UtdXhtWjVYeGhCYmZpYllPUUpuemhQUWU0eTRVTnJUZzR5aDFlUQ?oc=5",
+          "id": "u5df66ea096",
+          "title": "Visa opens 6 global capability hubs in Singapore, bringing 1,500 technology staff to Paya Lebar Green - TNGlobal",
+          "source": "TNGlobal",
+          "published_at": "2026-11-05",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQNGpBTHVJY21fUmJwNDZ6bjFKWEhTekJUaXpHQnpzSy1UaWZRQzVnRDlBemN3ZTdsQVVLbWlXYWZYYUZnU25Kdlc4RlNiMjNIOVRDUEhsVUZKdlM4TGNhbzBnUk1ZYnhKNG9Hams1Z2RydVJhQWRVa0JITHBYcFJlbFpuTHV6RzFUV25rMEN6VmlpWVdUY1BuaUV1RzdPVTdmVEdlUWtnN2FtN3ZhMFltbmNjaFBtZWpLVlpvaGRhZnE5b195Nk0wMWVqN2lWeEFm?oc=5",
           "rule_score": 10,
           "rule_hits": "R3+10",
           "band_reason": "score",
@@ -1452,11 +1308,23 @@
           "duplicate_of": ""
         },
         {
-          "id": "u5279f2d77f",
-          "title": "Why Is Visa (V) Building AI Shopping Standards And Six Singapore Hubs? - Yahoo Finance",
+          "id": "u9713766d55",
+          "title": "Argentina readies citizenship by investment as the EU leans on the Caribbean - Spear's Magazine",
+          "source": "Spear's Magazine",
+          "published_at": "2026-11-05",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQbTZpNVh1Z29feUp0dlRaRzZ0T3BRalotdGx0T1BQdFBQc0IwUmZPVDRkOUFNc01Fc0ZJTDlMMUNoZkR1TmNkM1VSZGlubW1UUjI3eEo2dlN0YVRRMjB0SHpLTHB5bU5mdW5JajZRTUs5UmdSZEg3dXFTU2sxNG1hcFFvdGtaZGs?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R3+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u9a29169368",
+          "title": "Visa Establishes Global Capability Hubs in Singapore to Build the Future of Global Commerce - Yahoo Finance",
           "source": "Yahoo Finance",
-          "published_at": "2026-11-06",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOR1o2OTlyREhMc1NvVkoyQW9BV3A1VE85YzFaMS0tY050clVCdHlzZ3BZYS1zNm9jT0xhcmZIc25kU3BnaFk4WTAySmkwNlR0cXN3cUVEa1BqX2piMVRKR0QyN1BVRXIwSWZJM01Xb0lIMV96dFdfcG9QOW1sVWgycUVKU0loT0JnVjRGb0VlZw?oc=5",
+          "published_at": "2026-11-05",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQM2M1VWlYMDZNQWs2bGxGZWx3elRWMUt2SEp2S2duVGc5VUlya0NLVVZnSTRwcVdaRzIwNjdsbWZQLXU2aV8yOVMwVlVMaGdvMm1VRFJlUlVfeEZVeEZLUmNvNGgwM1RROUVkcGkxZmFmQzR1aC1DQmhyamYwODhyODYtMElBYXhCbHFoQzdKUHhGdEdEZGxDYWg1c2dLRzFGTnhGYW53?oc=5",
           "rule_score": 10,
           "rule_hits": "R3+10",
           "band_reason": "score",
@@ -1464,11 +1332,11 @@
           "duplicate_of": ""
         },
         {
-          "id": "u641f40baad",
-          "title": "Lithuania changes residence permit rules, creating fresh hurdles for Indian workers and students - The Economic Times",
-          "source": "The Economic Times",
-          "published_at": "2026-11-06",
-          "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNSTlhLWR4S2t5YUdrb05ucXFPLXJ6Z1Y5OXZxSG05Rk0xcU5ZUklIcXdjRkNRSXhmbXVQMzFPS0xhcFAtSGhNRXpOUi04S1lwNEU5ZXBpcjRuMms0Y0paUXJrVXlLT000RzAtTzdHUUZWbFhZVGFrY2FQMi0zazBBVUp4NEVQWE9wUkpwdkVxaXQxN1ZzcHR5ZWxVYU1qQzZLaUFzb18xVjBNX1RUbE9IRUpkM2pjSk5tZVJxekVnRUY4ZFU2OEJCY2ZDc1NqWDVxamFXTVk0RXZYTHI0eGxPQnlHdXVUSTdTdmowSEd2anprWDNqMU03Q2o1MzPSAYICQVVfeXFMUEk3Q0ZlNG81RnZvNV9venVxTDBERDNkLUoteG5DV25iZXhyNS0zNXVSbEhTU3FaUXpscm5ac1RsWWdpcEFnZ21tV0d5RkhxNjZUZXppZmdRc0t3dUZjY0dYdFQ1ajNkWW1oSHd3NjNDczRDckItRGJFSXZJVXlTRG0zcVB5ZFdCTGFCdXMxdGpKWkNxUkdiTzAyalBDa2tndjRtalJnU0o2ckZ4eW94VEhHS1NaWEltb1pCLWQzd3hkbENMc1FKWEtMS3dBY1V5cS1paEluTmlxXzdWaC1YQlRlTjhxVGpZMHhCWmdGcXJULXd4Uy1uTTFuTU53al9GMjl3?oc=5",
+          "id": "ua6a0440077",
+          "title": "Issa Compass, an Online Visa Platform, Hits 4.8 on Google and 4.6 on Trustpilot - StreetInsider",
+          "source": "StreetInsider",
+          "published_at": "2026-11-05",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQWGVMZlVDblZQa09oWGZUaGx4dEFCUlZiYUtyYk1BUEQtX29KV3hRc1RJeGd2TGtUdk5Yc0FWQXVDMi1MWlRwd1ZQaWFfeGZ6WFBhNnJJM20yNWZlTGk5WlFBOHhpLXNIM3g3RzY1bEZsQ1M2elU0X0JJN1hxQ1dVWVh1bFRMXzAxODNxYUt2RWVtZ1lSb19pT0l1REd4NEtrVURvbUlmX0N1NHdEbGtJYk45ZThZTHBQWmdBaF9rYWRrcUc5LWE1REh4REM1UDZG?oc=5",
           "rule_score": 10,
           "rule_hits": "R3+10",
           "band_reason": "score",
@@ -1476,7 +1344,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "uad3c0bcc3b",
+          "id": "u2581708ab0",
           "title": "Visa sets up six hubs in Singapore for AI and ‘next-generation payments’ - Electronic Payments International",
           "source": "Electronic Payments International",
           "published_at": "2026-11-06",
@@ -1488,7 +1356,19 @@
           "duplicate_of": ""
         },
         {
-          "id": "ub65cc775e9",
+          "id": "u2f9adfaed6",
+          "title": "Why Is Visa (V) Building AI Shopping Standards And Six Singapore Hubs? - Yahoo Finance",
+          "source": "Yahoo Finance",
+          "published_at": "2026-11-06",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOR1o2OTlyREhMc1NvVkoyQW9BV3A1VE85YzFaMS0tY050clVCdHlzZ3BZYS1zNm9jT0xhcmZIc25kU3BnaFk4WTAySmkwNlR0cXN3cUVEa1BqX2piMVRKR0QyN1BVRXIwSWZJM01Xb0lIMV96dFdfcG9QOW1sVWgycUVKU0loT0JnVjRGb0VlZw?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R3+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u582dc2f09a",
           "title": "South Korea changes visa rules for plaintiffs in parentage cases — Korea Herald - UA.NEWS",
           "source": "UA.NEWS",
           "published_at": "2026-11-06",
@@ -1500,7 +1380,43 @@
           "duplicate_of": ""
         },
         {
-          "id": "udb8bdcabb4",
+          "id": "u68991a42bb",
+          "title": "Korea eases visa rules for foreign-born children seeking recognition of Korean parentage - The Korea Herald",
+          "source": "The Korea Herald",
+          "published_at": "2026-11-06",
+          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBlYTdvYVdkNGV6YmtjaEdqTkJzN19FX2RYQ01LSTV3TTF2WGxlUGRWU0UtdXhtWjVYeGhCYmZpYllPUUpuemhQUWU0eTRVTnJUZzR5aDFlUQ?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R3+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u9d4046f53f",
+          "title": "This Week in Immigration: November 6, 2026 - Boundless Immigration",
+          "source": "Boundless Immigration",
+          "published_at": "2026-11-06",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9RZUxCTVA5X1pNZllKOHAxcV9WSkQ4NGJPQ1BzMTBzZGFBbWFWdnFQcnd2dE9rS0Z2V0U5ODUyRDc1eFE1RXpES09aaEVURG5PQzJza2VuOWZsZFdYMUNSalM4b0RQa0ljMF93a09Fckctdw?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R3+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "ud8aa1822bd",
+          "title": "Lithuania changes residence permit rules, creating fresh hurdles for Indian workers and students - The Economic Times",
+          "source": "The Economic Times",
+          "published_at": "2026-11-06",
+          "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNSTlhLWR4S2t5YUdrb05ucXFPLXJ6Z1Y5OXZxSG05Rk0xcU5ZUklIcXdjRkNRSXhmbXVQMzFPS0xhcFAtSGhNRXpOUi04S1lwNEU5ZXBpcjRuMms0Y0paUXJrVXlLT000RzAtTzdHUUZWbFhZVGFrY2FQMi0zazBBVUp4NEVQWE9wUkpwdkVxaXQxN1ZzcHR5ZWxVYU1qQzZLaUFzb18xVjBNX1RUbE9IRUpkM2pjSk5tZVJxekVnRUY4ZFU2OEJCY2ZDc1NqWDVxamFXTVk0RXZYTHI0eGxPQnlHdXVUSTdTdmowSEd2anprWDNqMU03Q2o1MzPSAYICQVVfeXFMUEk3Q0ZlNG81RnZvNV9venVxTDBERDNkLUoteG5DV25iZXhyNS0zNXVSbEhTU3FaUXpscm5ac1RsWWdpcEFnZ21tV0d5RkhxNjZUZXppZmdRc0t3dUZjY0dYdFQ1ajNkWW1oSHd3NjNDczRDckItRGJFSXZJVXlTRG0zcVB5ZFdCTGFCdXMxdGpKWkNxUkdiTzAyalBDa2tndjRtalJnU0o2ckZ4eW94VEhHS1NaWEltb1pCLWQzd3hkbENMc1FKWEtMS3dBY1V5cS1paEluTmlxXzdWaC1YQlRlTjhxVGpZMHhCWmdGcXJULXd4Uy1uTTFuTU53al9GMjl3?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R3+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u323862a2ee",
           "title": "Trump tells ’60 Minutes’ immigration policy ‘too tough,’ open to making a deal with Democrats - OSV News",
           "source": "OSV News",
           "published_at": "2026-11-09",
@@ -1512,19 +1428,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u4b2680f7d5",
-          "title": "Legal Residency in Mexico: Residency-Related Fees for 2026 - Mexperience",
-          "source": "Mexperience",
-          "published_at": "2026-11-10",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE15RUFGQnRoYzlZTmI4SkUtN3RIQ0puSlQ4Umdna3VqUFZhSTRRQ2JLZkFqUW1kZjhidTBXTUtOY295ZTZNdUhjYV9aaTVTRENsa3NLaUFreENfZ0t3T0QwQkZ2OHRsLUVQX1E?oc=5",
-          "rule_score": 10,
-          "rule_hits": "R3+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u5781da524c",
+          "id": "u1530b86d51",
           "title": "Ukraine extends temporary residence permit deadlines for foreign military personnel - Міністерство оборони України",
           "source": "Міністерство оборони України",
           "published_at": "2026-11-10",
@@ -1536,7 +1440,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u67d0a65e73",
+          "id": "u1b4e5ccca5",
           "title": "Gov. Abbott shaped immigration enforcement. So will Gov. Hinojosa. | Opinion - Houston Chronicle",
           "source": "Houston Chronicle",
           "published_at": "2026-11-10",
@@ -1548,7 +1452,19 @@
           "duplicate_of": ""
         },
         {
-          "id": "uf715a9c7c6",
+          "id": "u8eea8b7399",
+          "title": "Legal Residency in Mexico: Residency-Related Fees for 2026 - Mexperience",
+          "source": "Mexperience",
+          "published_at": "2026-11-10",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE15RUFGQnRoYzlZTmI4SkUtN3RIQ0puSlQ4Umdna3VqUFZhSTRRQ2JLZkFqUW1kZjhidTBXTUtOY295ZTZNdUhjYV9aaTVTRENsa3NLaUFreENfZ0t3T0QwQkZ2OHRsLUVQX1E?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R3+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "ue1d59b8729",
           "title": "OPINION | EDITORIAL: Perhaps there’ll be some changes on federal immigration policy - Northwest Arkansas Democrat-Gazette",
           "source": "Northwest Arkansas Democrat-Gazette",
           "published_at": "2026-11-10",
@@ -1560,7 +1476,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u294e5f3159",
+          "id": "u0196192dab",
           "title": "St. Lucia responds to EU demands to end citizenship by investment program - Caribbean National Weekly",
           "source": "Caribbean National Weekly",
           "published_at": "2026-11-11",
@@ -1572,19 +1488,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u4a07f363a1",
-          "title": "How have visa rules changed in Gibraltar, Italy and the USA? - The Times",
-          "source": "The Times",
-          "published_at": "2026-11-11",
-          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOdHVqTDVnZ0ZNMDFYWWRBdFAyVTE4WEI1dzVpS2FZbXlibnlGN29UWkJZZEd5Y0dDdzgyZ05FQUM2bUpwQnQzeGxIdGdGYmhlbnYwZVpwZ3FuRXhMT1YwQTdmZ290ZHhlSFJGSDNEZDhHc21BaEtyel9kX0dhdjU0ZlRxcmM0MHdlR2RySThDWnZyTENEbkJzeFhMMW83clZIMFNxTHpVWmF4Zjk1MU8yMHVlWW1ZMjhEMWdYdTJvYmQ5dEZ4?oc=5",
-          "rule_score": 10,
-          "rule_hits": "R3+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "ub633652387",
+          "id": "u31e6681c8b",
           "title": "Carin Zissis on DW about What U.S. Midterm Results Mean for Immigration Policy - AS/COA",
           "source": "AS/COA",
           "published_at": "2026-11-11",
@@ -1596,7 +1500,19 @@
           "duplicate_of": ""
         },
         {
-          "id": "ub8afe567c1",
+          "id": "u4274dab9be",
+          "title": "How have visa rules changed in Gibraltar, Italy and the USA? - The Times",
+          "source": "The Times",
+          "published_at": "2026-11-11",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOdHVqTDVnZ0ZNMDFYWWRBdFAyVTE4WEI1dzVpS2FZbXlibnlGN29UWkJZZEd5Y0dDdzgyZ05FQUM2bUpwQnQzeGxIdGdGYmhlbnYwZVpwZ3FuRXhMT1YwQTdmZ290ZHhlSFJGSDNEZDhHc21BaEtyel9kX0dhdjU0ZlRxcmM0MHdlR2RySThDWnZyTENEbkJzeFhMMW83clZIMFNxTHpVWmF4Zjk1MU8yMHVlWW1ZMjhEMWdYdTJvYmQ5dEZ4?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R3+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u80dc281c70",
           "title": "A week after Democrats' historic wins, what's next for Trump's immigration policy? - KING5.com",
           "source": "KING5.com",
           "published_at": "2026-11-11",
@@ -1608,7 +1524,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u4561135b45",
+          "id": "u6296407d98",
           "title": "Siam Legal International Releases Thailand Privilege Visa Affixation Guide - The Des Moines Register",
           "source": "The Des Moines Register",
           "published_at": "2026-11-12",
@@ -1620,7 +1536,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u848a0dba6e",
+          "id": "u66f2596790",
           "title": "Singapore ups ante in fintech, AI innovation with Visa - CoinGeek",
           "source": "CoinGeek",
           "published_at": "2026-11-12",
@@ -1632,19 +1548,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "ua494005d06",
-          "title": "Rapid-Fire Wednesdays Podcast | 2026 Midterm Elections: Immigration Policy Impact - WR Immigration",
-          "source": "WR Immigration",
-          "published_at": "2026-11-12",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNTXR1NjFyT1Jkd1pRZlJiV0FlSGt1OTJoUTRsSTVUZXhlRlZZUFlKWEZmaDB2RFB4ZWJ2MVZhMUNqUkR1dHlUQngzSUpQWWtPS2FNdU94c1hsU1RGQm5EdlpyR1c1bmJ6MDgydHZaTFJSQmZXUkc2TmEza2FoSjNWR1E1RHMyZi1rb1JTYkt2NXg3azZZdEJWSEVB?oc=5",
-          "rule_score": 10,
-          "rule_hits": "R3+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "udee8e096d1",
+          "id": "u96a09b4ace",
           "title": "Editorial: Immigration policy unlikely to change - American Press",
           "source": "American Press",
           "published_at": "2026-11-12",
@@ -1656,19 +1560,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "uf137902a59",
-          "title": "Migration to rich countries falls under strict visa rules - Financial Times",
-          "source": "Financial Times",
-          "published_at": "2026-11-12",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPa21vdDhScEk3cWNGRkFERHFfZmJISzJickRORDlZM2NXOVo3U1N0cURBV1k1d2xDN2FZeEl5VmpVYjZoN3ZLMFhrTVlPWWVZbFhReHNJRHRzYVdxdDRlOEtiYnhZaDQyRVJUcDZycVVWUnpsaWt2azNIcjhJS0txOUwyanc?oc=5",
-          "rule_score": 10,
-          "rule_hits": "R3+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "ufcacc64573",
+          "id": "ua3fb3c0a06",
           "title": "Suspending residence permit deadlines requires force majeure, Court of Justice rules, leaving Polish court to assess whether influx from Ukraine qualifies - EU Law Live",
           "source": "EU Law Live",
           "published_at": "2026-11-12",
@@ -1680,11 +1572,11 @@
           "duplicate_of": ""
         },
         {
-          "id": "u020db98b59",
-          "title": "International students fill Korea’s regional labor gaps but face postgraduation visa hurdles - Korea JoongAng Daily",
-          "source": "Korea JoongAng Daily",
-          "published_at": "2026-11-13",
-          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNelNNZUc5bXR2VmZIYkZmaGczdU1xSmtnN0VlYWRpMXhFZUt0U0RsZldmUXlmU2hwdEliQmxvQXBhRm1ibTRHdFk2a0R5ZlU1eHBCYlU1MF9UNk14MGQ5YVF1bXZBbXNvSkhMdEg4eERDSmNCX1c0ODBTdEo2dUZoak1EOG0wenZKMEdMcXhSV2hFZmYybEVnVUxaT2JJekJrQ2hhQmpmUGY0dkRYeV82a3BENkh5SjdHS2Y3TGUzU2poUzhHbTNiLXozaTJGdGQyNnpyeklRR2Y?oc=5",
+          "id": "ua422aa0f48",
+          "title": "Rapid-Fire Wednesdays Podcast | 2026 Midterm Elections: Immigration Policy Impact - WR Immigration",
+          "source": "WR Immigration",
+          "published_at": "2026-11-12",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNTXR1NjFyT1Jkd1pRZlJiV0FlSGt1OTJoUTRsSTVUZXhlRlZZUFlKWEZmaDB2RFB4ZWJ2MVZhMUNqUkR1dHlUQngzSUpQWWtPS2FNdU94c1hsU1RGQm5EdlpyR1c1bmJ6MDgydHZaTFJSQmZXUkc2TmEza2FoSjNWR1E1RHMyZi1rb1JTYkt2NXg3azZZdEJWSEVB?oc=5",
           "rule_score": 10,
           "rule_hits": "R3+10",
           "band_reason": "score",
@@ -1692,7 +1584,19 @@
           "duplicate_of": ""
         },
         {
-          "id": "u94dff48a6c",
+          "id": "ue0da5ac969",
+          "title": "Migration to rich countries falls under strict visa rules - Financial Times",
+          "source": "Financial Times",
+          "published_at": "2026-11-12",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPa21vdDhScEk3cWNGRkFERHFfZmJISzJickRORDlZM2NXOVo3U1N0cURBV1k1d2xDN2FZeEl5VmpVYjZoN3ZLMFhrTVlPWWVZbFhReHNJRHRzYVdxdDRlOEtiYnhZaDQyRVJUcDZycVVWUnpsaWt2azNIcjhJS0txOUwyanc?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R3+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u04cc295d10",
           "title": "From Protections to Restrictions: State Immigration Policy Trends in 2026 - American Immigration Council",
           "source": "American Immigration Council",
           "published_at": "2026-11-13",
@@ -1704,7 +1608,19 @@
           "duplicate_of": ""
         },
         {
-          "id": "ube84d58729",
+          "id": "uf5c4a05738",
+          "title": "International students fill Korea’s regional labor gaps but face postgraduation visa hurdles - Korea JoongAng Daily",
+          "source": "Korea JoongAng Daily",
+          "published_at": "2026-11-13",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNelNNZUc5bXR2VmZIYkZmaGczdU1xSmtnN0VlYWRpMXhFZUt0U0RsZldmUXlmU2hwdEliQmxvQXBhRm1ibTRHdFk2a0R5ZlU1eHBCYlU1MF9UNk14MGQ5YVF1bXZBbXNvSkhMdEg4eERDSmNCX1c0ODBTdEo2dUZoak1EOG0wenZKMEdMcXhSV2hFZmYybEVnVUxaT2JJekJrQ2hhQmpmUGY0dkRYeV82a3BENkh5SjdHS2Y3TGUzU2poUzhHbTNiLXozaTJGdGQyNnpyeklRR2Y?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R3+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u72e7aa78b4",
           "title": "\"Visa of Life\" Recipient Honored for Preserving Diplomat's Legacy - Nippon.com",
           "source": "Nippon.com",
           "published_at": "2026-11-14",
@@ -1716,79 +1632,91 @@
           "duplicate_of": ""
         },
         {
-          "id": "u225f53c781",
-          "title": "Cost of Living in The World’s ‘Most Expensive’ City? - Singapore Economic Development Board (EDB)",
-          "source": "Singapore Economic Development Board (EDB)",
-          "published_at": "2026-11-16",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPU0dNZkFfNmxZYTBTS193cmxNZjdtTk1UTkNFbWhhUFhDNlhDOXNYanM3NU5KekxoNHRKZ0xqRGJWeHpTaWloeUpjdDlkNndzT2FDSmdIZE91eHg2RXdkNE9vRmk2RDRuSkJlb0RfY19iVUN6ZHVTck84VF9UVmpvc3dpcTZUdTJ5cDcyN3NQTS13bmVVZnJqR1oxbzJ0cUdHOV9vYVV3ckFGQnhTYWh1LUEyczFTNXVD?oc=5",
-          "rule_score": 10,
-          "rule_hits": "R5+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u7a2f290a0f",
-          "title": "Is Vietnam Still an Affordable Place to Live? What the 2026 Expat Index Tells Us - Vietcetera",
-          "source": "Vietcetera",
-          "published_at": "2026-11-16",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNSHd4WTI1Umt2ZnB1X2NHM083OTlLNld0RnFPck1wREFvb3VVS1NZYXg1QlV0bWMySE5yYnJIUWNfYlV1Wmh3bmQ0WmRKTDVaUzJNbENQVVBLY1VXQmYtaHZlMTY3UGF2MEpERXJxWVp4ZEdDWXFsbVlnQ0UybWRYYjljRWp4d3hWZkMwWGFyQTc1YWtGeVZqTkllYVU1YzlKbEVVQmFCT1_SAa4BQVVfeXFMTzhCeVJyMTVKR2xySnJrMDdXcWRPSll2UkRZbElOd2V0QWg0NlFZTFF4Wmh3WWRfSm9zWHZ0ZkdlbWQ3QUtyWndVWW1fTzJOWFkzcEZzNHlxSy1RekZ6V1oxRGdrcXFSMDU2VWwtNnZfRVlEdzEyTlR5aTFXNnQwSmJEb2VIOGlIY1pDaXlvS3lOX1hvWDNkUE9WUkJOU0NMX3NONTRkR1ZPQzdjUXJ3?oc=5",
-          "rule_score": 10,
-          "rule_hits": "R5+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u1a69d2b602",
-          "title": "4 Top Asian Destinations for Retirement: Affordable, Comfortable, and Expat-Friendly Options - Investopedia",
-          "source": "Investopedia",
-          "published_at": "2026-11-17",
-          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOV1o0SU1aMUhJOUpob1h3ZlpoWjJjTkVuaHBManJUWjJrVmhpak5XM1hLLW5kd1ltU1Z6dlIyam5GQlhGSGItdFZOb204b09QY2pHMHhGTTZ0ZjVJMkVYLXJXVFpmam5fN3lFVFZ4MjlaRXpKcUUzelRrTV9zMGVCcmZSb0dMTWJFWm5lU3NWZ0tjdkp3WUxkM1dvWGlJOVRIcHlfRzZaXzR1anV2WlJPTmNoclREaG5jS0xaM0xjVGdhVW16R1E?oc=5",
-          "rule_score": 10,
-          "rule_hits": "R5+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u44f04d41bc",
-          "title": "5 Places to Live in Colombia; 2 to Avoid - Where to Live in Colombia? - International Living",
-          "source": "International Living",
-          "published_at": "2026-11-17",
-          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1SeHQ4dFlNLU9UT1hOeHhTY1NOSkFzWFU1ZVRZRk51b29oOHJ1bTV4SU9FN254dDgtVHRHSVh5WmIwajAzNjFTN2M5NjRZYTJ0bHV2Qm0xLTdMbWsxbzRVSGZJVHYtRWRmQk5lU0x4dlVSeUx1QjRtWUt6c2U?oc=5",
-          "rule_score": 10,
-          "rule_hits": "R5+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u9e4f2bc659",
-          "title": "For taste of 1920-30s Japan, step into Tokyo’s former residence museums - Stripes Japan",
-          "source": "Stripes Japan",
-          "published_at": "2026-11-17",
-          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBGZ3FYbzJYWHE5Z1VaMkNLRzZ6Q0U0SjlvMnR1ZlZnV19ucTNnQzR4Ni1kLXpTY0p0S29FS0JSNUZTSklpMEVRbUNKSXFYT1hoNXUyZ3RpUGduVDJIMWpRTmtFZWEyV2twR1V4enJYamhkckdLT2xJ?oc=5",
-          "rule_score": 10,
-          "rule_hits": "R5+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "ufacf44b443",
-          "title": "ICE is detaining green-card holders over decades-old, minor violations - The Washington Post",
+          "id": "u7aa026ef6a",
+          "title": "How immigration policy plays out after Democrats sweep elections - The Washington Post",
           "source": "The Washington Post",
-          "published_at": "2026-11-17",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUDU3WUE3alNnQ3JlUmY3Z0JyclFZNm9INWh6eGxSbjdqb0FHS2FqY005eFAtczNkalY3d21xYUd1MFRvblJUQk5MRno3YUYyeWk4b1YzODk1ajZkRHM2X2RzS195b05FMnpBUXRMaGtDNWVkX0c3WjZ0NjJtNjc0TDBhU1JQYW5QeHNWWXA5VG1pYTh0NWR6WERXUUl2bHdiYVZBT3Z5SWV2ZjlrWGhFRlVR?oc=5",
+          "published_at": "2026-11-15",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQRmM0cW1WVkhWaWlPV0Jkd2lNNTNjbG0xak5CQUpueEoxOVpuSktaLWFkZTc5dVdpOVdobGY4OE8tVnNKdW1yQzBMS3Rvbjc1am5idW1XZlJRQ3Y2ZlBMeE9Ba2x4WU1icDNvazBGOUNTMTQ5eVJoZWxEcXNhSE84cjVPQTNJb1ZQZUNxZHJCNE5HMkNRV2pUUi0yVEpCdzhpT0YwQW9BS0tBdlRuS3lTV3VCWkRac3ZwdVJJ?oc=5",
           "rule_score": 10,
-          "rule_hits": "R5+10",
+          "rule_hits": "R3+10",
           "band_reason": "score",
           "contentious": false,
           "duplicate_of": ""
         },
         {
-          "id": "u2b55550498",
+          "id": "u62016a9f08",
+          "title": "Do US Citizens Need a Visa for Europe? - Kiplinger",
+          "source": "Kiplinger",
+          "published_at": "2026-11-16",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSTQ2aV96TE83NkNZQzA0clNRZm92U01TVDRaWm5rUWM3a0QtYTY5Q2pfX1FfbWJIcnlsNDF5U29FNVF6SnpCaTVIdk03Y2Utb1owLWFDcEVDZllqU00xcWRKWnViQ0Rhai02cUlib3l3THFFTy1fVHB6ZzFMelRlU2pkdWZaRVlxVEw0VnVjQzBkd0NsVzFQYg?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R3+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u2ef4f89266",
+          "title": "Caribbean nations fear economic impact of shuttering citizenship program after EU threats - The Guardian",
+          "source": "The Guardian",
+          "published_at": "2026-11-17",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNTXV1SnAtdEs4M3pWSFB6NlV0clZPR1VNWWNSSWlZMHd6c1RONEtCRnFCWUc5dFI3WW81QUt1WVNrUDZCMm42RWMzWmR4dVViZHBZM2ZOQkZmMnZUWWJPd1R6anpxUkQ5SkJSaWV4czN0ZlZyX0taa2hUUC1hZ2tVb2lFTXg2Mm5ObVh3?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R3+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u7f90e3702a",
+          "title": "St. Kitts and Nevis to phase out citizenship by investment program - Caribbean National Weekly",
+          "source": "Caribbean National Weekly",
+          "published_at": "2026-11-17",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNMDFJazRMczlmc0x1eExVbHRNejhfSWJjOVVYOFNLZDhtUlRqS0xKVWE4ZzEyUF85aFF5cU8wYkRxY0JVTnlNWlNBS2JSRnFZYzZPWVBrcThfaktQX2xneVpsUkVLUEJ5MzFkQ09pVS1BdXFqVWY5SUVoR2tBanVFeUtoOGtXRnd3Wml1bGVxWmlPUW1JNzNlTHp1bVpnbWNpNWRnREhFVi1xV1gwOUQzMg?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R3+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u8613c3e982",
+          "title": "What the Au Pair Program Reveals About America’s Changing Immigration System - International Relations Review",
+          "source": "International Relations Review",
+          "published_at": "2026-11-17",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOai0wZ0V5TXVRdUFwQl82NWJVOVlDeTVlUDdheEFIcDRDd2E0RjNKT3loMDRVYUU1NkdsQjJvS1BCWk1NTlhDalRjcDJoS1BPMEhVbDc0MjZQOFBEVzVydFVLMnltaVE5YmhFOExXWkgweUhVbGEwa1pucXpKUlc4VWJJMzcwVnpUTWZpWWpwaUxwLTdEclVxSzFjbjNoNHV1X0loZzcxQ3hHdFFjMVVSX2hYS01MV1FQczcxQQ?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R3+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u96f38bd853",
+          "title": "US judge strikes down new visa rules for foreign students, journalists - Free Malaysia Today",
+          "source": "Free Malaysia Today",
+          "published_at": "2026-11-17",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOLTBQVm82VW94V0Fkb1RSdG5xTlE4S3ptZTVFVVpsVUdhbTBoM1o1V0txdE4zMWwwbUFpYXJ5VzhuWXdkYUprVFhwX2JrM0RiQVNwQURZZWJ5MWhWYy15OV82S3ZPOUVJdjlzdUt0NlRfT0N6bEJZdUV6bV9SZng1Si1pNFJuMURpekZxLTRmMlZ5akoyV1k3d2xpQmVTVEtNcTdoUXNveG1XMzVIZ1NNemY4SEl4cUV0WU1aMEVHTHZyQUxGS0VXM2xDejFLUQ?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R3+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "ubb68581389",
+          "title": "Norfolk holidaymaker says visa error blocked entry to Italy - BBC",
+          "source": "BBC",
+          "published_at": "2026-11-17",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1nNDdjSzZnM05YTWhIOUNiUmR3clZzTEJidUoxemZReURGSHd0YU42OE8xR0ZQdkREVnhQTzdzYWRCQ3pHMWllVHlxVU9iREFwcHFUTmtWdU1HNHc?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R3+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u20e48aad18",
           "title": "former sheet-metal workshop in japan becomes residence with carved-out garden terrace - Designboom",
           "source": "Designboom",
           "published_at": "2026-11-18",
@@ -1800,7 +1728,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u31061563e2",
+          "id": "u335d36a3d8",
           "title": "Q&A: How Pew Research Center Projects Religious Groups’ Future Growth or Decline - Pew Research Center",
           "source": "Pew Research Center",
           "published_at": "2026-11-18",
@@ -1812,7 +1740,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u80a483d6a6",
+          "id": "u89b570186f",
           "title": "From Dokdo singers to Cho Kuk: Why Japan keeps turning away Koreans - The Korea Times",
           "source": "The Korea Times",
           "published_at": "2026-11-18",
@@ -1824,7 +1752,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u488c22a8d5",
+          "id": "u3c15fa1911",
           "title": "Ras Al Khaimah Named the World’s Best City for Expats in 2026 - WOW-RAK",
           "source": "WOW-RAK",
           "published_at": "2026-11-19",
@@ -1836,7 +1764,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u7cf56529ed",
+          "id": "u3f95f86a91",
           "title": "Georgia Sports Betting: Legal Status and Best DFS Apps - FOX Sports",
           "source": "FOX Sports",
           "published_at": "2026-11-19",
@@ -1848,19 +1776,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u0be59949b9",
-          "title": "Georgia 1% Tax and the 2026 Work Permit Rule for Foreign Freelancers - deeparrival.com",
-          "source": "deeparrival.com",
-          "published_at": "2026-11-21",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORDVvWG9pQU1tdFVSVFgwZDdFODlTN2dHMjNwOGtkcEZYUUE3eHlXaThUR0dpX1NaTWQwczVVVlBiX0lXcmZYeEhhdWxReV9tWlpxSzFzdFV3WTQ3N1UzdzJ2V3lMVkt6ZVZWZlJLdC1nQXNZSnd4dFdvNmxIU3dYMUNUZWdxVm0yWlVoenlrYVZhZDBQdFR1LTNhb0R1eUJCU1VndDhSc3Y?oc=5",
-          "rule_score": 10,
-          "rule_hits": "R5+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u6a57d7cb23",
+          "id": "u8a37230e98",
           "title": "Embassy of the Republic of Korea to the Federal Republic of Nigeria - Mofa.go.kr",
           "source": "Mofa.go.kr",
           "published_at": "2026-11-21",
@@ -1872,7 +1788,19 @@
           "duplicate_of": ""
         },
         {
-          "id": "ude4ada4aa9",
+          "id": "ue050a08fb4",
+          "title": "Georgia 1% Tax and the 2026 Work Permit Rule for Foreign Freelancers - deeparrival.com",
+          "source": "deeparrival.com",
+          "published_at": "2026-11-21",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORDVvWG9pQU1tdFVSVFgwZDdFODlTN2dHMjNwOGtkcEZYUUE3eHlXaThUR0dpX1NaTWQwczVVVlBiX0lXcmZYeEhhdWxReV9tWlpxSzFzdFV3WTQ3N1UzdzJ2V3lMVkt6ZVZWZlJLdC1nQXNZSnd4dFdvNmxIU3dYMUNUZWdxVm0yWlVoenlrYVZhZDBQdFR1LTNhb0R1eUJCU1VndDhSc3Y?oc=5",
+          "rule_score": 10,
+          "rule_hits": "R5+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u2873259da5",
           "title": "Left in limbo: What happens to foreign spouses in Japan when a marriage ends - The Japan Times",
           "source": "The Japan Times",
           "published_at": "2026-11-22",
@@ -1884,7 +1812,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "uc5136b5dc7",
+          "id": "u0b4100f88c",
           "title": "'Tinned tuna': Brit reveals how moving to Aus drastically changed her lifestyle - Sky News Australia",
           "source": "Sky News Australia",
           "published_at": "2026-11-23",
@@ -1896,7 +1824,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u24a323520e",
+          "id": "u2fbb7e7a90",
           "title": "8 Cities in South America That Are Becoming Retirement Hot Spots - AOL.com",
           "source": "AOL.com",
           "published_at": "2026-11-26",
@@ -1908,7 +1836,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u32d63bfbc9",
+          "id": "ua82eabc831",
           "title": "House Democrats shouldn’t repeat mistake of 1974. Take permitting deal. - The Atlanta Journal-Constitution",
           "source": "The Atlanta Journal-Constitution",
           "published_at": "2026-11-28",
@@ -1920,7 +1848,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u0e1b25b25e",
+          "id": "u44583d2222",
           "title": "Thinking of Moving Abroad? 10 Expat-Friendly Countries – and 6 That Make It Tough - Yahoo",
           "source": "Yahoo",
           "published_at": "2026-11-29",
@@ -1932,7 +1860,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u0b7aefd304",
+          "id": "u83615d35ef",
           "title": "Best warm places to live in the world — from Lisbon at CA$2,950/month to Chiang Mai at CA$1,450 - Money.ca",
           "source": "Money.ca",
           "published_at": "2026-11-07",
@@ -1944,7 +1872,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "ucde7d67fb3",
+          "id": "u5e0882f8a6",
           "title": "Could Spain bring back the golden visa under a future right-wing government? - Majorca Daily Bulletin",
           "source": "Majorca Daily Bulletin",
           "published_at": "2026-11-27",
@@ -1956,7 +1884,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u148944fc3d",
+          "id": "u2b95b19047",
           "title": "Vietnam Plans Digital Nomad Visa; Here’s What It Could Mean For Indian Remote Workers - Curly Tales",
           "source": "Curly Tales",
           "published_at": "2026-11-28",
@@ -1968,7 +1896,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u89cc270614",
+          "id": "ubde1c73306",
           "title": "Tens of thousands of Russians have made Serbia their home. A change in government raises new questions about their future. - Meduza",
           "source": "Meduza",
           "published_at": "2026-10-26",
@@ -1980,19 +1908,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u25f6a287d1",
-          "title": "New Mexico students walk out of classes to protest data centers, US Sen. Heinrich’s permitting bill - Source New Mexico",
-          "source": "Source New Mexico",
-          "published_at": "2026-10-27",
-          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPZE5EX2cwWTBjX0huZXBfX0lGWGtrUklEYjZTWF9oOGV6TFprS1J4UkF0SWV6b21SQ2JQUGRjVzVsN2V2NW8yUFpFbXFCUnJwRDU5OWdfaGpKRkZ4ZjdKRjcyWW5UbUw2b0dDclp3NWRoZUJRSTMteUFITjktSU81VlhlSlRQWHJXSFhtbFdhMy16M1pmNDRvUzZJNHg3bXc0V3ltaTRBcURsNFhoVnM4alRwWGh1X2ZqWDlKX1JnVm1UeWVjT3Z6eA?oc=5",
-          "rule_score": 0,
-          "rule_hits": "-",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u42fac17741",
+          "id": "u1bd2cdc628",
           "title": "The 8 Most Affordable Countries to Live Well on $1,000 a Month - Yahoo",
           "source": "Yahoo",
           "published_at": "2026-10-27",
@@ -2004,7 +1920,19 @@
           "duplicate_of": ""
         },
         {
-          "id": "ua260ec3d8b",
+          "id": "ud69212d791",
+          "title": "New Mexico students walk out of classes to protest data centers, US Sen. Heinrich’s permitting bill - Source New Mexico",
+          "source": "Source New Mexico",
+          "published_at": "2026-10-27",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPZE5EX2cwWTBjX0huZXBfX0lGWGtrUklEYjZTWF9oOGV6TFprS1J4UkF0SWV6b21SQ2JQUGRjVzVsN2V2NW8yUFpFbXFCUnJwRDU5OWdfaGpKRkZ4ZjdKRjcyWW5UbUw2b0dDclp3NWRoZUJRSTMteUFITjktSU81VlhlSlRQWHJXSFhtbFdhMy16M1pmNDRvUzZJNHg3bXc0V3ltaTRBcURsNFhoVnM4alRwWGh1X2ZqWDlKX1JnVm1UeWVjT3Z6eA?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "uf1d2032e0c",
           "title": "Will Russia and Serbia Remain 'Brothers Forever' After Shock Election Result? - The Moscow Times",
           "source": "The Moscow Times",
           "published_at": "2026-10-27",
@@ -2016,19 +1944,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u658d983fcd",
-          "title": "Bracing for midterms: Americans at the UG on voting as an expat - UKrant",
-          "source": "UKrant",
-          "published_at": "2026-10-28",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOQkNjeXNYbXdicWxRSG5qcTdnZzFsQnVpRS1LODFqWkZsS05vQXlzd2l6Ri1NUjI1QTNOTHNmMlRzRUhxYmNaQkVJV29McUY1R3BpWVdYd0FJTDFhVkJKREt4eGM0R0xPZTkzVmIxSFk2MHYzMG9OMkx5VHpndWlXMVNnU3hvd3ZkUC1IMVloQU5PZDB6NmNsMjJPYTBHOUU?oc=5",
-          "rule_score": 0,
-          "rule_hits": "-",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "ubfd5db4277",
+          "id": "u215276b1e6",
           "title": "5 best credit cards for foreigners in Thailand (2026) - Expatica",
           "source": "Expatica",
           "published_at": "2026-10-28",
@@ -2040,11 +1956,11 @@
           "duplicate_of": ""
         },
         {
-          "id": "u0a14df6071",
-          "title": "Best USD accounts in Thailand for expats 2026 - Expatica",
-          "source": "Expatica",
-          "published_at": "2026-10-29",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOenRkeExHcktyb0lpMnlwT0t3MkNOS2RUYThqLWt2XzRTZkhaWGlPa3ctdkMxX0hBNjQ2c1VJU212blZHRmliMGRhUkhGa3U0bG54MW1lUlNrSjY5UVMtci0tM0Q0bTd5cXVQTzFRUWNDeks3Y0N6UkZvZmdfWXFkMl9XSF92Zw?oc=5",
+          "id": "uee5db7a55f",
+          "title": "Bracing for midterms: Americans at the UG on voting as an expat - UKrant",
+          "source": "UKrant",
+          "published_at": "2026-10-28",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOQkNjeXNYbXdicWxRSG5qcTdnZzFsQnVpRS1LODFqWkZsS05vQXlzd2l6Ri1NUjI1QTNOTHNmMlRzRUhxYmNaQkVJV29McUY1R3BpWVdYd0FJTDFhVkJKREt4eGM0R0xPZTkzVmIxSFk2MHYzMG9OMkx5VHpndWlXMVNnU3hvd3ZkUC1IMVloQU5PZDB6NmNsMjJPYTBHOUU?oc=5",
           "rule_score": 0,
           "rule_hits": "-",
           "band_reason": "score",
@@ -2052,7 +1968,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u2cb8842a77",
+          "id": "u57fa869b79",
           "title": "EU pressure on Antigua’s ‘golden passport’ trade threatens budget cushion - The Mighty 790 KFGO",
           "source": "The Mighty 790 KFGO",
           "published_at": "2026-10-29",
@@ -2064,19 +1980,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u5e398370e2",
-          "title": "Human Rights Advocates: Following Raids on Bars in Tbilisi and Batumi, Russians Are Forced into “Voluntary - SOVA",
-          "source": "SOVA",
-          "published_at": "2026-10-29",
-          "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOUXU1YUNEVUVHc2NWYTBRWTlkZW5zZlRsSUFManh3eHVyenJkc0ZNN1dKaHJXY05ERnJkUHNBVjRQTkpyeHRRTjg4d3RLR0d1WlRPZ3pRelh1OEJPT2VUT3lvNG11NFdkTi1ZNk5QZmExYUdQYWRfdVRPY3BBUTJSMENmMkF1b1B1cG5hWDJzWTNCR3pST0c1S0JYUnRHREhUMTJfckYtNWJJSTI4TTRqZkRiMnAzT3FiZ2FVWDdxemR0aFpPTF9SY3ZlZktkcTkyQzJ1WW9nbmhhTWZ2LWhkd2pFOWNoOVpDRnhV0gHwAUFVX3lxTE5ReWxhQVhzaktib2VJajV2N3ZfRmlFTC1uZ0cxTlZUazdfQm5aZ24tT1NsT1BPVm1KVkxWemx3THFqcUxoUUttVzY4d09vanF1c2JWVnNGY2VObWpzbU83VGgyZmZHbHJZTF9zV0NPRGQyUWJXOWdoYUUtRDFpYjRxNnlNcWs1cTMxX3VidW1sVzVPaVVmalY3cHdnWFVxeVUwcVNyVmU2WDVySzRnZ3JKamZfM05TUmFfWUNyV29wYmVqWjRJeDY5eXd5NVZhSFpJN2diUnNDMmRReEpqQ0RqRlphS0FVQkFrSXBtRF9tdw?oc=5",
-          "rule_score": 0,
-          "rule_hits": "-",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "uad83915676",
+          "id": "ub83629bed1",
           "title": "11 Affordable Places To Live Abroad Where You Don’t Even Have To ‘Work’ - AOL.com",
           "source": "AOL.com",
           "published_at": "2026-10-29",
@@ -2088,11 +1992,11 @@
           "duplicate_of": ""
         },
         {
-          "id": "u02da81ea39",
-          "title": "UK Capital Gains Tax: Rates, Allowances, and Rules for 2026 - Nomad Capitalist",
-          "source": "Nomad Capitalist",
-          "published_at": "2026-10-30",
-          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1GOUFXd1ZWSXJJZmRoMk1GSWx4dTJKY2RPNi1VaTBHYVlOSU1pX0tKYjhBLUVUVl9hcnlTTjJiRmNXTWZpcXU0dnZTWk43MzNPVzZWTTBnMUZ4MWxDUFg4WEJkM2dZY0Y0?oc=5",
+          "id": "ud4a9c4a37f",
+          "title": "Human Rights Advocates: Following Raids on Bars in Tbilisi and Batumi, Russians Are Forced into “Voluntary - SOVA",
+          "source": "SOVA",
+          "published_at": "2026-10-29",
+          "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOUXU1YUNEVUVHc2NWYTBRWTlkZW5zZlRsSUFManh3eHVyenJkc0ZNN1dKaHJXY05ERnJkUHNBVjRQTkpyeHRRTjg4d3RLR0d1WlRPZ3pRelh1OEJPT2VUT3lvNG11NFdkTi1ZNk5QZmExYUdQYWRfdVRPY3BBUTJSMENmMkF1b1B1cG5hWDJzWTNCR3pST0c1S0JYUnRHREhUMTJfckYtNWJJSTI4TTRqZkRiMnAzT3FiZ2FVWDdxemR0aFpPTF9SY3ZlZktkcTkyQzJ1WW9nbmhhTWZ2LWhkd2pFOWNoOVpDRnhV0gHwAUFVX3lxTE5ReWxhQVhzaktib2VJajV2N3ZfRmlFTC1uZ0cxTlZUazdfQm5aZ24tT1NsT1BPVm1KVkxWemx3THFqcUxoUUttVzY4d09vanF1c2JWVnNGY2VObWpzbU83VGgyZmZHbHJZTF9zV0NPRGQyUWJXOWdoYUUtRDFpYjRxNnlNcWs1cTMxX3VidW1sVzVPaVVmalY3cHdnWFVxeVUwcVNyVmU2WDVySzRnZ3JKamZfM05TUmFfWUNyV29wYmVqWjRJeDY5eXd5NVZhSFpJN2diUnNDMmRReEpqQ0RqRlphS0FVQkFrSXBtRF9tdw?oc=5",
           "rule_score": 0,
           "rule_hits": "-",
           "band_reason": "score",
@@ -2100,11 +2004,11 @@
           "duplicate_of": ""
         },
         {
-          "id": "u201ea95024",
-          "title": "How to Retire in the Philippines: A Guide - SmartAsset",
-          "source": "SmartAsset",
-          "published_at": "2026-10-30",
-          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE82TkU1T29iRVRHamIwTmxUUkVsNXpPMWpTdERfUE5lRDZXSDRwNXNfMVhXWDNaZmFwUm9oNHExWkN6eXdmX3ZSNVdCUWh4WDJCNWZIYkt3T0d4MlVzY25GMm9SR3EtZDRwUWVwc1ZRVlE5SzZC?oc=5",
+          "id": "ud88167bc11",
+          "title": "Best USD accounts in Thailand for expats 2026 - Expatica",
+          "source": "Expatica",
+          "published_at": "2026-10-29",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOenRkeExHcktyb0lpMnlwT0t3MkNOS2RUYThqLWt2XzRTZkhaWGlPa3ctdkMxX0hBNjQ2c1VJU212blZHRmliMGRhUkhGa3U0bG54MW1lUlNrSjY5UVMtci0tM0Q0bTd5cXVQTzFRUWNDeks3Y0N6UkZvZmdfWXFkMl9XSF92Zw?oc=5",
           "rule_score": 0,
           "rule_hits": "-",
           "band_reason": "score",
@@ -2112,19 +2016,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "ubc2c7fad03",
-          "title": "Serbia After the Student Victory - Transitions Online",
-          "source": "Transitions Online",
-          "published_at": "2026-10-30",
-          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1vY3FBbEhSOXlRRU51cVo4Wl9rN2E4b25oQTJEWVJZZnN4NHltNFdZbVRVSm1RX2FXUVJiTU5Ka1FWQlo2OHh2X2F4U0NLUW9ZMGRkTlI0UllZdng0TjlHUUZvX3ZvTGJrMDVPTUNSMjlvbFZuWVNz?oc=5",
-          "rule_score": 0,
-          "rule_hits": "-",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "ucbacec8d2e",
+          "id": "u5c1abeaee7",
           "title": "Financial Criteria for Legal Residency in Mexico 2026 - Mexperience",
           "source": "Mexperience",
           "published_at": "2026-10-30",
@@ -2136,7 +2028,43 @@
           "duplicate_of": ""
         },
         {
-          "id": "uc4aa4d4673",
+          "id": "u9270b2e567",
+          "title": "Serbia After the Student Victory - Transitions Online",
+          "source": "Transitions Online",
+          "published_at": "2026-10-30",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1vY3FBbEhSOXlRRU51cVo4Wl9rN2E4b25oQTJEWVJZZnN4NHltNFdZbVRVSm1RX2FXUVJiTU5Ka1FWQlo2OHh2X2F4U0NLUW9ZMGRkTlI0UllZdng0TjlHUUZvX3ZvTGJrMDVPTUNSMjlvbFZuWVNz?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "ua931b01e4f",
+          "title": "UK Capital Gains Tax: Rates, Allowances, and Rules for 2026 - Nomad Capitalist",
+          "source": "Nomad Capitalist",
+          "published_at": "2026-10-30",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1GOUFXd1ZWSXJJZmRoMk1GSWx4dTJKY2RPNi1VaTBHYVlOSU1pX0tKYjhBLUVUVl9hcnlTTjJiRmNXTWZpcXU0dnZTWk43MzNPVzZWTTBnMUZ4MWxDUFg4WEJkM2dZY0Y0?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "ub0e1f31fc3",
+          "title": "How to Retire in the Philippines: A Guide - SmartAsset",
+          "source": "SmartAsset",
+          "published_at": "2026-10-30",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE82TkU1T29iRVRHamIwTmxUUkVsNXpPMWpTdERfUE5lRDZXSDRwNXNfMVhXWDNaZmFwUm9oNHExWkN6eXdmX3ZSNVdCUWh4WDJCNWZIYkt3T0d4MlVzY25GMm9SR3EtZDRwUWVwc1ZRVlE5SzZC?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u4eecdf2729",
           "title": "UK budget brings good and bad news for British expat pensioners in Europe - Majorca Daily Bulletin",
           "source": "Majorca Daily Bulletin",
           "published_at": "2026-10-31",
@@ -2148,7 +2076,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u631cf4f8ce",
+          "id": "u43665f7213",
           "title": "Malaysia to ease work restrictions on expats' spouses, but will it make a difference? - CNA",
           "source": "CNA",
           "published_at": "2026-11-01",
@@ -2160,7 +2088,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u5ee3ce14ee",
+          "id": "u53478f36b3",
           "title": "Slowing U.S. Labor Force Growth Threatens Long-Term Economic Gains - Legis1",
           "source": "Legis1",
           "published_at": "2026-11-02",
@@ -2172,7 +2100,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u66c946fa10",
+          "id": "u72b08d2d98",
           "title": "First Canadian winter guide for newcomers - Expatica",
           "source": "Expatica",
           "published_at": "2026-11-02",
@@ -2184,7 +2112,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "uf4c0ee1b44",
+          "id": "ufc68328c0d",
           "title": "Serbia shuts down bank favoured by Russians - Financial Times",
           "source": "Financial Times",
           "published_at": "2026-11-02",
@@ -2196,7 +2124,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "uf0a2645298",
+          "id": "u4f2544e65b",
           "title": "Kingston data center: City leaders approve special use permit - FOX 5 Atlanta",
           "source": "FOX 5 Atlanta",
           "published_at": "2026-11-03",
@@ -2208,7 +2136,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u519cc3f1cf",
+          "id": "u2d882ea8f6",
           "title": "Japan unlikely to raise cap for foreign workers despite labor shortages - The Japan Times",
           "source": "The Japan Times",
           "published_at": "2026-11-04",
@@ -2220,19 +2148,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u8e5bef7cdc",
-          "title": "Expat Financial Planning in 2026 - WSJ",
-          "source": "WSJ",
-          "published_at": "2026-11-04",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPTUYxeGY0S1VVU1pwTkpUQTlDU1RHTWpnM2dUWXhIODJ0QzF6c2N1dmliWFdYWFR5bUxzMnQxR0hpd1NZN1QzVVBWMjlVTUdmeHBSM0pnZWZfWFlFY3BBSi16Rk52M3FkbzBGbkM4YzdPZXhhTnJYT3BUYjJwendqUHpJNzBYQ0ltZ3ZEWU8xYktzUQ?oc=5",
-          "rule_score": 0,
-          "rule_hits": "-",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "ub30823562a",
+          "id": "u5c7149b680",
           "title": "Renting a property in Belgium - Expatica",
           "source": "Expatica",
           "published_at": "2026-11-04",
@@ -2244,7 +2160,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "ue19d931544",
+          "id": "uc5f2d60c41",
           "title": "“Georgia’s EU Accession Is De Facto Suspended”: Key Findings from the European Commission’s Enlargement Report - SOVA",
           "source": "SOVA",
           "published_at": "2026-11-04",
@@ -2256,7 +2172,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "ue8ef026004",
+          "id": "udf2f85f02f",
           "title": "Park-King Alicante Expands Long-Stay Parking as Canadian Travel Grows - USA Today",
           "source": "USA Today",
           "published_at": "2026-11-04",
@@ -2268,11 +2184,11 @@
           "duplicate_of": ""
         },
         {
-          "id": "ud398eb10fc",
-          "title": "Project Jupiter developer waives air permit deadline, seeks to postpone Dec. 7 hearing - Organ Mountain News",
-          "source": "Organ Mountain News",
-          "published_at": "2026-11-05",
-          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOYTlVbjFNSUphRFB6RFJEZWhsdko5SUFZUmt0WTlKNHFLZ0o0V19RNGpKV3licmJ5VEpUT0UzMWMyTFZxOUpTUWpEUVMtbk9xRms1N0ZyZkE0MHNjS3Z6Rlh6ODdaeTNpNlp0VmR0OTFkckVEa3FXMjE0T0duSEpmQmtiZDBOeVBCT3J4VVVZZXJlVU5RUmdtdmloRVY?oc=5",
+          "id": "uf189f8ed1b",
+          "title": "Expat Financial Planning in 2026 - WSJ",
+          "source": "WSJ",
+          "published_at": "2026-11-04",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPTUYxeGY0S1VVU1pwTkpUQTlDU1RHTWpnM2dUWXhIODJ0QzF6c2N1dmliWFdYWFR5bUxzMnQxR0hpd1NZN1QzVVBWMjlVTUdmeHBSM0pnZWZfWFlFY3BBSi16Rk52M3FkbzBGbkM4YzdPZXhhTnJYT3BUYjJwendqUHpJNzBYQ0ltZ3ZEWU8xYktzUQ?oc=5",
           "rule_score": 0,
           "rule_hits": "-",
           "band_reason": "score",
@@ -2280,19 +2196,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "ue0e25aacaa",
-          "title": "Italy Will Pay You $30,000 to Move to This Mountain Village - Yahoo",
-          "source": "Yahoo",
-          "published_at": "2026-11-05",
-          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOemJDUVZpOF8zZGZudVJvalYyUVV1TmQxemlIaC10ZXhnNHA0eWl2R2xmT0dZUnhFeWNoRndTVmZ2SGVVdFdYMWwyVHZpZklKSWNhdTBtSnNNYUdkdVFfcjRCaHVNZjlmMmVpQU1mOVBVdHVVMmFQWi1tdEY5UlJVMGRjUkR2ZV90UFhXSmVmdms?oc=5",
-          "rule_score": 0,
-          "rule_hits": "-",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "ueae784c620",
+          "id": "u03ff281831",
           "title": "Minimum wage rise not sufficient to make me stay, says Portuguese expat - Luxembourg Times",
           "source": "Luxembourg Times",
           "published_at": "2026-11-05",
@@ -2304,11 +2208,11 @@
           "duplicate_of": ""
         },
         {
-          "id": "u5c16458bd7",
-          "title": "Trump Names Stephen Miller Chief of Staff, Raising Concerns for U.S. Agriculture - AgroLatam",
-          "source": "AgroLatam",
-          "published_at": "2026-11-07",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNRVBnR0JxLThDWGN4TTR5QkgyWm45ZGJ6ZnlwRjdJSkhhZ1hSUDFaOVlYOWJPX2x6NXBJX2IxWmhEeFl2SHJQVDVSSl9MeE05N0g2ZjlYWERRNkFtN0ZrTmhIdnROWnZJNEhITGFia0x0aGJVR3V3aWZ5amZDSDFtekxFNU85cUpBVnVobG9zN19OWXdfdHZqb211aUw1Qk9TbUhuaVZkbEtWQ1AtM2xJelFzcmE?oc=5",
+          "id": "uc91d3d2785",
+          "title": "Project Jupiter developer waives air permit deadline, seeks to postpone Dec. 7 hearing - Organ Mountain News",
+          "source": "Organ Mountain News",
+          "published_at": "2026-11-05",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOYTlVbjFNSUphRFB6RFJEZWhsdko5SUFZUmt0WTlKNHFLZ0o0V19RNGpKV3licmJ5VEpUT0UzMWMyTFZxOUpTUWpEUVMtbk9xRms1N0ZyZkE0MHNjS3Z6Rlh6ODdaeTNpNlp0VmR0OTFkckVEa3FXMjE0T0duSEpmQmtiZDBOeVBCT3J4VVVZZXJlVU5RUmdtdmloRVY?oc=5",
           "rule_score": 0,
           "rule_hits": "-",
           "band_reason": "score",
@@ -2316,7 +2220,19 @@
           "duplicate_of": ""
         },
         {
-          "id": "uebcb9e3e38",
+          "id": "ucfa9eb0b40",
+          "title": "Italy Will Pay You $30,000 to Move to This Mountain Village - Yahoo",
+          "source": "Yahoo",
+          "published_at": "2026-11-05",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOemJDUVZpOF8zZGZudVJvalYyUVV1TmQxemlIaC10ZXhnNHA0eWl2R2xmT0dZUnhFeWNoRndTVmZ2SGVVdFdYMWwyVHZpZklKSWNhdTBtSnNNYUdkdVFfcjRCaHVNZjlmMmVpQU1mOVBVdHVVMmFQWi1tdEY5UlJVMGRjUkR2ZV90UFhXSmVmdms?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u93332757a2",
           "title": "Found memory card narrows Democrats state House margin - The Current",
           "source": "The Current",
           "published_at": "2026-11-07",
@@ -2328,11 +2244,11 @@
           "duplicate_of": ""
         },
         {
-          "id": "u62a9684e6a",
-          "title": "High-Profile Smuggling Raids in Hungary Point to Former PM's Brother - Organized Crime and Corruption Reporting Project | OCCRP",
-          "source": "Organized Crime and Corruption Reporting Project | OCCRP",
-          "published_at": "2026-11-09",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSkF1NHlqTk1LZjJVWU92OVNZTDFEemNzVnpnQnA4UnBlQ2NXQUFXemFVNGp1T3RKLThnRkx3MHdpMGh3cm5KZldXdndjRXRuUnh6S1dXcllUVVdmM0dvaGVxQnNIUjctQVdtQWJvMmpweWpsdjhXV01NYnlPZnhzUnRub090SGRLN2RiSnRRSnpHSmJRNmRPVEFLSDd4dw?oc=5",
+          "id": "ue25047ce09",
+          "title": "Trump Names Stephen Miller Chief of Staff, Raising Concerns for U.S. Agriculture - AgroLatam",
+          "source": "AgroLatam",
+          "published_at": "2026-11-07",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNRVBnR0JxLThDWGN4TTR5QkgyWm45ZGJ6ZnlwRjdJSkhhZ1hSUDFaOVlYOWJPX2x6NXBJX2IxWmhEeFl2SHJQVDVSSl9MeE05N0g2ZjlYWERRNkFtN0ZrTmhIdnROWnZJNEhITGFia0x0aGJVR3V3aWZ5amZDSDFtekxFNU85cUpBVnVobG9zN19OWXdfdHZqb211aUw1Qk9TbUhuaVZkbEtWQ1AtM2xJelFzcmE?oc=5",
           "rule_score": 0,
           "rule_hits": "-",
           "band_reason": "score",
@@ -2340,7 +2256,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u729b0ba5b1",
+          "id": "ub352fec0e8",
           "title": "US Senate advances New Mexico US Sen. Heinrich’s controversial permit reform bill - Source New Mexico",
           "source": "Source New Mexico",
           "published_at": "2026-11-09",
@@ -2352,7 +2268,19 @@
           "duplicate_of": ""
         },
         {
-          "id": "u87d654e61b",
+          "id": "ucaf38c2e90",
+          "title": "High-Profile Smuggling Raids in Hungary Point to Former PM's Brother - Organized Crime and Corruption Reporting Project | OCCRP",
+          "source": "Organized Crime and Corruption Reporting Project | OCCRP",
+          "published_at": "2026-11-09",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSkF1NHlqTk1LZjJVWU92OVNZTDFEemNzVnpnQnA4UnBlQ2NXQUFXemFVNGp1T3RKLThnRkx3MHdpMGh3cm5KZldXdndjRXRuUnh6S1dXcllUVVdmM0dvaGVxQnNIUjctQVdtQWJvMmpweWpsdjhXV01NYnlPZnhzUnRub090SGRLN2RiSnRRSnpHSmJRNmRPVEFLSDd4dw?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u3a01df65ba",
           "title": "‘Burnt out’ Hills sisters sell up, buy one-way tickets to Italy - Adelaide Now",
           "source": "Adelaide Now",
           "published_at": "2026-11-12",
@@ -2364,19 +2292,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u9646dde796",
-          "title": "The cost of living in the Netherlands - updated in 2026 - Expatica",
-          "source": "Expatica",
-          "published_at": "2026-11-12",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNU2VWdFFZVU9iTXlZdkFneDJLR01Rb2JyTVJ6QUlfTzRTSWpUU3g4T1NuTktGMmdObElMclVRQWxBMVhhQ1VoM0Vac0R0Q2FTQkswOG0xZjh2RFpyemx4Uk1SVXBSdk05cnNKS25EVm5kZ0R5Z3RJODN3b1diQ0gxUUVkR3BCQQ?oc=5",
-          "rule_score": 0,
-          "rule_hits": "-",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "uaa88d3f43a",
+          "id": "u594534d5ee",
           "title": "Discover an Affordable Retirement in This Charming Panama Town - Money Talks News",
           "source": "Money Talks News",
           "published_at": "2026-11-12",
@@ -2388,7 +2304,19 @@
           "duplicate_of": ""
         },
         {
-          "id": "u1e62e81998",
+          "id": "u74febc88e5",
+          "title": "The cost of living in the Netherlands - updated in 2026 - Expatica",
+          "source": "Expatica",
+          "published_at": "2026-11-12",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNU2VWdFFZVU9iTXlZdkFneDJLR01Rb2JyTVJ6QUlfTzRTSWpUU3g4T1NuTktGMmdObElMclVRQWxBMVhhQ1VoM0Vac0R0Q2FTQkswOG0xZjh2RFpyemx4Uk1SVXBSdk05cnNKS25EVm5kZ0R5Z3RJODN3b1diQ0gxUUVkR3BCQQ?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u4d872a2be3",
           "title": "PP election manifesto: Mandatory Spanish tests to renew residency and 48-hour squatter evictions - Olive Press News Spain",
           "source": "Olive Press News Spain",
           "published_at": "2026-11-13",
@@ -2400,19 +2328,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u23826cce75",
-          "title": "Belarusian Opposition Leader Discusses Issues Facing Belarusians in Georgia with Kobakhidze - SOVA",
-          "source": "SOVA",
-          "published_at": "2026-11-13",
-          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPcjRDOVZpWGpBQWhsU3JpQ0FCeHFSMUpzVTlueWNnbk1pUTI5N29qWFpFRmFRRUdLdHozSUNmRlRIcktHaXRFdjJFU2F5MXNpcVBjcVdDN1Vwc3dCZ0RIVF9aR01BaW5KMTJsNGc2akI5QTM1THNzT0FXNy15bUpFNzZnWS00V2RfaHpDcGZGLWcxS052ejdHMmlCVkNGZGQ1dnZYV0FER05GVlExWjdtN1hGUHBLdk1Sa0ZKbTVma3E0V1Fv0gHKAUFVX3lxTE5qMmZGNTFZYjZua2ZjLXRlNmFMSUhqeW1JcGxtMDJZRUJHYzlMb21QTVg0UHhMWHdpMHNUN3U3UTZaVzJ0b0JLd1E0SVN4VExxczB4OE1oUXNsTzlWZ1dtRjhnQjR0NGZuR1B5bi1VcWNVTGNCMExCYmc5WDk1eVZMb0FYYU90QV85eWl3aWlsaXpmZUkxVVJ2VHNlSVBMNXAtOTB5ZElJaHB0UzFPOFV2WUVxTHl2Y1F6LVBDUnRvcG54dUlsVFNET0E?oc=5",
-          "rule_score": 0,
-          "rule_hits": "-",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u2cf16d51b1",
+          "id": "u5e98198c14",
           "title": "Is it legal to collect rainwater in Georgia? Here's what to know - Savannah Morning News",
           "source": "Savannah Morning News",
           "published_at": "2026-11-13",
@@ -2424,19 +2340,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u76f936c660",
-          "title": "Dreaming of a Vacation Home? 7 Easy Countries and 10 Hardest - Yahoo",
-          "source": "Yahoo",
-          "published_at": "2026-11-13",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNM2t0Z3hiMlc4ZXNEUzJMQXJNN0VBbmZLaGRXMGdkVWJMMHRWS0owdUVwWGxMVURYYWlhczhDZUNOWWtqZ25WbFFEamFyazgzR3g3R3hoQUhXNHVtQkJrX0FMLXZFVlNVWHJFR0t1ZTJTcGtfWEJzNW9jMm5GTGlrcFNZNlhERlhJVW8xQTNB?oc=5",
-          "rule_score": 0,
-          "rule_hits": "-",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "ub94ac0b394",
+          "id": "u80dd7b2612",
           "title": "hyan adapts 1970s timber frame into live-work residence on the hills of hayama - Designboom",
           "source": "Designboom",
           "published_at": "2026-11-13",
@@ -2448,7 +2352,31 @@
           "duplicate_of": ""
         },
         {
-          "id": "u4240e5154f",
+          "id": "uf8731e21ec",
+          "title": "Dreaming of a Vacation Home? 7 Easy Countries and 10 Hardest - Yahoo",
+          "source": "Yahoo",
+          "published_at": "2026-11-13",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNM2t0Z3hiMlc4ZXNEUzJMQXJNN0VBbmZLaGRXMGdkVWJMMHRWS0owdUVwWGxMVURYYWlhczhDZUNOWWtqZ25WbFFEamFyazgzR3g3R3hoQUhXNHVtQkJrX0FMLXZFVlNVWHJFR0t1ZTJTcGtfWEJzNW9jMm5GTGlrcFNZNlhERlhJVW8xQTNB?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "ufecf4a53f3",
+          "title": "Belarusian Opposition Leader Discusses Issues Facing Belarusians in Georgia with Kobakhidze - SOVA",
+          "source": "SOVA",
+          "published_at": "2026-11-13",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPcjRDOVZpWGpBQWhsU3JpQ0FCeHFSMUpzVTlueWNnbk1pUTI5N29qWFpFRmFRRUdLdHozSUNmRlRIcktHaXRFdjJFU2F5MXNpcVBjcVdDN1Vwc3dCZ0RIVF9aR01BaW5KMTJsNGc2akI5QTM1THNzT0FXNy15bUpFNzZnWS00V2RfaHpDcGZGLWcxS052ejdHMmlCVkNGZGQ1dnZYV0FER05GVlExWjdtN1hGUHBLdk1Sa0ZKbTVma3E0V1Fv0gHKAUFVX3lxTE5qMmZGNTFZYjZua2ZjLXRlNmFMSUhqeW1JcGxtMDJZRUJHYzlMb21QTVg0UHhMWHdpMHNUN3U3UTZaVzJ0b0JLd1E0SVN4VExxczB4OE1oUXNsTzlWZ1dtRjhnQjR0NGZuR1B5bi1VcWNVTGNCMExCYmc5WDk1eVZMb0FYYU90QV85eWl3aWlsaXpmZUkxVVJ2VHNlSVBMNXAtOTB5ZElJaHB0UzFPOFV2WUVxTHl2Y1F6LVBDUnRvcG54dUlsVFNET0E?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "uc0c7437dd7",
           "title": "Expat Tales: The honest trade-offs of moving from Wellington to Canada - Stuff",
           "source": "Stuff",
           "published_at": "2026-11-14",
@@ -2460,7 +2388,79 @@
           "duplicate_of": ""
         },
         {
-          "id": "u0c5afe295a",
+          "id": "u3debef8324",
+          "title": "Cost of Living in The World’s ‘Most Expensive’ City? - Singapore Economic Development Board (EDB)",
+          "source": "Singapore Economic Development Board (EDB)",
+          "published_at": "2026-11-16",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPU0dNZkFfNmxZYTBTS193cmxNZjdtTk1UTkNFbWhhUFhDNlhDOXNYanM3NU5KekxoNHRKZ0xqRGJWeHpTaWloeUpjdDlkNndzT2FDSmdIZE91eHg2RXdkNE9vRmk2RDRuSkJlb0RfY19iVUN6ZHVTck84VF9UVmpvc3dpcTZUdTJ5cDcyN3NQTS13bmVVZnJqR1oxbzJ0cUdHOV9vYVV3ckFGQnhTYWh1LUEyczFTNXVD?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u8e269e1059",
+          "title": "Is Vietnam Still an Affordable Place to Live? What the 2026 Expat Index Tells Us - Vietcetera",
+          "source": "Vietcetera",
+          "published_at": "2026-11-16",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNSHd4WTI1Umt2ZnB1X2NHM083OTlLNld0RnFPck1wREFvb3VVS1NZYXg1QlV0bWMySE5yYnJIUWNfYlV1Wmh3bmQ0WmRKTDVaUzJNbENQVVBLY1VXQmYtaHZlMTY3UGF2MEpERXJxWVp4ZEdDWXFsbVlnQ0UybWRYYjljRWp4d3hWZkMwWGFyQTc1YWtGeVZqTkllYVU1YzlKbEVVQmFCT1_SAa4BQVVfeXFMTzhCeVJyMTVKR2xySnJrMDdXcWRPSll2UkRZbElOd2V0QWg0NlFZTFF4Wmh3WWRfSm9zWHZ0ZkdlbWQ3QUtyWndVWW1fTzJOWFkzcEZzNHlxSy1RekZ6V1oxRGdrcXFSMDU2VWwtNnZfRVlEdzEyTlR5aTFXNnQwSmJEb2VIOGlIY1pDaXlvS3lOX1hvWDNkUE9WUkJOU0NMX3NONTRkR1ZPQzdjUXJ3?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u160ae74b33",
+          "title": "5 Places to Live in Colombia; 2 to Avoid - Where to Live in Colombia? - International Living",
+          "source": "International Living",
+          "published_at": "2026-11-17",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1SeHQ4dFlNLU9UT1hOeHhTY1NOSkFzWFU1ZVRZRk51b29oOHJ1bTV4SU9FN254dDgtVHRHSVh5WmIwajAzNjFTN2M5NjRZYTJ0bHV2Qm0xLTdMbWsxbzRVSGZJVHYtRWRmQk5lU0x4dlVSeUx1QjRtWUt6c2U?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u1b15475fa8",
+          "title": "ICE is detaining green-card holders over decades-old, minor violations - The Washington Post",
+          "source": "The Washington Post",
+          "published_at": "2026-11-17",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUDU3WUE3alNnQ3JlUmY3Z0JyclFZNm9INWh6eGxSbjdqb0FHS2FqY005eFAtczNkalY3d21xYUd1MFRvblJUQk5MRno3YUYyeWk4b1YzODk1ajZkRHM2X2RzS195b05FMnpBUXRMaGtDNWVkX0c3WjZ0NjJtNjc0TDBhU1JQYW5QeHNWWXA5VG1pYTh0NWR6WERXUUl2bHdiYVZBT3Z5SWV2ZjlrWGhFRlVR?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u1c7e015e77",
+          "title": "For taste of 1920-30s Japan, step into Tokyo’s former residence museums - Stripes Japan",
+          "source": "Stripes Japan",
+          "published_at": "2026-11-17",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBGZ3FYbzJYWHE5Z1VaMkNLRzZ6Q0U0SjlvMnR1ZlZnV19ucTNnQzR4Ni1kLXpTY0p0S29FS0JSNUZTSklpMEVRbUNKSXFYT1hoNXUyZ3RpUGduVDJIMWpRTmtFZWEyV2twR1V4enJYamhkckdLT2xJ?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u58f353a41d",
+          "title": "4 Top Asian Destinations for Retirement: Affordable, Comfortable, and Expat-Friendly Options - Investopedia",
+          "source": "Investopedia",
+          "published_at": "2026-11-17",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOV1o0SU1aMUhJOUpob1h3ZlpoWjJjTkVuaHBManJUWjJrVmhpak5XM1hLLW5kd1ltU1Z6dlIyam5GQlhGSGItdFZOb204b09QY2pHMHhGTTZ0ZjVJMkVYLXJXVFpmam5fN3lFVFZ4MjlaRXpKcUUzelRrTV9zMGVCcmZSb0dMTWJFWm5lU3NWZ0tjdkp3WUxkM1dvWGlJOVRIcHlfRzZaXzR1anV2WlJPTmNoclREaG5jS0xaM0xjVGdhVW16R1E?oc=5",
+          "rule_score": 0,
+          "rule_hits": "-",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u4b187effbc",
           "title": "Golden Visa investment could evolve to support housing and talent, experts say - Essential Business",
           "source": "Essential Business",
           "published_at": "2026-10-23",
@@ -2472,7 +2472,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u82deae0c3e",
+          "id": "ua45b04e515",
           "title": "Demystifying the May 2026 Nationality Law: What New Portugal Golden Visa Applicants Need to Know - Out of Town Blog",
           "source": "Out of Town Blog",
           "published_at": "2026-10-29",
@@ -2484,7 +2484,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u5f397ea0ff",
+          "id": "u46d5aaecbd",
           "title": "Africa's largest economy remains among Portugal's top eight Golden Visa investors behind the US, China, UK and others, but new €500,000 rules could change the picture - Business Insider Africa",
           "source": "Business Insider Africa",
           "published_at": "2026-11-12",
@@ -2496,19 +2496,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u5cab3eb0aa",
-          "title": "Could Budapest be the next digital nomad hotspot? - CNBC",
-          "source": "CNBC",
-          "published_at": "2026-11-15",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPMVdZQjViVWh6UFJnbzVCSVpSaWQzOEFOcW1vWUQta3hsMl8tMUItQjBGUnhMTVJWTmJ1Zl83QTVhc1gyS2c3OTNycllGdkZRMkNFSjdXTHBWa3hlQXFVVzJrUFU2UmdJZTJJdjdYb0JGWUJjNWtPb0w2ZW94TllRNEpZcHoxc2PSAYwBQVVfeXFMTzAtMjNUYzR2LWk4VFhHZzljUHFoSnhOZWU0OERoWUtpSlJfX1dXblVIWm5TZkhoVXN2LVlXejVZZkN5NDd3bWxoeG9FOW5pa29GdjctYXR3d0pMak94UExTdkxBcWYxem11M21BTVgtU3NrN0NJd25BNEtrYVBrYjRITm5qQWdQczI4Wl8?oc=5",
-          "rule_score": -5,
-          "rule_hits": "R3+10 R5+10 R7-25",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "u10b2cd3167",
+          "id": "ubb909ece7c",
           "title": "Ecuadorian Nationals May Apply For The Friendly Nations Residence Permit - Legal 500",
           "source": "Legal 500",
           "published_at": "2026-11-19",
@@ -2520,7 +2508,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u0e3be24e8b",
+          "id": "u50d07da65a",
           "title": "China, Mongolia, South Korea,…: Visa exemptions set to expire at the end of 2026 - VisasNews",
           "source": "VisasNews",
           "published_at": "2026-11-20",
@@ -2532,7 +2520,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u2556caa9eb",
+          "id": "ufabb756171",
           "title": "UAE Golden Visa: International graduates from top 100 universities can qualify for 10-year residency - The Economic Times",
           "source": "The Economic Times",
           "published_at": "2026-11-05",
@@ -2544,7 +2532,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "uac880ed6eb",
+          "id": "ude0d67b339",
           "title": "Uzbekistan, Thailand considering visa-free travel agreement – News from Uzbekistan - Газета.uz",
           "source": "Газета.uz",
           "published_at": "2026-10-28",
@@ -2556,7 +2544,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u8c06b1a6d0",
+          "id": "u3325d60511",
           "title": "Which Golden Visa is Best for Retirees in 2026? Top 5 Compared - Get Golden Visa",
           "source": "Get Golden Visa",
           "published_at": "2026-11-02",
@@ -2568,19 +2556,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u2d4a496036",
-          "title": "5 takeaways on what the election results could mean for immigration - The Washington Post",
-          "source": "The Washington Post",
-          "published_at": "2026-11-05",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUGJiUU1CMlNTTnl1bk53QVFfa09LOXF5dUttZjlVaGZOOWdrNE5VTzlNVjRhRGVLeVFPTEpydzNqbjBNY3hOeTdMQ2JTQ0ZPcHB0Y19jUno5UjBsYVUxMjE0QUNuOHR0UDBTRFEyN0lMeTlsekktdEl5dGZLVUNYc2o1YW9DX0lrdW5HRjhfaHFUZVFQNEIwYTFBYktkUF82djkyYi1oZGNrQVkteTh5TQ?oc=5",
-          "rule_score": -15,
-          "rule_hits": "R3+10 R7-25",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "ua7c87b280f",
+          "id": "u99b111f6f8",
           "title": "Democrat control of Congress could change immigration policy - Yahoo",
           "source": "Yahoo",
           "published_at": "2026-11-05",
@@ -2592,7 +2568,19 @@
           "duplicate_of": ""
         },
         {
-          "id": "ue3973b4f4f",
+          "id": "ue02395a8b5",
+          "title": "5 takeaways on what the election results could mean for immigration - The Washington Post",
+          "source": "The Washington Post",
+          "published_at": "2026-11-05",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUGJiUU1CMlNTTnl1bk53QVFfa09LOXF5dUttZjlVaGZOOWdrNE5VTzlNVjRhRGVLeVFPTEpydzNqbjBNY3hOeTdMQ2JTQ0ZPcHB0Y19jUno5UjBsYVUxMjE0QUNuOHR0UDBTRFEyN0lMeTlsekktdEl5dGZLVUNYc2o1YW9DX0lrdW5HRjhfaHFUZVFQNEIwYTFBYktkUF82djkyYi1oZGNrQVkteTh5TQ?oc=5",
+          "rule_score": -15,
+          "rule_hits": "R3+10 R7-25",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u4c50119c0a",
           "title": "How immigration policy and ICE enforcement could change under Democrats - Houston Public Media",
           "source": "Houston Public Media",
           "published_at": "2026-11-06",
@@ -2604,7 +2592,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u87d654e61b",
+          "id": "u241455c4e1",
           "title": "Feeling the pinch? A one-way ticket to Italy could be the answer - Adelaide Now",
           "source": "Adelaide Now",
           "published_at": "2026-11-09",
@@ -2616,7 +2604,19 @@
           "duplicate_of": ""
         },
         {
-          "id": "u34848e1d4d",
+          "id": "u587f6df65b",
+          "title": "Could Budapest be the next digital nomad hotspot? - CNBC",
+          "source": "CNBC",
+          "published_at": "2026-11-15",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPMVdZQjViVWh6UFJnbzVCSVpSaWQzOEFOcW1vWUQta3hsMl8tMUItQjBGUnhMTVJWTmJ1Zl83QTVhc1gyS2c3OTNycllGdkZRMkNFSjdXTHBWa3hlQXFVVzJrUFU2UmdJZTJJdjdYb0JGWUJjNWtPb0w2ZW94TllRNEpZcHoxc2PSAYwBQVVfeXFMTzAtMjNUYzR2LWk4VFhHZzljUHFoSnhOZWU0OERoWUtpSlJfX1dXblVIWm5TZkhoVXN2LVlXejVZZkN5NDd3bWxoeG9FOW5pa29GdjctYXR3d0pMak94UExTdkxBcWYxem11M21BTVgtU3NrN0NJd25BNEtrYVBrYjRITm5qQWdQczI4Wl8?oc=5",
+          "rule_score": -15,
+          "rule_hits": "R3+10 R7-25",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "ub1318a1377",
           "title": "'Australia, I'm out': Furious US expat calls Down Under a 'scam' - Sky News Australia",
           "source": "Sky News Australia",
           "published_at": "2026-10-27",
@@ -2628,7 +2628,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u48f4a99e64",
+          "id": "u612d5991c4",
           "title": "Shein Warns of Online Shopping Chaos Over Permit Delay in Mexico - The Business of Fashion",
           "source": "The Business of Fashion",
           "published_at": "2026-10-29",
@@ -2640,7 +2640,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u70ddf5fafd",
+          "id": "u25574865cd",
           "title": "Visa and Marina Bay Precinct Partners - Marina Bay Sands, UOB and Singapore Tourism Board - Present 'A Moment to Savour', Bringing International Restaurant Collaborations to Singapore - Yahoo Finance",
           "source": "Yahoo Finance",
           "published_at": "2026-10-27",
@@ -2652,7 +2652,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u899bf3fd34",
+          "id": "ue34dbf9c36",
           "title": "The top 10 passports for visa-free travel are in. Did the U.S. make the list? - MassLive",
           "source": "MassLive",
           "published_at": "2026-11-06",
@@ -2664,19 +2664,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u61ae82b53f",
-          "title": "India's new visa rules: Tourist visa replaced, 70% less paperwork - Gulf News",
-          "source": "Gulf News",
-          "published_at": "2026-11-11",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQWXdJSkt1V1R6Y1UxTUxoMmRacnZ0RGpRV2FjSGdMalJkSnNxeDhZLUd0MXhUaDRVOEE2d1J3UkxWelNOTnFmUDZfWVp6UGRvUldNTl9fZDBJLVd1UzZiOU9FWEVfdlBpZ0FuLUxCaVU5Q3Fod2JVbWZyMHJfNU8yV0laam5UTFdZczZvYnhXVVc4YWxDdlZLclY5STlaeEFPUlVsalcteHJjc3VxNlhDTdIBxgFBVV95cUxObnZQY0xESzBCcDJVU29KVHFjU2dCeFBnVGREU2pvRER0S2FGc0Zjd0VXYll2ckJZZUZLQnZzV2xqbGJEQVQxb3E2RksxQjVRcm5nOERTM2owVkRBcUs0YTM5Nms3SXVyeE5IRjF3U1JIMzFKdDZzSXpFV0Y0dDBwNkNtM3pBekNYa2FJdjBLbFh3dUh4c2dpSzJBUzBFMl9BQ1VFeXA1WXZUalhia08tdm45U2N1RTAydUc4cFRtbGo2V1dXLXc?oc=5",
-          "rule_score": -25,
-          "rule_hits": "R3+10 R8-35",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": ""
-        },
-        {
-          "id": "uc7eeed484c",
+          "id": "u741c9e7bc3",
           "title": "Beyond the Passport Ranking: Five Questions for Choosing Citizenship by Investment in the Caribbean - EIN Presswire",
           "source": "EIN Presswire",
           "published_at": "2026-11-11",
@@ -2688,7 +2676,19 @@
           "duplicate_of": ""
         },
         {
-          "id": "u838cfefef8",
+          "id": "ub3c7bad7d8",
+          "title": "India's new visa rules: Tourist visa replaced, 70% less paperwork - Gulf News",
+          "source": "Gulf News",
+          "published_at": "2026-11-11",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQWXdJSkt1V1R6Y1UxTUxoMmRacnZ0RGpRV2FjSGdMalJkSnNxeDhZLUd0MXhUaDRVOEE2d1J3UkxWelNOTnFmUDZfWVp6UGRvUldNTl9fZDBJLVd1UzZiOU9FWEVfdlBpZ0FuLUxCaVU5Q3Fod2JVbWZyMHJfNU8yV0laam5UTFdZczZvYnhXVVc4YWxDdlZLclY5STlaeEFPUlVsalcteHJjc3VxNlhDTdIBxgFBVV95cUxObnZQY0xESzBCcDJVU29KVHFjU2dCeFBnVGREU2pvRER0S2FGc0Zjd0VXYll2ckJZZUZLQnZzV2xqbGJEQVQxb3E2RksxQjVRcm5nOERTM2owVkRBcUs0YTM5Nms3SXVyeE5IRjF3U1JIMzFKdDZzSXpFV0Y0dDBwNkNtM3pBekNYa2FJdjBLbFh3dUh4c2dpSzJBUzBFMl9BQ1VFeXA1WXZUalhia08tdm45U2N1RTAydUc4cFRtbGo2V1dXLXc?oc=5",
+          "rule_score": -25,
+          "rule_hits": "R3+10 R8-35",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": ""
+        },
+        {
+          "id": "u8b3581ef9c",
           "title": "Senate advances permitting bill that could weaken historic preservation reviews | Here's what that means - 13WMAZ",
           "source": "13WMAZ",
           "published_at": "2026-11-13",
@@ -2700,7 +2700,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u4e9a966f88",
+          "id": "u4b7de29d9a",
           "title": "These Are the 10 Best Countries for Expats and Retirees Looking to Save on Taxes—and No. 1 Has No Personal Income Tax - Travel + Leisure",
           "source": "Travel + Leisure",
           "published_at": "2026-11-19",
@@ -2712,7 +2712,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u717d23127f",
+          "id": "ub156ed5dad",
           "title": "Best places to retire in Germany for expats - Expatica",
           "source": "Expatica",
           "published_at": "2026-11-26",
@@ -2724,7 +2724,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u4c2a6b5f46",
+          "id": "ua7b86ea3b7",
           "title": "A Home Away from Home: The Best and Worst Cities for Expats - Falstaff",
           "source": "Falstaff",
           "published_at": "2026-11-27",
@@ -2736,7 +2736,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "ub5dab930d0",
+          "id": "u2dd61ca43f",
           "title": "The cheapest and most expensive countries to live and work abroad | lovemoney.com - lovemoney.com",
           "source": "lovemoney.com",
           "published_at": "2026-11-05",
@@ -2748,7 +2748,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "u7f0b91e5b1",
+          "id": "uf4b5ac3cd9",
           "title": "The Best Places to Live in Uruguay for Every Budget - International Living",
           "source": "International Living",
           "published_at": "2026-10-26",
@@ -2760,7 +2760,7 @@
           "duplicate_of": ""
         },
         {
-          "id": "ua5231b1d5d",
+          "id": "u930f7b4ab3",
           "title": "Tighter tourist rules, open doors for remote workers: how Southeast Asia is sorting its long-stay visitors - The Hype Magazine",
           "source": "The Hype Magazine",
           "published_at": "2026-11-06",

@@ -11,6 +11,13 @@
 #
 # 说明：Google News RSS 返回的链接域名恒为 news.google.com，无法从 URL 判定来源，
 #      因此每个源额外维护 aliases（RSS 中的发布者名称别名），规则层按 aliases 匹配。
+#
+# P2 新增字段（仅 official 直抓通道使用，脚本不硬编码任何选择器）：
+#   channel_url  ：直抓入口页（列表页 / feed / sitemap），缺省回落到 url
+#   parse        ：html 源的解析规则，子键 item / title / link / summary / date
+#                  link 必须带 ::attr(href) 后缀取值；selector 语法见 scripts/html_mini.py
+#   parse_status ：verified（已用真实页面验证过命中数）| unverified（未验证，抓取时跳过）
+#   parse_note   ：未验证/失败原因，供抓取报告引用，禁止在此填写猜测性结论
 
 version: 1
 
@@ -27,8 +34,17 @@ sources:
     tier: official
     type: html
     url: https://aima.gov.pt/
+    channel_url: https://aima.gov.pt/pt/noticias
     interval: daily
     enabled: true
+    parse_status: verified
+    parse_note: 2026-12-02 实测 item 命中 6 条，标题/日期/摘要/链接均可解析
+    parse:
+      item: "div.uk-child-width-1-1.uk-child-width-1-2@s.uk-child-width-1-3@m.uk-grid-match > div"
+      title: "h3"
+      link: "a::attr(href)"
+      summary: "p.uk-margin-remove-top"
+      date: "p.uk-text-meta"
     aliases:
       - AIMA
       - Portal AIMA
@@ -41,6 +57,8 @@ sources:
     url: https://extranjeros.inclusion.gob.es/
     interval: weekly
     enabled: true
+    parse_status: unverified
+    parse_note: 直连返回 HTTP 403（WAF 拦截），暂不配置选择器，抓取时跳过并记入失败清单
     aliases:
       - Extranjería
       - Ministerio de Inclusión, Seguridad Social y Migraciones
@@ -52,6 +70,8 @@ sources:
     url: https://vistoperitalia.esteri.it/
     interval: weekly
     enabled: true
+    parse_status: unverified
+    parse_note: 首页可访问但公告列表页与条目结构未验证，暂不配置选择器
     aliases:
       - Visto per l'Italia
       - Ministero degli Affari Esteri
@@ -59,10 +79,13 @@ sources:
   - id: gr-migration
     name: 希腊移民与庇护部
     tier: official
-    type: html
+    type: rss
     url: https://migration.gov.gr/
+    channel_url: https://migration.gov.gr/feed/
     interval: weekly
     enabled: true
+    parse_status: verified
+    parse_note: 官方站自带 RSS（HTTP 200，XML），比 HTML 列表页稳定；description 部分条目为模板文本
     aliases:
       - Υπουργείο Μετανάστευσης και Ασύλου
       - Greek Ministry of Migration and Asylum
@@ -74,6 +97,8 @@ sources:
     url: https://eur-lex.europa.eu/
     interval: daily
     enabled: true
+    parse_status: unverified
+    parse_note: sitemap.xml 与 /oj/direct-access.html 均返回 HTTP 202 空响应（反爬校验页），暂不可直抓
     aliases:
       - EUR-Lex
       - Official Journal of the European Union
@@ -86,6 +111,8 @@ sources:
     url: https://www.boi.go.th/
     interval: weekly
     enabled: true
+    parse_status: unverified
+    parse_note: 首页返回 960 bytes 的跳转/占位页，未定位可用公告列表页
     aliases:
       - Thailand BOI
       - Board of Investment of Thailand
@@ -97,6 +124,8 @@ sources:
     url: https://www.mfa.go.th/
     interval: weekly
     enabled: true
+    parse_status: unverified
+    parse_note: 首页可访问（约 21KB），新闻列表页与条目结构未验证
     aliases:
       - Ministry of Foreign Affairs of Thailand
       - 泰国外交部
@@ -108,6 +137,8 @@ sources:
     url: https://www.imi.gov.my/
     interval: daily
     enabled: true
+    parse_status: unverified
+    parse_note: 猜测的 /index.php/en/latest-news/ 返回 HTTP 404，公告列表页未定位
     aliases:
       - Jabatan Imigresen Malaysia
       - Immigration Department of Malaysia
@@ -119,6 +150,8 @@ sources:
     url: https://www.imigrasi.go.id/
     interval: daily
     enabled: true
+    parse_status: unverified
+    parse_note: 首页可访问（约 146KB），公告列表页与条目结构未验证
     aliases:
       - Direktorat Jenderal Imigrasi
       - Ditjen Imigrasi
@@ -128,8 +161,16 @@ sources:
     tier: official
     type: html
     url: https://www.moj.go.jp/isa/
+    channel_url: https://www.moj.go.jp/isa/publications/newslist/index.html
     interval: weekly
     enabled: true
+    parse_status: verified
+    parse_note: 2026-12-02 实测「新着情報」页 item 命中 69 条，标题/日期/链接可用，无摘要
+    parse:
+      item: "ul.dateList02 > li"
+      title: "div.txt"
+      link: "a::attr(href)"
+      date: "div.date"
     aliases:
       - 出入国在留管理庁
       - Immigration Services Agency of Japan
@@ -141,6 +182,8 @@ sources:
     url: https://www.immigration.go.kr/
     interval: weekly
     enabled: true
+    parse_status: unverified
+    parse_note: 首页仅返回 292 bytes（SPA 外壳），需浏览器渲染，直抓不可用
     aliases:
       - 하이코리아
       - Korea Immigration Service
@@ -150,8 +193,11 @@ sources:
     tier: official
     type: html
     url: https://icp.gov.ae/
+    channel_url: https://icp.gov.ae/media/icp-news/
     interval: weekly
     enabled: true
+    parse_status: unverified
+    parse_note: /media/ 页 8 个 card 均为栏目导航（无日期、无正文），/media-center/news-and-announcements 返回 404，新闻条目结构未验证
     aliases:
       - Federal Authority for Identity and Citizenship
       - ICP UAE

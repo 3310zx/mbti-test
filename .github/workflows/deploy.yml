@@ -12,6 +12,10 @@ on:
       - 'country/updates/candidates.json'
       - 'country/updates/raw_candidates.json'
       - 'country/updates/candidates_scored.json'
+      - 'country/updates/candidates_by_band.json'
+      - 'country/updates/fetch_report_*.json'
+      - 'country/updates/annotation_sample_100.csv'
+      - 'country/updates/.cache/**'
   workflow_dispatch:
 
 permissions:
