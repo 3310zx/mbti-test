@@ -231,6 +231,14 @@ def load_config(path):
                 raise SystemExit("official_daily_cap.replay.replay_limit 不能为负")
             if int(replay.get("max_attempts") or 0) < 1:
                 raise SystemExit("official_daily_cap.replay.max_attempts 至少为 1")
+            # A 方案：deferred 入队门槛（可选）。出现即校验为 >=0 的整数，缺省回落 thresholds.watch_min。
+            if replay.get("deferred_min_score") is not None:
+                try:
+                    _deferred_min = int(replay["deferred_min_score"])
+                except (TypeError, ValueError):
+                    raise SystemExit("official_daily_cap.replay.deferred_min_score 必须是整数")
+                if _deferred_min < 0:
+                    raise SystemExit("official_daily_cap.replay.deferred_min_score 不能为负")
     return cfg
 
 
@@ -434,6 +442,12 @@ class RuleEngine:
         self.replay_max_attempts = max(1, int(rep.get("max_attempts") or 1))
         self.replay_priority = [str(p) for p in (rep.get("priority") or list(REPLAY_PRIORITY_KEYS))]
         self.replay_counts_against_cap = bool(rep.get("replay_counts_against_cap", False))
+        # A 方案：deferred 入队门槛。规则分低于该值的条目不进重放队列，直接归档（不再自动入池）。
+        # 取值来自 official_daily_cap.replay.deferred_min_score；缺省回落 thresholds.watch_min。
+        if rep.get("deferred_min_score") is not None:
+            self.deferred_min_score = int(rep["deferred_min_score"])
+        else:
+            self.deferred_min_score = int(self.thresholds["watch_min"])
 
     # -- 单条打分 ---------------------------------------------------------
     def score(self, cand, reference_date):
@@ -981,6 +995,32 @@ def _cap_defer(item, key, rank_in_day, limit, quota, counts_against_cap):
     item["cap_rank_in_day"] = rank_in_day
 
 
+def _below_deferred_min(item, engine):
+    """A 方案：规则分是否低于 deferred 入队门槛（低于即不进重放队列）。"""
+    try:
+        score = int(item.get("rule_score") or 0)
+    except (TypeError, ValueError):
+        score = 0
+    return score < int(getattr(engine, "deferred_min_score", 0) or 0)
+
+
+def _cap_archive_low_score(item, engine, key, rank_in_day=None):
+    """A 方案：低分条目直接归档，不进入 deferred 重放队列（只改入池状态，数据原样保留）。
+
+    与 _cap_defer 的区别：不写 intake_status=deferred，因此不会占用 replay 队列、
+    不会在次日被重放选中；同时保留 deferred_reason 说明原因，便于人工回溯。
+    """
+    item["intake_status"] = "archived"
+    item["cap_quota"] = "archive_low_score"
+    item["cap_rank_in_day"] = rank_in_day
+    item["archive_reason"] = "deferred_min_score"
+    reason = ("规则分 %d 低于 deferred 入队门槛 %d（official_daily_cap.replay.deferred_min_score），"
+              "不再进入次日重放队列，直接归档（数据未丢弃）"
+              % (int(item.get("rule_score") or 0), int(engine.deferred_min_score)))
+    prior = str(item.get("deferred_reason") or "")
+    item["deferred_reason"] = (prior + "；" + reason) if prior else reason
+
+
 def apply_official_daily_cap(results, engine, replay_plan=None):
     """P3b：官方源单日入池上限；P3c：叠加 deferred 次日重放。
 
@@ -1003,6 +1043,10 @@ def apply_official_daily_cap(results, engine, replay_plan=None):
         "deferred_count": 0,
         "exhausted": [],
         "exhausted_count": 0,
+        # A 方案：低分直接归档清单（不进 deferred 队列，数据保留，供人工查看）
+        "deferred_min_score": getattr(engine, "deferred_min_score", None),
+        "archived_low_score": [],
+        "archived_low_score_count": 0,
         "replay": {k: v for k, v in plan.items() if k not in ("seeds", "carry")},
     }
     for item in results:
@@ -1040,11 +1084,17 @@ def apply_official_daily_cap(results, engine, replay_plan=None):
         key = day or "(missing)"
         entry = info["days"].setdefault(key, {
             "official_total": 0, "counted": 0, "accepted": 0, "deferred": 0,
-            "archive_not_counted": 0, "carried": 0, "replayed": 0})
+            "archive_not_counted": 0, "carried": 0, "replayed": 0,
+            "archived_low_score": 0})
         entry["official_total"] += 1
         item["cap_day"] = key
         if item.get("queue_state") == "carry":
             entry["carried"] += 1
+            # A 方案：排队中的条目若分数低于 deferred 门槛，本次直接归档退出队列
+            if _below_deferred_min(item, engine):
+                entry["archived_low_score"] += 1
+                _cap_archive_low_score(item, engine, key, None)
+                continue
             item["intake_status"] = "deferred"
             item["cap_quota"] = "queue"
             item["deferred_reason"] = (
@@ -1074,6 +1124,11 @@ def apply_official_daily_cap(results, engine, replay_plan=None):
                     item["cap_rank_in_day"] = rank_in_day
                     item["cap_quota"] = "cap"
                     continue
+                # A 方案：超限但分数未达 deferred 门槛 → 直接归档，不占重放队列
+                if _below_deferred_min(item, engine):
+                    entry["archived_low_score"] += 1
+                    _cap_archive_low_score(item, engine, key, rank_in_day)
+                    continue
                 entry["deferred"] += 1
                 _cap_defer(item, key, rank_in_day, engine.cap_limit, "cap", True)
             continue
@@ -1083,6 +1138,11 @@ def apply_official_daily_cap(results, engine, replay_plan=None):
             if rank_in_day <= engine.cap_limit:
                 entry["accepted"] += 1
                 item["cap_quota"] = "cap"
+                continue
+            # A 方案：超限但分数未达 deferred 门槛 → 直接归档，不占重放队列
+            if _below_deferred_min(item, engine):
+                entry["archived_low_score"] += 1
+                _cap_archive_low_score(item, engine, key, rank_in_day)
                 continue
             entry["deferred"] += 1
             _cap_defer(item, key, rank_in_day, engine.cap_limit, "cap", True)
@@ -1137,8 +1197,24 @@ def apply_official_daily_cap(results, engine, replay_plan=None):
                 "last_replay_at": str(item.get("last_replay_at") or ""),
                 "exhausted_reason": str(item.get("deferred_reason") or ""),
             })
+        elif item.get("intake_status") == "archived":
+            # A 方案：低于 deferred 门槛被直接归档的条目（不进重放队列，人工可见）
+            info["archived_low_score"].append({
+                "id": item["id"],
+                "title": item["title"],
+                "source_id": item.get("source_id", ""),
+                "day": item.get("cap_day", ""),
+                "rank_in_day": item.get("cap_rank_in_day"),
+                "rule_score": item["rule_score"],
+                "band": item["band"],
+                "source_tier": item.get("source_tier", ""),
+                "queue_state": item.get("queue_state", "fresh"),
+                "replay_count": int(item.get("replay_count") or 0),
+                "archive_reason": str(item.get("deferred_reason") or ""),
+            })
     info["deferred_count"] = len(info["deferred"])
     info["exhausted_count"] = len(info["exhausted"])
+    info["archived_low_score_count"] = len(info["archived_low_score"])
 
     replay_now = [i for i in results if i.get("queue_state") == "replay"]
     info["replay"]["replayed_this_run"] = [{
@@ -1165,9 +1241,10 @@ def apply_official_daily_cap(results, engine, replay_plan=None):
 
 
 def intake_counts(results):
-    """各档位实际入池条数（deferred / exhausted 不计入池）。"""
+    """各档位实际入池条数（deferred / exhausted / archived 不计入池）。"""
     counts = {"draft": 0, "watch": 0, "archive": 0,
-              "deferred_total": 0, "exhausted_total": 0}
+              "deferred_total": 0, "exhausted_total": 0,
+              "archived_total": 0}
     for item in results:
         status = item.get("intake_status")
         if status == "deferred":
@@ -1175,6 +1252,10 @@ def intake_counts(results):
             continue
         if status == "exhausted":
             counts["exhausted_total"] += 1
+            continue
+        if status == "archived":
+            # A 方案：规则分低于 deferred 门槛的条目直接归档，不再视为入池
+            counts["archived_total"] += 1
             continue
         counts[item["band"]] += 1
     return counts
@@ -1748,6 +1829,7 @@ def main():
         "archive": intake_raw["archive"],
         "deferred": intake_raw["deferred_total"],
         "exhausted": intake_raw["exhausted_total"],
+        "archived_low_score": intake_raw["archived_total"],
         "weekly": (intake_raw["draft"] + intake_raw["watch"]) * 7.0 / span_days,
     }
 
@@ -1794,10 +1876,12 @@ def main():
         "intake_bands": {
             key: [r["id"] for r in results
                   if r["band"] == key
-                  and r.get("intake_status") not in ("deferred", "exhausted")]
+                  and r.get("intake_status") not in ("deferred", "exhausted", "archived")]
             for key in ("draft", "watch", "archive")
         },
         "deferred_official": cap_info.get("deferred", []),
+        # A 方案：低于 deferred 入队门槛被直接归档的 official 条目（不进重放队列）
+        "archived_low_score_official": cap_info.get("archived_low_score", []),
         "candidates": results,
     }
 
@@ -1840,6 +1924,8 @@ def main():
                     # P3b：入池状态（accepted / deferred）+ 软硬词命中类型
                     "intake_status": r.get("intake_status", "accepted"),
                     "cap_quota": r.get("cap_quota", ""),
+                    # A 方案：低分直接归档的条目标记来源，便于人工识别“归档而非排队”
+                    "archive_reason": r.get("archive_reason", ""),
                     "queue_state": r.get("queue_state", "fresh"),
                     "replay_count": int(r.get("replay_count") or 0),
                     "last_replay_at": r.get("last_replay_at", ""),
@@ -1851,7 +1937,7 @@ def main():
                 for r in members
             ],
             "intake_count": sum(1 for r in members
-                                if r.get("intake_status") not in ("deferred", "exhausted")),
+                                if r.get("intake_status") not in ("deferred", "exhausted", "archived")),
         }
     os.makedirs(os.path.dirname(os.path.abspath(band_output)), exist_ok=True)
     with open(band_output, "w", encoding="utf-8") as fh:

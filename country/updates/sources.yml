@@ -26,6 +26,10 @@ defaults:
   min_gap_seconds: 2        # 同域串行间隔，礼貌抓取
   timeout_seconds: 20
   retry: 2
+  # A 方案：单源单次抓取条数上限（默认 10）。抓取层每源每轮最多采用这么多条，
+  # 超出部分本轮丢弃（下一轮重新抓取时才可能进入）。源级可用 max_items_per_run 覆盖，
+  # 写 0 表示该源不设上限；CLI 显式传 --limit-items 时以 CLI 为准。
+  max_items_per_run: 10
 
 sources:
   # ---------- 官方源：欧洲 ----------

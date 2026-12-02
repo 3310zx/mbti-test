@@ -152,13 +152,14 @@
       "enabled": true,
       "replay_limit": 3,
       "max_attempts": 2,
+      "deferred_min_score": 30,
       "priority": [
         "waiting_days_desc",
         "deferred_rank_asc",
         "rule_score_desc"
       ],
       "replay_counts_against_cap": false,
-      "note": "deferred 次日重放（P3c 新增，可调）：每次运行筛选/合并时先扫描上一次分档结果中 intake_status=deferred 的 official 条目，按 priority 排序取前 replay_limit 条转回入池，写 replay_count / last_replay_at / replay_reason 并从 deferred 队列移出；未选中的条目继续留队等待下一日。priority 可选键：waiting_days_desc（等待自然日数降序，越久越优先）、deferred_rank_asc（原 deferred 当日名次升序，越靠前越优先）、rule_score_desc（分数降序）；数组顺序即优先级顺序，未列出的键不参与排序。max_attempts 为单条最多重放次数，达到上限仍被挡住的条目置 intake_status=exhausted 退出队列转人工，保证队列必然收敛。replay_counts_against_cap=false 表示重放条目走独立配额、不占当日 limit 名额（理由：若与当日新条目共享名额，回补会被新流量持续挤出、积压永不收敛；回补量已由 replay_limit 独立限流，双重限流下不会突破人力审核上限）；置 true 则重放条目与当日新条目按分数完全竞争同一 limit。"
+      "note": "deferred 次日重放（P3c 新增，可调）：每次运行筛选/合并时先扫描上一次分档结果中 intake_status=deferred 的 official 条目，按 priority 排序取前 replay_limit 条转回入池，写 replay_count / last_replay_at / replay_reason 并从 deferred 队列移出；未选中的条目继续留队等待下一日。priority 可选键：waiting_days_desc（等待自然日数降序，越久越优先）、deferred_rank_asc（原 deferred 当日名次升序，越靠前越优先）、rule_score_desc（分数降序）；数组顺序即优先级顺序，未列出的键不参与排序。max_attempts 为单条最多重放次数，达到上限仍被挡住的条目置 intake_status=exhausted 退出队列转人工，保证队列必然收敛。replay_counts_against_cap=false 表示重放条目走独立配额、不占当日 limit 名额（理由：若与当日新条目共享名额，回补会被新流量持续挤出、积压永不收敛；回补量已由 replay_limit 独立限流，双重限流下不会突破人力审核上限）；置 true 则重放条目与当日新条目按分数完全竞争同一 limit。A 方案新增 deferred_min_score（默认 30，等于当前 draft_min，设为 0 即恢复旧行为）：只有规则分达到该门槛的官方条目才允许进入 deferred 重放队列；超限但低于门槛的条目不再排队，直接标 intake_status=archived（cap_quota=archive_low_score、archive_reason=deferred_min_score），数据原样保留但不计入池内、不占次日回补配额——原因见 official 实跑：2026-12-02 单日 deferred 达 48 条而 limit 仅 8，其中 31 条 rule_score=20、16 条=28，均低于 draft_min，回补进池也无法进草稿区，只会长期占住次日配额。"
     }
   }
 }

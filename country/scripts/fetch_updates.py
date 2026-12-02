@@ -52,6 +52,35 @@ UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
 SNAPSHOT_KEEP = 14
 EXCERPT_MAX = 600
 HASH_WINDOW = 2048
+# A 方案：单源单次抓取条数上限的内置兜底值（配置优先级见 resolve_item_cap）
+DEFAULT_MAX_ITEMS_PER_RUN = 10
+
+
+def resolve_item_cap(src, cap_default, cli_limit):
+    """A 方案：解析单个源本次最多采用几条。
+
+    优先级：CLI --limit-items（>0 显式指定时优先） > 源级 max_items_per_run >
+    sources.yml defaults.max_items_per_run > 内置 DEFAULT_MAX_ITEMS_PER_RUN。
+    返回 0 表示不限（配置里显式写 0 即视为关闭上限）。
+    """
+    def _int(value):
+        if value is None or value == "":
+            return None
+        try:
+            return int(value)
+        except (TypeError, ValueError):
+            return None
+
+    cli = _int(cli_limit) or 0
+    if cli > 0:
+        return cli
+    src_val = _int(src.get("max_items_per_run"))
+    if src_val is not None:
+        return max(0, src_val)
+    def_val = _int(cap_default)
+    if def_val is not None:
+        return max(0, def_val)
+    return DEFAULT_MAX_ITEMS_PER_RUN
 
 GOOGLE_QUERIES = [
     '"digital nomad visa" OR "residence permit" when:14d',
@@ -666,7 +695,7 @@ def _ratio(a, b):
 def run_official_channel(sources, source_index, cfg, min_gap_default, timeout_default,
                          retry_default, cache_dir, cache_ok, out_path, report,
                          limit_sources, limit_items, date_min, log, only_ids=None,
-                         existing=None):
+                         existing=None, item_cap_default=None):
     retrieved_at = iso_now()
     existing = list(existing or [])
     official = [s for s in sources if s.get("tier") == "official" and s.get("enabled", True)]
@@ -720,9 +749,12 @@ def run_official_channel(sources, source_index, cfg, min_gap_default, timeout_de
         else:
             raws = parse_html_list(res.body, src, parse_cfg, target, log=log)
         stat["items"] = len(raws)
+        # A 方案：单源单次抓取条数上限（默认 10，源级/默认配置可覆盖），防止单源一次灌爆候选池
+        item_cap = resolve_item_cap(src, item_cap_default, limit_items)
+        stat["max_items_per_run"] = item_cap
         picked = 0
         for raw in raws:
-            if limit_items and picked >= limit_items:
+            if item_cap and picked >= item_cap:
                 break
             cand = build_candidate(raw, src, source_index, cfg, stype if stype != "google_news" else "rss",
                                    [], retrieved_at, log=log)
@@ -732,7 +764,12 @@ def run_official_channel(sources, source_index, cfg, min_gap_default, timeout_de
                 continue
             new_items.append(cand)
             picked += 1
-        log("    解析 %d 条，采用 %d 条" % (len(raws), picked))
+        stat["picked"] = picked
+        # 达上限且仍有未采用条目 → 记 truncated，报告里可看出被截断的源
+        stat["truncated"] = bool(item_cap and picked >= item_cap and len(raws) > picked)
+        log("    解析 %d 条，采用 %d 条%s"
+            % (len(raws), picked,
+               ("（已达单源上限 %d 条，其余本轮不采用）" % item_cap) if stat["truncated"] else ""))
         report["requests"].append(stat)
     merged, added, dup = merge_pool(existing, new_items)
     per_source = {}
@@ -747,8 +784,18 @@ def run_official_channel(sources, source_index, cfg, min_gap_default, timeout_de
         stat["url_resolved"] = sum(1 for c in subset if c.get("url_resolved"))
         if stat["items"] == 0:
             stat["history_preserved"] = True
+    truncated = [{"source_id": s.get("source_id", ""), "items": s.get("items", 0),
+                  "picked": s.get("picked", 0), "max_items_per_run": s.get("max_items_per_run")}
+                 for s in report["requests"]
+                 if s.get("channel") == "official" and s.get("truncated")]
     report["official"] = {"sources_tested": len(official), "added": len(added),
-                          "duplicate_dropped": dup}
+                          "duplicate_dropped": dup,
+                          # A 方案：单源单次抓取条数上限生效情况（默认值 + 被截断的源）
+                          "max_items_per_run_default": (int(item_cap_default)
+                                                        if item_cap_default is not None
+                                                        else DEFAULT_MAX_ITEMS_PER_RUN),
+                          "truncated_sources": truncated,
+                          "truncated_source_count": len(truncated)}
     return merged, added
 
 
@@ -892,7 +939,8 @@ def main():
                                           cache_ok, args.out, report, args.limit_sources,
                                           args.limit_items, args.date_min, log,
                                           existing=pool,
-                                          only_ids=[x.strip() for x in args.source_ids.split(",") if x.strip()])
+                                          only_ids=[x.strip() for x in args.source_ids.split(",") if x.strip()],
+                                          item_cap_default=defaults.get("max_items_per_run"))
         added_all.extend(added)
 
     report["added"] = len(added_all)
