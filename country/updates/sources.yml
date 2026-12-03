@@ -114,7 +114,12 @@ sources:
       - rassegna
       - adottati
       - made in italy
-    exclude_note: P4b 源级降噪（2026-12-03）：该源实为外交部新闻稿栏目（不是签证政策栏目），草稿区 11 条全部是礼节性/双边会晤/UNESCO 非遗/颁奖/领事研讨/部长出访类稿件，靠 R1(20)+R5(10) 入草稿。上列词为意大利语新闻稿的体裁特征词，命中即封顶到观察区。不整源 watch_only 的原因：外交部同时是签证政策（visti/visto/permesso di soggiorno 等）的发布渠道，保留源体、只挡体裁词，真实签证政策稿仍可进草稿区。
+      - seminario
+      - alto livello
+      - concluso
+      - istituto universitario
+      - tavola rotonda
+    exclude_note: P4b 源级降噪（2026-12-03，含同日 dispatch 后补词）：该源实为外交部新闻稿栏目（不是签证政策栏目），草稿区 11 条全部是礼节性/双边会晤/UNESCO 非遗/颁奖/领事研讨/部长出访类稿件，靠 R1(20)+R5(10) 入草稿。上列词为意大利语新闻稿的体裁特征词，命中即封顶到观察区。不整源 watch_only 的原因：外交部同时是签证政策（visti/visto/permesso di soggiorno 等）的发布渠道，保留源体、只挡体裁词，真实签证政策稿仍可进草稿区。
 
   - id: gr-migration
     name: 希腊移民与庇护部

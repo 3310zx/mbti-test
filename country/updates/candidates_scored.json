@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T07:06:51Z",
+  "generated_at": "2026-12-03T07:08:53Z",
   "script": "country/scripts/screen_rules.py",
   "config": "country/updates/screening.json",
   "config_version": 2,
@@ -24,8 +24,8 @@
   "input_count": 357,
   "pool_count": 357,
   "summary": {
-    "draft": 35,
-    "watch": 149,
+    "draft": 34,
+    "watch": 150,
     "archive": 173,
     "contentious": 2,
     "duplicates": 0,
@@ -35,8 +35,8 @@
     "score_median": 20,
     "weekly_inflow": 2.72,
     "intake": {
-      "draft": 30,
-      "watch": 65,
+      "draft": 29,
+      "watch": 66,
       "archive": 173,
       "deferred": 62,
       "exhausted": 0,
@@ -1131,7 +1131,7 @@
       ],
       "replay_counts_against_cap": false,
       "batch_day": "",
-      "history_path": "../../_temp/prev_scored.json",
+      "history_path": "country/updates/candidates_scored.json",
       "history_deferred_found": 62,
       "eligible_count": 0,
       "skipped_same_day": false,
@@ -1226,9 +1226,9 @@
     "source_filter": {
       "enabled": true,
       "fallback_band": "watch",
-      "blocked": 18,
+      "blocked": 19,
       "by_kind": {
-        "source_filter:exclude_word": 18
+        "source_filter:exclude_word": 19
       }
     },
     "legacy_archive": {
@@ -1246,9 +1246,9 @@
       "restored": 12
     },
     "band_reason": {
-      "score": 277,
+      "score": 276,
       "no_policy_signal": 43,
-      "source_filter:exclude_word": 18,
+      "source_filter:exclude_word": 19,
       "score+legacy_restored": 12,
       "legacy_archive": 7
     }
@@ -1336,7 +1336,6 @@
       "u61eb5fa038",
       "uc7ea22d1c4",
       "uf73bfa3926",
-      "uc2200a4d15",
       "u9693e85899",
       "u1b14a6a236",
       "u081565d420",
@@ -1366,6 +1365,7 @@
       "u7b0bed47cd",
       "u8afc039c17",
       "u43c25355af",
+      "uc2200a4d15",
       "u9afe88d164",
       "u405c8a9777",
       "uda3998ee03",
@@ -1700,7 +1700,6 @@
       "u64c0aaf84e",
       "uc7ea22d1c4",
       "uf73bfa3926",
-      "uc2200a4d15",
       "u1b14a6a236",
       "u081565d420",
       "u086019efb1",
@@ -1722,6 +1721,7 @@
     "watch": [
       "ue502babd4c",
       "uc62b19a342",
+      "uc2200a4d15",
       "u0c5dbb22b2",
       "ubdf806b602",
       "u88d586cb3a",
@@ -5738,8 +5738,8 @@
       "query": "",
       "fetched_via": "html",
       "origin": "live",
-      "band": "draft",
-      "band_reason": "score",
+      "band": "watch",
+      "band_reason": "source_filter:exclude_word",
       "rule_score": 40,
       "rule_hits": [
         {
@@ -5850,8 +5850,13 @@
       "age_days": 1,
       "policy_points": 10,
       "policy_gate_pass": true,
-      "source_filter_kind": "",
-      "source_filter_hits": [],
+      "source_filter_kind": "exclude_word",
+      "source_filter_hits": [
+        "seminario",
+        "alto livello",
+        "concluso",
+        "istituto universitario"
+      ],
       "legacy_archive": false,
       "legacy_restore_hits": [],
       "queue_state": "fresh",

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T07:06:51Z",
+  "generated_at": "2026-12-03T07:08:53Z",
   "reference_date": "2026-12-03",
   "thresholds": {
     "draft_min": 30,
@@ -9,7 +9,7 @@
   "bands": {
     "draft": {
       "label": "草稿区",
-      "count": 35,
+      "count": 34,
       "items": [
         {
           "id": "uc7cb22c2de",
@@ -377,34 +377,6 @@
             "tighten",
             "changes"
           ]
-        },
-        {
-          "id": "uc2200a4d15",
-          "title": "Concluso all’Istituto Universitario Europeo di Firenze il Seminario di alto livello su ripresa, ricostruzione e prosperità dell’Ucraina",
-          "source": "意大利外交部签证门户",
-          "published_at": "2026-12-02",
-          "url": "https://www.esteri.it/it/sala_stampa/archivionotizie/comunicati/2026/12/concluso-allistituto-universitario-europeo-di-firenze-il-seminario-di-alto-livello-su-ripresa-ricostruzione-e-prosperita-dellucraina/",
-          "rule_score": 40,
-          "rule_hits": "R1+20 R3+10 R5+10",
-          "band_reason": "score",
-          "contentious": false,
-          "duplicate_of": "",
-          "intake_status": "accepted",
-          "cap_quota": "cap",
-          "archive_reason": "",
-          "queue_state": "fresh",
-          "replay_count": 0,
-          "last_replay_at": "",
-          "replay_previous_day": "",
-          "cap_day": "2026-12-03",
-          "admin_hit_kind": "none",
-          "admin_notice": "clean",
-          "policy_points": 10,
-          "policy_gate_pass": true,
-          "source_filter_kind": "",
-          "source_filter_hits": [],
-          "legacy_archive": false,
-          "legacy_restore_hits": []
         },
         {
           "id": "u9693e85899",
@@ -1018,11 +990,11 @@
           ]
         }
       ],
-      "intake_count": 30
+      "intake_count": 29
     },
     "watch": {
       "label": "观察区",
-      "count": 149,
+      "count": 150,
       "items": [
         {
           "id": "ue502babd4c",
@@ -1203,6 +1175,39 @@
           "source_filter_hits": [
             "agentic",
             "leadership"
+          ],
+          "legacy_archive": false,
+          "legacy_restore_hits": []
+        },
+        {
+          "id": "uc2200a4d15",
+          "title": "Concluso all’Istituto Universitario Europeo di Firenze il Seminario di alto livello su ripresa, ricostruzione e prosperità dell’Ucraina",
+          "source": "意大利外交部签证门户",
+          "published_at": "2026-12-02",
+          "url": "https://www.esteri.it/it/sala_stampa/archivionotizie/comunicati/2026/12/concluso-allistituto-universitario-europeo-di-firenze-il-seminario-di-alto-livello-su-ripresa-ricostruzione-e-prosperita-dellucraina/",
+          "rule_score": 40,
+          "rule_hits": "R1+20 R3+10 R5+10",
+          "band_reason": "source_filter:exclude_word",
+          "contentious": false,
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_quota": "cap",
+          "archive_reason": "",
+          "queue_state": "fresh",
+          "replay_count": 0,
+          "last_replay_at": "",
+          "replay_previous_day": "",
+          "cap_day": "2026-12-03",
+          "admin_hit_kind": "none",
+          "admin_notice": "clean",
+          "policy_points": 10,
+          "policy_gate_pass": true,
+          "source_filter_kind": "exclude_word",
+          "source_filter_hits": [
+            "seminario",
+            "alto livello",
+            "concluso",
+            "istituto universitario"
           ],
           "legacy_archive": false,
           "legacy_restore_hits": []
@@ -5349,7 +5354,7 @@
           "legacy_restore_hits": []
         }
       ],
-      "intake_count": 65
+      "intake_count": 66
     },
     "archive": {
       "label": "归档",
