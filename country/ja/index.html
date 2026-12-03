@@ -34,9 +34,10 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"住むならどこ？ MBTI人生地理テスト","url":"https://3310zx.github.io/mbti-test/country/ja/","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"ja","isAccessibleForFree":true,"description":"18の設問と6つの観点を世界銀行オープンデータの55の国・地域に当てはめ、あなたの暮らし方に合う3つの場所を順位づけします。スライダーで自分の重みに変えて再計算もできます。","featureList":["18のシナリオ設問から6観点の重みを算出","55の国・地域、世界銀行12指標","重みスライダーを動かすと即時に再計算","任意の2か国の6観点を横並び比較"],"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@type":"Organization","name":"MBTI・人生地理"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"このデータはどこから来ていて、どのくらいの頻度で更新されますか？","acceptedAnswer":{"@type":"Answer","text":"12指標はすべて世界銀行オープンデータAPI（CC BY 4.0）の実値で、各国の最新入手年次の値をそのまま使っています。推計・補間・補完はしていません。掲載値は最後に取得した時点のスナップショットで、ページが自動更新されることはなく、指標ごとに年次も異なります（多くは2023〜2025年）。"}},{"@type":"Question","name":"世界共通の「住みやすい国ランキング」が存在しないのはなぜですか？","acceptedAnswer":{"@type":"Answer","text":"「住みやすい」は何を手放せるかで決まるからです。物価の安い場所は給与も低く、給与の高い場所は物価も高く、治安と刺激はなかなか両立しません。全員共通の固定ランキングは、結局ひとつの重みを全員に押し付けることになります。"}},{"@type":"Question","name":"指標が欠けている国のスコアはどう計算しますか？","acceptedAnswer":{"@type":"Answer","text":"世界銀行が公表していない値は欠損として扱い、観点の分母から外します。0や平均値で埋めることはしません。ある観点の指標がすべて欠損している場合、その観点はその国の総合値から除外します。"}}]}</script>
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/country.css?v=20261201a">
+<link rel="stylesheet" href="../assets/country.css?v=20261203a">
 <link rel="stylesheet" href="../assets/report.css?v=20261130b">
 <script defer src="../assets/nav.js?v=20261115c"></script>
+<script src="../../assets/lang-switch.js?v=20261203a" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へスキップ</a>
@@ -45,6 +46,7 @@
   <div class="wrap head-inner">
     <a class="brand" href="../../">MBTI<em>・</em>人生地理</a>
     <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く"><i></i><i></i><i></i></button>
+    <select class="lang-switch" aria-label="言語" hidden></select>
     <nav class="head-nav" id="site-nav">
       <a href="../rank/">観点別ランキング</a>
       <a href="./c/">国データ</a>
@@ -52,6 +54,7 @@
       <a href="#docs">評価方法</a>
       <a href="#intro">診断をはじめる</a>
       <a href="../../ja/types/index.html" class="lib-nav-entry">性格タイプ</a>
+      <a href="../../high-need-test/index.html" class="lib-nav-entry">高需要テスト</a>
     </nav>
   </div>
 </header>
@@ -284,7 +287,7 @@
 <footer class="site-foot">
   <div class="shell foot-grid">
     <p class="foot-p">データ出典：世界銀行オープンデータ（CC BY 4.0）・個人の参考用に整理したものです</p>
-    <p class="foot-meta">MBTI・人生地理 / WHERE TO LIVE</p>
+    <p class="foot-meta">MBTI・人生地理 / WHERE TO LIVE · <a href="https://3310zx.github.io/xuanxue-toolkit/">玄学ツール集 — 八字（中国語）</a></p>
   </div>
 </footer>
 

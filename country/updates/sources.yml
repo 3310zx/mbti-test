@@ -1,0 +1,367 @@
+# 来源白名单（抓取层 L1 与规则层 R1/R2 的唯一入口）
+#
+# 约束：
+#   1. 只有本表内的域名/发布者别名能进入流水线，表外来源一律不抓、不打 R1/R2 加分；
+#   2. tier 只有 official / aggregator / media 三值：
+#        official   → 该国对口政府部门、官方公报，R1 +20
+#        aggregator → 权威政策汇总（律所、行业媒体），R2 +12
+#        media      → 一般媒体，不加分也不扣分，仅记录
+#   3. 字段说明见下方 sources[].*，缺省值继承 defaults；
+#   4. 修改本表需单独提交并 review：任何一次白名单扩张都会直接改变打分分布。
+#
+# 说明：Google News RSS 返回的链接域名恒为 news.google.com，无法从 URL 判定来源，
+#      因此每个源额外维护 aliases（RSS 中的发布者名称别名），规则层按 aliases 匹配。
+#
+# P2 新增字段（仅 official 直抓通道使用，脚本不硬编码任何选择器）：
+#   channel_url  ：直抓入口页（列表页 / feed / sitemap），缺省回落到 url
+#   parse        ：html 源的解析规则，子键 item / title / link / summary / date
+#                  link 必须带 ::attr(href) 后缀取值；selector 语法见 scripts/html_mini.py
+#   parse_status ：verified（已用真实页面验证过命中数）| unverified（未验证，抓取时跳过）
+#   parse_note   ：未验证/失败原因，供抓取报告引用，禁止在此填写猜测性结论
+
+version: 1
+
+defaults:
+  interval: weekly          # weekly | daily
+  min_gap_seconds: 2        # 同域串行间隔，礼貌抓取
+  timeout_seconds: 20
+  retry: 2
+  # A 方案：单源单次抓取条数上限（默认 10）。抓取层每源每轮最多采用这么多条，
+  # 超出部分本轮丢弃（下一轮重新抓取时才可能进入）。源级可用 max_items_per_run 覆盖，
+  # 写 0 表示该源不设上限；CLI 显式传 --limit-items 时以 CLI 为准。
+  max_items_per_run: 10
+
+sources:
+  # ---------- 官方源：欧洲 ----------
+  - id: pt-aima
+    name: 葡萄牙移民与庇护局（AIMA）
+    tier: official
+    type: html
+    url: https://aima.gov.pt/
+    channel_url: https://aima.gov.pt/pt/noticias
+    interval: daily
+    enabled: true
+    parse_status: verified
+    parse_note: 2026-12-02 实测 item 命中 6 条，标题/日期/摘要/链接均可解析
+    parse:
+      item: "div.uk-child-width-1-1.uk-child-width-1-2@s.uk-child-width-1-3@m.uk-grid-match > div"
+      title: "h3"
+      link: "a::attr(href)"
+      summary: "p.uk-margin-remove-top"
+      date: "p.uk-text-meta"
+    aliases:
+      - AIMA
+      - Portal AIMA
+      - Agência para a Integração, Migrações e Asilo
+
+  - id: es-extranjeria
+    name: 西班牙移民事务门户（Ministerio de Inclusión）
+    tier: official
+    type: html
+    url: https://extranjeros.inclusion.gob.es/
+    interval: weekly
+    enabled: true
+    parse_status: unverified
+    parse_note: 2026-12-02 复测：/ 、/es/index.html 、www.inclusion.gob.es/ 三个入口均 HTTP 403，返回约 709 bytes 的「Acceso no permitido」WAF 拒绝页，直抓不可用；建议后续改用 BOE 官方公报（boe.es 有公开 RSS）或维护人工镜像入口，否则保持禁用
+    aliases:
+      - Extranjería
+      - Ministerio de Inclusión, Seguridad Social y Migraciones
+
+  - id: it-esteri-visto
+    name: 意大利外交部签证门户
+    tier: official
+    type: html
+    url: https://vistoperitalia.esteri.it/
+    channel_url: https://www.esteri.it/it/sala_stampa/comunicati-stampa/
+    interval: weekly
+    enabled: true
+    parse_status: verified
+    parse_note: 2026-12-02 实测：vistoperitalia 签证门户首页无公告列表结构，改抓外交部新闻稿栏目；item 命中 10 条，标题/链接/摘要/日期（意大利语月份如「2 Dicembre 2026」）均可解析
+    parse:
+      item: "div.card.card-big"
+      title: "h5.card-title"
+      link: "a::attr(href)"
+      summary: "p.card-text"
+      date: "span.data"
+    aliases:
+      - Visto per l'Italia
+      - Ministero degli Affari Esteri
+    exclude_words:
+      - tajani
+      - viceministro
+      - sottosegretario
+      - consoli
+      - onorari
+      - giornata di studi
+      - convegno
+      - unesco
+      - patrimonio
+      - premio
+      - premiazione
+      - farnesina
+      - bilaterale
+      - consiglio affari esteri
+      - esteri nato
+      - mercosur
+      - esplorazioni
+      - notizia di reato
+      - presentazione
+      - evento
+      - mostra
+      - visita
+      - missione
+      - dichiarazione
+      - rassegna
+      - adottati
+      - made in italy
+      - seminario
+      - alto livello
+      - concluso
+      - istituto universitario
+      - tavola rotonda
+    exclude_note: P4b 源级降噪（2026-12-03，含同日 dispatch 后补词）：该源实为外交部新闻稿栏目（不是签证政策栏目），草稿区 11 条全部是礼节性/双边会晤/UNESCO 非遗/颁奖/领事研讨/部长出访类稿件，靠 R1(20)+R5(10) 入草稿。上列词为意大利语新闻稿的体裁特征词，命中即封顶到观察区。不整源 watch_only 的原因：外交部同时是签证政策（visti/visto/permesso di soggiorno 等）的发布渠道，保留源体、只挡体裁词，真实签证政策稿仍可进草稿区。
+
+  - id: gr-migration
+    name: 希腊移民与庇护部
+    tier: official
+    type: rss
+    url: https://migration.gov.gr/
+    channel_url: https://migration.gov.gr/feed/
+    interval: weekly
+    enabled: true
+    parse_status: verified
+    parse_note: 官方站自带 RSS（HTTP 200，XML），比 HTML 列表页稳定；description 部分条目为模板文本
+    aliases:
+      - Υπουργείο Μετανάστευσης και Ασύλου
+      - Greek Ministry of Migration and Asylum
+
+  - id: eu-eurlex
+    name: 欧盟官方公报（EUR-Lex）
+    tier: official
+    type: sitemap
+    url: https://eur-lex.europa.eu/
+    interval: daily
+    enabled: true
+    parse_status: unverified
+    parse_note: 2026-12-02 复测：sitemap.xml 与 homepage.html 均 HTTP 202，正文约 2 KB 为 AWS WAF JS challenge（window.gokuProps / awsWafCookieDomainList），需执行 JS 才能取正文，静态直抓不可用；建议改用 EUR-Lex 的 SPARQL/API 或 OP Portal 公开订阅，需人工确认后再启用
+    aliases:
+      - EUR-Lex
+      - Official Journal of the European Union
+
+  # ---------- 官方源：亚太 ----------
+  - id: th-boi
+    name: 泰国投资促进委员会（BOI，LTR 签证主管）
+    tier: official
+    type: html
+    url: https://www.boi.go.th/
+    interval: weekly
+    enabled: true
+    parse_status: unverified
+    parse_note: 2026-12-02 复测：/ 、/en/news 、index.php?page=news 三个入口 body 均约 960 bytes、href 0、无标题，实际为 Incapsula 反机器人 challenge（NOINDEX iframe，incident ID），直抓不可用；建议禁用或改用 BOI 官方 RSS/公告 PDF 索引等可直连入口
+    aliases:
+      - Thailand BOI
+      - Board of Investment of Thailand
+
+  - id: th-mfa
+    name: 泰国外交部
+    tier: official
+    type: html
+    url: https://www.mfa.go.th/
+    channel_url: https://www.mfa.go.th/en/content-category/5d5bcb4e15e39c306000683c
+    interval: weekly
+    enabled: true
+    parse_status: verified
+    parse_note: 2026-12-02 实测：/en/ 首页为 React 渲染且卡片 class 带哈希，改用英文资讯栏目页；item 命中 9 条，标题/链接/日期（如「2 Dec 2026」）可解析，无独立摘要
+    parse:
+      item: "div.p-3.col-md-4"
+      title: "a"
+      link: "a::attr(href)"
+      date: "div.row"
+    aliases:
+      - Ministry of Foreign Affairs of Thailand
+      - 泰国外交部
+    exclude_words:
+      - vice minister
+      - deputy prime minister
+      - bilateral meeting
+      - courtesy call
+      - attends
+      - participates
+      - unesco
+      - intangible cultural heritage
+      - award
+      - laureates
+      - ceremony
+      - national day
+      - reception
+      - advisor to the minister
+      - condolence
+      - congratulat
+      - forum
+      - association
+      - seminar
+      - workshop
+      - study visit
+    exclude_note: P4b 源级降噪（2026-12-03）：该源英文资讯栏目是外交部活动通稿，草稿区 9 条全部是副部长出席/双边会见/UNESCO 非遗/Prince Mahidol 奖/俄季闭幕式类稿件，靠 R1(20)+R5(10) 入草稿。上列词为通稿体裁特征词，命中即封顶到观察区。不整源 watch_only 的原因：泰国外交部也会发布签证/入境政策（visa、entry、stay extension 类），保留源体只挡通稿体裁词。
+
+  - id: my-immi
+    name: 马来西亚移民局
+    tier: official
+    type: html
+    url: https://www.imi.gov.my/
+    channel_url: https://www.imi.gov.my/index.php/en/news-announcement/
+    # 页面 ~250KB 且服务器响应偏慢，CI 下 20s 默认超时偶发失败，单独放宽到 40s
+    timeout_seconds: 40
+    interval: daily
+    enabled: true
+    parse_status: verified
+    parse_note: 2026-12-02 实测：公告列表为 WordPress + Ninja Table 静态表格（47 行），表头 Tajuk/Tarikh，标题与详情链接可解析；日期为表格第二列、格式 DD/MM/YYYY（如 30/11/2026），现用 parse.date_index=2 按列序号取日期，47/47 行可解析（页面本身无 RSS，/?feed=rss2 仅含 2022-2023 年旧文章）
+    parse:
+      item: "tbody tr"
+      title: "td"
+      link: "a::attr(href)"
+      date_index: 2
+    aliases:
+      - Jabatan Imigresen Malaysia
+      - Immigration Department of Malaysia
+    exclude_words:
+      - public notice
+      - website maintenance
+      - mobile apps
+      - temporary shutdown
+      - ai chatbot
+    exclude_note: P4b 源级降噪。该源公告栏混发签证政策与门户运维稿，维护/停机/APP 上线/聊天机器人上线类公告不含政策与业务规则变化，2026-12-03 实测占草稿区 5 条，按体裁排除；真实政策稿（如 MULTIPLE ENTRY VISA POLICY CHANGE、e-Visa 照片校验要求上线）标题不含上述词，仍可进草稿区，故不整源降级。
+
+  - id: id-imigrasi
+    name: 印度尼西亚移民总局
+    tier: official
+    type: html
+    url: https://www.imigrasi.go.id/
+    channel_url: https://www.imigrasi.go.id/berita
+    interval: daily
+    enabled: true
+    parse_status: unverified
+    parse_note: "2026-12-02 复测：结构可低成本解析但 CI 出口 IP 被拦，暂不启用。①列表结构：/berita 首屏 6 张卡片均为 a.col-12.col-md-6.h-100.text-decoration-none（整卡即链接，需 item 自身 href 兜底），内层 h6 为标题、p.text-muted.mb-2 为日期（13 Nov 2026 / 1 Mei 2026 等印尼语月份，parse_date 可解析），本地 6/6 条 published_at 正确、全为 2025-12~2026-11 新稿，不含 2020-2024 旧闻（早期用 div.col-12 会混入侧栏区块才出现旧闻，已弃）；②分页：/berita?page=N 有效（至少 10 页、每页 6 条、时间倒序），但抓取层单源只取一个 channel_url，加分页需改主干循环，且首屏已覆盖最新稿、站点更新稀疏，收益不成比例故不加；③不启用原因：线上两次 workflow_dispatch（run 46908581042 / 46909858169）对 /berita 均稳定返回 HTTP 403（重试 2/2 后失败），同一请求头（浏览器 UA + Accept/Accept-Language）在本机为 200，判定为站点 WAF 拦截数据中心出口 IP，非 UA/选择器问题，低成本无法绕过；待站点放行 CI 出口或接入代理/镜像后再按上述规则启用，届时可直接置 verified"
+    parse:
+      item: "a.col-12.col-md-6.h-100.text-decoration-none"
+      title: "h6"
+      link: "a::attr(href)"
+      date: "p.text-muted.mb-2"
+    aliases:
+      - Direktorat Jenderal Imigrasi
+      - Ditjen Imigrasi
+
+  - id: jp-moj-isa
+    name: 日本出入国在留管理厅
+    tier: official
+    type: html
+    url: https://www.moj.go.jp/isa/
+    channel_url: https://www.moj.go.jp/isa/publications/newslist/index.html
+    interval: weekly
+    enabled: true
+    parse_status: verified
+    parse_note: 2026-12-02 实测「新着情報」页 item 命中 69 条，标题/日期/链接可用，无摘要
+    parse:
+      item: "ul.dateList02 > li"
+      title: "div.txt"
+      link: "a::attr(href)"
+      date: "div.date"
+    aliases:
+      - 出入国在留管理庁
+      - Immigration Services Agency of Japan
+    exclude_words:
+      - お問合せが多い質問
+      - 質問について
+      - よくある質問
+      - パブリック・コメント
+      - 意見募集
+      - 取消件数
+      - 統計
+      - 説明会
+      - 審議会
+      - 募集
+      - お知らせ
+    exclude_note: P4b 源级降噪。该源“新着情報”栏目同时挂政策改定与窗口事务稿，2026-12-03 给官方源放宽 R5 窗口后，行政事务类稿件（问答集、パブリック・コメント意见征集、取消件数统计、说明会/审议会通知）会靠 R1+R3 凑进草稿区，故按体裁词排除；手续费改定、永住许可/永住取消指南、特定技能基准改正等实质政策标题不含上述词，不受影响。不整源 watch_only，因该源是日本入管政策的唯一权威出口。
+
+  - id: kr-immigration
+    name: 韩国法务部出入境管理事务所
+    tier: official
+    type: html
+    url: https://www.immigration.go.kr/
+    interval: weekly
+    enabled: true
+    parse_status: unverified
+    parse_note: 2026-12-02 复测：主页 286 bytes 为 프레임/SPA 外壳；/immigration/1500/subview.do 仅 12 KB 无新闻列表；/bbs/immigration/78/artclList.do 与 /immigration/1577/subview.do 均返回「관리모드 > 알림메세지」（管理提示页，需会话/权限），sitemap.xml 为告警页；站内无直抓列表，建议改用 법무부 www.moj.go.kr 新闻或 hikorea 公告（需登录态，暂不启用）
+    aliases:
+      - 하이코리아
+      - Korea Immigration Service
+
+  - id: ae-icp
+    name: 阿联酋身份、公民身份、海关与港口安全局（ICP）
+    tier: official
+    type: rss
+    url: https://icp.gov.ae/
+    channel_url: https://icp.gov.ae/en/feed/
+    interval: weekly
+    enabled: true
+    parse_status: verified
+    parse_note: 2026-12-02 实测：HTML 媒体中心页无可复用条目结构，改用官方英文 RSS（HTTP 200，application/rss+xml）；10 条，标题/链接/发布日期均可解析（最新 2026-09-30），摘要为英文正文摘录
+    exclude_words:
+      - mass wedding
+      - agentic
+      - customer councils
+      - youth
+      - vision
+      - awards
+      - recognition
+      - milestone
+      - leadership
+      - competitiveness
+      - national day
+      - celebration
+      - anniversary
+      - exhibition
+      - forum
+      - initiative
+      - happiness
+      - tolerance
+      - unified identity
+      - smart travel
+    exclude_note: P4b 源级降噪（2026-12-03）：该源 RSS 实为机构宣传稿栏目，草稿区 10 条全部是 Mass Wedding／Agentic AI／Customer Councils／Awards／Youth Vision／Emirates ID 里程碑类稿件，靠 R1(20)+R5(10) 或 R1(20)+R3(10) 凑 30 分入草稿。上列词为该源宣传专栏的标题特征，命中即封顶到观察区（不删、不扣分、不改归档）。不整源 watch_only 的原因：ICP 确实承担居留/身份/出入境政策发布，保留源与排除词，遇真实政策稿（visa/residence/permit 类）仍可进草稿区。
+    aliases:
+      - Federal Authority for Identity and Citizenship
+      - ICP UAE
+
+  # ---------- 权威汇总（aggregator） ----------
+  - id: imi-daily
+    name: IMI Daily（投资移民行业汇总）
+    tier: aggregator
+    type: rss
+    url: https://www.imidaily.com/feed/
+    interval: daily
+    enabled: true
+    aliases:
+      - IMI Daily
+      - IMI Daily -
+
+  - id: fragomen
+    name: Fragomen（跨境用工与签证律所动态）
+    tier: aggregator
+    type: rss
+    url: https://www.fragomen.com/insights.html
+    interval: weekly
+    enabled: true
+    aliases:
+      - Fragomen
+      - Fragomen, Del Rey, Bernsen & Loewy
+
+  # ---------- 一般媒体（media，不加分/不扣分） ----------
+  - id: expatica
+    name: Expatica（移居与生活成本媒体）
+    tier: media
+    type: rss
+    url: https://www.expatica.com/feed/
+    interval: weekly
+    enabled: true
+    aliases:
+      - Expatica

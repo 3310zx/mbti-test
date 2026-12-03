@@ -1,0 +1,213 @@
+{
+  "version": 2,
+  "note": "规则层唯一可调参数文件（P1 已按 229 条存量实测调阈：draft_min 45→30、watch_min 25→15，依据见 output/country-updates-P1-规则层与调阈报告.md）。v2（P4 草稿区结构修复）新增四组参数：policy_gate（R3 政策核心词作为 draft 必要条件）、source_filter（源级降噪封顶）、legacy_archive（旧池一次性清池 + 政策变动动词恢复）、thresholds.recency_days_by_tier（R5 按时效分层窗口）。修改本文件即改变打分，不需要改代码；所有阈值、权重、词表均在此维护，screen_rules.py 内不含任何硬编码分值。",
+  "reference_date": null,
+  "thresholds": {
+    "draft_min": 30,
+    "watch_min": 15,
+    "draft_max": null,
+    "recency_days": 14,
+    "recency_days_by_tier": {
+      "official": 100,
+      "aggregator": 30,
+      "media": 21,
+      "none": 21
+    },
+    "duplicate_similarity": 0.72
+  },
+  "points": {
+    "R1": 20,
+    "R2": 12,
+    "R3": { "per_hit": 10, "cap": 30 },
+    "R4": { "per_hit": 8, "cap": 24 },
+    "R5": 10,
+    "R6": { "single": -30, "multi": -40 },
+    "R7": -25,
+    "R8": -35,
+    "R9": -20,
+    "R11": -35,
+    "R11_soft": -15
+  },
+  "duplicate_action": "archive",
+  "bands": {
+    "draft": "草稿区",
+    "watch": "观察区",
+    "archive": "归档"
+  },
+  "rules": {
+    "R1": { "label": "白名单官方源", "tier": "official" },
+    "R2": { "label": "白名单权威汇总", "tier": "aggregator" },
+    "R3": {
+      "label": "主题词命中",
+      "keywords": [
+        "visa", "residence permit", "residence card", "permanent residence", "golden visa",
+        "digital nomad", "citizenship", "naturalisation", "naturalization", "immigration",
+        "income requirement", "minimum income", "threshold", "application", "fee", "effective",
+        "policy change", "tighten", "amendment",
+        "手数料", "在留資格", "永住許可", "永住者", "改定", "改正", "施行", "省令",
+        "签证", "居留", "永居", "绿卡", "数字游民", "投资移民", "入籍", "移民政策",
+        "门槛", "收入线", "申请", "费用", "生效", "收紧", "关停", "实施细则"
+      ]
+    },
+    "R4": {
+      "label": "数字信号",
+      "patterns": [
+        {"currency": "(?:us\\$|\\$|€|£|rmb|cny|thb|myr|idr|jpy|krw|aed|mxn)\\s?\\d[\\d.,]*\\s?(?:k\\b|m\\b|million|billion|万|亿)?"},
+        {"percent": "\\d+(?:\\.\\d+)?\\s?%"},
+        {"duration": "\\d+(?:\\.\\d+)?\\s?(?:years?|yrs?|months?|weeks?|days?|年|个月|天|日)"},
+        {"date": "\\b(?:19|20)\\d{2}[-/](?:0?[1-9]|1[0-2])[-/](?:0?[1-9]|[12]\\d|3[01])\\b"},
+        {"money_zh": "\\d+(?:\\.\\d+)?\\s?(?:万|亿)?\\s?(?:美元|欧元|英镑|泰铢|林吉特|比索|日元|韩元|迪拉姆)"},
+        {"threshold_zh": "(?:存款|收入|投资|资产|门槛|额度|费用)\\s?\\d"}
+      ]
+    },
+    "R6": {
+      "label": "商业噪音",
+      "patterns": [
+        "\\bapply now\\b", "\\bbook now\\b", "\\bget started\\b", "\\bguarantee[ds]?\\b", "\\b100%\\s?approval\\b",
+        "\\bagenc(?:y|ies)\\b", "\\bconsult(?:ant|ants|ation|ing)?\\b", "\\bdiscount\\b", "\\bpromo\\b",
+        "\\bspecial offer\\b", "\\bsponsored\\b", "\\bbuy now\\b", "\\bcheapest\\b",
+        "办理", "包过", "名额", "抢购", "中介", "咨询", "优惠", "折扣", "广告", "代办", "低价"
+      ]
+    },
+    "R7": {
+      "label": "传闻未落地",
+      "patterns": [
+        "\\bmay\\b", "\\bmight\\b", "\\bcould\\b", "\\bplans? to\\b", "\\bis considering\\b",
+        "\\bconsidering\\b", "\\bexpected to\\b", "\\bset to\\b", "\\breportedly\\b",
+        "\\brumou?rs?\\b", "\\bspeculat\\w*\\b", "\\bweighs?\\b", "\\bproposal\\b",
+        "或将", "有望", "传闻", "拟推", "据悉", "可能", "正考虑", "传出"
+      ]
+    },
+    "R8": {
+      "label": "泛新闻",
+      "patterns": [
+        "\\bbest (?:and worst )?(?:cities|places|countries)\\b", "\\bworst\\b", "\\btop \\d+\\b",
+        "\\branking\\b", "\\branked\\b", "\\blisticle\\b", "\\btourism\\b", "\\btourist\\b",
+        "\\bflights?\\b", "\\bairlines?\\b", "\\bhotels?\\b", "\\bworld cup\\b", "\\bolympic\\w*\\b",
+        "\\btravel guide\\b", "\\bthings to know\\b", "\\bliving abroad\\b",
+        "榜单", "排行", "旅游", "航班", "酒店", "世界杯", "奥运", "移居故事", "生活成本排名", "攻略"
+      ]
+    },
+    "R9": {
+      "label": "情绪化/争议",
+      "patterns": [
+        "\\bdisaster\\b", "\\bchaos\\b", "\\bcollapse\\b", "\\bcrash\\b", "\\bscam\\w*\\b",
+        "\\bscandal\\w*\\b", "\\bfury\\b", "\\boutrage\\b", "\\bpanic\\b", "\\bcrackdown\\b",
+        "\\bexodus\\b", "\\bbacklash\\b", "\\bnightmare\\b",
+        "最差", "灾难", "崩盘", "大逃亡", "收割", "骗局", "愤怒", "恐慌", "抛售", "怒斥"
+      ]
+    },
+    "R11": {
+      "label": "官方行政通知",
+      "enabled": true,
+      "scope": ["official"],
+      "min_hits": 1,
+      "field": "title+excerpt",
+      "note": "仅对 scope 内来源（官方源直抓）生效：命中 patterns（硬行政通知特征：招聘/面试/考试/说明会/招标/表单/名单等）且未命中 exempt_patterns（强政策变动词）时按 points 扣分（-35，直接归档）；命中 soft_patterns（政府议事程序类词：有識者会議/ヒアリング）时按 points.R11_soft 轻度扣分（-15，落观察区不归档），命中 exempt_patterns 或 soft_exempt_patterns（在留资格制度名称类主题词）即完全豁免。强/弱豁免分级的原因：制度名称只是主题词，若对硬行政词也豁免，「技能実習制度に関する説明会」这类通知会被放回草稿区。匹配前对标题+摘要做去变音符的小写归一化，日文/希腊文同样可命中。",
+      "patterns": [
+        "採用", "面接", "(?<!意見)募集", "試験", "説明会", "入札", "調達", "見積",
+        "セミナー", "懇談会", "メンテナンス", "フォーム",
+        "招聘", "面试", "笔试", "考试", "宣讲", "说明会", "招标", "投标", "中标", "采购",
+        "询价", "表单", "联系方式", "公示名单", "案件清单", "受理名单",
+        "recruitment", "job vacancy", "vacanc(?:y|ies)", "hiring", "briefing session",
+        "information session", "webinar", "tender", "procurement", "request for proposal",
+        "contact form", "web form", "feedback form",
+        "formulario", "contacto", "indisponivel", "candidaturas", "visita",
+        "λιστα", "συναντηση", "υπουργ", "παραδοση", "παραλαβ", "διακηρυξη", "διαγωνισμ",
+        "προσκληση", "δελτιο τυπου"
+      ],
+      "soft_patterns": [
+        "ヒアリング", "有識者会議"
+      ],
+      "soft_min_hits": 1,
+      "exempt_patterns": [
+        "\\bvisas?\\b", "\\bvisa[- ]free\\b", "\\bvistos?\\b",
+        "residence", "residency", "resident", "residencia", "permit", "\\bpermits?\\b",
+        "renewal", "renew", "renovacao", "renovacion", "extension", "extend",
+        "\\bfees?\\b", "\\bcharges?\\b", "\\btaxas?\\b", "\\bquotas?\\b", "\\bcaps?\\b",
+        "regulation", "regulamento", "\\blaws?\\b", "\\bleis?\\b", "\\blegal\\b",
+        "decreto", "decree", "amend", "legislation", "\\bprazos?\\b",
+        "citizenship", "naturali[sz]ation", "naturali[sz]e", "nacionalidade",
+        "\\bpassports?\\b", "\\bbans?\\b", "border", "threshold", "minimum income",
+        "income requirement", "work permit", "blue card", "asylum", "deport", "prorrogac",
+        "在留資格", "在留カード", "在留期間", "在留特別許可", "永住", "ビザ", "査証", "手数料",
+        "改正", "改定", "施行", "省令", "政令", "告示", "入管法", "法改正", "制度改正", "帰化",
+        "签证", "居留", "永居", "绿卡", "入籍", "归化", "费用", "手续费", "配额", "门槛",
+        "收入线", "法规", "修订", "修正案", "生效", "禁令", "入境", "边境", "实施细则", "政策调整",
+        "αδεια διαμονης", "αδεια παραμονης", "αδεια εργασιας", "θεωρησ", "βιζα", "νομο",
+        "κανονισμ", "παραταση", "ανανεωσ", "τελη", "ποσοστωσ", "υπηκοοτητ", "μεταναστευτικη πολιτικη"
+      ],
+      "soft_exempt_patterns": [
+        "特定技能", "育成就労", "技能実習", "永住許可", "永住者", "定住者", "日本人の配偶者", "家族滞在",
+        "特定活動", "高度専門職", "高度人材", "人文知識", "国際業務", "技人国", "経営\\s*管理", "投資経営",
+        "在留資格認定証明書", "在留資格変更", "在留資格更新", "在留資格取消", "資格外活動", "就労資格",
+        "在留管理制度", "在留諸申請", "永住許可申請", "帰化許可申請",
+        "specified skilled worker", "technical intern", "highly skilled", "designated activities",
+        "status of residence", "certificate of eligibility", "long-term resident", "business manager",
+        "engineer/specialist in humanities"
+      ]
+    }
+  },
+  "policy_gate": {
+    "enabled": true,
+    "require_rules": ["R3"],
+    "min_points": 10,
+    "fallback_band": "watch",
+    "note": "P4a 草稿区闸门：进入 draft 必须命中 R3 主题词，且 R3 得分 ≥ min_points。命中不足的条目最高只到 fallback_band（watch），不进草稿区。理由：实测 2026-12-02 草稿区 67 条中有 22 条是 R1(20)+R5(10)=30，只靠“来源是官方 + 日期够新”即入草稿，主题筛子形同失效；意大利外交部、泰国外交部的礼节性稿件全部由此路径进入。官方来源分保留（用于确认可采信），但不再单独构成草稿资格。"
+  },
+  "source_filter": {
+    "enabled": true,
+    "fallback_band": "watch",
+    "note": "P4b 源级降噪：读 sources.yml 的源级字段。exclude_words（源级排除词，命中即封顶到 fallback_band）优先于 watch_only（整源降级，仅当该源整体栏目对业务无政策价值时使用，必须在源条目 note 里写理由）。降档只影响草稿资格，条目不删除、不改分、不进归档，仍在观察区可人工复核。"
+  },
+  "legacy_archive": {
+    "enabled": true,
+    "match": {
+      "source_tier": ["none"],
+      "retrieved_at": ["2026-11-30"]
+    },
+    "restore": {
+      "policy_verb_patterns": [
+        "\\btighten\\w*\\b", "\\brestrict\\w*\\b", "\\braise[sd]?\\b", "\\bincreas\\w*\\b",
+        "\\bcut(?:s|ting)?\\b", "\\bslash\\w*\\b", "\\bban(?:s|ned|ning)?\\b",
+        "\\bscrap\\w*\\b", "\\babolish\\w*\\b", "\\bhalt\\w*\\b", "\\bsuspend\\w*\\b",
+        "\\bpaus(?:e|es|ed|ing)\\b", "\\bclos(?:e|es|ed|ing)\\b", "\\bphase[sd]? out\\b",
+        "\\breform\\w*\\b", "\\bamend\\w*\\b", "\\brevis\\w*\\b", "\\boverhaul\\w*\\b",
+        "\\bchang(?:e|es|ed|ing)\\b", "\\bintroduc\\w*\\b", "\\blaunch\\w*\\b",
+        "\\bannounc\\w*\\b", "\\bpropos\\w*\\b", "\\bapprov\\w*\\b", "\\breject\\w*\\b",
+        "\\bdelay\\w*\\b", "\\bextend\\w*\\b", "\\bupdat\\w*\\b", "\\badd(?:s|ed|ing)?\\b",
+        "\\bredirect\\w*\\b", "\\btarget\\w*\\b", "\\bcurb\\w*\\b", "\\blimit\\w*\\b",
+        "\\bnew (?:rules|requirements|regulations|thresholds|guidelines)\\b",
+        "收紧", "放宽", "提高", "降低", "取消", "关停", "暂停", "新增", "上调", "下调",
+        "调整", "修订", "改革", "公布", "发布", "实施"
+      ],
+      "min_score": 30,
+      "policy_density": {
+        "rule": "R3",
+        "min_points": 30
+      }
+    },
+    "note": "P4c 旧池一次性清池：旧池批量导入（tier=none 且入池日固定为 2026-11-30）的条目申请进入草稿区时，必须重过一次“政策变动动词”校验；未命中的直接归档，命中的按常规流程继续分档（不低于 min_score 才可恢复）。该判定只在分数达到 draft_min 时触发，因此不会动观察区/归档区里的存量条目，作用面就是那批竞争草稿位的存量稿（本次 15 条）。归档原因统一记 band_reason=legacy_archive，恢复记 score+legacy_restored，均为规则结果，不手工改单条数据。"
+  },
+  "official_daily_cap": {
+    "enabled": true,
+    "limit": 8,
+    "scope": ["official"],
+    "count_pool_only": true,
+    "day_field": ["retrieved_at", "published_at"],
+    "note": "官方源单日入池上限（P3b 新增，可调）：同一 natural day 内 official 条目按 rule_score 降序保留前 limit 条进入草稿区/观察区，超出部分不删除、数据原样保留并标 intake_status=deferred（deferred_reason 说明原因与名次），留待次日或人工处理。limit 设为 0 或 enabled=false 即关闭；count_pool_only=true 表示只对真正入池（草稿区+观察区）的 official 条目计数，已被 R11 归档的行政通知不占名额；day_field 为取日期字段的优先级（抓取日期优先，缺失时回落发布时间）。",
+    "replay": {
+      "enabled": true,
+      "replay_limit": 3,
+      "max_attempts": 2,
+      "deferred_min_score": 30,
+      "priority": [
+        "waiting_days_desc",
+        "deferred_rank_asc",
+        "rule_score_desc"
+      ],
+      "replay_counts_against_cap": false,
+      "note": "deferred 次日重放（P3c 新增，可调）：每次运行筛选/合并时先扫描上一次分档结果中 intake_status=deferred 的 official 条目，按 priority 排序取前 replay_limit 条转回入池，写 replay_count / last_replay_at / replay_reason 并从 deferred 队列移出；未选中的条目继续留队等待下一日。priority 可选键：waiting_days_desc（等待自然日数降序，越久越优先）、deferred_rank_asc（原 deferred 当日名次升序，越靠前越优先）、rule_score_desc（分数降序）；数组顺序即优先级顺序，未列出的键不参与排序。max_attempts 为单条最多重放次数，达到上限仍被挡住的条目置 intake_status=exhausted 退出队列转人工，保证队列必然收敛。replay_counts_against_cap=false 表示重放条目走独立配额、不占当日 limit 名额（理由：若与当日新条目共享名额，回补会被新流量持续挤出、积压永不收敛；回补量已由 replay_limit 独立限流，双重限流下不会突破人力审核上限）；置 true 则重放条目与当日新条目按分数完全竞争同一 limit。A 方案新增 deferred_min_score（默认 30，等于当前 draft_min，设为 0 即恢复旧行为）：只有规则分达到该门槛的官方条目才允许进入 deferred 重放队列；超限但低于门槛的条目不再排队，直接标 intake_status=archived（cap_quota=archive_low_score、archive_reason=deferred_min_score），数据原样保留但不计入池内、不占次日回补配额——原因见 official 实跑：2026-12-02 单日 deferred 达 48 条而 limit 仅 8，其中 31 条 rule_score=20、16 条=28，均低于 draft_min，回补进池也无法进草稿区，只会长期占住次日配额。"
+    }
+  }
+}
