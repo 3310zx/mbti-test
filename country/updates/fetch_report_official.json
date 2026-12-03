@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T07:06:19Z",
+  "generated_at": "2026-12-03T07:10:42Z",
   "branch": "drafts",
   "channel": "official",
   "cache_enabled": true,
@@ -50,9 +50,9 @@
       "transport": "curl",
       "attempts": 1,
       "items": 10,
-      "kept": 1,
-      "excerpt_ok": 1,
-      "url_resolved": 1,
+      "kept": 0,
+      "excerpt_ok": 0,
+      "url_resolved": 0,
       "history_preserved": true,
       "error": "",
       "snapshot": "country/updates/.cache/it-esteri-visto/20261203.txt",
@@ -138,9 +138,9 @@
       "transport": "curl",
       "attempts": 1,
       "items": 9,
-      "kept": 2,
+      "kept": 0,
       "excerpt_ok": 0,
-      "url_resolved": 2,
+      "url_resolved": 0,
       "history_preserved": true,
       "error": "",
       "snapshot": "country/updates/.cache/th-mfa/20261203.txt",
@@ -295,12 +295,12 @@
     "  [official] kr-immigration (html) 跳过：解析规则未验证",
     "  [official] ae-icp (rss) https://icp.gov.ae/en/feed/",
     "    解析 10 条（排序=published_desc），采用 10 条",
-    "写入 country/updates/raw_candidates.json（池内 357 条，本次新增 3 条）"
+    "写入 country/updates/raw_candidates.json（池内 357 条，本次新增 0 条）"
   ],
   "official": {
     "sources_tested": 12,
-    "added": 3,
-    "duplicate_dropped": 56,
+    "added": 0,
+    "duplicate_dropped": 59,
     "date_backfilled": 0,
     "max_items_per_run_default": 10,
     "truncated_sources": [
@@ -331,7 +331,7 @@
     },
     "no_date_sources": []
   },
-  "added": 3,
+  "added": 0,
   "pool": {
     "total": 357,
     "with_excerpt": 34,
@@ -353,23 +353,23 @@
     }
   },
   "pool_before": {
-    "total": 354,
-    "with_excerpt": 33,
-    "url_resolved": 125,
+    "total": 357,
+    "with_excerpt": 34,
+    "url_resolved": 128,
     "by_source_tier": {
       "none": 202,
       "media": 10,
       "aggregator": 17,
-      "official": 125
+      "official": 128
     },
     "by_fetched_via": {
       "google_news": 229,
-      "html": 105,
+      "html": 108,
       "rss": 20
     },
     "by_origin": {
       "legacy": 229,
-      "live": 125
+      "live": 128
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T07:08:53Z",
+  "generated_at": "2026-12-03T07:11:21Z",
   "script": "country/scripts/screen_rules.py",
   "config": "country/updates/screening.json",
   "config_version": 2,
@@ -1131,7 +1131,7 @@
       ],
       "replay_counts_against_cap": false,
       "batch_day": "",
-      "history_path": "country/updates/candidates_scored.json",
+      "history_path": "../../_temp/prev_scored.json",
       "history_deferred_found": 62,
       "eligible_count": 0,
       "skipped_same_day": false,

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T07:06:50Z",
+  "generated_at": "2026-12-03T07:11:19Z",
   "note": "P2 抓取层产物：每条候选带 headline_orig / excerpt / url_resolved / source_tier / content_hash。落 drafts 分支，不进 main。",
   "schema_version": 2,
   "field_contract": [
