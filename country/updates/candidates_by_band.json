@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T07:00:15Z",
+  "generated_at": "2026-12-03T07:06:51Z",
   "reference_date": "2026-12-03",
   "thresholds": {
     "draft_min": 30,
@@ -9,7 +9,7 @@
   "bands": {
     "draft": {
       "label": "草稿区",
-      "count": 34,
+      "count": 35,
       "items": [
         {
           "id": "uc7cb22c2de",
@@ -377,6 +377,34 @@
             "tighten",
             "changes"
           ]
+        },
+        {
+          "id": "uc2200a4d15",
+          "title": "Concluso all’Istituto Universitario Europeo di Firenze il Seminario di alto livello su ripresa, ricostruzione e prosperità dell’Ucraina",
+          "source": "意大利外交部签证门户",
+          "published_at": "2026-12-02",
+          "url": "https://www.esteri.it/it/sala_stampa/archivionotizie/comunicati/2026/12/concluso-allistituto-universitario-europeo-di-firenze-il-seminario-di-alto-livello-su-ripresa-ricostruzione-e-prosperita-dellucraina/",
+          "rule_score": 40,
+          "rule_hits": "R1+20 R3+10 R5+10",
+          "band_reason": "score",
+          "contentious": false,
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_quota": "cap",
+          "archive_reason": "",
+          "queue_state": "fresh",
+          "replay_count": 0,
+          "last_replay_at": "",
+          "replay_previous_day": "",
+          "cap_day": "2026-12-03",
+          "admin_hit_kind": "none",
+          "admin_notice": "clean",
+          "policy_points": 10,
+          "policy_gate_pass": true,
+          "source_filter_kind": "",
+          "source_filter_hits": [],
+          "legacy_archive": false,
+          "legacy_restore_hits": []
         },
         {
           "id": "u9693e85899",
@@ -990,11 +1018,11 @@
           ]
         }
       ],
-      "intake_count": 29
+      "intake_count": 30
     },
     "watch": {
       "label": "观察区",
-      "count": 147,
+      "count": 149,
       "items": [
         {
           "id": "ue502babd4c",
@@ -2583,6 +2611,34 @@
           "legacy_restore_hits": []
         },
         {
+          "id": "u0c5dbb22b2",
+          "title": "The 11th Ayeyawady–Chao Phraya–Mekong Economic Cooperation Strategy (ACMECS) Summit 28 November 2026, Hanoi, Viet Nam",
+          "source": "泰国外交部",
+          "published_at": "2026-12-02",
+          "url": "https://www.mfa.go.th/en/content/acmecsen?cate=5d5bcb4e15e39c306000683c",
+          "rule_score": 30,
+          "rule_hits": "R1+20 R5+10",
+          "band_reason": "no_policy_signal",
+          "contentious": false,
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_quota": "cap",
+          "archive_reason": "",
+          "queue_state": "fresh",
+          "replay_count": 0,
+          "last_replay_at": "",
+          "replay_previous_day": "",
+          "cap_day": "2026-12-03",
+          "admin_hit_kind": "none",
+          "admin_notice": "clean",
+          "policy_points": 0,
+          "policy_gate_pass": false,
+          "source_filter_kind": "",
+          "source_filter_hits": [],
+          "legacy_archive": false,
+          "legacy_restore_hits": []
+        },
+        {
           "id": "u1a025387fd",
           "title": "最新のウクライナ避難民に関する情報を更新しました。",
           "source": "日本出入国在留管理厅",
@@ -2762,6 +2818,38 @@
           "source_filter_hits": [
             "unesco",
             "intangible cultural heritage"
+          ],
+          "legacy_archive": false,
+          "legacy_restore_hits": []
+        },
+        {
+          "id": "ubdf806b602",
+          "title": "Vice Minister for Foreign Affairs attends Romania’s Great Union Day Reception",
+          "source": "泰国外交部",
+          "published_at": "2026-12-03",
+          "url": "https://www.mfa.go.th/en/content/romanian?cate=5d5bcb4e15e39c306000683c",
+          "rule_score": 30,
+          "rule_hits": "R1+20 R5+10",
+          "band_reason": "no_policy_signal",
+          "contentious": false,
+          "duplicate_of": "",
+          "intake_status": "accepted",
+          "cap_quota": "cap",
+          "archive_reason": "",
+          "queue_state": "fresh",
+          "replay_count": 0,
+          "last_replay_at": "",
+          "replay_previous_day": "",
+          "cap_day": "2026-12-03",
+          "admin_hit_kind": "none",
+          "admin_notice": "clean",
+          "policy_points": 0,
+          "policy_gate_pass": false,
+          "source_filter_kind": "exclude_word",
+          "source_filter_hits": [
+            "vice minister",
+            "attends",
+            "reception"
           ],
           "legacy_archive": false,
           "legacy_restore_hits": []
@@ -5261,7 +5349,7 @@
           "legacy_restore_hits": []
         }
       ],
-      "intake_count": 63
+      "intake_count": 65
     },
     "archive": {
       "label": "归档",

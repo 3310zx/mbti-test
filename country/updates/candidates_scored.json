@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T07:00:15Z",
+  "generated_at": "2026-12-03T07:06:51Z",
   "script": "country/scripts/screen_rules.py",
   "config": "country/updates/screening.json",
   "config_version": 2,
@@ -21,29 +21,29 @@
     "duplicate_similarity": 0.72
   },
   "input": "country/updates/raw_candidates.json",
-  "input_count": 354,
-  "pool_count": 354,
+  "input_count": 357,
+  "pool_count": 357,
   "summary": {
-    "draft": 34,
-    "watch": 147,
+    "draft": 35,
+    "watch": 149,
     "archive": 173,
     "contentious": 2,
     "duplicates": 0,
     "pool_near_duplicate_pairs": 17,
     "score_max": 66,
     "score_min": -35,
-    "score_median": 20.0,
-    "weekly_inflow": 2.7,
+    "score_median": 20,
+    "weekly_inflow": 2.72,
     "intake": {
-      "draft": 29,
-      "watch": 63,
+      "draft": 30,
+      "watch": 65,
       "archive": 173,
       "deferred": 62,
       "exhausted": 0,
       "archived_low_score": 27,
-      "weekly": 0.7022900763358778
+      "weekly": 0.724400871459695
     },
-    "intake_weekly": 0.7
+    "intake_weekly": 0.72
   },
   "official_daily_cap": {
     "enabled": true,
@@ -66,6 +66,16 @@
         "carried": 0,
         "replayed": 0,
         "archived_low_score": 27
+      },
+      "2026-12-03": {
+        "official_total": 3,
+        "counted": 3,
+        "accepted": 3,
+        "deferred": 0,
+        "archive_not_counted": 0,
+        "carried": 0,
+        "replayed": 0,
+        "archived_low_score": 0
       }
     },
     "deferred": [
@@ -1121,8 +1131,8 @@
       ],
       "replay_counts_against_cap": false,
       "batch_day": "",
-      "history_path": "../backup_20261203/candidates_scored.json",
-      "history_deferred_found": 37,
+      "history_path": "../../_temp/prev_scored.json",
+      "history_deferred_found": 62,
       "eligible_count": 0,
       "skipped_same_day": false,
       "skip_reason": "",
@@ -1131,39 +1141,64 @@
         "u08e70857b4",
         "u09ea98d38b",
         "u154748b9b7",
+        "u1670e11182",
         "u1a025387fd",
         "u1d086cc9e4",
         "u1fa7d4113a",
         "u207588efbe",
+        "u3103264d95",
+        "u31e1241ef5",
         "u34d71a2246",
         "u37c38b9f50",
         "u3818ea435c",
+        "u39ac5c9519",
+        "u3b5a363771",
+        "u3d31d3c939",
+        "u405c8a9777",
+        "u428f7e7860",
         "u43c25355af",
         "u458aa0ab9e",
+        "u45d5d1fd1d",
         "u471db8337a",
         "u49361160a0",
         "u4a9c71a7b1",
         "u4ab8261068",
         "u53de258540",
         "u5bea969db2",
+        "u61eb5fa038",
+        "u6690d7d1e7",
+        "u6c34eb7172",
         "u6d9c2bacd7",
         "u6eb2117a97",
         "u743444b565",
         "u7b0bed47cd",
+        "u7d17aff1a8",
+        "u801dd48bfb",
         "u83459efdbf",
+        "u89bcd6bd0a",
         "u8afc039c17",
+        "u8bad012e6d",
+        "u8fd4d65798",
         "u8fe176f88f",
         "u92ce9f35c2",
+        "u9693e85899",
+        "u9afe88d164",
+        "u9bd9f16b7d",
         "u9cabf1863f",
         "u9d9e32d40c",
         "ua7a8bec790",
         "ub2941a4907",
         "ub9efc59cab",
-        "uc62b19a342",
+        "ubad3790375",
+        "uc7cfc57ff5",
         "uc8c9fd2f85",
         "ud879610793",
+        "uda3998ee03",
+        "ue0a8b26de0",
         "ue3ff0a302a",
-        "uec947e3d4c"
+        "ue5114492be",
+        "uec947e3d4c",
+        "uf11d3fe293"
       ],
       "queue_waiting_ids": [],
       "replayed": [],
@@ -1186,7 +1221,7 @@
       ],
       "min_points": 10,
       "fallback_band": "watch",
-      "blocked": 41
+      "blocked": 43
     },
     "source_filter": {
       "enabled": true,
@@ -1211,8 +1246,8 @@
       "restored": 12
     },
     "band_reason": {
-      "score": 276,
-      "no_policy_signal": 41,
+      "score": 277,
+      "no_policy_signal": 43,
       "source_filter:exclude_word": 18,
       "score+legacy_restored": 12,
       "legacy_archive": 7
@@ -1220,8 +1255,8 @@
   },
   "rule_stats": {
     "R1": {
-      "candidates": 125,
-      "points": 2500,
+      "candidates": 128,
+      "points": 2560,
       "capped": 0,
       "duplicate": 0
     },
@@ -1232,8 +1267,8 @@
       "duplicate": 0
     },
     "R3": {
-      "candidates": 185,
-      "points": 2480,
+      "candidates": 186,
+      "points": 2490,
       "capped": 1,
       "duplicate": 0
     },
@@ -1244,8 +1279,8 @@
       "duplicate": 0
     },
     "R5": {
-      "candidates": 182,
-      "points": 1820,
+      "candidates": 185,
+      "points": 1850,
       "capped": 0,
       "duplicate": 0
     },
@@ -1301,6 +1336,7 @@
       "u61eb5fa038",
       "uc7ea22d1c4",
       "uf73bfa3926",
+      "uc2200a4d15",
       "u9693e85899",
       "u1b14a6a236",
       "u081565d420",
@@ -1377,12 +1413,14 @@
       "u743444b565",
       "u8fe176f88f",
       "u9d9e32d40c",
+      "u0c5dbb22b2",
       "u1a025387fd",
       "u207588efbe",
       "u37c38b9f50",
       "u3818ea435c",
       "ub2941a4907",
       "ub9efc59cab",
+      "ubdf806b602",
       "u5e2a69f075",
       "u1654026347",
       "u296fc3441c",
@@ -1662,6 +1700,7 @@
       "u64c0aaf84e",
       "uc7ea22d1c4",
       "uf73bfa3926",
+      "uc2200a4d15",
       "u1b14a6a236",
       "u081565d420",
       "u086019efb1",
@@ -1683,6 +1722,8 @@
     "watch": [
       "ue502babd4c",
       "uc62b19a342",
+      "u0c5dbb22b2",
+      "ubdf806b602",
       "u88d586cb3a",
       "uece2e1a79a",
       "u8aaa9cc028",
@@ -4124,7 +4165,7 @@
       "queue_state": "fresh",
       "replay_count": 0,
       "last_replay_at": "",
-      "first_deferred_at": "2026-12-02",
+      "first_deferred_at": "",
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
@@ -5686,6 +5727,145 @@
       "cap_quota": ""
     },
     {
+      "id": "uc2200a4d15",
+      "title": "Concluso all’Istituto Universitario Europeo di Firenze il Seminario di alto livello su ripresa, ricostruzione e prosperità dell’Ucraina",
+      "headline_orig": "Concluso all’Istituto Universitario Europeo di Firenze il Seminario di alto livello su ripresa, ricostruzione e prosperità dell’Ucraina",
+      "excerpt": "Si è svolto lunedì 30 novembre e martedì 1° dicembre nella prestigiosa sede dell’Istituto Universitario Europeo di Fiesole, il Seminario di alto livello su ripresa, ricostruzione e prosperità di lungo periodo dell’Ucraina, organizzato dal MAECI in collaborazione con l’Institute for State Effectiveness. I lavori sono stati aperti dall’Inviato speciale per la ricostruzione dell’Ucraina Davide La […]",
+      "source": "意大利外交部签证门户",
+      "url": "https://www.esteri.it/it/sala_stampa/archivionotizie/comunicati/2026/12/concluso-allistituto-universitario-europeo-di-firenze-il-seminario-di-alto-livello-su-ripresa-ricostruzione-e-prosperita-dellucraina/",
+      "url_resolved": true,
+      "published_at": "2026-12-02",
+      "query": "",
+      "fetched_via": "html",
+      "origin": "live",
+      "band": "draft",
+      "band_reason": "score",
+      "rule_score": 40,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 20,
+          "detail": "白名单官方源：意大利外交部签证门户（抓取层 source_tier 匹配）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 10,
+          "detail": "命中 1 处（上限 30 分）：effective",
+          "duplicate": false,
+          "matches": [
+            "effective"
+          ],
+          "capped": false,
+          "field": "title+excerpt"
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false,
+          "field": "title+excerpt"
+        },
+        {
+          "rule": "R5",
+          "points": 10,
+          "detail": "发布距基准 1 天（≤100 天，official 窗口）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R11",
+          "points": 0,
+          "detail": "未命中官方行政通知特征",
+          "duplicate": false,
+          "matches": [],
+          "state": "clean",
+          "admin_matches": [],
+          "soft_matches": [],
+          "exempt_matches": [],
+          "soft_exempt_matches": [],
+          "hard_hit": false,
+          "soft_hit": false
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "official",
+      "source_id": "it-esteri-visto",
+      "admin_notice": "clean",
+      "admin_hits": [],
+      "admin_soft_hits": [],
+      "admin_exempt_hits": [],
+      "admin_hit_kind": "none",
+      "retrieved_at": "2026-12-03",
+      "intake_status": "accepted",
+      "cap_day": "2026-12-03",
+      "deferred_reason": "",
+      "number_signal_hits": 0,
+      "number_signal_hits_title": 0,
+      "number_signal_hits_excerpt": 0,
+      "number_token_count": 2,
+      "has_number": true,
+      "number_density": 0.0,
+      "excerpt_len": 400,
+      "scored_text_len": 536,
+      "age_days": 1,
+      "policy_points": 10,
+      "policy_gate_pass": true,
+      "source_filter_kind": "",
+      "source_filter_hits": [],
+      "legacy_archive": false,
+      "legacy_restore_hits": [],
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "first_deferred_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
+      "rank": 20,
+      "cap_rank_in_day": 1,
+      "cap_quota": "cap"
+    },
+    {
       "id": "u9afe88d164",
       "title": "令和７年の「在留資格取消件数」について",
       "headline_orig": "令和７年の「在留資格取消件数」について",
@@ -5830,7 +6010,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 20,
+      "rank": 21,
       "cap_rank_in_day": 14,
       "cap_quota": "cap"
     },
@@ -5977,7 +6157,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 21,
+      "rank": 22,
       "cap_rank_in_day": 15,
       "cap_quota": "cap"
     },
@@ -6116,7 +6296,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 22,
+      "rank": 23,
       "cap_rank_in_day": 16,
       "cap_quota": "cap"
     },
@@ -6255,7 +6435,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 23,
+      "rank": 24,
       "cap_rank_in_day": 17,
       "cap_quota": "cap"
     },
@@ -6394,7 +6574,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 24,
+      "rank": 25,
       "cap_rank_in_day": 18,
       "cap_quota": "cap"
     },
@@ -6533,7 +6713,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 25,
+      "rank": 26,
       "cap_rank_in_day": 19,
       "cap_quota": "cap"
     },
@@ -6672,7 +6852,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 26,
+      "rank": 27,
       "cap_rank_in_day": 20,
       "cap_quota": "cap"
     },
@@ -6812,7 +6992,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 27,
+      "rank": 28,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -6952,7 +7132,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 28,
+      "rank": 29,
       "cap_rank_in_day": 21,
       "cap_quota": "cap"
     },
@@ -7088,7 +7268,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 29,
+      "rank": 30,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -7223,7 +7403,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 30,
+      "rank": 31,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -7358,7 +7538,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 31,
+      "rank": 32,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -7493,7 +7673,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 32,
+      "rank": 33,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -7628,7 +7808,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 33,
+      "rank": 34,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -7774,7 +7954,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 34,
+      "rank": 35,
       "cap_rank_in_day": 22,
       "cap_quota": "cap"
     },
@@ -7921,7 +8101,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 35,
+      "rank": 36,
       "cap_rank_in_day": 23,
       "cap_quota": "cap"
     },
@@ -8066,7 +8246,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 36,
+      "rank": 37,
       "cap_rank_in_day": 24,
       "cap_quota": "cap"
     },
@@ -8208,7 +8388,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 37,
+      "rank": 38,
       "cap_rank_in_day": 25,
       "cap_quota": "cap"
     },
@@ -8349,7 +8529,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 38,
+      "rank": 39,
       "cap_rank_in_day": 26,
       "cap_quota": "cap"
     },
@@ -8495,7 +8675,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 39,
+      "rank": 40,
       "cap_rank_in_day": 27,
       "cap_quota": "cap"
     },
@@ -8642,7 +8822,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 40,
+      "rank": 41,
       "cap_rank_in_day": 28,
       "cap_quota": "cap"
     },
@@ -8787,7 +8967,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 41,
+      "rank": 42,
       "cap_rank_in_day": 29,
       "cap_quota": "cap"
     },
@@ -8932,7 +9112,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 42,
+      "rank": 43,
       "cap_rank_in_day": 30,
       "cap_quota": "cap"
     },
@@ -9078,7 +9258,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 43,
+      "rank": 44,
       "cap_rank_in_day": 31,
       "cap_quota": "cap"
     },
@@ -9219,7 +9399,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 44,
+      "rank": 45,
       "cap_rank_in_day": 32,
       "cap_quota": "cap"
     },
@@ -9366,7 +9546,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 45,
+      "rank": 46,
       "cap_rank_in_day": 33,
       "cap_quota": "cap"
     },
@@ -9509,7 +9689,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 46,
+      "rank": 47,
       "cap_rank_in_day": 34,
       "cap_quota": "cap"
     },
@@ -9650,7 +9830,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 47,
+      "rank": 48,
       "cap_rank_in_day": 35,
       "cap_quota": "cap"
     },
@@ -9797,7 +9977,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 48,
+      "rank": 49,
       "cap_rank_in_day": 36,
       "cap_quota": "cap"
     },
@@ -9934,7 +10114,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 49,
+      "rank": 50,
       "cap_rank_in_day": 37,
       "cap_quota": "cap"
     },
@@ -10084,7 +10264,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 50,
+      "rank": 51,
       "cap_rank_in_day": 38,
       "cap_quota": "cap"
     },
@@ -10223,7 +10403,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 51,
+      "rank": 52,
       "cap_rank_in_day": 39,
       "cap_quota": "cap"
     },
@@ -10360,7 +10540,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 52,
+      "rank": 53,
       "cap_rank_in_day": 40,
       "cap_quota": "cap"
     },
@@ -10497,7 +10677,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 53,
+      "rank": 54,
       "cap_rank_in_day": 41,
       "cap_quota": "cap"
     },
@@ -10634,7 +10814,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 54,
+      "rank": 55,
       "cap_rank_in_day": 42,
       "cap_quota": "cap"
     },
@@ -10773,7 +10953,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 55,
+      "rank": 56,
       "cap_rank_in_day": 43,
       "cap_quota": "cap"
     },
@@ -10923,7 +11103,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 56,
+      "rank": 57,
       "cap_rank_in_day": 44,
       "cap_quota": "cap"
     },
@@ -11060,7 +11240,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 57,
+      "rank": 58,
       "cap_rank_in_day": 45,
       "cap_quota": "cap"
     },
@@ -11199,7 +11379,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 58,
+      "rank": 59,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -11338,7 +11518,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 59,
+      "rank": 60,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -11475,7 +11655,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 60,
+      "rank": 61,
       "cap_rank_in_day": 46,
       "cap_quota": "cap"
     },
@@ -11614,7 +11794,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 61,
+      "rank": 62,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -11751,7 +11931,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 62,
+      "rank": 63,
       "cap_rank_in_day": 47,
       "cap_quota": "cap"
     },
@@ -11891,7 +12071,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 63,
+      "rank": 64,
       "cap_rank_in_day": 48,
       "cap_quota": "cap"
     },
@@ -12029,7 +12209,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 64,
+      "rank": 65,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -12165,7 +12345,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 65,
+      "rank": 66,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -12301,7 +12481,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 66,
+      "rank": 67,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -12437,7 +12617,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 67,
+      "rank": 68,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -12573,7 +12753,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 68,
+      "rank": 69,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -12711,7 +12891,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 69,
+      "rank": 70,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -12849,7 +13029,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 70,
+      "rank": 71,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -12987,7 +13167,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 71,
+      "rank": 72,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -13125,7 +13305,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 72,
+      "rank": 73,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -13263,7 +13443,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 73,
+      "rank": 74,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -13399,7 +13579,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 74,
+      "rank": 75,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -13535,7 +13715,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 75,
+      "rank": 76,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -13685,7 +13865,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 76,
+      "rank": 77,
       "cap_rank_in_day": 49,
       "cap_quota": "cap"
     },
@@ -13821,7 +14001,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 77,
+      "rank": 78,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -13957,7 +14137,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 78,
+      "rank": 79,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -14096,7 +14276,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 79,
+      "rank": 80,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -14238,7 +14418,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 80,
+      "rank": 81,
       "cap_rank_in_day": 50,
       "cap_quota": "cap"
     },
@@ -14378,7 +14558,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 81,
+      "rank": 82,
       "cap_rank_in_day": 51,
       "cap_quota": "cap"
     },
@@ -14523,7 +14703,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 82,
+      "rank": 83,
       "cap_rank_in_day": 52,
       "cap_quota": "cap"
     },
@@ -14668,7 +14848,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 83,
+      "rank": 84,
       "cap_rank_in_day": 53,
       "cap_quota": "cap"
     },
@@ -14808,7 +14988,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 84,
+      "rank": 85,
       "cap_rank_in_day": 54,
       "cap_quota": "cap"
     },
@@ -14947,7 +15127,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 85,
+      "rank": 86,
       "cap_rank_in_day": 55,
       "cap_quota": "cap"
     },
@@ -15087,7 +15267,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 86,
+      "rank": 87,
       "cap_rank_in_day": 56,
       "cap_quota": "cap"
     },
@@ -15230,7 +15410,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 87,
+      "rank": 88,
       "cap_rank_in_day": 57,
       "cap_quota": "cap"
     },
@@ -15370,7 +15550,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 88,
+      "rank": 89,
       "cap_rank_in_day": 58,
       "cap_quota": "cap"
     },
@@ -15512,7 +15692,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 89,
+      "rank": 90,
       "cap_rank_in_day": 59,
       "cap_quota": "cap"
     },
@@ -15653,7 +15833,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 90,
+      "rank": 91,
       "cap_rank_in_day": 60,
       "cap_quota": "cap"
     },
@@ -15796,7 +15976,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 91,
+      "rank": 92,
       "cap_rank_in_day": 61,
       "cap_quota": "cap"
     },
@@ -15936,7 +16116,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 92,
+      "rank": 93,
       "cap_rank_in_day": 62,
       "cap_quota": "cap"
     },
@@ -16075,7 +16255,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 93,
+      "rank": 94,
       "cap_rank_in_day": 63,
       "cap_quota": "cap"
     },
@@ -16214,8 +16394,145 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 94,
+      "rank": 95,
       "cap_rank_in_day": 64,
+      "cap_quota": "cap"
+    },
+    {
+      "id": "u0c5dbb22b2",
+      "title": "The 11th Ayeyawady–Chao Phraya–Mekong Economic Cooperation Strategy (ACMECS) Summit 28 November 2026, Hanoi, Viet Nam",
+      "headline_orig": "The 11th Ayeyawady–Chao Phraya–Mekong Economic Cooperation Strategy (ACMECS) Summit 28 November 2026, Hanoi, Viet Nam",
+      "excerpt": "",
+      "source": "泰国外交部",
+      "url": "https://www.mfa.go.th/en/content/acmecsen?cate=5d5bcb4e15e39c306000683c",
+      "url_resolved": true,
+      "published_at": "2026-12-02",
+      "query": "",
+      "fetched_via": "html",
+      "origin": "live",
+      "band": "watch",
+      "band_reason": "no_policy_signal",
+      "rule_score": 30,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 20,
+          "detail": "白名单官方源：泰国外交部（抓取层 source_tier 匹配）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false,
+          "field": "title"
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false,
+          "field": "title"
+        },
+        {
+          "rule": "R5",
+          "points": 10,
+          "detail": "发布距基准 1 天（≤100 天，official 窗口）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R11",
+          "points": 0,
+          "detail": "未命中官方行政通知特征",
+          "duplicate": false,
+          "matches": [],
+          "state": "clean",
+          "admin_matches": [],
+          "soft_matches": [],
+          "exempt_matches": [],
+          "soft_exempt_matches": [],
+          "hard_hit": false,
+          "soft_hit": false
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "official",
+      "source_id": "th-mfa",
+      "admin_notice": "clean",
+      "admin_hits": [],
+      "admin_soft_hits": [],
+      "admin_exempt_hits": [],
+      "admin_hit_kind": "none",
+      "retrieved_at": "2026-12-03",
+      "intake_status": "accepted",
+      "cap_day": "2026-12-03",
+      "deferred_reason": "",
+      "number_signal_hits": 0,
+      "number_signal_hits_title": 0,
+      "number_signal_hits_excerpt": 0,
+      "number_token_count": 3,
+      "has_number": true,
+      "number_density": 0.0,
+      "excerpt_len": 0,
+      "scored_text_len": 117,
+      "age_days": 1,
+      "policy_points": 0,
+      "policy_gate_pass": false,
+      "source_filter_kind": "",
+      "source_filter_hits": [],
+      "legacy_archive": false,
+      "legacy_restore_hits": [],
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "first_deferred_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
+      "rank": 96,
+      "cap_rank_in_day": 2,
       "cap_quota": "cap"
     },
     {
@@ -16351,7 +16668,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 95,
+      "rank": 97,
       "cap_rank_in_day": 65,
       "cap_quota": "cap"
     },
@@ -16491,7 +16808,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 96,
+      "rank": 98,
       "cap_rank_in_day": 66,
       "cap_quota": "cap"
     },
@@ -16631,7 +16948,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 97,
+      "rank": 99,
       "cap_rank_in_day": 67,
       "cap_quota": "cap"
     },
@@ -16771,7 +17088,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 98,
+      "rank": 100,
       "cap_rank_in_day": 68,
       "cap_quota": "cap"
     },
@@ -16912,7 +17229,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 99,
+      "rank": 101,
       "cap_rank_in_day": 69,
       "cap_quota": "cap"
     },
@@ -17052,8 +17369,149 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 100,
+      "rank": 102,
       "cap_rank_in_day": 70,
+      "cap_quota": "cap"
+    },
+    {
+      "id": "ubdf806b602",
+      "title": "Vice Minister for Foreign Affairs attends Romania’s Great Union Day Reception",
+      "headline_orig": "Vice Minister for Foreign Affairs attends Romania’s Great Union Day Reception",
+      "excerpt": "",
+      "source": "泰国外交部",
+      "url": "https://www.mfa.go.th/en/content/romanian?cate=5d5bcb4e15e39c306000683c",
+      "url_resolved": true,
+      "published_at": "2026-12-03",
+      "query": "",
+      "fetched_via": "html",
+      "origin": "live",
+      "band": "watch",
+      "band_reason": "no_policy_signal",
+      "rule_score": 30,
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "points": 20,
+          "detail": "白名单官方源：泰国外交部（抓取层 source_tier 匹配）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R3",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false,
+          "field": "title"
+        },
+        {
+          "rule": "R4",
+          "points": 0,
+          "detail": "未命中",
+          "duplicate": false,
+          "matches": [],
+          "capped": false,
+          "field": "title"
+        },
+        {
+          "rule": "R5",
+          "points": 10,
+          "detail": "发布距基准 0 天（≤100 天，official 窗口）",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R6",
+          "points": 0,
+          "detail": "未命中商业噪音",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R7",
+          "points": 0,
+          "detail": "未命中传闻表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R8",
+          "points": 0,
+          "detail": "未命中泛新闻特征",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R9",
+          "points": 0,
+          "detail": "未命中情绪化表述",
+          "duplicate": false,
+          "matches": []
+        },
+        {
+          "rule": "R11",
+          "points": 0,
+          "detail": "未命中官方行政通知特征",
+          "duplicate": false,
+          "matches": [],
+          "state": "clean",
+          "admin_matches": [],
+          "soft_matches": [],
+          "exempt_matches": [],
+          "soft_exempt_matches": [],
+          "hard_hit": false,
+          "soft_hit": false
+        },
+        {
+          "rule": "R10",
+          "points": 0,
+          "detail": "未命中已发布条目",
+          "duplicate": false,
+          "matches": []
+        }
+      ],
+      "contentious": false,
+      "duplicate_of": "",
+      "source_tier": "official",
+      "source_id": "th-mfa",
+      "admin_notice": "clean",
+      "admin_hits": [],
+      "admin_soft_hits": [],
+      "admin_exempt_hits": [],
+      "admin_hit_kind": "none",
+      "retrieved_at": "2026-12-03",
+      "intake_status": "accepted",
+      "cap_day": "2026-12-03",
+      "deferred_reason": "",
+      "number_signal_hits": 0,
+      "number_signal_hits_title": 0,
+      "number_signal_hits_excerpt": 0,
+      "number_token_count": 0,
+      "has_number": false,
+      "number_density": 0.0,
+      "excerpt_len": 0,
+      "scored_text_len": 77,
+      "age_days": 0,
+      "policy_points": 0,
+      "policy_gate_pass": false,
+      "source_filter_kind": "exclude_word",
+      "source_filter_hits": [
+        "vice minister",
+        "attends",
+        "reception"
+      ],
+      "legacy_archive": false,
+      "legacy_restore_hits": [],
+      "queue_state": "fresh",
+      "replay_count": 0,
+      "last_replay_at": "",
+      "first_deferred_at": "",
+      "replay_reason": "",
+      "replay_previous_day": "",
+      "replay_previous_rank": null,
+      "rank": 103,
+      "cap_rank_in_day": 3,
       "cap_quota": "cap"
     },
     {
@@ -17191,7 +17649,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 101,
+      "rank": 104,
       "cap_rank_in_day": 71,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -17331,7 +17789,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 102,
+      "rank": 105,
       "cap_rank_in_day": 72,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -17471,7 +17929,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 103,
+      "rank": 106,
       "cap_rank_in_day": 73,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -17611,7 +18069,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 104,
+      "rank": 107,
       "cap_rank_in_day": 74,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -17751,7 +18209,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 105,
+      "rank": 108,
       "cap_rank_in_day": 75,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -17891,7 +18349,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 106,
+      "rank": 109,
       "cap_rank_in_day": 76,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -18035,7 +18493,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 107,
+      "rank": 110,
       "cap_rank_in_day": 77,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -18175,7 +18633,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 108,
+      "rank": 111,
       "cap_rank_in_day": 78,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -18315,7 +18773,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 109,
+      "rank": 112,
       "cap_rank_in_day": 79,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -18453,7 +18911,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 110,
+      "rank": 113,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -18590,7 +19048,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 111,
+      "rank": 114,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -18733,7 +19191,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 112,
+      "rank": 115,
       "cap_rank_in_day": 80,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -18869,7 +19327,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 113,
+      "rank": 116,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -19002,7 +19460,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 114,
+      "rank": 117,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -19135,7 +19593,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 115,
+      "rank": 118,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -19268,7 +19726,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 116,
+      "rank": 119,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -19401,7 +19859,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 117,
+      "rank": 120,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -19538,7 +19996,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 118,
+      "rank": 121,
       "cap_rank_in_day": 81,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -19689,7 +20147,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 119,
+      "rank": 122,
       "cap_rank_in_day": 82,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -19827,7 +20285,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 120,
+      "rank": 123,
       "cap_rank_in_day": 83,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -19965,7 +20423,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 121,
+      "rank": 124,
       "cap_rank_in_day": 84,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -20103,7 +20561,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 122,
+      "rank": 125,
       "cap_rank_in_day": 85,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -20243,7 +20701,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 123,
+      "rank": 126,
       "cap_rank_in_day": 86,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -20385,7 +20843,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 124,
+      "rank": 127,
       "cap_rank_in_day": 87,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -20525,7 +20983,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 125,
+      "rank": 128,
       "cap_rank_in_day": 88,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -20663,7 +21121,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 126,
+      "rank": 129,
       "cap_rank_in_day": 89,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -20805,7 +21263,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 127,
+      "rank": 130,
       "cap_rank_in_day": 90,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -20943,7 +21401,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 128,
+      "rank": 131,
       "cap_rank_in_day": 91,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -21081,7 +21539,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 129,
+      "rank": 132,
       "cap_rank_in_day": 92,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -21221,7 +21679,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 130,
+      "rank": 133,
       "cap_rank_in_day": 93,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -21359,7 +21817,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 131,
+      "rank": 134,
       "cap_rank_in_day": 94,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -21497,7 +21955,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 132,
+      "rank": 135,
       "cap_rank_in_day": 95,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -21637,7 +22095,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 133,
+      "rank": 136,
       "cap_rank_in_day": 96,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -21781,7 +22239,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 134,
+      "rank": 137,
       "cap_rank_in_day": 97,
       "cap_quota": "archive_low_score",
       "archive_reason": "deferred_min_score"
@@ -21918,7 +22376,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 135,
+      "rank": 138,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -22054,7 +22512,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 136,
+      "rank": 139,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -22190,7 +22648,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 137,
+      "rank": 140,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -22328,7 +22786,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 138,
+      "rank": 141,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -22464,7 +22922,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 139,
+      "rank": 142,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -22600,7 +23058,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 140,
+      "rank": 143,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -22736,7 +23194,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 141,
+      "rank": 144,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -22872,7 +23330,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 142,
+      "rank": 145,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -23008,7 +23466,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 143,
+      "rank": 146,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -23146,7 +23604,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 144,
+      "rank": 147,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -23284,7 +23742,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 145,
+      "rank": 148,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -23422,7 +23880,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 146,
+      "rank": 149,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -23558,7 +24016,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 147,
+      "rank": 150,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -23694,7 +24152,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 148,
+      "rank": 151,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -23830,7 +24288,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 149,
+      "rank": 152,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -23965,7 +24423,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 150,
+      "rank": 153,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -24100,7 +24558,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 151,
+      "rank": 154,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -24237,7 +24695,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 152,
+      "rank": 155,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -24374,7 +24832,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 153,
+      "rank": 156,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -24509,7 +24967,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 154,
+      "rank": 157,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -24644,7 +25102,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 155,
+      "rank": 158,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -24781,7 +25239,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 156,
+      "rank": 159,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -24916,7 +25374,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 157,
+      "rank": 160,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -25051,7 +25509,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 158,
+      "rank": 161,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -25186,7 +25644,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 159,
+      "rank": 162,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -25321,7 +25779,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 160,
+      "rank": 163,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -25456,7 +25914,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 161,
+      "rank": 164,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -25593,7 +26051,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 162,
+      "rank": 165,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -25730,7 +26188,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 163,
+      "rank": 166,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -25865,7 +26323,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 164,
+      "rank": 167,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -26000,7 +26458,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 165,
+      "rank": 168,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -26135,7 +26593,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 166,
+      "rank": 169,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -26270,7 +26728,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 167,
+      "rank": 170,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -26407,7 +26865,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 168,
+      "rank": 171,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -26544,7 +27002,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 169,
+      "rank": 172,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -26679,7 +27137,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 170,
+      "rank": 173,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -26814,7 +27272,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 171,
+      "rank": 174,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -26949,7 +27407,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 172,
+      "rank": 175,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -27086,7 +27544,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 173,
+      "rank": 176,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -27221,7 +27679,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 174,
+      "rank": 177,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -27356,7 +27814,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 175,
+      "rank": 178,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -27491,7 +27949,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 176,
+      "rank": 179,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -27626,7 +28084,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 177,
+      "rank": 180,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -27761,7 +28219,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 178,
+      "rank": 181,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -27896,7 +28354,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 179,
+      "rank": 182,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -28031,7 +28489,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 180,
+      "rank": 183,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -28166,7 +28624,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 181,
+      "rank": 184,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -28303,7 +28761,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 182,
+      "rank": 185,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -28440,7 +28898,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 183,
+      "rank": 186,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -28575,7 +29033,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 184,
+      "rank": 187,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -28710,7 +29168,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 185,
+      "rank": 188,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -28845,7 +29303,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 186,
+      "rank": 189,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -28982,7 +29440,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 187,
+      "rank": 190,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -29118,7 +29576,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 188,
+      "rank": 191,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -29261,7 +29719,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 189,
+      "rank": 192,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -29398,7 +29856,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 190,
+      "rank": 193,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -29535,7 +29993,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 191,
+      "rank": 194,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -29670,7 +30128,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 192,
+      "rank": 195,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -29805,7 +30263,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 193,
+      "rank": 196,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -29940,7 +30398,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 194,
+      "rank": 197,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -30075,7 +30533,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 195,
+      "rank": 198,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -30212,7 +30670,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 196,
+      "rank": 199,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -30347,7 +30805,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 197,
+      "rank": 200,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -30482,7 +30940,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 198,
+      "rank": 201,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -30617,7 +31075,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 199,
+      "rank": 202,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -30752,7 +31210,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 200,
+      "rank": 203,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -30887,7 +31345,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 201,
+      "rank": 204,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -31024,7 +31482,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 202,
+      "rank": 205,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -31161,7 +31619,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 203,
+      "rank": 206,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -31296,7 +31754,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 204,
+      "rank": 207,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -31431,7 +31889,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 205,
+      "rank": 208,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -31566,7 +32024,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 206,
+      "rank": 209,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -31703,7 +32161,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 207,
+      "rank": 210,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -31840,7 +32298,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 208,
+      "rank": 211,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -31975,7 +32433,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 209,
+      "rank": 212,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -32110,7 +32568,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 210,
+      "rank": 213,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -32245,7 +32703,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 211,
+      "rank": 214,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -32380,7 +32838,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 212,
+      "rank": 215,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -32518,7 +32976,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 213,
+      "rank": 216,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -32653,7 +33111,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 214,
+      "rank": 217,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -32788,7 +33246,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 215,
+      "rank": 218,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -32923,7 +33381,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 216,
+      "rank": 219,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -33058,7 +33516,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 217,
+      "rank": 220,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -33193,7 +33651,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 218,
+      "rank": 221,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -33328,7 +33786,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 219,
+      "rank": 222,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -33466,7 +33924,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 220,
+      "rank": 223,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -33601,7 +34059,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 221,
+      "rank": 224,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -33736,7 +34194,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 222,
+      "rank": 225,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -33871,7 +34329,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 223,
+      "rank": 226,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -34006,7 +34464,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 224,
+      "rank": 227,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -34141,7 +34599,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 225,
+      "rank": 228,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -34276,7 +34734,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 226,
+      "rank": 229,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -34413,7 +34871,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 227,
+      "rank": 230,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -34548,7 +35006,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 228,
+      "rank": 231,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -34683,7 +35141,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 229,
+      "rank": 232,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -34820,7 +35278,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 230,
+      "rank": 233,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -34955,7 +35413,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 231,
+      "rank": 234,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -35092,7 +35550,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 232,
+      "rank": 235,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -35227,7 +35685,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 233,
+      "rank": 236,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -35362,7 +35820,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 234,
+      "rank": 237,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -35499,7 +35957,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 235,
+      "rank": 238,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -35634,7 +36092,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 236,
+      "rank": 239,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -35769,7 +36227,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 237,
+      "rank": 240,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -35906,7 +36364,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 238,
+      "rank": 241,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -36041,7 +36499,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 239,
+      "rank": 242,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -36174,7 +36632,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 240,
+      "rank": 243,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -36307,7 +36765,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 241,
+      "rank": 244,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -36440,7 +36898,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 242,
+      "rank": 245,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -36573,7 +37031,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 243,
+      "rank": 246,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -36706,7 +37164,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 244,
+      "rank": 247,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -36839,7 +37297,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 245,
+      "rank": 248,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -36972,7 +37430,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 246,
+      "rank": 249,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -37105,7 +37563,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 247,
+      "rank": 250,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -37238,7 +37696,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 248,
+      "rank": 251,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -37371,7 +37829,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 249,
+      "rank": 252,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -37504,7 +37962,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 250,
+      "rank": 253,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -37637,7 +38095,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 251,
+      "rank": 254,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -37770,7 +38228,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 252,
+      "rank": 255,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -37903,7 +38361,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 253,
+      "rank": 256,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -38036,7 +38494,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 254,
+      "rank": 257,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -38169,7 +38627,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 255,
+      "rank": 258,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -38302,7 +38760,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 256,
+      "rank": 259,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -38435,7 +38893,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 257,
+      "rank": 260,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -38568,7 +39026,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 258,
+      "rank": 261,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -38701,7 +39159,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 259,
+      "rank": 262,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -38834,7 +39292,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 260,
+      "rank": 263,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -38967,7 +39425,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 261,
+      "rank": 264,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -39100,7 +39558,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 262,
+      "rank": 265,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -39235,7 +39693,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 263,
+      "rank": 266,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -39368,7 +39826,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 264,
+      "rank": 267,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -39501,7 +39959,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 265,
+      "rank": 268,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -39634,7 +40092,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 266,
+      "rank": 269,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -39769,7 +40227,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 267,
+      "rank": 270,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -39907,7 +40365,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 268,
+      "rank": 271,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -40043,7 +40501,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 269,
+      "rank": 272,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -40179,7 +40637,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 270,
+      "rank": 273,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -40326,7 +40784,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 271,
+      "rank": 274,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -40469,7 +40927,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 272,
+      "rank": 275,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -40612,7 +41070,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 273,
+      "rank": 276,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -40757,7 +41215,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 274,
+      "rank": 277,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -40904,7 +41362,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 275,
+      "rank": 278,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -41040,7 +41498,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 276,
+      "rank": 279,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -41173,7 +41631,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 277,
+      "rank": 280,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -41306,7 +41764,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 278,
+      "rank": 281,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -41439,7 +41897,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 279,
+      "rank": 282,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -41572,7 +42030,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 280,
+      "rank": 283,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -41705,7 +42163,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 281,
+      "rank": 284,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -41838,7 +42296,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 282,
+      "rank": 285,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -41971,7 +42429,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 283,
+      "rank": 286,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -42104,7 +42562,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 284,
+      "rank": 287,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -42237,7 +42695,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 285,
+      "rank": 288,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -42370,7 +42828,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 286,
+      "rank": 289,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -42503,7 +42961,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 287,
+      "rank": 290,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -42636,7 +43094,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 288,
+      "rank": 291,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -42769,7 +43227,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 289,
+      "rank": 292,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -42902,7 +43360,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 290,
+      "rank": 293,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -43037,7 +43495,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 291,
+      "rank": 294,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -43170,7 +43628,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 292,
+      "rank": 295,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -43303,7 +43761,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 293,
+      "rank": 296,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -43436,7 +43894,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 294,
+      "rank": 297,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -43571,7 +44029,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 295,
+      "rank": 298,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -43706,7 +44164,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 296,
+      "rank": 299,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -43839,7 +44297,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 297,
+      "rank": 300,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -43974,7 +44432,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 298,
+      "rank": 301,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -44107,7 +44565,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 299,
+      "rank": 302,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -44240,7 +44698,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 300,
+      "rank": 303,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -44373,7 +44831,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 301,
+      "rank": 304,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -44506,7 +44964,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 302,
+      "rank": 305,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -44639,7 +45097,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 303,
+      "rank": 306,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -44772,7 +45230,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 304,
+      "rank": 307,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -44905,7 +45363,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 305,
+      "rank": 308,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -45040,7 +45498,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 306,
+      "rank": 309,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -45173,7 +45631,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 307,
+      "rank": 310,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -45316,7 +45774,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 308,
+      "rank": 311,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -45452,7 +45910,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 309,
+      "rank": 312,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -45588,7 +46046,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 310,
+      "rank": 313,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -45729,7 +46187,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 311,
+      "rank": 314,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -45872,7 +46330,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 312,
+      "rank": 315,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -46017,7 +46475,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 313,
+      "rank": 316,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -46160,7 +46618,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 314,
+      "rank": 317,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -46295,7 +46753,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 315,
+      "rank": 318,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -46430,7 +46888,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 316,
+      "rank": 319,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -46571,7 +47029,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 317,
+      "rank": 320,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -46706,7 +47164,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 318,
+      "rank": 321,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -46847,7 +47305,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 319,
+      "rank": 322,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -46988,7 +47446,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 320,
+      "rank": 323,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -47131,7 +47589,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 321,
+      "rank": 324,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -47278,7 +47736,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 322,
+      "rank": 325,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -47425,7 +47883,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 323,
+      "rank": 326,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -47572,7 +48030,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 324,
+      "rank": 327,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -47719,7 +48177,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 325,
+      "rank": 328,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -47866,7 +48324,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 326,
+      "rank": 329,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -48007,7 +48465,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 327,
+      "rank": 330,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -48154,7 +48612,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 328,
+      "rank": 331,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -48299,7 +48757,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 329,
+      "rank": 332,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -48442,7 +48900,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 330,
+      "rank": 333,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -48589,7 +49047,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 331,
+      "rank": 334,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -48734,7 +49192,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 332,
+      "rank": 335,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -48877,7 +49335,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 333,
+      "rank": 336,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -49015,7 +49473,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 334,
+      "rank": 337,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -49158,7 +49616,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 335,
+      "rank": 338,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -49293,7 +49751,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 336,
+      "rank": 339,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -49429,7 +49887,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 337,
+      "rank": 340,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -49566,7 +50024,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 338,
+      "rank": 341,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -49701,7 +50159,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 339,
+      "rank": 342,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -49838,7 +50296,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 340,
+      "rank": 343,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -49973,7 +50431,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 341,
+      "rank": 344,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -50106,7 +50564,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 342,
+      "rank": 345,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -50239,7 +50697,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 343,
+      "rank": 346,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -50374,7 +50832,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 344,
+      "rank": 347,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -50509,7 +50967,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 345,
+      "rank": 348,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -50644,7 +51102,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 346,
+      "rank": 349,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -50779,7 +51237,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 347,
+      "rank": 350,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -50914,7 +51372,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 348,
+      "rank": 351,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -51047,7 +51505,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 349,
+      "rank": 352,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -51180,7 +51638,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 350,
+      "rank": 353,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -51313,7 +51771,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 351,
+      "rank": 354,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -51446,7 +51904,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 352,
+      "rank": 355,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -51579,7 +52037,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 353,
+      "rank": 356,
       "cap_rank_in_day": null,
       "cap_quota": ""
     },
@@ -51712,7 +52170,7 @@
       "replay_reason": "",
       "replay_previous_day": "",
       "replay_previous_rank": null,
-      "rank": 354,
+      "rank": 357,
       "cap_rank_in_day": null,
       "cap_quota": ""
     }

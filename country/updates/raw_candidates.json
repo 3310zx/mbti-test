@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T15:14:10Z",
+  "generated_at": "2026-12-03T07:06:50Z",
   "note": "P2 抓取层产物：每条候选带 headline_orig / excerpt / url_resolved / source_tier / content_hash。落 drafts 分支，不进 main。",
   "schema_version": 2,
   "field_contract": [
@@ -21,23 +21,23 @@
   ],
   "migrated_from": "",
   "stats": {
-    "total": 354,
-    "with_excerpt": 33,
-    "url_resolved": 125,
+    "total": 357,
+    "with_excerpt": 34,
+    "url_resolved": 128,
     "by_source_tier": {
       "none": 202,
       "media": 10,
       "aggregator": 17,
-      "official": 125
+      "official": 128
     },
     "by_fetched_via": {
       "google_news": 229,
-      "html": 105,
+      "html": 108,
       "rss": 20
     },
     "by_origin": {
       "legacy": 229,
-      "live": 125
+      "live": 128
     }
   },
   "candidates": [
@@ -7326,6 +7326,60 @@
       "source_tier": "official",
       "fetched_via": "html",
       "content_hash": "76051f871d3e15f1d76cce99fd43e8e95f994a6f9e883e4ff5ab8d006e558164",
+      "topic_queries": [],
+      "origin": "live"
+    },
+    {
+      "id": "uc2200a4d15",
+      "title": "Concluso all’Istituto Universitario Europeo di Firenze il Seminario di alto livello su ripresa, ricostruzione e prosperità dell’Ucraina",
+      "headline_orig": "Concluso all’Istituto Universitario Europeo di Firenze il Seminario di alto livello su ripresa, ricostruzione e prosperità dell’Ucraina",
+      "excerpt": "Si è svolto lunedì 30 novembre e martedì 1° dicembre nella prestigiosa sede dell’Istituto Universitario Europeo di Fiesole, il Seminario di alto livello su ripresa, ricostruzione e prosperità di lungo periodo dell’Ucraina, organizzato dal MAECI in collaborazione con l’Institute for State Effectiveness. I lavori sono stati aperti dall’Inviato speciale per la ricostruzione dell’Ucraina Davide La […]",
+      "excerpt_len": 400,
+      "url": "https://www.esteri.it/it/sala_stampa/archivionotizie/comunicati/2026/12/concluso-allistituto-universitario-europeo-di-firenze-il-seminario-di-alto-livello-su-ripresa-ricostruzione-e-prosperita-dellucraina/",
+      "url_resolved": true,
+      "publisher": "意大利外交部签证门户",
+      "published_at": "2026-12-02",
+      "retrieved_at": "2026-12-03T07:06:19Z",
+      "source_id": "it-esteri-visto",
+      "source_tier": "official",
+      "fetched_via": "html",
+      "content_hash": "5d18b1aa117ab6df5138f54aafe18bdf828bb96590676454e9af2cb1fc7b6cde",
+      "topic_queries": [],
+      "origin": "live"
+    },
+    {
+      "id": "ubdf806b602",
+      "title": "Vice Minister for Foreign Affairs attends Romania’s Great Union Day Reception",
+      "headline_orig": "Vice Minister for Foreign Affairs attends Romania’s Great Union Day Reception",
+      "excerpt": "",
+      "excerpt_len": 0,
+      "url": "https://www.mfa.go.th/en/content/romanian?cate=5d5bcb4e15e39c306000683c",
+      "url_resolved": true,
+      "publisher": "泰国外交部",
+      "published_at": "2026-12-03",
+      "retrieved_at": "2026-12-03T07:06:19Z",
+      "source_id": "th-mfa",
+      "source_tier": "official",
+      "fetched_via": "html",
+      "content_hash": "19621d7bbc0183c93df80b7c387b06c27036ba463e8754dd9f33bdd109ade0f6",
+      "topic_queries": [],
+      "origin": "live"
+    },
+    {
+      "id": "u0c5dbb22b2",
+      "title": "The 11th Ayeyawady–Chao Phraya–Mekong Economic Cooperation Strategy (ACMECS) Summit 28 November 2026, Hanoi, Viet Nam",
+      "headline_orig": "The 11th Ayeyawady–Chao Phraya–Mekong Economic Cooperation Strategy (ACMECS) Summit 28 November 2026, Hanoi, Viet Nam",
+      "excerpt": "",
+      "excerpt_len": 0,
+      "url": "https://www.mfa.go.th/en/content/acmecsen?cate=5d5bcb4e15e39c306000683c",
+      "url_resolved": true,
+      "publisher": "泰国外交部",
+      "published_at": "2026-12-02",
+      "retrieved_at": "2026-12-03T07:06:19Z",
+      "source_id": "th-mfa",
+      "source_tier": "official",
+      "fetched_via": "html",
+      "content_hash": "221ec095451a813e74119c67a90f8c61558fd8c97e1e737ef32abfefd932babf",
       "topic_queries": [],
       "origin": "live"
     }
