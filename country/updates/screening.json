@@ -1,12 +1,18 @@
 {
-  "version": 1,
-  "note": "规则层唯一可调参数文件（P1 已按 229 条存量实测调阈：draft_min 45→30、watch_min 25→15，依据见 output/country-updates-P1-规则层与调阈报告.md）。修改本文件即改变打分，不需要改代码；所有阈值、权重、词表均在此维护，screen_rules.py 内不含任何硬编码分值。",
+  "version": 2,
+  "note": "规则层唯一可调参数文件（P1 已按 229 条存量实测调阈：draft_min 45→30、watch_min 25→15，依据见 output/country-updates-P1-规则层与调阈报告.md）。v2（P4 草稿区结构修复）新增四组参数：policy_gate（R3 政策核心词作为 draft 必要条件）、source_filter（源级降噪封顶）、legacy_archive（旧池一次性清池 + 政策变动动词恢复）、thresholds.recency_days_by_tier（R5 按时效分层窗口）。修改本文件即改变打分，不需要改代码；所有阈值、权重、词表均在此维护，screen_rules.py 内不含任何硬编码分值。",
   "reference_date": null,
   "thresholds": {
     "draft_min": 30,
     "watch_min": 15,
     "draft_max": null,
     "recency_days": 14,
+    "recency_days_by_tier": {
+      "official": 100,
+      "aggregator": 30,
+      "media": 21,
+      "none": 21
+    },
     "duplicate_similarity": 0.72
   },
   "points": {
@@ -38,6 +44,7 @@
         "digital nomad", "citizenship", "naturalisation", "naturalization", "immigration",
         "income requirement", "minimum income", "threshold", "application", "fee", "effective",
         "policy change", "tighten", "amendment",
+        "手数料", "在留資格", "永住許可", "永住者", "改定", "改正", "施行", "省令",
         "签证", "居留", "永居", "绿卡", "数字游民", "投资移民", "入籍", "移民政策",
         "门槛", "收入线", "申请", "费用", "生效", "收紧", "关停", "实施细则"
       ]
@@ -140,6 +147,47 @@
         "engineer/specialist in humanities"
       ]
     }
+  },
+  "policy_gate": {
+    "enabled": true,
+    "require_rules": ["R3"],
+    "min_points": 10,
+    "fallback_band": "watch",
+    "note": "P4a 草稿区闸门：进入 draft 必须命中 R3 主题词，且 R3 得分 ≥ min_points。命中不足的条目最高只到 fallback_band（watch），不进草稿区。理由：实测 2026-12-02 草稿区 67 条中有 22 条是 R1(20)+R5(10)=30，只靠“来源是官方 + 日期够新”即入草稿，主题筛子形同失效；意大利外交部、泰国外交部的礼节性稿件全部由此路径进入。官方来源分保留（用于确认可采信），但不再单独构成草稿资格。"
+  },
+  "source_filter": {
+    "enabled": true,
+    "fallback_band": "watch",
+    "note": "P4b 源级降噪：读 sources.yml 的源级字段。exclude_words（源级排除词，命中即封顶到 fallback_band）优先于 watch_only（整源降级，仅当该源整体栏目对业务无政策价值时使用，必须在源条目 note 里写理由）。降档只影响草稿资格，条目不删除、不改分、不进归档，仍在观察区可人工复核。"
+  },
+  "legacy_archive": {
+    "enabled": true,
+    "match": {
+      "source_tier": ["none"],
+      "retrieved_at": ["2026-11-30"]
+    },
+    "restore": {
+      "policy_verb_patterns": [
+        "\\btighten\\w*\\b", "\\brestrict\\w*\\b", "\\braise[sd]?\\b", "\\bincreas\\w*\\b",
+        "\\bcut(?:s|ting)?\\b", "\\bslash\\w*\\b", "\\bban(?:s|ned|ning)?\\b",
+        "\\bscrap\\w*\\b", "\\babolish\\w*\\b", "\\bhalt\\w*\\b", "\\bsuspend\\w*\\b",
+        "\\bpaus(?:e|es|ed|ing)\\b", "\\bclos(?:e|es|ed|ing)\\b", "\\bphase[sd]? out\\b",
+        "\\breform\\w*\\b", "\\bamend\\w*\\b", "\\brevis\\w*\\b", "\\boverhaul\\w*\\b",
+        "\\bchang(?:e|es|ed|ing)\\b", "\\bintroduc\\w*\\b", "\\blaunch\\w*\\b",
+        "\\bannounc\\w*\\b", "\\bpropos\\w*\\b", "\\bapprov\\w*\\b", "\\breject\\w*\\b",
+        "\\bdelay\\w*\\b", "\\bextend\\w*\\b", "\\bupdat\\w*\\b", "\\badd(?:s|ed|ing)?\\b",
+        "\\bredirect\\w*\\b", "\\btarget\\w*\\b", "\\bcurb\\w*\\b", "\\blimit\\w*\\b",
+        "\\bnew (?:rules|requirements|regulations|thresholds|guidelines)\\b",
+        "收紧", "放宽", "提高", "降低", "取消", "关停", "暂停", "新增", "上调", "下调",
+        "调整", "修订", "改革", "公布", "发布", "实施"
+      ],
+      "min_score": 30,
+      "policy_density": {
+        "rule": "R3",
+        "min_points": 30
+      }
+    },
+    "note": "P4c 旧池一次性清池：旧池批量导入（tier=none 且入池日固定为 2026-11-30）的条目申请进入草稿区时，必须重过一次“政策变动动词”校验；未命中的直接归档，命中的按常规流程继续分档（不低于 min_score 才可恢复）。该判定只在分数达到 draft_min 时触发，因此不会动观察区/归档区里的存量条目，作用面就是那批竞争草稿位的存量稿（本次 15 条）。归档原因统一记 band_reason=legacy_archive，恢复记 score+legacy_restored，均为规则结果，不手工改单条数据。"
   },
   "official_daily_cap": {
     "enabled": true,

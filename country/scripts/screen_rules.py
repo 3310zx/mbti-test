@@ -239,6 +239,65 @@ def load_config(path):
                     raise SystemExit("official_daily_cap.replay.deferred_min_score 必须是整数")
                 if _deferred_min < 0:
                     raise SystemExit("official_daily_cap.replay.deferred_min_score 不能为负")
+    # P4a：政策核心词闸门（R3 作为 draft 必要条件）。出现即校验必要字段，全部参数来自配置。
+    gate = cfg.get("policy_gate")
+    if gate is not None:
+        if not isinstance(gate, dict):
+            raise SystemExit("policy_gate 必须是对象")
+        for field in ("require_rules", "min_points", "fallback_band"):
+            if field not in gate:
+                raise SystemExit("policy_gate 缺少 %s 字段" % field)
+        if not isinstance(gate["require_rules"], list) or not gate["require_rules"]:
+            raise SystemExit("policy_gate.require_rules 必须是非空数组")
+        for rule in gate["require_rules"]:
+            if str(rule) not in points:
+                raise SystemExit("policy_gate.require_rules 含未知规则：%s" % rule)
+        if str(gate["fallback_band"]) not in ("draft", "watch", "archive"):
+            raise SystemExit("policy_gate.fallback_band 非法：%r" % (gate["fallback_band"],))
+        if int(gate["min_points"]) < 0:
+            raise SystemExit("policy_gate.min_points 不能为负")
+    # P4b：源级降噪（sources.yml 的 exclude_words / watch_only）。出现即校验。
+    sf = cfg.get("source_filter")
+    if sf is not None:
+        if not isinstance(sf, dict):
+            raise SystemExit("source_filter 必须是对象")
+        if str(sf.get("fallback_band") or "watch") not in ("draft", "watch", "archive"):
+            raise SystemExit("source_filter.fallback_band 非法：%r" % (sf.get("fallback_band"),))
+    # P4c：旧池一次性归档。match 与 restore 必须成对出现，便于回溯与豁免判定。
+    legacy = cfg.get("legacy_archive")
+    if legacy is not None:
+        if not isinstance(legacy, dict):
+            raise SystemExit("legacy_archive 必须是对象")
+        if not isinstance(legacy.get("match") or {}, dict):
+            raise SystemExit("legacy_archive.match 必须是对象")
+        restore = legacy.get("restore")
+        if restore is not None:
+            if not isinstance(restore, dict):
+                raise SystemExit("legacy_archive.restore 必须是对象")
+            if not isinstance(restore.get("policy_verb_patterns") or [], list):
+                raise SystemExit("legacy_archive.restore.policy_verb_patterns 必须是数组")
+            density = restore.get("policy_density")
+            if density is not None:
+                if not isinstance(density, dict):
+                    raise SystemExit("legacy_archive.restore.policy_density 必须是对象")
+                if str(density.get("rule") or "") not in points:
+                    raise SystemExit("legacy_archive.restore.policy_density.rule 含未知规则：%r"
+                                     % (density.get("rule"),))
+                if int(density.get("min_points") or 0) < 0:
+                    raise SystemExit("legacy_archive.restore.policy_density.min_points 不能为负")
+    # P4d：R5 时效分档。tier → 自然日窗口，非法 tier 直接报错，避免静默失效。
+    by_tier = (cfg.get("thresholds") or {}).get("recency_days_by_tier")
+    if by_tier is not None:
+        if not isinstance(by_tier, dict):
+            raise SystemExit("thresholds.recency_days_by_tier 必须是对象")
+        for tier, days in by_tier.items():
+            if str(tier).lower() not in ("official", "aggregator", "media", "none"):
+                raise SystemExit("thresholds.recency_days_by_tier 含未知来源层级：%s" % tier)
+            try:
+                if int(days) < 0:
+                    raise SystemExit("thresholds.recency_days_by_tier.%s 不能为负" % tier)
+            except (TypeError, ValueError):
+                raise SystemExit("thresholds.recency_days_by_tier.%s 必须是整数" % tier)
     return cfg
 
 
@@ -268,8 +327,9 @@ def build_source_index(path, cfg):
         merged["enabled"] = bool(merged.get("enabled", True))
         sources.append(merged)
 
-    alias_map, domain_map = {}, {}
+    alias_map, domain_map, id_map = {}, {}, {}
     for src in sources:
+        id_map[src["id"]] = src
         if not src["enabled"]:
             continue
         names = list(src["aliases"]) + [src["name"], src["id"]]
@@ -280,7 +340,7 @@ def build_source_index(path, cfg):
             domain_map[host] = src
     tier_points = cfg["points"]
     return {"sources": sources, "alias_map": alias_map, "domain_map": domain_map,
-            "tier_points": tier_points}
+            "id_map": id_map, "tier_points": tier_points}
 
 
 def _host(url):
@@ -449,6 +509,43 @@ class RuleEngine:
         else:
             self.deferred_min_score = int(self.thresholds["watch_min"])
 
+        # P4a：政策核心词闸门。R3 未得分（或低于门槛）的条目即使分数达到 draft_min，
+        # 最高也只能进 fallback_band，用于挡住「白名单来源分 + 时效分」凑够 30 分的礼节稿。
+        gate_cfg = cfg.get("policy_gate") or {}
+        self.gate_enabled = bool(gate_cfg.get("enabled", False)) and "R3" in self.points
+        self.gate_rules = [str(r) for r in (gate_cfg.get("require_rules") or ["R3"])]
+        self.gate_min_points = int(gate_cfg.get("min_points") or 0)
+        self.gate_fallback_band = str(gate_cfg.get("fallback_band") or "watch")
+
+        # P4b：源级降噪。sources.yml 的 exclude_words（栏目/体裁排除词）与 watch_only（整源降级）
+        # 在本层统一生效：命中即把该条封顶到 fallback_band，并记录可回溯的命中原因。
+        sf_cfg = cfg.get("source_filter") or {}
+        self.source_filter_enabled = bool(sf_cfg.get("enabled", False))
+        self.source_filter_fallback_band = str(sf_cfg.get("fallback_band") or "watch")
+
+        # P4c：旧池一次性归档（tier=none 的存量聚合条目）。命中 match 条件即归档，
+        # 仅当命中 restore.policy_verb_patterns（真实政策变动动词）时恢复按新规则正常分档。
+        legacy_cfg = cfg.get("legacy_archive") or {}
+        self.legacy_enabled = bool(legacy_cfg.get("enabled", False))
+        self.legacy_match = legacy_cfg.get("match") or {}
+        legacy_restore = legacy_cfg.get("restore") or {}
+        self.legacy_restore_patterns = compile_patterns(
+            legacy_restore.get("policy_verb_patterns") or [])
+        self.legacy_restore_min_score = int(legacy_restore.get("min_score") or 0)
+        # 恢复的第二把尺子：政策主题浓度。旧池里"资格国别/收入线/申请路径"式规则说明稿
+        # 未必带变动动词，但主题词命中足够多（默认 R3 ≥ 30 分，即 3 处以上）说明它讲的是
+        # 某条签证/居留规则本身，而不是软文标题党，允许恢复。
+        legacy_density = legacy_restore.get("policy_density") or {}
+        self.legacy_density_rule = str(legacy_density.get("rule") or "")
+        self.legacy_density_min_points = int(legacy_density.get("min_points") or 0)
+
+        # P4d：R5 时效分档。不同来源层级给不同自然日窗口（官方公告发布即政策实质，
+        # 窗口更宽；泛媒体旧稿仍按原 recency_days），缺省回落 thresholds.recency_days。
+        self.recency_days_by_tier = {
+            str(k).lower(): int(v)
+            for k, v in (self.thresholds.get("recency_days_by_tier") or {}).items()
+        }
+
     # -- 单条打分 ---------------------------------------------------------
     def score(self, cand, reference_date):
         hits = []
@@ -467,6 +564,10 @@ class RuleEngine:
         declared = tier in ("official", "aggregator", "media")
         src, matched_by = lookup_source(
             self.index, cand.get("source") or cand.get("publisher") or "", cand.get("url", ""))
+        # P4b：源级降噪配置挂在 sources.yml 的源定义上。抓取层已声明 tier 时 lookup_source
+        # 可能匹配不到（如 RSS 标题与别名不完全一致），这里再按 source_id 回查一次，
+        # 保证 exclude_words / watch_only 不会因「tier 已声明」而被静默跳过。
+        src_cfg = src or (self.index.get("id_map") or {}).get(str(cand.get("source_id") or ""))
         if declared:
             matched_by = "抓取层 source_tier"
             tier_name = cand.get("source_name") or (src or {}).get("name") or cand.get("publisher") or cand.get("source_id") or "抓取层标记"
@@ -482,11 +583,12 @@ class RuleEngine:
         else:
             hits.append(self._hit("R1", 0, "来源不在白名单（tier=media 或表外）"))
 
-        # R3：主题词（标题 + 摘要）
+        # R3：主题词（标题 + 摘要）。P4a 起该规则得分同时作为 draft 闸门依据。
         topic_hits = self._match_all(self.topic_patterns, context_blob)
         r3 = self._per_hit("R3", topic_hits, self.points["R3"])
         r3["field"] = "title+excerpt" if excerpt_blob else "title"
         hits.append(r3)
+        policy_points = r3["points"]
 
         # R4：数字信号（标题 + 摘要）
         number_hits = self._match_all(self.number_patterns, context_blob)
@@ -495,16 +597,18 @@ class RuleEngine:
         r4["field"] = "title+excerpt" if excerpt_blob else "title"
         hits.append(r4)
 
-        # R5：时效
+        # R5：时效。P4d 起按来源层级取窗口：官方公告的政策实质不因发布稍早而清零，
+        # 泛媒体/聚合旧稿仍用基础 recency_days，避免旧稿借宽窗口回潮。
         age_days = self._age_days(cand.get("published_at"), reference_date)
+        r5_window = self.recency_days_by_tier.get(tier or "none", self.recency_days)
         if age_days is None:
             hits.append(self._hit("R5", 0, "发布时间缺失或不可解析"))
-        elif age_days <= self.recency_days:
-            hits.append(self._hit("R5", self.points["R5"], "发布距基准 %d 天（≤%d 天）"
-                                  % (age_days, self.recency_days)))
+        elif age_days <= r5_window:
+            hits.append(self._hit("R5", self.points["R5"], "发布距基准 %d 天（≤%d 天，%s 窗口）"
+                                  % (age_days, r5_window, tier or "none")))
         else:
-            hits.append(self._hit("R5", 0, "发布距基准 %d 天（>%d 天）"
-                                  % (age_days, self.recency_days)))
+            hits.append(self._hit("R5", 0, "发布距基准 %d 天（>%d 天，%s 窗口）"
+                                  % (age_days, r5_window, tier or "none")))
 
         # R6：商业噪音
         noise_hits = self._match_all(self.noise_patterns, blob)
@@ -558,6 +662,12 @@ class RuleEngine:
             hits.append(self._hit("R10", 0, "未命中已发布条目"))
 
         total = sum(h["points"] for h in hits)
+        # P4b：源级降噪判定（exclude_words 命中 / watch_only 整源降级），仅打标，分档在 band_of 落定
+        source_filter_kind, source_filter_hits = self._source_filter(
+            src_cfg, title, wide_blob, tier)
+        # P4c：旧池归档判定（tier + 入池时间的存量聚合条目），恢复与否在 band_of 落定
+        legacy_hit, legacy_restore_hits = self._legacy_state(
+            cand, tier, total, {"R3": policy_points})
         scored_text = (title + " " + excerpt).strip()
         number_token_count = len(NUM_TOKEN_RE.findall(scored_text))
         density = 0.0
@@ -593,6 +703,16 @@ class RuleEngine:
             "excerpt_len": len(excerpt),
             "scored_text_len": len(scored_text),
             "age_days": age_days,
+            # P4a：政策核心词（R3）得分与闸门结论，供分档与报告回溯
+            "policy_points": policy_points,
+            "policy_gate_pass": (policy_points >= self.gate_min_points
+                                 if self.gate_enabled else True),
+            # P4b：源级降噪结论（"" = 未命中）
+            "source_filter_kind": source_filter_kind,
+            "source_filter_hits": source_filter_hits,
+            # P4c：旧池归档结论
+            "legacy_archive": legacy_hit,
+            "legacy_restore_hits": legacy_restore_hits,
         }
 
     def band_of(self, result):
@@ -600,10 +720,96 @@ class RuleEngine:
             return "archive", "duplicate"
         score = result["rule_score"]
         if score >= self.thresholds["draft_min"]:
-            return "draft", "score"
+            # P4c：旧池批量导入条目（tier=none + 固定入池日）申请进草稿区时，必须重过
+            # 一次“政策变动动词”校验。未命中即归档，命中则按常规流程继续分档。
+            # 只在此处生效，因此不影响观察区/归档区的存量条目，作用面就是那批竞争草稿位的存量稿。
+            restored = False
+            if result.get("legacy_archive"):
+                if result.get("legacy_restore_hits") and score >= self.legacy_restore_min_score:
+                    restored = True
+                else:
+                    return "archive", "legacy_archive"
+            # P4a：政策核心词（R3）是进入 draft 的必要条件。仅靠来源分 + 时效分凑到
+            # draft_min 的条目最高只到 fallback_band（默认 watch），不进草稿区。
+            if not result.get("policy_gate_pass", True):
+                return self.gate_fallback_band, "no_policy_signal"
+            # P4b：源级降噪封顶（源级排除词命中或整源 watch_only）。
+            if result.get("source_filter_kind"):
+                return (self.source_filter_fallback_band,
+                        "source_filter:%s" % result["source_filter_kind"])
+            return "draft", ("score+legacy_restored" if restored else "score")
         if score >= self.thresholds["watch_min"]:
             return "watch", "score"
         return "archive", "score"
+
+    def _source_filter(self, src, title, wide_text, tier):
+        """源级降噪：watch_only 整源降级 > exclude_words 栏目/体裁排除词。
+
+        返回 (kind, hits)。kind 为空表示未命中；命中只记录原因，具体降档在 band_of 完成。
+        """
+        if not (self.source_filter_enabled and src):
+            return "", []
+        src_id = str(src.get("id") or "")
+        if src.get("watch_only"):
+            return "watch_only", [src_id or "watch_only"]
+        words = src.get("exclude_words") or []
+        if isinstance(words, str):
+            words = [words]
+        if not words:
+            return "", []
+        plain = normalize_text(title or "")
+        wide = (wide_text or "").casefold()
+        hit_words = []
+        for word in words:
+            text = str(word).strip()
+            if not text:
+                continue
+            needle_plain = normalize_text(text)
+            if needle_plain and needle_plain in plain:
+                hit_words.append(text)
+                continue
+            # normalize_text 只保留汉字/字母数字，日文假名词会被整词抹掉；
+            # 这里再用 normalize_wide（保留 \w 与假名、去变音与中点）兜一次。
+            needle_wide = normalize_wide(text)
+            if needle_wide and needle_wide in wide:
+                hit_words.append(text)
+                continue
+            if text.casefold() in wide:
+                hit_words.append(text)
+        return ("exclude_word", hit_words) if hit_words else ("", [])
+
+    def _legacy_state(self, cand, tier, total, rule_points=None):
+        """旧池归档判定：按 match 的 source_tier / retrieved_at 圈定存量条目，
+
+        并返回命中的恢复依据（restore_hits）。空 restore_hits 表示不可恢复。
+        恢复依据有两种，任一命中即可：
+        1) 标题命中政策变动动词（restore.policy_verb_patterns）；
+        2) 政策主题浓度达标（restore.policy_density，如 R3 ≥ 30 分），用于
+           "资格国别/收入线/申请路径"式规则说明稿，这类稿没有变动动词但讲的是规则本身。
+        """
+        if not self.legacy_enabled:
+            return False, []
+        tiers = [str(t).strip().lower() for t in (self.legacy_match.get("source_tier") or [])]
+        stamps = [str(s)[:10] for s in (self.legacy_match.get("retrieved_at") or [])]
+        if not tiers and not stamps:
+            return False, []
+        if tiers and (tier or "none") not in tiers:
+            return False, []
+        if stamps and str(cand.get("retrieved_at") or "")[:10] not in stamps:
+            return False, []
+        title = cand.get("title") or ""
+        restore_hits = self._match_all(self.legacy_restore_patterns, normalize_text(title))
+        if not restore_hits:
+            restore_hits = self._match_all(self.legacy_restore_patterns,
+                                           normalize_wide(title))
+        if not restore_hits and self.legacy_density_rule and self.legacy_density_min_points:
+            got = int((rule_points or {}).get(self.legacy_density_rule, 0))
+            if got >= self.legacy_density_min_points:
+                restore_hits = ["%s政策主题浓度 %d 分（≥%d）"
+                                % (self.legacy_density_rule, got,
+                                   self.legacy_density_min_points)]
+        return True, restore_hits
+
 
     # -- 内部 ------------------------------------------------------------
     @staticmethod
@@ -814,6 +1020,17 @@ def band_counts(results):
     for item in results:
         counts[item["band"]] += 1
     return counts
+
+
+def _count_by(results, field, prefix=""):
+    """按字段值计数（可选前缀过滤），用于闸门生效情况统计。"""
+    counts = {}
+    for item in results:
+        value = str(item.get(field) or "")
+        if prefix and not value.startswith(prefix):
+            continue
+        counts[value] = counts.get(value, 0) + 1
+    return dict(sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])))
 
 
 def day_key_of(item, fields):
@@ -1849,6 +2066,8 @@ def main():
             "baseline_watch_min": args.baseline_watch_min,
             "watch_min": cfg["thresholds"]["watch_min"],
             "recency_days": cfg["thresholds"]["recency_days"],
+            # P4d：R5 按时效分档后的实际窗口（tier → 自然日）
+            "recency_days_by_tier": dict(engine.recency_days_by_tier),
             "duplicate_similarity": cfg["thresholds"]["duplicate_similarity"],
         },
         "input": os.path.relpath(args.input, REPO_ROOT),
@@ -1868,6 +2087,33 @@ def main():
             "intake_weekly": round(intake["weekly"], 2),
         },
         "official_daily_cap": cap_info,
+        # P4：草稿区结构闸门生效情况与统计（policy_gate / source_filter / legacy_archive）
+        "gates": {
+            "policy_gate": {
+                "enabled": engine.gate_enabled,
+                "require_rules": engine.gate_rules,
+                "min_points": engine.gate_min_points,
+                "fallback_band": engine.gate_fallback_band,
+                "blocked": sum(1 for r in results if r["band_reason"] == "no_policy_signal"),
+            },
+            "source_filter": {
+                "enabled": engine.source_filter_enabled,
+                "fallback_band": engine.source_filter_fallback_band,
+                "blocked": sum(1 for r in results
+                               if str(r["band_reason"]).startswith("source_filter:")),
+                "by_kind": _count_by(results, "band_reason",
+                                     prefix="source_filter:"),
+            },
+            "legacy_archive": {
+                "enabled": engine.legacy_enabled,
+                "match": engine.legacy_match,
+                "restore_min_score": engine.legacy_restore_min_score,
+                "archived": sum(1 for r in results if r["band_reason"] == "legacy_archive"),
+                "restored": sum(1 for r in results
+                                if r["band_reason"] == "score+legacy_restored"),
+            },
+            "band_reason": _count_by(results, "band_reason"),
+        },
         "rule_stats": stats,
         "bands": {
             key: [r["id"] for r in results if r["band"] == key]
@@ -1933,6 +2179,13 @@ def main():
                     "cap_day": r.get("cap_day", ""),
                     "admin_hit_kind": r.get("admin_hit_kind", "none"),
                     "admin_notice": r.get("admin_notice", ""),
+                    # P4：闸门可回溯字段（政策词得分 / 源级降噪 / 旧池状态）
+                    "policy_points": r.get("policy_points", 0),
+                    "policy_gate_pass": r.get("policy_gate_pass", True),
+                    "source_filter_kind": r.get("source_filter_kind", ""),
+                    "source_filter_hits": r.get("source_filter_hits", []),
+                    "legacy_archive": r.get("legacy_archive", False),
+                    "legacy_restore_hits": r.get("legacy_restore_hits", []),
                 }
                 for r in members
             ],

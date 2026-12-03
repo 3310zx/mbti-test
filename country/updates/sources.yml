@@ -86,6 +86,35 @@ sources:
     aliases:
       - Visto per l'Italia
       - Ministero degli Affari Esteri
+    exclude_words:
+      - tajani
+      - viceministro
+      - sottosegretario
+      - consoli
+      - onorari
+      - giornata di studi
+      - convegno
+      - unesco
+      - patrimonio
+      - premio
+      - premiazione
+      - farnesina
+      - bilaterale
+      - consiglio affari esteri
+      - esteri nato
+      - mercosur
+      - esplorazioni
+      - notizia di reato
+      - presentazione
+      - evento
+      - mostra
+      - visita
+      - missione
+      - dichiarazione
+      - rassegna
+      - adottati
+      - made in italy
+    exclude_note: P4b 源级降噪（2026-12-03）：该源实为外交部新闻稿栏目（不是签证政策栏目），草稿区 11 条全部是礼节性/双边会晤/UNESCO 非遗/颁奖/领事研讨/部长出访类稿件，靠 R1(20)+R5(10) 入草稿。上列词为意大利语新闻稿的体裁特征词，命中即封顶到观察区。不整源 watch_only 的原因：外交部同时是签证政策（visti/visto/permesso di soggiorno 等）的发布渠道，保留源体、只挡体裁词，真实签证政策稿仍可进草稿区。
 
   - id: gr-migration
     name: 希腊移民与庇护部
@@ -146,6 +175,29 @@ sources:
     aliases:
       - Ministry of Foreign Affairs of Thailand
       - 泰国外交部
+    exclude_words:
+      - vice minister
+      - deputy prime minister
+      - bilateral meeting
+      - courtesy call
+      - attends
+      - participates
+      - unesco
+      - intangible cultural heritage
+      - award
+      - laureates
+      - ceremony
+      - national day
+      - reception
+      - advisor to the minister
+      - condolence
+      - congratulat
+      - forum
+      - association
+      - seminar
+      - workshop
+      - study visit
+    exclude_note: P4b 源级降噪（2026-12-03）：该源英文资讯栏目是外交部活动通稿，草稿区 9 条全部是副部长出席/双边会见/UNESCO 非遗/Prince Mahidol 奖/俄季闭幕式类稿件，靠 R1(20)+R5(10) 入草稿。上列词为通稿体裁特征词，命中即封顶到观察区。不整源 watch_only 的原因：泰国外交部也会发布签证/入境政策（visa、entry、stay extension 类），保留源体只挡通稿体裁词。
 
   - id: my-immi
     name: 马来西亚移民局
@@ -167,6 +219,13 @@ sources:
     aliases:
       - Jabatan Imigresen Malaysia
       - Immigration Department of Malaysia
+    exclude_words:
+      - public notice
+      - website maintenance
+      - mobile apps
+      - temporary shutdown
+      - ai chatbot
+    exclude_note: P4b 源级降噪。该源公告栏混发签证政策与门户运维稿，维护/停机/APP 上线/聊天机器人上线类公告不含政策与业务规则变化，2026-12-03 实测占草稿区 5 条，按体裁排除；真实政策稿（如 MULTIPLE ENTRY VISA POLICY CHANGE、e-Visa 照片校验要求上线）标题不含上述词，仍可进草稿区，故不整源降级。
 
   - id: id-imigrasi
     name: 印度尼西亚移民总局
@@ -205,6 +264,19 @@ sources:
     aliases:
       - 出入国在留管理庁
       - Immigration Services Agency of Japan
+    exclude_words:
+      - お問合せが多い質問
+      - 質問について
+      - よくある質問
+      - パブリック・コメント
+      - 意見募集
+      - 取消件数
+      - 統計
+      - 説明会
+      - 審議会
+      - 募集
+      - お知らせ
+    exclude_note: P4b 源级降噪。该源“新着情報”栏目同时挂政策改定与窗口事务稿，2026-12-03 给官方源放宽 R5 窗口后，行政事务类稿件（问答集、パブリック・コメント意见征集、取消件数统计、说明会/审议会通知）会靠 R1+R3 凑进草稿区，故按体裁词排除；手续费改定、永住许可/永住取消指南、特定技能基准改正等实质政策标题不含上述词，不受影响。不整源 watch_only，因该源是日本入管政策的唯一权威出口。
 
   - id: kr-immigration
     name: 韩国法务部出入境管理事务所
@@ -229,6 +301,28 @@ sources:
     enabled: true
     parse_status: verified
     parse_note: 2026-12-02 实测：HTML 媒体中心页无可复用条目结构，改用官方英文 RSS（HTTP 200，application/rss+xml）；10 条，标题/链接/发布日期均可解析（最新 2026-09-30），摘要为英文正文摘录
+    exclude_words:
+      - mass wedding
+      - agentic
+      - customer councils
+      - youth
+      - vision
+      - awards
+      - recognition
+      - milestone
+      - leadership
+      - competitiveness
+      - national day
+      - celebration
+      - anniversary
+      - exhibition
+      - forum
+      - initiative
+      - happiness
+      - tolerance
+      - unified identity
+      - smart travel
+    exclude_note: P4b 源级降噪（2026-12-03）：该源 RSS 实为机构宣传稿栏目，草稿区 10 条全部是 Mass Wedding／Agentic AI／Customer Councils／Awards／Youth Vision／Emirates ID 里程碑类稿件，靠 R1(20)+R5(10) 或 R1(20)+R3(10) 凑 30 分入草稿。上列词为该源宣传专栏的标题特征，命中即封顶到观察区（不删、不扣分、不改归档）。不整源 watch_only 的原因：ICP 确实承担居留/身份/出入境政策发布，保留源与排除词，遇真实政策稿（visa/residence/permit 类）仍可进草稿区。
     aliases:
       - Federal Authority for Identity and Citizenship
       - ICP UAE
