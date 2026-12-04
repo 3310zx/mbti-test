@@ -49,6 +49,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://3310zx.github.io/mbti-test/#website", "name": "MBTI 认知功能测试", "url": "https://3310zx.github.io/mbti-test/", "description": "免费在线 MBTI 认知功能测试：测出你的 16 型人格类型与认知功能栈。", "inLanguage": "zh-CN"}, {"@type": "WebPage", "@id": "https://3310zx.github.io/mbti-test/", "name": "MBTI 认知功能测试 - 免费16型人格测试", "url": "https://3310zx.github.io/mbti-test/", "description": "免费在线 MBTI 认知功能测试：测出你的 16 型人格类型与认知功能栈，附类型解析与代表人物。无需注册，即时出结果。", "inLanguage": "zh-CN", "isPartOf": {"@id": "https://3310zx.github.io/mbti-test/#website"}, "mainEntity": {"@type": "WebPageElement", "name": "MBTI 认知功能测试题", "description": "通过一组认知功能题目测出你的 16 型人格类型与认知功能栈。"}}, {"@type": "WebApplication", "@id": "https://3310zx.github.io/mbti-test/#webapplication", "name": "MBTI 认知功能测试 - 免费16型人格测试 | 在线人格测试", "url": "https://3310zx.github.io/mbti-test/", "description": "免费在线 MBTI 认知功能测试：测出你的 16 型人格类型与认知功能栈（Ni/Ne/Si/Se/Ti/Te/Fi/Fe），附类型解析与代表人物。无需注册，即时出结果。", "applicationCategory": "WebApplication", "operatingSystem": "Web", "inLanguage": "zh-CN"}]}</script>
 <link rel="stylesheet" href="assets/fonts.css?cssv=20261129.1">
 <style>
+  /* 顶栏为 sticky，锚点跳转与聚焦滚动统一留出顶栏高度，避免内容落到顶栏下方被遮挡 */
+  html { scroll-padding-top: var(--appbar-h, 86px); }
   /* ============ Apple 官网风格（Apple.com 设计语言） ============
      色彩 60-30-10：60% 黑灰白中性色 + 30% 苹果蓝辅助 + 10% 强调色；
      低饱和、大留白、多级字阶、磨砂玻璃导航、无炫彩动效。 */
@@ -76,6 +78,7 @@
     /* —— 双主题辅助变量（浅色默认值，深色在下方整体覆盖） —— */
     --appbar-bg: rgba(251,251,253,.78);
     --appbar-border: rgba(0,0,0,.08);
+    --appbar-h: 86px; /* 顶栏占位：锚点/聚焦滚动的留白高度 */
     --md-tonal-bg: rgba(0,0,0,.05);
     --md-tonal-bg-hover: rgba(0,0,0,.09);
     --md-disabled-bg: #D2D2D7;
@@ -617,6 +620,7 @@
   @keyframes rippleAnim { to { transform: scale(2.6); opacity: 0; } }
 
   @media (max-width: 600px) {
+    :root { --appbar-h: 104px; } /* 手机端顶栏两行，留白相应加高 */
     .wrap { padding: 36px 16px 70px; }
     /* ---- 手机端顶栏两行布局：第一行 图标+标题，第二行 右侧三个按钮 ---- */
     .appbar-inner { padding: 10px 14px; flex-wrap: wrap; row-gap: 10px; }
@@ -1211,7 +1215,7 @@
       .home-hub p{font-size:15px;line-height:1.85;color:var(--md-on-surface-variant,#6e6e73);margin:0 0 12px}
       .home-hub .hub-sub{font-weight:600;color:var(--md-on-surface,#1d1d1f)}
       .home-hub .hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:12px;margin-top:16px}
-      .home-hub .hub-card{display:block;text-decoration:none;background:var(--md-surface-container-low,#f5f5f7);border:1px solid var(--md-outline-variant,rgba(0,0,0,.08));border-radius:16px;padding:16px 18px;transition:border-color .2s,transform .2s,box-shadow .2s}
+      .home-hub .hub-card{display:block;text-decoration:none;background:var(--md-surface-container-low,#f5f5f7);border:1px solid var(--md-outline-variant,rgba(0,0,0,.08));border-radius:16px;padding:16px 18px;transition:border-color .2s,transform .2s,box-shadow .2s;scroll-margin-top:var(--appbar-h,86px)}
       .home-hub .hub-card:hover{border-color:var(--md-primary,#0071e3);transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,113,227,.10)}
       .home-hub .hub-code{font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--md-primary,#0071e3)}
       .home-hub .hub-name{font-size:15px;font-weight:600;color:var(--md-on-surface,#1d1d1f);margin:4px 0 6px}
@@ -2290,6 +2294,23 @@ function animateIn(el){
 </div>
 <script>
 (function(){var k='mbti_cookie_ok',b=document.getElementById('cookieBanner');if(!b)return;var ok=false;try{ok=localStorage.getItem(k)==='1';}catch(e){}if(ok){b.style.display='none';return;}b.querySelector('#cookieOk').addEventListener('click',function(){try{localStorage.setItem(k,'1');}catch(e){}b.style.display='none';});})();
+</script>
+<script>
+/* 顶栏高度自适应：sticky 顶栏会随字体加载/窄屏换行改变高度，实时同步 --appbar-h，
+   保证锚点跳转与卡片聚焦滚动不被顶栏压住（scroll-margin-top / scroll-padding-top 共用该变量）。 */
+(function () {
+  var bar = document.querySelector('.appbar');
+  if (!bar) return;
+  var apply = function () {
+    var h = Math.ceil(bar.getBoundingClientRect().height) + 4;
+    if (h > 0) document.documentElement.style.setProperty('--appbar-h', h + 'px');
+  };
+  apply();
+  window.addEventListener('load', apply);
+  window.addEventListener('resize', apply);
+  if (window.ResizeObserver) new ResizeObserver(apply).observe(bar);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(apply).catch(function () {});
+})();
 </script>
 </body>
 </html>
