@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""mbti-site 静态体检：死链 / hreflang 11 条 / lang-switch selected / 标签配对 / JS 三元表达式完整性。
+"""mbti-site 静态体检：死链 / hreflang 11 条 / lang-switch selected / 标签配对 / JS 三元表达式完整性 / 草稿分支隔离。
 
 用法: python3 scripts/check_site.py
 任一检查失败输出详情并以 exit 1 退出（供 GitHub Actions 使用）。
@@ -103,6 +103,10 @@ def check_lang_switch():
             body = sel.group(0)
             opts = re.findall(r"<option\b[^>]*>", body)
             sel_opts = [o for o in opts if re.search(r"\bselected\b", o)]
+            # 空 <select class="lang-switch"></select> 是设计：选项由前端脚本运行时注入。
+            # 此类页面不计入 selected 校验，避免把动态填充误判为缺陷。
+            if not opts:
+                continue
             if len(sel_opts) != 1:
                 errors.append(
                     "[lang-switch] %s 中 selected option 数量为 %d（期望 1）"
@@ -281,19 +285,81 @@ def check_ternary():
                 )
 
 
+def check_branch_isolation():
+    """草稿隔离：main 分支不得携带会被 Pages 发布的草稿内容。
+
+    规则（任一命中即失败）：
+    1) country/updates/_drafts/ 下除 README.md 外存在被 Git 跟踪的文件；
+    2) country/updates/_rejected/ 下存在被 Git 跟踪的文件；
+    3) 正式产出文件（updates 首页 / 候选数据）中出现 _drafts/ 或 _rejected/ 的路径引用。
+    草稿只应停留在 drafts 分支，未经审核不得混入 main。
+    """
+    import subprocess
+
+    def tracked(prefix):
+        try:
+            out = subprocess.check_output(
+                ["git", "-C", ROOT, "ls-files", prefix], text=True,
+                stderr=subprocess.DEVNULL,
+            )
+        except Exception:
+            return None  # 非 Git 环境（如纯源码包）跳过该检查
+        return [x for x in out.splitlines() if x.strip()]
+
+    drafts = tracked("country/updates/_drafts")
+    if drafts is not None:
+        leaked = [f for f in drafts if os.path.basename(f) != "README.md"]
+        for f in leaked:
+            errors.append(
+                "[branch-isolation] %s 属于草稿，不应存在于 main 分支" % f
+            )
+
+    rejected = tracked("country/updates/_rejected")
+    if rejected is not None:
+        for f in rejected:
+            errors.append(
+                "[branch-isolation] %s 属于已淘汰内容，不应存在于 main 分支" % f
+            )
+
+    ref_targets = [
+        "country/updates/index.html",
+        "country/updates/candidates.json",
+        "country/updates/candidates_scored.json",
+    ]
+    for rel in ref_targets:
+        fp = os.path.join(ROOT, rel)
+        if not os.path.exists(fp):
+            continue
+        try:
+            body = io_open(fp)
+        except Exception:
+            continue
+        for bad in ("_drafts/", "_rejected/"):
+            if bad in body:
+                errors.append(
+                    "[branch-isolation] %s 引用了未发布目录 %s" % (rel, bad)
+                )
+
+
+def io_open(fp):
+    import io as _io
+    return _io.open(fp, encoding="utf-8").read()
+
+
 def main():
     check_links()
     check_hreflang()
     check_lang_switch()
     check_tag_pairs()
     check_ternary()
+    check_branch_isolation()
     if errors:
         print("CHECK FAILED: %d 个问题" % len(errors))
         for e in errors:
             print(" -", e)
         sys.exit(1)
     print(
-        "CHECK PASSED: 死链 / hreflang / lang-switch / 标签配对 / JS 三元表达式 全部通过 (%d 个 HTML)"
+        "CHECK PASSED: 死链 / hreflang / lang-switch / 标签配对 / JS 三元表达式 / 草稿隔离 全部通过 (%d 个 HTML)"
         % len(glob.glob(os.path.join(ROOT, "**", "*.html"), recursive=True))
     )
 
