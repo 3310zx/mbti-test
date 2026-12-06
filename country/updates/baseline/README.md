@@ -1,3 +1,14 @@
+---
+AIGC:
+    Label: "1"
+    ContentProducer: 001191440300708461136T1XGW3
+    ProduceID: c246678a38a94bf2e839f4ad8865f533_e79245c5efb811f1961f525400f8a581
+    ReservedCode1: z26WTdr7lWT8Vai7chmskvnIf/Rn6AHV22g5U+J4NFKJogbegU1GuzMtuOFV3fPQ0tDnDML/uH9x/0XEN+HQv1PLiAldMHEsz9aqs5JCHJ9ufVTZyi5bohKzKOF5+GpeINl3rh6DIU48gC0+mwRyESqTtwTXJ4f1+BMlV3u2URkRcuuh1dcDdPIbVPg=
+    ContentPropagator: 001191440300708461136T1XGW3
+    PropagateID: c246678a38a94bf2e839f4ad8865f533_e79245c5efb811f1961f525400f8a581
+    ReservedCode2: z26WTdr7lWT8Vai7chmskvnIf/Rn6AHV22g5U+J4NFKJogbegU1GuzMtuOFV3fPQ0tDnDML/uH9x/0XEN+HQv1PLiAldMHEsz9aqs5JCHJ9ufVTZyi5bohKzKOF5+GpeINl3rh6DIU48gC0+mwRyESqTtwTXJ4f1+BMlV3u2URkRcuuh1dcDdPIbVPg=
+---
+
 # 观察期基准快照（Baseline）
 
 观察期（自 2026-12-04 起）用于人工差集比对的固定参照文件，**不参与任何自动流水线**，仅作比对基准留档。
@@ -39,3 +50,4 @@
 ## 更新方式
 
 观察期结束后如需换基准，新增带日期的快照文件（例如 `规则观察期基准快照_20261210.json`），**不要覆盖**已有基准；本目录不做自动清理。
+*（内容由AI生成，仅供参考）*
