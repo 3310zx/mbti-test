@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T07:10:42Z",
+  "generated_at": "2026-12-06T07:12:14Z",
   "branch": "drafts",
   "channel": "official",
   "cache_enabled": true,
@@ -50,12 +50,12 @@
       "transport": "curl",
       "attempts": 1,
       "items": 10,
-      "kept": 0,
-      "excerpt_ok": 0,
-      "url_resolved": 0,
+      "kept": 9,
+      "excerpt_ok": 9,
+      "url_resolved": 9,
       "history_preserved": true,
       "error": "",
-      "snapshot": "country/updates/.cache/it-esteri-visto/20261203.txt",
+      "snapshot": "country/updates/.cache/it-esteri-visto/20261206.txt",
       "parse_status": "verified",
       "order_mode": "published_desc",
       "dated_items": 10,
@@ -76,12 +76,12 @@
       "transport": "curl",
       "attempts": 1,
       "items": 10,
-      "kept": 0,
-      "excerpt_ok": 0,
-      "url_resolved": 0,
+      "kept": 9,
+      "excerpt_ok": 9,
+      "url_resolved": 9,
       "history_preserved": true,
       "error": "",
-      "snapshot": "country/updates/.cache/gr-migration/20261203.txt",
+      "snapshot": "country/updates/.cache/gr-migration/20261206.txt",
       "parse_status": "verified",
       "order_mode": "published_desc",
       "dated_items": 10,
@@ -138,12 +138,12 @@
       "transport": "curl",
       "attempts": 1,
       "items": 9,
-      "kept": 0,
+      "kept": 7,
       "excerpt_ok": 0,
-      "url_resolved": 0,
+      "url_resolved": 7,
       "history_preserved": true,
       "error": "",
-      "snapshot": "country/updates/.cache/th-mfa/20261203.txt",
+      "snapshot": "country/updates/.cache/th-mfa/20261206.txt",
       "parse_status": "verified",
       "order_mode": "published_desc",
       "dated_items": 9,
@@ -169,7 +169,7 @@
       "url_resolved": 0,
       "history_preserved": true,
       "error": "",
-      "snapshot": "country/updates/.cache/my-immi/20261203.txt",
+      "snapshot": "country/updates/.cache/my-immi/20261206.txt",
       "parse_status": "verified",
       "order_mode": "published_desc",
       "dated_items": 47,
@@ -207,21 +207,21 @@
       "http_status": 200,
       "transport": "curl",
       "attempts": 1,
-      "items": 69,
-      "kept": 0,
+      "items": 70,
+      "kept": 1,
       "excerpt_ok": 0,
-      "url_resolved": 0,
+      "url_resolved": 1,
       "history_preserved": true,
       "error": "",
-      "snapshot": "country/updates/.cache/jp-moj-isa/20261203.txt",
+      "snapshot": "country/updates/.cache/jp-moj-isa/20261206.txt",
       "parse_status": "verified",
       "order_mode": "published_desc",
-      "dated_items": 69,
+      "dated_items": 70,
       "undated_items": 0,
       "max_items_per_run": 10,
       "picked": 10,
-      "dropped_items": 59,
-      "dropped_newest_published": "2026-11-06",
+      "dropped_items": 60,
+      "dropped_newest_published": "2026-11-10",
       "truncated": true
     },
     {
@@ -257,7 +257,7 @@
       "url_resolved": 0,
       "history_preserved": true,
       "error": "",
-      "snapshot": "country/updates/.cache/ae-icp/20261203.txt",
+      "snapshot": "country/updates/.cache/ae-icp/20261206.txt",
       "parse_status": "verified",
       "order_mode": "published_desc",
       "dated_items": 10,
@@ -290,17 +290,17 @@
     "    解析 47 条（排序=published_desc），采用 10 条（已达单源上限 10 条，其余本轮不采用）",
     "  [official] id-imigrasi (html) 跳过：解析规则未验证",
     "  [official] jp-moj-isa (html) https://www.moj.go.jp/isa/publications/newslist/index.html",
-    "    item 选择器命中 69 个容器",
-    "    解析 69 条（排序=published_desc），采用 10 条（已达单源上限 10 条，其余本轮不采用）",
+    "    item 选择器命中 70 个容器",
+    "    解析 70 条（排序=published_desc），采用 10 条（已达单源上限 10 条，其余本轮不采用）",
     "  [official] kr-immigration (html) 跳过：解析规则未验证",
     "  [official] ae-icp (rss) https://icp.gov.ae/en/feed/",
     "    解析 10 条（排序=published_desc），采用 10 条",
-    "写入 country/updates/raw_candidates.json（池内 357 条，本次新增 0 条）"
+    "写入 country/updates/raw_candidates.json（池内 383 条，本次新增 26 条）"
   ],
   "official": {
     "sources_tested": 12,
-    "added": 0,
-    "duplicate_dropped": 59,
+    "added": 26,
+    "duplicate_dropped": 33,
     "date_backfilled": 0,
     "max_items_per_run_default": 10,
     "truncated_sources": [
@@ -315,12 +315,12 @@
       },
       {
         "source_id": "jp-moj-isa",
-        "items": 69,
+        "items": 70,
         "picked": 10,
         "max_items_per_run": 10,
         "order_mode": "published_desc",
-        "dropped_items": 59,
-        "dropped_newest_published": "2026-11-06"
+        "dropped_items": 60,
+        "dropped_newest_published": "2026-11-10"
       }
     ],
     "truncated_source_count": 2,
@@ -331,25 +331,25 @@
     },
     "no_date_sources": []
   },
-  "added": 0,
+  "added": 26,
   "pool": {
-    "total": 357,
-    "with_excerpt": 34,
-    "url_resolved": 128,
+    "total": 383,
+    "with_excerpt": 52,
+    "url_resolved": 154,
     "by_source_tier": {
       "none": 202,
       "media": 10,
       "aggregator": 17,
-      "official": 128
+      "official": 154
     },
     "by_fetched_via": {
       "google_news": 229,
-      "html": 108,
-      "rss": 20
+      "html": 125,
+      "rss": 29
     },
     "by_origin": {
-      "legacy": 229,
-      "live": 128
+      "live": 154,
+      "legacy": 229
     }
   },
   "pool_before": {
@@ -368,8 +368,8 @@
       "rss": 20
     },
     "by_origin": {
-      "legacy": 229,
-      "live": 128
+      "live": 128,
+      "legacy": 229
     }
   }
 }
