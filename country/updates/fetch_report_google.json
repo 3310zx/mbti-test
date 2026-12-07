@@ -1,0 +1,170 @@
+{
+  "generated_at": "2026-12-07T09:09:36Z",
+  "branch": "drafts",
+  "channel": "google",
+  "cache_enabled": true,
+  "requests": [
+    {
+      "channel": "google",
+      "query": "\"digital nomad visa\" OR \"residence permit\" when:14d",
+      "http_status": 200,
+      "transport": "curl",
+      "attempts": 1,
+      "items": 61,
+      "excerpt_ok": 8,
+      "url_resolved": 0,
+      "error": "",
+      "noise_dropped": 0,
+      "kept": 8
+    },
+    {
+      "channel": "google",
+      "query": "\"golden visa\" OR \"citizenship by investment\" when:14d",
+      "http_status": 200,
+      "transport": "curl",
+      "attempts": 1,
+      "items": 100,
+      "excerpt_ok": 8,
+      "url_resolved": 0,
+      "error": "",
+      "noise_dropped": 0,
+      "kept": 8
+    },
+    {
+      "channel": "google",
+      "query": "\"visa policy\" OR \"immigration policy\" changes when:14d",
+      "http_status": 200,
+      "transport": "curl",
+      "attempts": 1,
+      "items": 60,
+      "excerpt_ok": 6,
+      "url_resolved": 0,
+      "error": "",
+      "noise_dropped": 0,
+      "kept": 6
+    },
+    {
+      "channel": "google",
+      "query": "\"cost of living\" expat policy OR rule when:14d",
+      "http_status": 200,
+      "transport": "curl",
+      "attempts": 1,
+      "items": 21,
+      "excerpt_ok": 6,
+      "url_resolved": 0,
+      "error": "",
+      "noise_dropped": 0,
+      "kept": 6
+    },
+    {
+      "channel": "google",
+      "query": "Thailand OR Malaysia OR \"United Arab Emirates\" visa rule when:14d",
+      "http_status": 200,
+      "transport": "curl",
+      "attempts": 1,
+      "items": 61,
+      "excerpt_ok": 8,
+      "url_resolved": 0,
+      "error": "",
+      "noise_dropped": 0,
+      "kept": 8
+    },
+    {
+      "channel": "google",
+      "query": "Japan OR Korea OR Taiwan OR Singapore visa OR residence when:14d",
+      "http_status": 200,
+      "transport": "curl",
+      "attempts": 1,
+      "items": 100,
+      "excerpt_ok": 9,
+      "url_resolved": 0,
+      "error": "",
+      "noise_dropped": 0,
+      "kept": 9
+    },
+    {
+      "channel": "google",
+      "query": "Mexico OR Panama OR Georgia OR Serbia \"residence permit\" when:14d",
+      "http_status": 200,
+      "transport": "curl",
+      "attempts": 1,
+      "items": 24,
+      "excerpt_ok": 5,
+      "url_resolved": 0,
+      "error": "",
+      "noise_dropped": 1,
+      "kept": 5
+    },
+    {
+      "channel": "google",
+      "query": "Italy OR Spain OR Greece OR Hungary \"digital nomad\" OR visa when:14d",
+      "http_status": 200,
+      "transport": "curl",
+      "attempts": 1,
+      "items": 83,
+      "excerpt_ok": 6,
+      "url_resolved": 0,
+      "error": "",
+      "noise_dropped": 0,
+      "kept": 6
+    }
+  ],
+  "logs": [
+    "  [google] \"digital nomad visa\" OR \"residence permit\" when:14d",
+    "  [google] \"golden visa\" OR \"citizenship by investment\" when:14d",
+    "  [google] \"visa policy\" OR \"immigration policy\" changes when:14d",
+    "  [google] \"cost of living\" expat policy OR rule when:14d",
+    "  [google] Thailand OR Malaysia OR \"United Arab Emirates\" visa rule when:14d",
+    "  [google] Japan OR Korea OR Taiwan OR Singapore visa OR residence when:14d",
+    "  [google] Mexico OR Panama OR Georgia OR Serbia \"residence permit\" when:14d",
+    "  [google] Italy OR Spain OR Greece OR Hungary \"digital nomad\" OR visa when:14d",
+    "写入 country/updates/raw_candidates.json（池内 439 条，本次新增 56 条）"
+  ],
+  "google": {
+    "queries": 8,
+    "raw_total": 510,
+    "added": 56,
+    "duplicate_dropped": 10
+  },
+  "added": 56,
+  "pool": {
+    "total": 439,
+    "with_excerpt": 108,
+    "url_resolved": 154,
+    "by_source_tier": {
+      "none": 258,
+      "media": 10,
+      "aggregator": 17,
+      "official": 154
+    },
+    "by_fetched_via": {
+      "google_news": 285,
+      "html": 125,
+      "rss": 29
+    },
+    "by_origin": {
+      "live": 210,
+      "legacy": 229
+    }
+  },
+  "pool_before": {
+    "total": 383,
+    "with_excerpt": 52,
+    "url_resolved": 154,
+    "by_source_tier": {
+      "none": 202,
+      "media": 10,
+      "aggregator": 17,
+      "official": 154
+    },
+    "by_fetched_via": {
+      "google_news": 229,
+      "html": 125,
+      "rss": 29
+    },
+    "by_origin": {
+      "live": 154,
+      "legacy": 229
+    }
+  }
+}
