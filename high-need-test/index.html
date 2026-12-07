@@ -902,11 +902,20 @@ footer {
   margin-top: 18px; padding-top: 12px; border-top: 2px solid var(--ink);
   font-size: var(--fs-sm); line-height: var(--lh-body); opacity: .72;
 }
+
+/* ---- AdSense 广告位（一律位于答题流程之外，不进入题面与结果卡片内部） ---- */
+.ad-box { max-width: 100%; margin: 20px 0 4px; text-align: center; overflow: hidden; }
+.ad-box .adsbygoogle { display: block; margin: 0 auto; }
+@media (max-width: 600px) {
+  .ad-box { margin: 16px 0 2px; }
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://3310zx.github.io/mbti-test/"},{"@type":"ListItem","position":2,"name":"高需求朋友测试","item":"https://3310zx.github.io/mbti-test/high-need-test/"}]}</script>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <script src="../assets/lang-switch.js?v=20261203a" defer></script>
+<!-- AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" crossorigin="anonymous"></script>
 </head>
 <body>
 
@@ -1001,6 +1010,16 @@ footer {
     <button class="btn btn-primary btn-block" id="btn-start" data-i18n="btnStart">开始测试</button>
   </section>
 
+  <!-- AdSense 广告位 1：页首说明区之后、答题流程之外 -->
+  <div class="ad-box" aria-label="广告">
+    <ins class="adsbygoogle" style="display:block"
+      data-ad-client="ca-pub-8250844529483545"
+      data-ad-slot="5966315493"
+      data-ad-format="auto"
+      data-full-width-responsive="false"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
   <!-- ============ 答题页 ============ -->
   <section id="quiz" class="card" hidden>
     <div class="quiz-top">
@@ -1047,6 +1066,16 @@ footer {
       <button class="btn btn-secondary btn-block" id="btn-retry" data-i18n="btnRetry">重新测试</button>
     </div>
   </section>
+
+  <!-- AdSense 广告位 2：结果区结束之后、页脚之前 -->
+  <div class="ad-box" aria-label="广告">
+    <ins class="adsbygoogle" style="display:block"
+      data-ad-client="ca-pub-8250844529483545"
+      data-ad-slot="7345251820"
+      data-ad-format="auto"
+      data-full-width-responsive="false"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
 </main>
 
 <footer data-i18n-html="footerText">你是高需求朋友吗 · 一个关于友谊模式的温和小测试 · <a href="https://3310zx.github.io/mbti-test/">返回主站</a> · <a href="../ai/">AI / Agent API — let an AI take this test</a> · <a href="https://3310zx.github.io/xuanxue-toolkit/">玄学小工具包（八字排盘）</a></footer>
