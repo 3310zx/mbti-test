@@ -2192,7 +2192,7 @@ function shareResult(){
      加载完成后重入 shareResult 继续；已加载则直接跳过。 */
   if(!window.htmlToImage){
     var _h2iS = document.createElement('script');
-    _h2iS.src = 'assets/html-to-image.min.js' + (window.__SITE_CSSV ? ('?cssv=' + window.__SITE_CSSV) : '');
+    _h2iS.src = 'assets/html-to-image.min.js' + '?v=20261208.1';
     _h2iS.onload = function(){ shareResult(); };
     _h2iS.onerror = function(){
       showToast('分享组件加载失败，请检查网络后重试');
