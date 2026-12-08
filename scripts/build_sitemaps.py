@@ -4,7 +4,8 @@
 
 - 分片内仅保留 <loc> + <lastmod> + hreflang 交替链接（去掉 changefreq / priority）
 - 所有 loc / hreflang href 一律为绝对 https 链接
-- 原 sitemap.xml 保留不动（兼容旧入口）
+- 根级合并版 sitemap.xml 已从发布路径移除（唯一入口为 sitemap-index.xml + 分片）；
+  本脚本仍以根级 sitemap.xml 为输入源，运行前需先恢复该文件
 """
 import os
 import re
@@ -36,6 +37,13 @@ def shard_of(rel):
 
 
 def parse_source():
+    if not os.path.exists(SRC):
+        raise SystemExit(
+            "未找到根级 sitemap.xml：该合并版已从发布路径移除，"
+            "当前唯一入口为 sitemap-index.xml + sitemaps/ 分片"
+            "（robots.txt 仅声明 sitemap-index.xml 与 sitemap-images.xml）。"
+            "如需重新生成分片，请先恢复根级合并源 sitemap.xml，再运行本脚本。"
+        )
     tree = ET.parse(SRC)
     root = tree.getroot()
     entries = []
