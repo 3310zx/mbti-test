@@ -59,13 +59,13 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: 检出仓库（drafts 分支）
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: drafts
           fetch-depth: 1
 
       - name: 准备 Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -99,13 +99,13 @@ jobs:
     timeout-minutes: 25
     steps:
       - name: 检出仓库（drafts 分支）
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: drafts
           fetch-depth: 1
 
       - name: 准备 Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
