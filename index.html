@@ -1080,6 +1080,10 @@
           <button class="btn btn-filled" onclick="startTest()" style="height:44px;padding:0 40px;font-size:15px;">开始测试</button>
         </div>
       </div>
+      <!-- 首屏静态广告位：页面加载即请求，不等测试完成。
+           原实现仅在结果页注入广告，导致进站用户绝大部分从未产生曝光。
+           不加 .rv 淡入：广告需在首屏保持可见态，避免 opacity 过渡影响活跃可见统计。 -->
+      <div class="ad-box" id="ad-top"></div>
       <div class="mobile-fill fill-card fill-note">
         <div class="fill-title">测前须知</div>
         <ul class="fill-list">
@@ -1391,16 +1395,22 @@
 var ADS_CLIENT = 'ca-pub-8250844529483545';   // 已配置发布商ID
 var ADS_SLOT   = '5966315493';   // mbti_result_ad 广告单元
 
-function initAds(){
+function initAds(scope){
+  var root = scope || document;
+  var boxes = root.querySelectorAll('.ad-box');
   if(!ADS_CLIENT || !ADS_SLOT){
-    document.querySelectorAll('.ad-box').forEach(function(box){
+    boxes.forEach(function(box){
+      if(box.dataset.adInit === '1') return;
+      box.dataset.adInit = '1';
       box.innerHTML = '<div class="ad-placeholder">广告位（Google AdSense · '
         + (ADS_CLIENT ? '待配置广告单元 ADS_SLOT' : '配置 ADS_CLIENT 后生效')
         + '）</div>';
     });
     return;
   }
-  document.querySelectorAll('.ad-box').forEach(function(box){
+  boxes.forEach(function(box){
+    if(box.dataset.adInit === '1') return;  /* 幂等：同一位二次调用不再发起请求 */
+    box.dataset.adInit = '1';
     box.innerHTML = '<ins class="adsbygoogle" style="display:block" '
       + 'data-ad-client="' + ADS_CLIENT + '"'
       + ' data-ad-slot="' + ADS_SLOT + '"'
@@ -1408,6 +1418,13 @@ function initAds(){
     (window.adsbygoogle = window.adsbygoogle || []).push({});
   });
 }
+
+/* 首屏静态位：进页面即请求。原实现只在结果页注入广告，
+   导致未完成测试的访客从未产生任何曝光，是展示率偏低的主因。 */
+(function(){
+  var startEl = document.getElementById('start');
+  if(startEl) initAds(startEl);
+})();
 
 /* ---------------- 历史巨匠画像（Wikimedia 公共域名，key 为16型代码） ---------------- */
 var PORTRAITS = {"INTJ":{"name":"Isaac Newton","url":"images/portraits/INTJ.webp"},"INTP":{"name":"Albert Einstein","url":"images/portraits/INTP.webp"},"ENTJ":{"name":"Napoleon","url":"images/portraits/ENTJ.webp"},"ENTP":{"name":"Leonardo da Vinci","url":"images/portraits/ENTP.webp"},"INFJ":{"name":"Mahatma Gandhi","url":"images/portraits/INFJ.webp"},"INFP":{"name":"J. R. R. Tolkien","url":"images/portraits/INFP.webp"},"ENFJ":{"name":"Nelson Mandela","url":"images/portraits/ENFJ.webp"},"ENFP":{"name":"Walt Disney","url":"images/portraits/ENFP.webp"},"ISTJ":{"name":"George Washington","url":"images/portraits/ISTJ.webp"},"ISFJ":{"name":"Mother Teresa","url":"images/portraits/ISFJ.webp"},"ESTJ":{"name":"Henry Ford","url":"images/portraits/ESTJ.webp"},"ESFJ":{"name":"Elizabeth II","url":"images/portraits/ESFJ.webp"},"ISTP":{"name":"Michael Jordan","url":"images/portraits/ISTP.webp"},"ISFP":{"name":"Wolfgang Amadeus Mozart","url":"images/portraits/ISFP.webp"},"ESTP":{"name":"Ernest Hemingway","url":"images/portraits/ESTP.webp"},"ESFP":{"name":"Elvis Presley","url":"images/portraits/ESFP.webp"}};
