@@ -47,20 +47,25 @@ jobs:
       - name: Prune internal data from Pages artifact
         run: |
           set -euo pipefail
-          rm -f country/updates/screening.json
+          # P2-2-A：country/updates 下所有运行时 JSON 一律不外发
+          # （含 screening.json 与 baseline 基准快照）；data.js / index.html / README.md 保留。
+          # 用 find 而非逐个 rm，可覆盖将来误入 main 的任何状态 JSON。
+          find country/updates -type f -name '*.json' -delete
           rm -f country/updates/sources.yml
-          # P2-2-A+：规则观察期基准快照（约 264KB）与运行时缓存同样不外发
-          rm -f "country/updates/baseline/规则观察期基准快照_20261203.json"
           rm -rf country/updates/.cache
-          echo "--- 剔除后核验（应全部不存在）---"
-          for p in country/updates/screening.json \
-                   country/updates/sources.yml \
-                   "country/updates/baseline/规则观察期基准快照_20261203.json" \
-                   country/updates/.cache; do
+          echo "--- 剔除后核验（JSON 必须清零）---"
+          LEFT=$(find country/updates -type f -name '*.json' | wc -l | tr -d ' ')
+          if [ "$LEFT" != "0" ]; then
+            echo "FAIL: 仍有 $LEFT 个 JSON 未剔除"
+            find country/updates -type f -name '*.json'
+            exit 1
+          fi
+          echo "OK: country/updates 下 JSON 已清零"
+          for p in country/updates/sources.yml country/updates/.cache; do
             if [ -e "$p" ]; then echo "FAIL: $p 仍存在"; exit 1; fi
             echo "OK: $p 已剔除"
           done
-          echo "--- 保留项核验（应全部存在）---"
+          echo "--- 保留项核验（必须存在）---"
           for p in country/updates/index.html country/updates/data.js \
                    country/updates/baseline/README.md; do
             if [ ! -e "$p" ]; then echo "FAIL: $p 缺失"; exit 1; fi
