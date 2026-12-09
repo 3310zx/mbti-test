@@ -1,7 +1,12 @@
-.github/
-
 # P2 抓取快照（滚动保留 14 份，属运行时草稿产物，不入库）
 country/updates/.cache/
+
+# P3-2：运行时状态 JSON 与拒收池一律不入库，防止再次随 Pages 产物外泄
+# 注：country/updates/screening.json、sources.yml 已被跟踪，此处新增规则对它们无效，
+# 其线上暴露由 .github/workflows/deploy.yml 的产物剔除步骤处理。
+country/updates/*.json
+country/updates/_rejected/
+
 __pycache__/
 *.pyc
 temp/
