@@ -40,6 +40,33 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
+      # P2-2-A：发布产物剔除。这些文件在仓库内必须保留供 CI 读取
+      # （fetch_updates.py:46、screen_rules.py:40 硬依赖 screening.json / sources.yml），
+      # 但属于内部运行数据，不应随 Pages 对外可见。
+      # 注意：paths-ignore 只控制"是否触发部署"，不控制"发布什么"，故必须在产物上动手。
+      - name: Prune internal data from Pages artifact
+        run: |
+          set -euo pipefail
+          rm -f country/updates/screening.json
+          rm -f country/updates/sources.yml
+          # P2-2-A+：规则观察期基准快照（约 264KB）与运行时缓存同样不外发
+          rm -f "country/updates/baseline/规则观察期基准快照_20261203.json"
+          rm -rf country/updates/.cache
+          echo "--- 剔除后核验（应全部不存在）---"
+          for p in country/updates/screening.json \
+                   country/updates/sources.yml \
+                   "country/updates/baseline/规则观察期基准快照_20261203.json" \
+                   country/updates/.cache; do
+            if [ -e "$p" ]; then echo "FAIL: $p 仍存在"; exit 1; fi
+            echo "OK: $p 已剔除"
+          done
+          echo "--- 保留项核验（应全部存在）---"
+          for p in country/updates/index.html country/updates/data.js \
+                   country/updates/baseline/README.md; do
+            if [ ! -e "$p" ]; then echo "FAIL: $p 缺失"; exit 1; fi
+            echo "OK: $p 保留"
+          done
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
