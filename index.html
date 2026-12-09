@@ -1411,10 +1411,13 @@ function initAds(scope){
   boxes.forEach(function(box){
     if(box.dataset.adInit === '1') return;  /* 幂等：同一位二次调用不再发起请求 */
     box.dataset.adInit = '1';
+    /* 首屏位开启自适应宽度：移动端窄屏下 rectangle 固定尺寸可用库存偏少，
+       full-width-responsive 可按容器宽度匹配更多广告尺寸，提高填充率。 */
+    var responsive = (box.id === 'ad-top') ? 'true' : 'false';
     box.innerHTML = '<ins class="adsbygoogle" style="display:block" '
       + 'data-ad-client="' + ADS_CLIENT + '"'
       + ' data-ad-slot="' + ADS_SLOT + '"'
-      + ' data-ad-format="rectangle" data-full-width-responsive="false"></ins>';
+      + ' data-ad-format="rectangle" data-full-width-responsive="' + responsive + '"></ins>';
     (window.adsbygoogle = window.adsbygoogle || []).push({});
   });
 }
