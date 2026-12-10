@@ -183,6 +183,81 @@ footer a{color:var(--md-primary);font-weight:500}
 @media (max-width:760px){
   .ad-type-box{max-width:100%}
 }
+/* === 相邻类型区分（ADHD 友好版） === */
+.cmp-intro{margin:0 0 20px;color:var(--md-on-surface-variant);line-height:1.8;max-width:66ch}
+.cmp-detail{margin-bottom:16px;border-radius:var(--radius);background:var(--md-surface);
+  box-shadow:var(--elev-1);overflow:hidden;scroll-margin-top:84px}
+.cmp-detail:last-child{margin-bottom:0}
+.cmp-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;
+  gap:14px;align-items:start;padding:18px 20px;transition:background .18s ease}
+.cmp-summary::-webkit-details-marker{display:none}
+.cmp-summary:hover{background:var(--md-tonal-bg)}
+.cmp-summary:focus-visible{outline:2px solid var(--md-primary);outline-offset:-2px}
+.cmp-num{font-size:12.5px;font-weight:700;color:var(--md-secondary);letter-spacing:.08em;
+  font-variant-numeric:tabular-nums;padding-top:3px}
+.cmp-main{display:flex;flex-direction:column;gap:7px;min-width:0}
+.cmp-badge{align-self:flex-start;background:var(--md-primary);color:var(--md-on-primary);
+  border-radius:var(--radius-pill);padding:3px 11px;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.cmp-q{font-size:16.5px;font-weight:700;line-height:1.5;color:var(--md-on-surface)}
+.cmp-hint{font-size:13px;color:var(--md-on-surface-variant)}
+.cmp-arrow{flex:0 0 auto;width:8px;height:8px;margin:10px 2px 0 0;
+  border-right:2px solid var(--md-secondary);border-bottom:2px solid var(--md-secondary);
+  transform:rotate(45deg);transition:transform .18s ease}
+details[open]>.cmp-summary .cmp-arrow{transform:rotate(225deg)}
+details[open]>.cmp-summary{border-bottom:1px solid var(--md-outline-variant);cursor:default}
+details[open]>.cmp-summary .cmp-hint{display:none}
+details[open]>.cmp-summary:hover{background:transparent}
+.cmp-body{padding:18px 20px 20px}
+.cmp-tldr{display:flex;gap:10px;align-items:flex-start;margin:0 0 4px;
+  background:var(--md-primary-container);color:var(--md-on-primary-container);
+  border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.72;max-width:none}
+.cmp-tag{flex:0 0 auto;margin-top:3px;border-radius:var(--radius-pill);
+  background:var(--md-on-primary-container);color:var(--md-primary-container);
+  font-size:11.5px;font-weight:700;padding:2px 8px;letter-spacing:.04em}
+.cmp-points{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;max-width:66ch}
+.cmp-points li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.78}
+.cmp-points li::before{content:"";position:absolute;left:2px;top:.66em;width:7px;height:7px;
+  border-radius:50%;background:var(--md-primary)}
+.cmp-sub{margin-top:16px;padding-top:14px;border-top:1px dashed var(--md-outline-variant)}
+.cmp-subsummary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  font-size:14.5px;font-weight:600;color:var(--md-primary);line-height:1.6}
+.cmp-subsummary::-webkit-details-marker{display:none}
+.cmp-subsummary::before{content:"＋";font-weight:700}
+details[open]>.cmp-subsummary::before{content:"－"}
+.cmp-subsummary:hover{text-decoration:underline;text-underline-offset:3px}
+.cmp-subbody{padding-top:14px}
+.cmp-row{margin:0 0 12px;font-size:15.5px;line-height:1.88;max-width:66ch}
+.cmp-row b{color:var(--md-primary)}
+.cmp-row:last-of-type{margin-bottom:0}
+.cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0 0}
+.cmp-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:440px}
+.cmp-table th,.cmp-table td{padding:10px 12px;text-align:left;vertical-align:top;
+  line-height:1.7;border-bottom:1px solid var(--md-outline-variant)}
+.cmp-table thead th{background:var(--md-surface-container-low);color:var(--md-on-surface);
+  font-weight:700;font-size:13.5px;letter-spacing:.02em}
+.cmp-table tbody th{font-weight:600;color:var(--md-on-surface-variant);white-space:nowrap;width:30%}
+.cmp-table tbody tr:nth-child(even){background:var(--md-tonal-bg)}
+.cmp-table tbody tr:last-child th,.cmp-table tbody tr:last-child td{border-bottom:none}
+@media (max-width:760px){
+  .cmp-summary{padding:16px;gap:10px}
+  .cmp-q{font-size:15.5px}
+  .cmp-badge{font-size:12px;padding:3px 10px}
+  .cmp-hint{font-size:12.5px}
+  .cmp-body{padding:16px 16px 18px}
+  .cmp-tldr{font-size:15px;padding:11px 12px}
+  .cmp-points li{font-size:15px}
+  .cmp-row{font-size:15px}
+  .cmp-wrap{overflow-x:visible}
+  .cmp-table{min-width:0;display:block;font-size:14.5px}
+  .cmp-table thead{display:none}
+  .cmp-table tbody{display:block}
+  .cmp-table tbody tr{display:block;padding:.15rem 0 .55rem;border-bottom:1px solid var(--md-outline-variant)}
+  .cmp-table tbody tr:nth-child(even){background:transparent}
+  .cmp-table tbody tr:last-child{border-bottom:none;padding-bottom:0}
+  .cmp-table tbody th{display:block;width:auto;white-space:normal;padding:.55rem 0 .15rem;border:none}
+  .cmp-table tbody td{display:block;padding:.14rem 0;border:none}
+  .cmp-table tbody td::before{content:attr(data-label) "：";font-weight:600;color:var(--md-on-surface-variant)}
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://3310zx.github.io/mbti-test/types/intp.html", "name": "INTP 逻辑学家型人格 - 认知功能栈·性格特征·代表人物 | MBTI 认知功能测试", "url": "https://3310zx.github.io/mbti-test/types/intp.html", "inLanguage": "zh-CN", "isPartOf": {"@id": "https://3310zx.github.io/mbti-test/#website"}}</script>
@@ -347,7 +422,107 @@ footer a{color:var(--md-primary);font-weight:500}
       <div class="card"><ul class="feature-list"><li>“懒散没有执行力”——他由兴趣驱动，遇到真正感兴趣的问题可以连续高强度投入十几个小时</li><li>“好辩不尊重人”——辩论是他理解世界的方式，他推测的是逻辑链条，不是你的立场</li><li>“冷血没感情”——Fe 弱势不等于没有情感，他只是不擅长实时表达与回应</li><li>“想法太多不落地”——问题往往不在想法，而在缺少交付结构与愿意催他的合作者</li></ul></div>
     </section>
 
-    <section class="sec">
+        <section class="sec">
+      <h2 class="sec-title">INTP 与相邻类型有什么区别</h2>
+      <p class="cmp-intro">INTP 被认错的三条路径都很像：和 ISTP 一起被归为“闷头拆东西的技术型”，和 ENTP 一起被归为“想法多、爱较真”，和 INTJ 一起被归为“聪明但不合群的内向理性派”。真正的分界在辅助功能指向可能性还是实物，以及最终要不要交出结论。</p>
+      <details class="cmp-detail" open>
+        <summary class="cmp-summary">
+          <span class="cmp-num">01</span>
+          <span class="cmp-main"><span class="cmp-badge">INTP × ISTP</span><span class="cmp-q">都在脑子里拆东西，为什么一个停在图纸、一个已经上手？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在动手前要不要先有一个能解释的模型：要模型的是 INTP，直接试的是 ISTP。</span></p>
+          <ul class="cmp-points">
+            <li>共享 Ti：都先问「这讲不讲得通」</li>
+            <li>感知通道不同：一个从可能性切入，一个从实物切入</li>
+            <li>落点不同：一个要解释清，一个要修好它</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都以内倾思考为主，遇到事情的第一反应是拆开看结构，不接受“因为一直这样”。都不喜欢被流程管着，也都受不了说不到点上的会议。</p>
+              <p class="cmp-row"><b>关键差异：</b>辅助功能一个向内直觉、一个向外实感。INTP 会把可能性铺开、建模型、找反例，先在脑子里跑一遍；ISTP 需要真实的物理反馈，手上先动起来，边试边改。前者靠推演逼近答案，后者靠手感逼近答案。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>家里电器不出声了。INTP 先查原理、搜同类故障、在纸上推一遍电源逻辑，可能还顺手看了三篇帖子；ISTP 直接拆后盖、量电压、换一个可疑零件试。两者最后都可能修好，但 INTP 桌上多了一堆资料，ISTP 已经用上了。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">INTP</th><th scope="col">ISTP</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="INTP">Ti（内倾思考）</td><td data-label="ISTP">Ti（内倾思考）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="INTP">Ne（外倾直觉）</td><td data-label="ISTP">Se（外倾实感）</td></tr>
+                  <tr><th scope="row">压力下容易</th><td data-label="INTP">在推演里绕圈</td><td data-label="ISTP">先动手再说</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="INTP">被当成「只说不做」</td><td data-label="ISTP">被当成「不爱动脑」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">02</span>
+          <span class="cmp-main"><span class="cmp-badge">INTP × ENTP</span><span class="cmp-q">都靠想法和辩论活着，凭什么说我们不是一类？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在想法出现之后往哪走：ENTP 要把它辩成能用的方案，INTP 要把它想成说得通的原理。</span></p>
+          <ul class="cmp-points">
+            <li>共享 Ne 与 Ti：都想法多、都挑逻辑漏洞</li>
+            <li>顺序相反：一个先向外抛再收，一个先向内想清楚</li>
+            <li>对外表现：一个爱辩，一个爱琢磨</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都用外倾直觉收集可能、用内倾思考检查逻辑，都享受“如果换个前提会怎样”。都容易被新问题勾走，都不接受没有论据的结论。</p>
+              <p class="cmp-row"><b>关键差异：</b>功能顺序是反的。ENTP 的直觉在前，靠对话、挑衅、试验外部世界来思考，边说边成形；INTP 的思考在前，需要安静地把模型搭完再开口，成形才说。所以 ENTP 在会议里就完成了思考，INTP 在散会后。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>会上有人提了个粗糙的方案。ENTP 当场接过来往下推，故意把它说得更极端，看哪里先崩；INTP 沉默，回家路上还在想那个前提站不站得住，第二天给你一版改过的框架，附三条反例。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">INTP</th><th scope="col">ENTP</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="INTP">Ti（内倾思考）</td><td data-label="ENTP">Ne（外倾直觉）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="INTP">Ne（外倾直觉）</td><td data-label="ENTP">Ti（内倾思考）</td></tr>
+                  <tr><th scope="row">思考方式</th><td data-label="INTP">想完再开口</td><td data-label="ENTP">边说边成型</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="INTP">被当成「没有观点」</td><td data-label="ENTP">被当成「只会抬杠」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">03</span>
+          <span class="cmp-main"><span class="cmp-badge">INTP × INTJ</span><span class="cmp-q">都是内向的直觉型，为什么一个像在推演未来，一个像在拆解概念？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在最终要交什么：交一套能执行的判断是 INTJ，交一个更准确的理解是 INTP。</span></p>
+          <ul class="cmp-points">
+            <li>都以直觉开场：先看全局再看细节</li>
+            <li>判断方式不同：一个要收敛，一个要精确</li>
+            <li>对不确定：一个尽快消除，一个可以共处</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>都不满足于表面解释，都在人群里显得话少、脑子里在跑东西。都不喜欢被打断思路，也都不太吃“这是规定”这一套。</p>
+              <p class="cmp-row"><b>关键差异：</b>第二位功能一个是对外思考、一个是对内思考。INTJ 的思路最终要变成决定和排期，标准是能不能跑通；INTP 的思路最终要变成更干净的定义，标准是有没有自相矛盾。前者会为了推进砍掉分支，后者会为了准确留下分支。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>要选一个技术方案。INTJ 列约束、算成本、定截止时间，先选一个能落地的往前推；INTP 把三个方案的前提都拆一遍，指出每个方案的隐藏假设，然后说“还缺一个条件才能判断”。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">INTP</th><th scope="col">INTJ</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="INTP">Ti（内倾思考）</td><td data-label="INTJ">Ni（内倾直觉）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="INTP">Ne（外倾直觉）</td><td data-label="INTJ">Te（外倾思考）</td></tr>
+                  <tr><th scope="row">目标</th><td data-label="INTP">更准确的理解</td><td data-label="INTJ">可执行的结论</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="INTP">被当成「不给答案」</td><td data-label="INTJ">被当成「太武断」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+    </section>
+<section class="sec">
       <h2 class="sec-title">与 INTP 型相处的三条提示</h2>
       <div class="card"><ul class="feature-list"><li>与 INTP 相处：给他独处与思考时间，别把他的沉默当成疏远</li><li>讨论问题：用逻辑与证据对话，他接受反驳，但反感以情绪代替论证</li><li>关系维护：明确表达你的期待，他愿意配合，只是常常忘记主动</li></ul></div>
     </section>

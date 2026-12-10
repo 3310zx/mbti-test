@@ -183,6 +183,81 @@ footer a{color:var(--md-primary);font-weight:500}
 @media (max-width:760px){
   .ad-type-box{max-width:100%}
 }
+/* === 相邻类型区分（ADHD 友好版） === */
+.cmp-intro{margin:0 0 20px;color:var(--md-on-surface-variant);line-height:1.8;max-width:66ch}
+.cmp-detail{margin-bottom:16px;border-radius:var(--radius);background:var(--md-surface);
+  box-shadow:var(--elev-1);overflow:hidden;scroll-margin-top:84px}
+.cmp-detail:last-child{margin-bottom:0}
+.cmp-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;
+  gap:14px;align-items:start;padding:18px 20px;transition:background .18s ease}
+.cmp-summary::-webkit-details-marker{display:none}
+.cmp-summary:hover{background:var(--md-tonal-bg)}
+.cmp-summary:focus-visible{outline:2px solid var(--md-primary);outline-offset:-2px}
+.cmp-num{font-size:12.5px;font-weight:700;color:var(--md-secondary);letter-spacing:.08em;
+  font-variant-numeric:tabular-nums;padding-top:3px}
+.cmp-main{display:flex;flex-direction:column;gap:7px;min-width:0}
+.cmp-badge{align-self:flex-start;background:var(--md-primary);color:var(--md-on-primary);
+  border-radius:var(--radius-pill);padding:3px 11px;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.cmp-q{font-size:16.5px;font-weight:700;line-height:1.5;color:var(--md-on-surface)}
+.cmp-hint{font-size:13px;color:var(--md-on-surface-variant)}
+.cmp-arrow{flex:0 0 auto;width:8px;height:8px;margin:10px 2px 0 0;
+  border-right:2px solid var(--md-secondary);border-bottom:2px solid var(--md-secondary);
+  transform:rotate(45deg);transition:transform .18s ease}
+details[open]>.cmp-summary .cmp-arrow{transform:rotate(225deg)}
+details[open]>.cmp-summary{border-bottom:1px solid var(--md-outline-variant);cursor:default}
+details[open]>.cmp-summary .cmp-hint{display:none}
+details[open]>.cmp-summary:hover{background:transparent}
+.cmp-body{padding:18px 20px 20px}
+.cmp-tldr{display:flex;gap:10px;align-items:flex-start;margin:0 0 4px;
+  background:var(--md-primary-container);color:var(--md-on-primary-container);
+  border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.72;max-width:none}
+.cmp-tag{flex:0 0 auto;margin-top:3px;border-radius:var(--radius-pill);
+  background:var(--md-on-primary-container);color:var(--md-primary-container);
+  font-size:11.5px;font-weight:700;padding:2px 8px;letter-spacing:.04em}
+.cmp-points{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;max-width:66ch}
+.cmp-points li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.78}
+.cmp-points li::before{content:"";position:absolute;left:2px;top:.66em;width:7px;height:7px;
+  border-radius:50%;background:var(--md-primary)}
+.cmp-sub{margin-top:16px;padding-top:14px;border-top:1px dashed var(--md-outline-variant)}
+.cmp-subsummary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  font-size:14.5px;font-weight:600;color:var(--md-primary);line-height:1.6}
+.cmp-subsummary::-webkit-details-marker{display:none}
+.cmp-subsummary::before{content:"＋";font-weight:700}
+details[open]>.cmp-subsummary::before{content:"－"}
+.cmp-subsummary:hover{text-decoration:underline;text-underline-offset:3px}
+.cmp-subbody{padding-top:14px}
+.cmp-row{margin:0 0 12px;font-size:15.5px;line-height:1.88;max-width:66ch}
+.cmp-row b{color:var(--md-primary)}
+.cmp-row:last-of-type{margin-bottom:0}
+.cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0 0}
+.cmp-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:440px}
+.cmp-table th,.cmp-table td{padding:10px 12px;text-align:left;vertical-align:top;
+  line-height:1.7;border-bottom:1px solid var(--md-outline-variant)}
+.cmp-table thead th{background:var(--md-surface-container-low);color:var(--md-on-surface);
+  font-weight:700;font-size:13.5px;letter-spacing:.02em}
+.cmp-table tbody th{font-weight:600;color:var(--md-on-surface-variant);white-space:nowrap;width:30%}
+.cmp-table tbody tr:nth-child(even){background:var(--md-tonal-bg)}
+.cmp-table tbody tr:last-child th,.cmp-table tbody tr:last-child td{border-bottom:none}
+@media (max-width:760px){
+  .cmp-summary{padding:16px;gap:10px}
+  .cmp-q{font-size:15.5px}
+  .cmp-badge{font-size:12px;padding:3px 10px}
+  .cmp-hint{font-size:12.5px}
+  .cmp-body{padding:16px 16px 18px}
+  .cmp-tldr{font-size:15px;padding:11px 12px}
+  .cmp-points li{font-size:15px}
+  .cmp-row{font-size:15px}
+  .cmp-wrap{overflow-x:visible}
+  .cmp-table{min-width:0;display:block;font-size:14.5px}
+  .cmp-table thead{display:none}
+  .cmp-table tbody{display:block}
+  .cmp-table tbody tr{display:block;padding:.15rem 0 .55rem;border-bottom:1px solid var(--md-outline-variant)}
+  .cmp-table tbody tr:nth-child(even){background:transparent}
+  .cmp-table tbody tr:last-child{border-bottom:none;padding-bottom:0}
+  .cmp-table tbody th{display:block;width:auto;white-space:normal;padding:.55rem 0 .15rem;border:none}
+  .cmp-table tbody td{display:block;padding:.14rem 0;border:none}
+  .cmp-table tbody td::before{content:attr(data-label) "：";font-weight:600;color:var(--md-on-surface-variant)}
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://3310zx.github.io/mbti-test/types/estj.html", "name": "ESTJ 总经理型人格 - 认知功能栈·性格特征·代表人物 | MBTI 认知功能测试", "url": "https://3310zx.github.io/mbti-test/types/estj.html", "inLanguage": "zh-CN", "isPartOf": {"@id": "https://3310zx.github.io/mbti-test/#website"}}</script>
@@ -347,7 +422,107 @@ footer a{color:var(--md-primary);font-weight:500}
       <div class="card"><ul class="feature-list"><li>“专制强硬”——他对结果负责，因此对过程有要求，并不针对某个人的感受</li><li>“功利现实”——他用自己的方式承担义务，包括对家庭与团队的长期照顾</li><li>“不懂浪漫”——他的爱意藏在安排、准时与负责里，需要被翻译才看得见</li><li>“刀枪不入”——被质疑时他会明显难受，只是用更强硬的方式掩饰</li></ul></div>
     </section>
 
-    <section class="sec">
+        <section class="sec">
+      <h2 class="sec-title">ESTJ 与相邻类型有什么区别</h2>
+      <p class="cmp-intro">ESTJ 被认错的三条路径都很像：和 ISTJ 一起被归为“讲秩序、按规矩”，和 ESFJ 一起被归为“爱管事、爱张罗”，和 ESTP 一起被归为“行动力强、不看气氛”。真正的分界在判断起点是目标还是先例，管的是流程还是关系，以及行动之前有没有一份计划。</p>
+      <details class="cmp-detail" open>
+        <summary class="cmp-summary">
+          <span class="cmp-num">01</span>
+          <span class="cmp-main"><span class="cmp-badge">ESTJ × ISTJ</span><span class="cmp-q">都讲效率、都要事情按规矩走，凭什么分成两种人？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在判断起点：先定目标和责任的是 ESTJ，先找先例和标准的是 ISTJ。</span></p>
+          <ul class="cmp-points">
+            <li>共享对外思考：都要结果、都讨厌拖</li>
+            <li>主导功能不同：一个定目标，一个参照经验</li>
+            <li>节奏：一个压着推，一个稳着做</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都把秩序当成效率的前提，说话直接、承诺可靠，都不喜欢反复改主意。都能在没有监督的情况下按标准交付，也都不太吃“感觉上应该”。</p>
+              <p class="cmp-row"><b>关键差异：</b>主导功能一个是对外思考、一个向内实感。ESTJ 先划出必须达成的结果和谁来负责，再补细节，快但容易忽略例外；ISTJ 先把事情放回既有框架里比对，找到可用的先例再动手，稳但慢热。前者怕停住，后者怕做错。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>接到一个从没做过的任务。ESTJ 先定交付时间和必须达成的结果，把人分好，边做边补规范；ISTJ 先找有没有类似的历史案例、别人怎么做的，把不确定压到最低再报方案。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ESTJ</th><th scope="col">ISTJ</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ESTJ">Te（外倾思考）</td><td data-label="ISTJ">Si（内倾实感）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ESTJ">Si（内倾实感）</td><td data-label="ISTJ">Te（外倾思考）</td></tr>
+                  <tr><th scope="row">推进方式</th><td data-label="ESTJ">定目标压着做</td><td data-label="ISTJ">照先例稳步做</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ESTJ">被当成「太强硬」</td><td data-label="ISTJ">被当成「太保守」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">02</span>
+          <span class="cmp-main"><span class="cmp-badge">ESTJ × ESFJ</span><span class="cmp-q">都爱管事、都不容混乱，为什么一个在修流程、一个在护关系？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在纠正一件事时先动什么：先动流程和标准的是 ESTJ，先动关系和情绪的是 ESFJ。</span></p>
+          <ul class="cmp-points">
+            <li>都外倾、都主动、都不怕出面</li>
+            <li>依据不同：一个看合不合规，一个看难不难受</li>
+            <li>被质疑时：一个摆数据，一个先安抚</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都不喜欢混乱，都会主动把散着的事情归到一起，都能在没人负责时站出来。也都容易被称为“操心的人”。</p>
+              <p class="cmp-row"><b>关键差异：</b>主导功能一个是对外思考、一个是对外情感。ESTJ 在意标准有没有被执行、责任有没有落到人，人是被组织进规则的；ESFJ 在意大家有没有被照顾到、气氛有没有维持住，规则是为人服务的。同样一句纠正，一个说的是不合规，一个说的是不太好。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>有人在群里公开抱怨分工不公。ESTJ 直接把分工依据和标准贴出来，逐条说明谁负责什么，该调整就调整；ESFJ 先私下安抚两边，再在群里把话往圆处说，避免任何一方难堪。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ESTJ</th><th scope="col">ESFJ</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ESTJ">Te（外倾思考）</td><td data-label="ESFJ">Fe（外倾情感）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ESTJ">Si（内倾实感）</td><td data-label="ESFJ">Si（内倾实感）</td></tr>
+                  <tr><th scope="row">纠正方式</th><td data-label="ESTJ">先修流程再谈感受</td><td data-label="ESFJ">先护关系再修事</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ESTJ">被当成「不近人情」</td><td data-label="ESFJ">被当成「和稀泥」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">03</span>
+          <span class="cmp-main"><span class="cmp-badge">ESTJ × ESTP</span><span class="cmp-q">都行动力强、都不爱废话，为什么一个在排计划、一个已经冲出去？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在动手之前：先排好步骤和责任的是 ESTJ，先冲进去再说的 ESTP。</span></p>
+          <ul class="cmp-points">
+            <li>都外倾、都务实、都要真实结果</li>
+            <li>一个靠计划，一个靠现场</li>
+            <li>对偏差：一个回到流程，一个现场改法</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都不喜欢空谈，都相信做出来才算数，都能在压力下保持推进。也都容易觉得讨论太多是浪费时间。</p>
+              <p class="cmp-row"><b>关键差异：</b>主导功能一个是对外思考、一个外向实感。ESTJ 相信先有计划和分工才有结果，会要求过程可追溯、责任可核对；ESTP 相信现场反馈比计划准确，先动起来再调整，讨厌被步骤绑住。前者赢在可控，后者赢在速度。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>门店突然来了一批急单。ESTJ 立刻分人、排时序、定检查点，要求每小时报一次进度；ESTP 直接上手最快的那个环节，边做边喊人补位，跑顺了才回头想流程。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ESTJ</th><th scope="col">ESTP</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ESTJ">Te（外倾思考）</td><td data-label="ESTP">Se（外倾实感）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ESTJ">Si（内倾实感）</td><td data-label="ESTP">Ti（内倾思考）</td></tr>
+                  <tr><th scope="row">依赖</th><td data-label="ESTJ">计划和分工</td><td data-label="ESTP">现场和反应</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ESTJ">被当成「官僚」</td><td data-label="ESTP">被当成「没章法」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+    </section>
+<section class="sec">
       <h2 class="sec-title">与 ESTJ 型相处的三条提示</h2>
       <div class="card"><ul class="feature-list"><li>与 ESTJ 相处：把情况讲清楚、给出方案，他会成为最可靠的支援</li><li>提意见：就事论事、带替代方案，不必用情绪去对抗他的效率逻辑</li><li>关系维护：在他受伤时少讲道理，先说一句理解，他的态度会软下来</li></ul></div>
     </section>

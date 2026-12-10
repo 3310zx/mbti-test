@@ -183,6 +183,81 @@ footer a{color:var(--md-primary);font-weight:500}
 @media (max-width:760px){
   .ad-type-box{max-width:100%}
 }
+/* === 相邻类型区分（ADHD 友好版） === */
+.cmp-intro{margin:0 0 20px;color:var(--md-on-surface-variant);line-height:1.8;max-width:66ch}
+.cmp-detail{margin-bottom:16px;border-radius:var(--radius);background:var(--md-surface);
+  box-shadow:var(--elev-1);overflow:hidden;scroll-margin-top:84px}
+.cmp-detail:last-child{margin-bottom:0}
+.cmp-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;
+  gap:14px;align-items:start;padding:18px 20px;transition:background .18s ease}
+.cmp-summary::-webkit-details-marker{display:none}
+.cmp-summary:hover{background:var(--md-tonal-bg)}
+.cmp-summary:focus-visible{outline:2px solid var(--md-primary);outline-offset:-2px}
+.cmp-num{font-size:12.5px;font-weight:700;color:var(--md-secondary);letter-spacing:.08em;
+  font-variant-numeric:tabular-nums;padding-top:3px}
+.cmp-main{display:flex;flex-direction:column;gap:7px;min-width:0}
+.cmp-badge{align-self:flex-start;background:var(--md-primary);color:var(--md-on-primary);
+  border-radius:var(--radius-pill);padding:3px 11px;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.cmp-q{font-size:16.5px;font-weight:700;line-height:1.5;color:var(--md-on-surface)}
+.cmp-hint{font-size:13px;color:var(--md-on-surface-variant)}
+.cmp-arrow{flex:0 0 auto;width:8px;height:8px;margin:10px 2px 0 0;
+  border-right:2px solid var(--md-secondary);border-bottom:2px solid var(--md-secondary);
+  transform:rotate(45deg);transition:transform .18s ease}
+details[open]>.cmp-summary .cmp-arrow{transform:rotate(225deg)}
+details[open]>.cmp-summary{border-bottom:1px solid var(--md-outline-variant);cursor:default}
+details[open]>.cmp-summary .cmp-hint{display:none}
+details[open]>.cmp-summary:hover{background:transparent}
+.cmp-body{padding:18px 20px 20px}
+.cmp-tldr{display:flex;gap:10px;align-items:flex-start;margin:0 0 4px;
+  background:var(--md-primary-container);color:var(--md-on-primary-container);
+  border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.72;max-width:none}
+.cmp-tag{flex:0 0 auto;margin-top:3px;border-radius:var(--radius-pill);
+  background:var(--md-on-primary-container);color:var(--md-primary-container);
+  font-size:11.5px;font-weight:700;padding:2px 8px;letter-spacing:.04em}
+.cmp-points{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;max-width:66ch}
+.cmp-points li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.78}
+.cmp-points li::before{content:"";position:absolute;left:2px;top:.66em;width:7px;height:7px;
+  border-radius:50%;background:var(--md-primary)}
+.cmp-sub{margin-top:16px;padding-top:14px;border-top:1px dashed var(--md-outline-variant)}
+.cmp-subsummary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  font-size:14.5px;font-weight:600;color:var(--md-primary);line-height:1.6}
+.cmp-subsummary::-webkit-details-marker{display:none}
+.cmp-subsummary::before{content:"＋";font-weight:700}
+details[open]>.cmp-subsummary::before{content:"－"}
+.cmp-subsummary:hover{text-decoration:underline;text-underline-offset:3px}
+.cmp-subbody{padding-top:14px}
+.cmp-row{margin:0 0 12px;font-size:15.5px;line-height:1.88;max-width:66ch}
+.cmp-row b{color:var(--md-primary)}
+.cmp-row:last-of-type{margin-bottom:0}
+.cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0 0}
+.cmp-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:440px}
+.cmp-table th,.cmp-table td{padding:10px 12px;text-align:left;vertical-align:top;
+  line-height:1.7;border-bottom:1px solid var(--md-outline-variant)}
+.cmp-table thead th{background:var(--md-surface-container-low);color:var(--md-on-surface);
+  font-weight:700;font-size:13.5px;letter-spacing:.02em}
+.cmp-table tbody th{font-weight:600;color:var(--md-on-surface-variant);white-space:nowrap;width:30%}
+.cmp-table tbody tr:nth-child(even){background:var(--md-tonal-bg)}
+.cmp-table tbody tr:last-child th,.cmp-table tbody tr:last-child td{border-bottom:none}
+@media (max-width:760px){
+  .cmp-summary{padding:16px;gap:10px}
+  .cmp-q{font-size:15.5px}
+  .cmp-badge{font-size:12px;padding:3px 10px}
+  .cmp-hint{font-size:12.5px}
+  .cmp-body{padding:16px 16px 18px}
+  .cmp-tldr{font-size:15px;padding:11px 12px}
+  .cmp-points li{font-size:15px}
+  .cmp-row{font-size:15px}
+  .cmp-wrap{overflow-x:visible}
+  .cmp-table{min-width:0;display:block;font-size:14.5px}
+  .cmp-table thead{display:none}
+  .cmp-table tbody{display:block}
+  .cmp-table tbody tr{display:block;padding:.15rem 0 .55rem;border-bottom:1px solid var(--md-outline-variant)}
+  .cmp-table tbody tr:nth-child(even){background:transparent}
+  .cmp-table tbody tr:last-child{border-bottom:none;padding-bottom:0}
+  .cmp-table tbody th{display:block;width:auto;white-space:normal;padding:.55rem 0 .15rem;border:none}
+  .cmp-table tbody td{display:block;padding:.14rem 0;border:none}
+  .cmp-table tbody td::before{content:attr(data-label) "：";font-weight:600;color:var(--md-on-surface-variant)}
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://3310zx.github.io/mbti-test/types/istp.html", "name": "ISTP 鉴赏家型人格 - 认知功能栈·性格特征·代表人物 | MBTI 认知功能测试", "url": "https://3310zx.github.io/mbti-test/types/istp.html", "inLanguage": "zh-CN", "isPartOf": {"@id": "https://3310zx.github.io/mbti-test/#website"}}</script>
@@ -347,7 +422,107 @@ footer a{color:var(--md-primary);font-weight:500}
       <div class="card"><ul class="feature-list"><li>“冷漠无情”——Fe 排在末位，情感表达滞后，不代表他不在意</li><li>“不负责”——他对具体问题极度负责，会默默把麻烦解决掉</li><li>“不适合长期关系”——他需要空间与被理解，而不是被推开</li><li>“只会动手”——分析能力同样出色，只是不喜欢把过程讲出来</li></ul></div>
     </section>
 
-    <section class="sec">
+        <section class="sec">
+      <h2 class="sec-title">ISTP 与相邻类型有什么区别</h2>
+      <p class="cmp-intro">ISTP 被认错的三条路径都很像：和 INTP 一起被归为“话少、爱琢磨原理”，和 ESTP 一起被归为“动手快、不怕危险”，和 ISTJ 一起被归为“务实、少解释、不掺和”。分界在于判断靠独处推演还是靠现场试，兴奋来自真实反馈还是新可能，以及要不要留一份能交代的记录。</p>
+      <details class="cmp-detail" open>
+        <summary class="cmp-summary">
+          <span class="cmp-num">01</span>
+          <span class="cmp-main"><span class="cmp-badge">ISTP × INTP</span><span class="cmp-q">都在拆原理、都不爱解释，为什么一个修好就走、一个还没动手？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在什么时候停止思考：ISTP 拿到能用的解法就收手，INTP 要拿到能自洽的解释。</span></p>
+          <ul class="cmp-points">
+            <li>共享 Ti：都先问「这讲不讲得通」</li>
+            <li>输入不同：一个看实物反馈，一个铺可能性</li>
+            <li>停工标准：能用就行，还是必须自洽</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都以内倾思考为主导，都不接受“因为一直这样”，都喜欢自己琢磨而不是听人讲。都不喜欢被盯着做事，也都不擅长汇报过程。</p>
+              <p class="cmp-row"><b>关键差异：</b>辅助功能一个是外向实感、一个是外向直觉。ISTP 必须接触真实的东西，靠手感和反馈逼近答案，问题解决就停；INTP 会对原理本身感兴趣，即使已经能用，还想知道为什么能、换个条件还灵不灵。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>程序跑不通。ISTP 直接加日志、改参数、换环境试，直到跑通，然后收工；INTP 会想搞清楚这个错误的类型为什么会出现在这里，翻源码、建一套解释，跑通之后还要再验证一遍自己的理解。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ISTP</th><th scope="col">INTP</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ISTP">Ti（内倾思考）</td><td data-label="INTP">Ti（内倾思考）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ISTP">Se（外倾实感）</td><td data-label="INTP">Ne（外倾直觉）</td></tr>
+                  <tr><th scope="row">停止时机</th><td data-label="ISTP">能用就停</td><td data-label="INTP">想通才停</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ISTP">被当成「不深究」</td><td data-label="INTP">被当成「只说不做」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">02</span>
+          <span class="cmp-main"><span class="cmp-badge">ISTP × ESTP</span><span class="cmp-q">都在现场反应快、都爱动手，谁在想、谁在冲？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在动手之前有没有一个判断：ISTP 先判断再动，ESTP 先动起来再判断。</span></p>
+          <ul class="cmp-points">
+            <li>共享外倾实感与内倾思考</li>
+            <li>顺序相反：一个判断在前，一个行动在前</li>
+            <li>社交电量：一个需要独处回血，一个越热闹越活</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都能在混乱里迅速找到抓手，都不怕上手试，都讨厌纸上谈兵。反应速度和现场感都很强，也都容易觉得会议是浪费时间。</p>
+              <p class="cmp-row"><b>关键差异：</b>主导功能一个是内倾思考、一个是外倾实感。ISTP 先在内部判断这件事怎么做才对，再选择动作，动作少但准；ESTP 先把身体投进去，在反馈中校正，动作多、试得快。ISTP 抽离，ESTP 投入。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>一群人要临时解决一个现场故障。ESTP 已经蹲下去开始拆，边拆边喊要工具；ISTP 站在旁边看了一分钟，找到关键那一步，然后只做一个动作。事后 ESTP 说过程多刺激，ISTP 说没什么好说的。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ISTP</th><th scope="col">ESTP</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ISTP">Ti（内倾思考）</td><td data-label="ESTP">Se（外倾实感）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ISTP">Se（外倾实感）</td><td data-label="ESTP">Ti（内倾思考）</td></tr>
+                  <tr><th scope="row">行动节奏</th><td data-label="ISTP">少而准</td><td data-label="ESTP">多而快</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ISTP">被当成「慢」</td><td data-label="ESTP">被当成「莽」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">03</span>
+          <span class="cmp-main"><span class="cmp-badge">ISTP × ISTJ</span><span class="cmp-q">都务实、都不爱废话、都愿意自己搞定，怎么区分？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在依据什么解决问题：比照标准和记录的是 ISTJ，只认可行得通的现场逻辑的是 ISTP。</span></p>
+          <ul class="cmp-points">
+            <li>都内向、都务实、都不喜欢空谈</li>
+            <li>一个维护流程，一个绕开流程</li>
+            <li>对记录：一个留档，一个嫌麻烦</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组话都不多，都更愿意直接做事而不是讨论，都能长时间独自处理具体问题。对形式感和表态都没什么兴趣。</p>
+              <p class="cmp-row"><b>关键差异：</b>主导功能一个是向内实感、一个是内倾思考。ISTJ 相信被验证过的规程和经验，做完会补文档，让下次可复用；ISTP 相信当下的判断，哪条路能通就走哪条，做完就算了。ISTJ 的可靠来自一致，ISTP 的可靠来自有效。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>同一台设备反复出故障。ISTJ 会查维修记录、按规程排查，把这次的异常写进台账；ISTP 会觉得反复故障说明设计本身有问题，直接拆到根因，修完可能一句都没留下。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ISTP</th><th scope="col">ISTJ</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ISTP">Ti（内倾思考）</td><td data-label="ISTJ">Si（内倾实感）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ISTP">Se（外倾实感）</td><td data-label="ISTJ">Te（外倾思考）</td></tr>
+                  <tr><th scope="row">对记录</th><td data-label="ISTP">懒得写</td><td data-label="ISTJ">必须补上</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ISTP">被当成「不守规矩」</td><td data-label="ISTJ">被当成「死板」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+    </section>
+<section class="sec">
       <h2 class="sec-title">与 ISTP 型相处的三条提示</h2>
       <div class="card"><ul class="feature-list"><li>与 ISTP 相处：给他独处与动手的时间，他的关心通常以行动出现</li><li>沟通方式：直接说明诉求，别用暗示与试探，他会更愿意配合</li><li>发生矛盾：给他冷静空间，但约定一个明确的时间再谈，避免他直接消失</li></ul></div>
     </section>

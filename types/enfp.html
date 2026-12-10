@@ -183,6 +183,81 @@ footer a{color:var(--md-primary);font-weight:500}
 @media (max-width:760px){
   .ad-type-box{max-width:100%}
 }
+/* === 相邻类型区分（ADHD 友好版） === */
+.cmp-intro{margin:0 0 20px;color:var(--md-on-surface-variant);line-height:1.8;max-width:66ch}
+.cmp-detail{margin-bottom:16px;border-radius:var(--radius);background:var(--md-surface);
+  box-shadow:var(--elev-1);overflow:hidden;scroll-margin-top:84px}
+.cmp-detail:last-child{margin-bottom:0}
+.cmp-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;
+  gap:14px;align-items:start;padding:18px 20px;transition:background .18s ease}
+.cmp-summary::-webkit-details-marker{display:none}
+.cmp-summary:hover{background:var(--md-tonal-bg)}
+.cmp-summary:focus-visible{outline:2px solid var(--md-primary);outline-offset:-2px}
+.cmp-num{font-size:12.5px;font-weight:700;color:var(--md-secondary);letter-spacing:.08em;
+  font-variant-numeric:tabular-nums;padding-top:3px}
+.cmp-main{display:flex;flex-direction:column;gap:7px;min-width:0}
+.cmp-badge{align-self:flex-start;background:var(--md-primary);color:var(--md-on-primary);
+  border-radius:var(--radius-pill);padding:3px 11px;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.cmp-q{font-size:16.5px;font-weight:700;line-height:1.5;color:var(--md-on-surface)}
+.cmp-hint{font-size:13px;color:var(--md-on-surface-variant)}
+.cmp-arrow{flex:0 0 auto;width:8px;height:8px;margin:10px 2px 0 0;
+  border-right:2px solid var(--md-secondary);border-bottom:2px solid var(--md-secondary);
+  transform:rotate(45deg);transition:transform .18s ease}
+details[open]>.cmp-summary .cmp-arrow{transform:rotate(225deg)}
+details[open]>.cmp-summary{border-bottom:1px solid var(--md-outline-variant);cursor:default}
+details[open]>.cmp-summary .cmp-hint{display:none}
+details[open]>.cmp-summary:hover{background:transparent}
+.cmp-body{padding:18px 20px 20px}
+.cmp-tldr{display:flex;gap:10px;align-items:flex-start;margin:0 0 4px;
+  background:var(--md-primary-container);color:var(--md-on-primary-container);
+  border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.72;max-width:none}
+.cmp-tag{flex:0 0 auto;margin-top:3px;border-radius:var(--radius-pill);
+  background:var(--md-on-primary-container);color:var(--md-primary-container);
+  font-size:11.5px;font-weight:700;padding:2px 8px;letter-spacing:.04em}
+.cmp-points{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;max-width:66ch}
+.cmp-points li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.78}
+.cmp-points li::before{content:"";position:absolute;left:2px;top:.66em;width:7px;height:7px;
+  border-radius:50%;background:var(--md-primary)}
+.cmp-sub{margin-top:16px;padding-top:14px;border-top:1px dashed var(--md-outline-variant)}
+.cmp-subsummary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  font-size:14.5px;font-weight:600;color:var(--md-primary);line-height:1.6}
+.cmp-subsummary::-webkit-details-marker{display:none}
+.cmp-subsummary::before{content:"＋";font-weight:700}
+details[open]>.cmp-subsummary::before{content:"－"}
+.cmp-subsummary:hover{text-decoration:underline;text-underline-offset:3px}
+.cmp-subbody{padding-top:14px}
+.cmp-row{margin:0 0 12px;font-size:15.5px;line-height:1.88;max-width:66ch}
+.cmp-row b{color:var(--md-primary)}
+.cmp-row:last-of-type{margin-bottom:0}
+.cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0 0}
+.cmp-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:440px}
+.cmp-table th,.cmp-table td{padding:10px 12px;text-align:left;vertical-align:top;
+  line-height:1.7;border-bottom:1px solid var(--md-outline-variant)}
+.cmp-table thead th{background:var(--md-surface-container-low);color:var(--md-on-surface);
+  font-weight:700;font-size:13.5px;letter-spacing:.02em}
+.cmp-table tbody th{font-weight:600;color:var(--md-on-surface-variant);white-space:nowrap;width:30%}
+.cmp-table tbody tr:nth-child(even){background:var(--md-tonal-bg)}
+.cmp-table tbody tr:last-child th,.cmp-table tbody tr:last-child td{border-bottom:none}
+@media (max-width:760px){
+  .cmp-summary{padding:16px;gap:10px}
+  .cmp-q{font-size:15.5px}
+  .cmp-badge{font-size:12px;padding:3px 10px}
+  .cmp-hint{font-size:12.5px}
+  .cmp-body{padding:16px 16px 18px}
+  .cmp-tldr{font-size:15px;padding:11px 12px}
+  .cmp-points li{font-size:15px}
+  .cmp-row{font-size:15px}
+  .cmp-wrap{overflow-x:visible}
+  .cmp-table{min-width:0;display:block;font-size:14.5px}
+  .cmp-table thead{display:none}
+  .cmp-table tbody{display:block}
+  .cmp-table tbody tr{display:block;padding:.15rem 0 .55rem;border-bottom:1px solid var(--md-outline-variant)}
+  .cmp-table tbody tr:nth-child(even){background:transparent}
+  .cmp-table tbody tr:last-child{border-bottom:none;padding-bottom:0}
+  .cmp-table tbody th{display:block;width:auto;white-space:normal;padding:.55rem 0 .15rem;border:none}
+  .cmp-table tbody td{display:block;padding:.14rem 0;border:none}
+  .cmp-table tbody td::before{content:attr(data-label) "：";font-weight:600;color:var(--md-on-surface-variant)}
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://3310zx.github.io/mbti-test/types/enfp.html", "name": "ENFP 竞选者型人格 - 认知功能栈·性格特征·代表人物 | MBTI 认知功能测试", "url": "https://3310zx.github.io/mbti-test/types/enfp.html", "inLanguage": "zh-CN", "isPartOf": {"@id": "https://3310zx.github.io/mbti-test/#website"}}</script>
@@ -347,6 +422,106 @@ footer a{color:var(--md-primary);font-weight:500}
       <div class="card"><ul class="feature-list"><li>“花心不专一”——热情外放不等于不忠诚，他投入时会极其认真</li><li>“不靠谱”——他对承诺与兴趣的表述需要区分，前者他很在意兑现</li><li>“永远乐观”——他也会低落，只是不习惯在人前展示</li><li>“话多肤浅”——问得够深，你会发现他对意义与人的洞察远超表面</li></ul></div>
     </section>
 
+                <section class="sec">
+      <h2 class="sec-title">ENFP 与相邻类型有什么区别</h2>
+      <p class="cmp-intro">ENFP 最容易被三种方式认错：和 INFP 混成“内向版的自己”，和 ENTP 混成“爱辩论的玩伴”，和 ENFJ 混成“热情的组织者”。三组差别集中在判断依据是价值还是逻辑，以及愿不愿意把事情定下来。</p>
+      <details class="cmp-detail" open>
+        <summary class="cmp-summary">
+          <span class="cmp-num">01</span>
+          <span class="cmp-main"><span class="cmp-badge">ENFP × INFP</span><span class="cmp-q">同样重视真实，为什么我起得快、他起得慢？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>热情起得快、也容易被下一个想法带走的是 ENFP；起得慢、但很久不熄的是 INFP。</span></p>
+          <ul class="cmp-points">
+            <li>共享 Ne 与 Fi，都厌模板、都在意意义</li>
+            <li>顺序不同：一个先向外点火，一个先向内确认</li>
+            <li>续航：靠新鲜感，还是靠信念</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两者共享 Ne 与 Fi，都对新鲜的可能兴奋，都讨厌被规定、被评价、被塞进模板；都对人本身有兴趣，能听出别人话里没说出口的部分；都在意事情的意义，做不下去纯粹因为“没意义”的重复工作。</p>
+              <p class="cmp-row"><b>关键差异：</b>顺序不同。ENFP 主导 Ne，先向外探索、被讨论和新场景点燃，再回头用 Fi 判断这值不值得继续；INFP 主导 Fi，先在心里确认价值，再决定要不要向外展开。表现出来：ENFP 起势快、表达多、切换也快；INFP 起势慢、说得少，但持续时间长。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>一个刚起步的新项目。ENFP 会马上去找人聊、拉人一起做、把气氛做起来，第一周就能推出好几个版本；INFP 会安静酝酿很久，几乎不对外说，但一旦认定，几年都在做同一件事。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ENFP</th><th scope="col">INFP</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ENFP">Ne（外倾直觉）</td><td data-label="INFP">Fi（内倾情感）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ENFP">Fi：判断值不值得</td><td data-label="INFP">Ne：在价值内部展开可能</td></tr>
+                  <tr><th scope="row">压力下先崩的地方</th><td data-label="ENFP">承诺过多，同时开太多线</td><td data-label="INFP">关闭自己，陷入自我怀疑</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ENFP">被看成三分钟热度</td><td data-label="INFP">被看成冷淡、玻璃心</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">02</span>
+          <span class="cmp-main"><span class="cmp-badge">ENFP × ENTP</span><span class="cmp-q">都想法多、都爱辩论，凭什么说我们不同？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>为了好玩站到反方、被反驳反而高兴的是 ENTP；一旦价值被触到就认真起来的是 ENFP。</span></p>
+          <ul class="cmp-points">
+            <li>都由 Ne 主导，想法多、反应快</li>
+            <li>判断依据：Fi 看重不重要，Ti 看站不站得住</li>
+            <li>争论：一个会被伤到，一个越辩越兴奋</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两者都由 Ne 主导，思路快、联想多、讨厌重复，能同时接住好几条线；都喜欢和人碰撞想法，说话都带跳跃感；都不太擅长在既定流程里按部就班，也都会在收尾阶段感到疲惫。</p>
+              <p class="cmp-row"><b>关键差异：</b>第二功能不同。ENFP 用 Fi 判断，标准是“这对我来说重要吗、这真不真实”，立场被冒犯会真的受伤；ENTP 用 Ti 判断，标准是“这逻辑站不站得住、有没有意思”，可以为了推演而站在自己并不认同的一边，且不觉得这是欺骗。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>一场关于某个敏感话题的争论。ENTP 会故意站到反方，看这个论证能走多远，越辩越兴奋，被反驳反而高兴；ENFP 一旦感到对方真正在贬低某群人或某个人的处境，就会从“玩”切到“认真”，甚至直接退出这场对话。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ENFP</th><th scope="col">ENTP</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ENFP">Ne（外倾直觉）</td><td data-label="ENTP">Ne（外倾直觉）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ENFP">Fi：标准是重要与真实</td><td data-label="ENTP">Ti：标准是逻辑与自洽</td></tr>
+                  <tr><th scope="row">压力下先崩的地方</th><td data-label="ENFP">情绪化，方向感消失</td><td data-label="ENTP">诡辩，故意抬杠，把讨论变成游戏</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ENFP">被看成情绪化、不靠谱</td><td data-label="ENTP">被看成冷嘲、爱较真</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">03</span>
+          <span class="cmp-main"><span class="cmp-badge">ENFP × ENFJ</span><span class="cmp-q">都是人群里的发动机，谁在点火、谁在收口？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>负责点燃、让所有人相信这事能成的是 ENFP，负责排座次、落到日历上的是 ENFJ。</span></p>
+          <ul class="cmp-points">
+            <li>都外向、都对人敏感、都容易答应太多</li>
+            <li>一个要空间，一个要秩序</li>
+            <li>分工：一个点火，一个收口</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两者都外向、对人敏感，都想让事情变好，也都能带动气氛；都容易答应太多，把别人的事揽到自己身上；都在意群体里每个人的感受，不会只顾自己。</p>
+              <p class="cmp-row"><b>关键差异：</b>ENFP 是感知型，用 Ne 看开放的可能，不愿过早把事定死，怕失去别的选择；ENFJ 是判断型，用 Fe 与 Ni 把可能落实成计划，并照顾到每个人在其中的位置。一个要空间，一个要秩序，落到合作里常常是互补也会互相烦。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>一起组织一场活动。ENFP 负责起头和创意，“我们搞点有意思的东西”，说得大家都很兴奋，但细节容易散；ENFJ 会把这些创意转成时间表、分工和责任人，同时留意谁被冷落，把人都安到合适的位置上。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ENFP</th><th scope="col">ENFJ</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ENFP">Ne（外倾直觉）</td><td data-label="ENFJ">Fe（外倾情感）</td></tr>
+                  <tr><th scope="row">对计划的态度</th><td data-label="ENFP">讨厌过早锁定，要留出口</td><td data-label="ENFJ">需要确定安排，否则不安</td></tr>
+                  <tr><th scope="row">压力下先崩的地方</th><td data-label="ENFP">拖延、逃避承诺、突然消失</td><td data-label="ENFJ">过度操办别人的事，把自己耗尽</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ENFP">被看成不靠谱、三分钟热度</td><td data-label="ENFJ">被看成爱管人、操心过头</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+    </section>
     <section class="sec">
       <h2 class="sec-title">与 ENFP 型相处的三条提示</h2>
       <div class="card"><ul class="feature-list"><li>与 ENFP 相处：接住他的热情，也帮他一起把想法收尾落地</li><li>相处方式：定期安排深度对话，重复的日常会让他怀疑关系是否降温</li><li>关系维护：温和地指出他的失约，这比冷处理更能让他回到承诺里</li></ul></div>

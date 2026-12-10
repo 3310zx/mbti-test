@@ -183,6 +183,81 @@ footer a{color:var(--md-primary);font-weight:500}
 @media (max-width:760px){
   .ad-type-box{max-width:100%}
 }
+/* === 相邻类型区分（ADHD 友好版） === */
+.cmp-intro{margin:0 0 20px;color:var(--md-on-surface-variant);line-height:1.8;max-width:66ch}
+.cmp-detail{margin-bottom:16px;border-radius:var(--radius);background:var(--md-surface);
+  box-shadow:var(--elev-1);overflow:hidden;scroll-margin-top:84px}
+.cmp-detail:last-child{margin-bottom:0}
+.cmp-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;
+  gap:14px;align-items:start;padding:18px 20px;transition:background .18s ease}
+.cmp-summary::-webkit-details-marker{display:none}
+.cmp-summary:hover{background:var(--md-tonal-bg)}
+.cmp-summary:focus-visible{outline:2px solid var(--md-primary);outline-offset:-2px}
+.cmp-num{font-size:12.5px;font-weight:700;color:var(--md-secondary);letter-spacing:.08em;
+  font-variant-numeric:tabular-nums;padding-top:3px}
+.cmp-main{display:flex;flex-direction:column;gap:7px;min-width:0}
+.cmp-badge{align-self:flex-start;background:var(--md-primary);color:var(--md-on-primary);
+  border-radius:var(--radius-pill);padding:3px 11px;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.cmp-q{font-size:16.5px;font-weight:700;line-height:1.5;color:var(--md-on-surface)}
+.cmp-hint{font-size:13px;color:var(--md-on-surface-variant)}
+.cmp-arrow{flex:0 0 auto;width:8px;height:8px;margin:10px 2px 0 0;
+  border-right:2px solid var(--md-secondary);border-bottom:2px solid var(--md-secondary);
+  transform:rotate(45deg);transition:transform .18s ease}
+details[open]>.cmp-summary .cmp-arrow{transform:rotate(225deg)}
+details[open]>.cmp-summary{border-bottom:1px solid var(--md-outline-variant);cursor:default}
+details[open]>.cmp-summary .cmp-hint{display:none}
+details[open]>.cmp-summary:hover{background:transparent}
+.cmp-body{padding:18px 20px 20px}
+.cmp-tldr{display:flex;gap:10px;align-items:flex-start;margin:0 0 4px;
+  background:var(--md-primary-container);color:var(--md-on-primary-container);
+  border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.72;max-width:none}
+.cmp-tag{flex:0 0 auto;margin-top:3px;border-radius:var(--radius-pill);
+  background:var(--md-on-primary-container);color:var(--md-primary-container);
+  font-size:11.5px;font-weight:700;padding:2px 8px;letter-spacing:.04em}
+.cmp-points{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;max-width:66ch}
+.cmp-points li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.78}
+.cmp-points li::before{content:"";position:absolute;left:2px;top:.66em;width:7px;height:7px;
+  border-radius:50%;background:var(--md-primary)}
+.cmp-sub{margin-top:16px;padding-top:14px;border-top:1px dashed var(--md-outline-variant)}
+.cmp-subsummary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  font-size:14.5px;font-weight:600;color:var(--md-primary);line-height:1.6}
+.cmp-subsummary::-webkit-details-marker{display:none}
+.cmp-subsummary::before{content:"＋";font-weight:700}
+details[open]>.cmp-subsummary::before{content:"－"}
+.cmp-subsummary:hover{text-decoration:underline;text-underline-offset:3px}
+.cmp-subbody{padding-top:14px}
+.cmp-row{margin:0 0 12px;font-size:15.5px;line-height:1.88;max-width:66ch}
+.cmp-row b{color:var(--md-primary)}
+.cmp-row:last-of-type{margin-bottom:0}
+.cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0 0}
+.cmp-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:440px}
+.cmp-table th,.cmp-table td{padding:10px 12px;text-align:left;vertical-align:top;
+  line-height:1.7;border-bottom:1px solid var(--md-outline-variant)}
+.cmp-table thead th{background:var(--md-surface-container-low);color:var(--md-on-surface);
+  font-weight:700;font-size:13.5px;letter-spacing:.02em}
+.cmp-table tbody th{font-weight:600;color:var(--md-on-surface-variant);white-space:nowrap;width:30%}
+.cmp-table tbody tr:nth-child(even){background:var(--md-tonal-bg)}
+.cmp-table tbody tr:last-child th,.cmp-table tbody tr:last-child td{border-bottom:none}
+@media (max-width:760px){
+  .cmp-summary{padding:16px;gap:10px}
+  .cmp-q{font-size:15.5px}
+  .cmp-badge{font-size:12px;padding:3px 10px}
+  .cmp-hint{font-size:12.5px}
+  .cmp-body{padding:16px 16px 18px}
+  .cmp-tldr{font-size:15px;padding:11px 12px}
+  .cmp-points li{font-size:15px}
+  .cmp-row{font-size:15px}
+  .cmp-wrap{overflow-x:visible}
+  .cmp-table{min-width:0;display:block;font-size:14.5px}
+  .cmp-table thead{display:none}
+  .cmp-table tbody{display:block}
+  .cmp-table tbody tr{display:block;padding:.15rem 0 .55rem;border-bottom:1px solid var(--md-outline-variant)}
+  .cmp-table tbody tr:nth-child(even){background:transparent}
+  .cmp-table tbody tr:last-child{border-bottom:none;padding-bottom:0}
+  .cmp-table tbody th{display:block;width:auto;white-space:normal;padding:.55rem 0 .15rem;border:none}
+  .cmp-table tbody td{display:block;padding:.14rem 0;border:none}
+  .cmp-table tbody td::before{content:attr(data-label) "：";font-weight:600;color:var(--md-on-surface-variant)}
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://3310zx.github.io/mbti-test/types/enfj.html", "name": "ENFJ 主人公型人格 - 认知功能栈·性格特征·代表人物 | MBTI 认知功能测试", "url": "https://3310zx.github.io/mbti-test/types/enfj.html", "inLanguage": "zh-CN", "isPartOf": {"@id": "https://3310zx.github.io/mbti-test/#website"}}</script>
@@ -347,7 +422,107 @@ footer a{color:var(--md-primary);font-weight:500}
       <div class="card"><ul class="feature-list"><li>“虚伪爱管闲事”——Fe 主导是真实的共情，他确实会因为别人的难处而坐立不安</li><li>“没有主见”——他优先群体一致，但核心价值一旦被触碰会异常坚定</li><li>“控制欲强”——那是责任感的副作用，他担心事情没人管会出问题</li><li>“永远充满能量”——他也会耗竭，只是习惯在别人面前维持状态</li></ul></div>
     </section>
 
-    <section class="sec">
+        <section class="sec">
+      <h2 class="sec-title">ENFJ 与相邻类型有什么区别</h2>
+      <p class="cmp-intro">ENFJ 常被三类人混淆：ESFJ 同样对人敏感、同样爱张罗，ENFP 同样热情、同样容易被吸引，ENTJ 同样能主导一群人、同样站在前面。分界在于判断依据是具体经验还是人际走向，动力来自点燃一个人还是推动一群人，以及说服人靠价值还是靠必要。</p>
+      <details class="cmp-detail" open>
+        <summary class="cmp-summary">
+          <span class="cmp-num">01</span>
+          <span class="cmp-main"><span class="cmp-badge">ENFJ × ESFJ</span><span class="cmp-q">都对人特别敏感、都爱张罗，差在哪一步？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在判断依据：按大家一直以来的做法是 ESFJ，按这群人此刻该往哪走是 ENFJ。</span></p>
+          <ul class="cmp-points">
+            <li>共享外倾情感：先感知别人的情绪和需要</li>
+            <li>信息来源：一个靠具体经验，一个靠人际走向</li>
+            <li>影响方式：一个照顾当下，一个引导方向</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都把关系的温度当成正事，都能在别人开口前察觉到不对，都愿意为群体的和睦多做一些没人看见的事。</p>
+              <p class="cmp-row"><b>关键差异：</b>感知功能一个向内实感、一个向内直觉。ESFJ 依赖被验证过的做法和具体的照顾，稳定、周到、记得住每个人的习惯；ENFJ 更关注这群人往哪走、谁还没被看见，会为了一个更远的目标调整当下安排。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>团队来了个明显融不进去的新人。ESFJ 会主动安排具体的事——拉他进饭局、告诉他流程、提醒他谁在意什么；ENFJ 会先看这个人在团队里能补上什么位置，再创造一个让他被需要的机会。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ENFJ</th><th scope="col">ESFJ</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ENFJ">Fe（外倾情感）</td><td data-label="ESFJ">Fe（外倾情感）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ENFJ">Ni（内倾直觉）</td><td data-label="ESFJ">Si（内倾实感）</td></tr>
+                  <tr><th scope="row">关心方式</th><td data-label="ENFJ">指方向、给意义</td><td data-label="ESFJ">照顾细节、维持稳定</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ENFJ">被当成「太理想」</td><td data-label="ESFJ">被当成「太琐碎」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">02</span>
+          <span class="cmp-main"><span class="cmp-badge">ENFJ × ENFP</span><span class="cmp-q">都热情、都容易被人吸引，谁是发动机、谁是连接器？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在要不要推动一群人：ENFP 想点燃一个人，ENFJ 想让一群人动起来。</span></p>
+          <ul class="cmp-points">
+            <li>都外倾、都对人敏感、都容易被情绪带动</li>
+            <li>判断依据：内在价值，还是群体共识</li>
+            <li>续航方式：靠新鲜感，还是靠关系</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都对人真心感兴趣，都能在短时间里让人放松，都容易答应太多事。都不喜欢冷场，也都不擅长长期对着表格。</p>
+              <p class="cmp-row"><b>关键差异：</b>一个以外倾直觉为主导、一个以外倾情感为主导。ENFP 的出发点是“这件事对我有没有意义”，靠不断发现新可能保持热度；ENFJ 的出发点是“这群人需要什么”，靠关系的推进维持动力。ENFP 点燃个体，ENFJ 组织群体。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>一个想法想找人一起做。ENFP 找那个最容易被说动的人，一晚上聊到兴奋，先把火点着再说细节；ENFJ 会先摸清谁能出什么、谁会被谁影响，然后组一个局，让这件事看起来是大家一起想做的。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ENFJ</th><th scope="col">ENFP</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ENFJ">Fe（外倾情感）</td><td data-label="ENFP">Ne（外倾直觉）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ENFJ">Ni（内倾直觉）</td><td data-label="ENFP">Fi（内倾情感）</td></tr>
+                  <tr><th scope="row">动力来源</th><td data-label="ENFJ">关系被推进</td><td data-label="ENFP">意义被点燃</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ENFJ">被当成「在管人」</td><td data-label="ENFP">被当成「三分钟热度」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">03</span>
+          <span class="cmp-main"><span class="cmp-badge">ENFJ × ENTJ</span><span class="cmp-q">都能带动一群人，为什么一个让人愿意跟、一个让人不敢不跟？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在推动时先处理什么：先处理关系的是 ENFJ，先处理路径的是 ENTJ。</span></p>
+          <ul class="cmp-points">
+            <li>都外倾、都主导、都能在混乱里定方向</li>
+            <li>判断依据：人的承受度，还是事的可行性</li>
+            <li>被反对时：先修关系，还是先推决定</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都不怕站在前面，都能快速判断局势，都愿意为结果承担压力。也都不喜欢长时间没有结论的讨论。</p>
+              <p class="cmp-row"><b>关键差异：</b>主导功能一个是对外情感、一个是对外思考。ENFJ 的判断里天然带着“大家能不能接受”，会先把人拢齐再推进；ENTJ 的判断里天然带着“这样跑不跑得通”，先把路径定死再处理情绪。前者容易被当成会做人，后者容易被当成不讲情面。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>要砍掉一个大家做了很久的项目。ENTJ 直接讲数据、讲资源、讲替代方案，要求这周内切换；ENFJ 会先单独和关键的人聊，把“被否掉”翻译成“换个方式继续”，再在公开场合把决定说成共同的调整。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ENFJ</th><th scope="col">ENTJ</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ENFJ">Fe（外倾情感）</td><td data-label="ENTJ">Te（外倾思考）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ENFJ">Ni（内倾直觉）</td><td data-label="ENTJ">Ni（内倾直觉）</td></tr>
+                  <tr><th scope="row">权威来源</th><td data-label="ENFJ">被信任</td><td data-label="ENTJ">被需要</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ENFJ">被当成「讨好」</td><td data-label="ENTJ">被当成「冷硬」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+    </section>
+<section class="sec">
       <h2 class="sec-title">与 ENFJ 型相处的三条提示</h2>
       <div class="card"><ul class="feature-list"><li>与 ENFJ 相处：明确说出你需要什么，他会尽全力配合</li><li>相处方式：也主动照顾他的情绪，他很少展示自己的疲惫与需要</li><li>关系维护：给关系一点沉默和冲突的空间，不必事事圆满，他会更放松</li></ul></div>
     </section>

@@ -183,6 +183,81 @@ footer a{color:var(--md-primary);font-weight:500}
 @media (max-width:760px){
   .ad-type-box{max-width:100%}
 }
+/* === 相邻类型区分（ADHD 友好版） === */
+.cmp-intro{margin:0 0 20px;color:var(--md-on-surface-variant);line-height:1.8;max-width:66ch}
+.cmp-detail{margin-bottom:16px;border-radius:var(--radius);background:var(--md-surface);
+  box-shadow:var(--elev-1);overflow:hidden;scroll-margin-top:84px}
+.cmp-detail:last-child{margin-bottom:0}
+.cmp-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;
+  gap:14px;align-items:start;padding:18px 20px;transition:background .18s ease}
+.cmp-summary::-webkit-details-marker{display:none}
+.cmp-summary:hover{background:var(--md-tonal-bg)}
+.cmp-summary:focus-visible{outline:2px solid var(--md-primary);outline-offset:-2px}
+.cmp-num{font-size:12.5px;font-weight:700;color:var(--md-secondary);letter-spacing:.08em;
+  font-variant-numeric:tabular-nums;padding-top:3px}
+.cmp-main{display:flex;flex-direction:column;gap:7px;min-width:0}
+.cmp-badge{align-self:flex-start;background:var(--md-primary);color:var(--md-on-primary);
+  border-radius:var(--radius-pill);padding:3px 11px;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.cmp-q{font-size:16.5px;font-weight:700;line-height:1.5;color:var(--md-on-surface)}
+.cmp-hint{font-size:13px;color:var(--md-on-surface-variant)}
+.cmp-arrow{flex:0 0 auto;width:8px;height:8px;margin:10px 2px 0 0;
+  border-right:2px solid var(--md-secondary);border-bottom:2px solid var(--md-secondary);
+  transform:rotate(45deg);transition:transform .18s ease}
+details[open]>.cmp-summary .cmp-arrow{transform:rotate(225deg)}
+details[open]>.cmp-summary{border-bottom:1px solid var(--md-outline-variant);cursor:default}
+details[open]>.cmp-summary .cmp-hint{display:none}
+details[open]>.cmp-summary:hover{background:transparent}
+.cmp-body{padding:18px 20px 20px}
+.cmp-tldr{display:flex;gap:10px;align-items:flex-start;margin:0 0 4px;
+  background:var(--md-primary-container);color:var(--md-on-primary-container);
+  border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.72;max-width:none}
+.cmp-tag{flex:0 0 auto;margin-top:3px;border-radius:var(--radius-pill);
+  background:var(--md-on-primary-container);color:var(--md-primary-container);
+  font-size:11.5px;font-weight:700;padding:2px 8px;letter-spacing:.04em}
+.cmp-points{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;max-width:66ch}
+.cmp-points li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.78}
+.cmp-points li::before{content:"";position:absolute;left:2px;top:.66em;width:7px;height:7px;
+  border-radius:50%;background:var(--md-primary)}
+.cmp-sub{margin-top:16px;padding-top:14px;border-top:1px dashed var(--md-outline-variant)}
+.cmp-subsummary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  font-size:14.5px;font-weight:600;color:var(--md-primary);line-height:1.6}
+.cmp-subsummary::-webkit-details-marker{display:none}
+.cmp-subsummary::before{content:"＋";font-weight:700}
+details[open]>.cmp-subsummary::before{content:"－"}
+.cmp-subsummary:hover{text-decoration:underline;text-underline-offset:3px}
+.cmp-subbody{padding-top:14px}
+.cmp-row{margin:0 0 12px;font-size:15.5px;line-height:1.88;max-width:66ch}
+.cmp-row b{color:var(--md-primary)}
+.cmp-row:last-of-type{margin-bottom:0}
+.cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0 0}
+.cmp-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:440px}
+.cmp-table th,.cmp-table td{padding:10px 12px;text-align:left;vertical-align:top;
+  line-height:1.7;border-bottom:1px solid var(--md-outline-variant)}
+.cmp-table thead th{background:var(--md-surface-container-low);color:var(--md-on-surface);
+  font-weight:700;font-size:13.5px;letter-spacing:.02em}
+.cmp-table tbody th{font-weight:600;color:var(--md-on-surface-variant);white-space:nowrap;width:30%}
+.cmp-table tbody tr:nth-child(even){background:var(--md-tonal-bg)}
+.cmp-table tbody tr:last-child th,.cmp-table tbody tr:last-child td{border-bottom:none}
+@media (max-width:760px){
+  .cmp-summary{padding:16px;gap:10px}
+  .cmp-q{font-size:15.5px}
+  .cmp-badge{font-size:12px;padding:3px 10px}
+  .cmp-hint{font-size:12.5px}
+  .cmp-body{padding:16px 16px 18px}
+  .cmp-tldr{font-size:15px;padding:11px 12px}
+  .cmp-points li{font-size:15px}
+  .cmp-row{font-size:15px}
+  .cmp-wrap{overflow-x:visible}
+  .cmp-table{min-width:0;display:block;font-size:14.5px}
+  .cmp-table thead{display:none}
+  .cmp-table tbody{display:block}
+  .cmp-table tbody tr{display:block;padding:.15rem 0 .55rem;border-bottom:1px solid var(--md-outline-variant)}
+  .cmp-table tbody tr:nth-child(even){background:transparent}
+  .cmp-table tbody tr:last-child{border-bottom:none;padding-bottom:0}
+  .cmp-table tbody th{display:block;width:auto;white-space:normal;padding:.55rem 0 .15rem;border:none}
+  .cmp-table tbody td{display:block;padding:.14rem 0;border:none}
+  .cmp-table tbody td::before{content:attr(data-label) "：";font-weight:600;color:var(--md-on-surface-variant)}
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://3310zx.github.io/mbti-test/types/esfj.html", "name": "ESFJ 执政官型人格 - 认知功能栈·性格特征·代表人物 | MBTI 认知功能测试", "url": "https://3310zx.github.io/mbti-test/types/esfj.html", "inLanguage": "zh-CN", "isPartOf": {"@id": "https://3310zx.github.io/mbti-test/#website"}}</script>
@@ -347,7 +422,107 @@ footer a{color:var(--md-primary);font-weight:500}
       <div class="card"><ul class="feature-list"><li>“爱打听别人私事”——他通过交流确认关系是否安好，本质是关心而非窥探</li><li>“讨好所有人”——他需要被喜欢，这也让他常常委屈自己去维持和气</li><li>“没有原则”——Fe 主导之下，他在群体利益与承诺上有明确且坚定的立场</li><li>“太情绪化”——他对氛围的敏感是能力，只是容易把别人的情绪揽到自己身上</li></ul></div>
     </section>
 
-    <section class="sec">
+        <section class="sec">
+      <h2 class="sec-title">ESFJ 与相邻类型有什么区别</h2>
+      <p class="cmp-intro">ESFJ 容易被三类人认错：ISFJ 同样会照顾人、同样把关系当正事，ESFP 同样热情、同样爱热闹、同样对人敏感，ESTJ 同样爱管事、同样维持秩序。分界在于判断依据是人的感受还是事的标准，关注的是群体氛围还是自己的真实感受，以及主动张罗时图的是关系还是流程。</p>
+      <details class="cmp-detail" open>
+        <summary class="cmp-summary">
+          <span class="cmp-num">01</span>
+          <span class="cmp-main"><span class="cmp-badge">ESFJ × ISFJ</span><span class="cmp-q">都会照顾人、都记得住细节，为什么一个在张罗、一个在兜底？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在谁先启动：先读气氛再把大家拢起来的是 ESFJ，先调出经验再安静补位的是 ISFJ。</span></p>
+          <ul class="cmp-points">
+            <li>前两位功能相同、顺序相反</li>
+            <li>一个向外组织，一个向内记住</li>
+            <li>被需要时：一个立刻出面，一个默默做好</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都把别人的情绪当正事，都愿意为群体的和睦做没人看见的事，也都不喜欢正面冲突。都很容易答应太多。</p>
+              <p class="cmp-row"><b>关键差异：</b>功能顺序反过来。ESFJ 的情感在前，先感知气氛和需要，再去找做法，主动、外显、爱组织；ISFJ 的实感在前，先调出以前的经验和细节，再考虑人的感受，安静、具体、记得住。前者让场面热起来，后者让每个人被接住。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>部门来了新同事。ESFJ 当天就拉他进各种群，安排午饭、介绍人、把场子热起来；ISFJ 记得他第一天说过不喝咖啡，之后每次订饮品都自动跳过他那一杯，但从没提过这件事。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ESFJ</th><th scope="col">ISFJ</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ESFJ">Fe（外倾情感）</td><td data-label="ISFJ">Si（内倾实感）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ESFJ">Si（内倾实感）</td><td data-label="ISFJ">Fe（外倾情感）</td></tr>
+                  <tr><th scope="row">关心方式</th><td data-label="ESFJ">主动张罗、拉气氛</td><td data-label="ISFJ">安静兜底、记细节</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ESFJ">被当成「太爱管」</td><td data-label="ISFJ">被当成「太被动」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">02</span>
+          <span class="cmp-main"><span class="cmp-badge">ESFJ × ESFP</span><span class="cmp-q">都热情、都爱热闹、都能把气氛带起来，差在哪一步？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在热闹的目的：为了让这群人处得好的是 ESFJ，为了自己此刻尽兴的是 ESFP。</span></p>
+          <ul class="cmp-points">
+            <li>都外倾、都对具体的人和场面敏感</li>
+            <li>关注点：一个看关系稳不稳，一个看自己爽不爽</li>
+            <li>张罗之后：一个收尾，一个撤场</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都靠现场感运作，都容易被人喜欢，都能在第一句话里把距离拉近。都不喜欢冷场，也都不太擅长长时间独处。</p>
+              <p class="cmp-row"><b>关键差异：</b>判断功能一个是外倾情感、一个是内倾情感。ESFJ 的准则是“大家在一起舒不舒服”，会主动维护秩序、记住每个人的位置；ESFP 的准则是“我此刻有没有真的投入”，更在意体验本身，不太愿意为了和气勉强自己。前者是组织者，后者是气氛本身。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>一次聚会出现尴尬的沉默。ESFJ 立刻找话题、把人两两接上，确保没人被落在外面；ESFP 直接提议换个地方、玩点更带劲的，把尴尬用行动盖过去，玩到一半可能自己先跑去别处了。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ESFJ</th><th scope="col">ESFP</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ESFJ">Fe（外倾情感）</td><td data-label="ESFP">Se（外倾实感）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ESFJ">Si（内倾实感）</td><td data-label="ESFP">Fi（内倾情感）</td></tr>
+                  <tr><th scope="row">在群体里</th><td data-label="ESFJ">维护关系的人</td><td data-label="ESFP">点燃气氛的人</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ESFJ">被当成「太在意别人看法」</td><td data-label="ESFP">被当成「不够靠谱」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">03</span>
+          <span class="cmp-main"><span class="cmp-badge">ESFJ × ESTJ</span><span class="cmp-q">都爱管事、都在维持秩序，凭什么说我们不是一类？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在管的是人还是事：为了让关系不出问题而管的是 ESFJ，为了让流程不出错而管的是 ESTJ。</span></p>
+          <ul class="cmp-points">
+            <li>都外倾、都主动、都不怕出面</li>
+            <li>依据不同：一个看感受，一个看标准</li>
+            <li>被违反时：一个觉得被冒犯，一个觉得不合规</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都不喜欢混乱，都会主动把散着的事情归到一起，都能在没人负责时站出来。说话直接，行动也快。</p>
+              <p class="cmp-row"><b>关键差异：</b>主导功能一个是对外情感、一个是对外思考。ESFJ 在意的是大家有没有被照顾到、气氛有没有维持住，规则是为人服务的；ESTJ 在意的是标准有没有被执行、责任有没有落到人，人是被组织进规则的。同样纠正一件事，一个说“这样大家会不舒服”，一个说“这样不合流程”。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>有人在群里公开抱怨分工不公。ESFJ 会先私下安抚两边，再在群里把话往圆处说，避免任何一方难堪；ESTJ 会直接把分工依据和标准贴出来，逐条说明谁负责什么，该调整就调整。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ESFJ</th><th scope="col">ESTJ</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ESFJ">Fe（外倾情感）</td><td data-label="ESTJ">Te（外倾思考）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ESFJ">Si（内倾实感）</td><td data-label="ESTJ">Si（内倾实感）</td></tr>
+                  <tr><th scope="row">纠正方式</th><td data-label="ESFJ">先护关系再修事</td><td data-label="ESTJ">先修流程再谈感受</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ESFJ">被当成「和稀泥」</td><td data-label="ESTJ">被当成「不近人情」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+    </section>
+<section class="sec">
       <h2 class="sec-title">与 ESFJ 型相处的三条提示</h2>
       <div class="card"><ul class="feature-list"><li>与 ESFJ 相处：回应他的关心与安排，被忽略时他最受伤</li><li>沟通方式：直说需求而不是让他猜，他会很乐意配合</li><li>关系维护：帮他分担一些人情上的操心，他也需要有人替他撑一下</li></ul></div>
     </section>

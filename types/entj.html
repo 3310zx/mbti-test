@@ -183,6 +183,81 @@ footer a{color:var(--md-primary);font-weight:500}
 @media (max-width:760px){
   .ad-type-box{max-width:100%}
 }
+/* === 相邻类型区分（ADHD 友好版） === */
+.cmp-intro{margin:0 0 20px;color:var(--md-on-surface-variant);line-height:1.8;max-width:66ch}
+.cmp-detail{margin-bottom:16px;border-radius:var(--radius);background:var(--md-surface);
+  box-shadow:var(--elev-1);overflow:hidden;scroll-margin-top:84px}
+.cmp-detail:last-child{margin-bottom:0}
+.cmp-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;
+  gap:14px;align-items:start;padding:18px 20px;transition:background .18s ease}
+.cmp-summary::-webkit-details-marker{display:none}
+.cmp-summary:hover{background:var(--md-tonal-bg)}
+.cmp-summary:focus-visible{outline:2px solid var(--md-primary);outline-offset:-2px}
+.cmp-num{font-size:12.5px;font-weight:700;color:var(--md-secondary);letter-spacing:.08em;
+  font-variant-numeric:tabular-nums;padding-top:3px}
+.cmp-main{display:flex;flex-direction:column;gap:7px;min-width:0}
+.cmp-badge{align-self:flex-start;background:var(--md-primary);color:var(--md-on-primary);
+  border-radius:var(--radius-pill);padding:3px 11px;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.cmp-q{font-size:16.5px;font-weight:700;line-height:1.5;color:var(--md-on-surface)}
+.cmp-hint{font-size:13px;color:var(--md-on-surface-variant)}
+.cmp-arrow{flex:0 0 auto;width:8px;height:8px;margin:10px 2px 0 0;
+  border-right:2px solid var(--md-secondary);border-bottom:2px solid var(--md-secondary);
+  transform:rotate(45deg);transition:transform .18s ease}
+details[open]>.cmp-summary .cmp-arrow{transform:rotate(225deg)}
+details[open]>.cmp-summary{border-bottom:1px solid var(--md-outline-variant);cursor:default}
+details[open]>.cmp-summary .cmp-hint{display:none}
+details[open]>.cmp-summary:hover{background:transparent}
+.cmp-body{padding:18px 20px 20px}
+.cmp-tldr{display:flex;gap:10px;align-items:flex-start;margin:0 0 4px;
+  background:var(--md-primary-container);color:var(--md-on-primary-container);
+  border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.72;max-width:none}
+.cmp-tag{flex:0 0 auto;margin-top:3px;border-radius:var(--radius-pill);
+  background:var(--md-on-primary-container);color:var(--md-primary-container);
+  font-size:11.5px;font-weight:700;padding:2px 8px;letter-spacing:.04em}
+.cmp-points{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;max-width:66ch}
+.cmp-points li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.78}
+.cmp-points li::before{content:"";position:absolute;left:2px;top:.66em;width:7px;height:7px;
+  border-radius:50%;background:var(--md-primary)}
+.cmp-sub{margin-top:16px;padding-top:14px;border-top:1px dashed var(--md-outline-variant)}
+.cmp-subsummary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  font-size:14.5px;font-weight:600;color:var(--md-primary);line-height:1.6}
+.cmp-subsummary::-webkit-details-marker{display:none}
+.cmp-subsummary::before{content:"＋";font-weight:700}
+details[open]>.cmp-subsummary::before{content:"－"}
+.cmp-subsummary:hover{text-decoration:underline;text-underline-offset:3px}
+.cmp-subbody{padding-top:14px}
+.cmp-row{margin:0 0 12px;font-size:15.5px;line-height:1.88;max-width:66ch}
+.cmp-row b{color:var(--md-primary)}
+.cmp-row:last-of-type{margin-bottom:0}
+.cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0 0}
+.cmp-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:440px}
+.cmp-table th,.cmp-table td{padding:10px 12px;text-align:left;vertical-align:top;
+  line-height:1.7;border-bottom:1px solid var(--md-outline-variant)}
+.cmp-table thead th{background:var(--md-surface-container-low);color:var(--md-on-surface);
+  font-weight:700;font-size:13.5px;letter-spacing:.02em}
+.cmp-table tbody th{font-weight:600;color:var(--md-on-surface-variant);white-space:nowrap;width:30%}
+.cmp-table tbody tr:nth-child(even){background:var(--md-tonal-bg)}
+.cmp-table tbody tr:last-child th,.cmp-table tbody tr:last-child td{border-bottom:none}
+@media (max-width:760px){
+  .cmp-summary{padding:16px;gap:10px}
+  .cmp-q{font-size:15.5px}
+  .cmp-badge{font-size:12px;padding:3px 10px}
+  .cmp-hint{font-size:12.5px}
+  .cmp-body{padding:16px 16px 18px}
+  .cmp-tldr{font-size:15px;padding:11px 12px}
+  .cmp-points li{font-size:15px}
+  .cmp-row{font-size:15px}
+  .cmp-wrap{overflow-x:visible}
+  .cmp-table{min-width:0;display:block;font-size:14.5px}
+  .cmp-table thead{display:none}
+  .cmp-table tbody{display:block}
+  .cmp-table tbody tr{display:block;padding:.15rem 0 .55rem;border-bottom:1px solid var(--md-outline-variant)}
+  .cmp-table tbody tr:nth-child(even){background:transparent}
+  .cmp-table tbody tr:last-child{border-bottom:none;padding-bottom:0}
+  .cmp-table tbody th{display:block;width:auto;white-space:normal;padding:.55rem 0 .15rem;border:none}
+  .cmp-table tbody td{display:block;padding:.14rem 0;border:none}
+  .cmp-table tbody td::before{content:attr(data-label) "：";font-weight:600;color:var(--md-on-surface-variant)}
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://3310zx.github.io/mbti-test/types/entj.html", "name": "ENTJ 指挥官型人格 - 认知功能栈·性格特征·代表人物 | MBTI 认知功能测试", "url": "https://3310zx.github.io/mbti-test/types/entj.html", "inLanguage": "zh-CN", "isPartOf": {"@id": "https://3310zx.github.io/mbti-test/#website"}}</script>
@@ -347,7 +422,107 @@ footer a{color:var(--md-primary);font-weight:500}
       <div class="card"><ul class="feature-list"><li>“强势压人”——他推进的是目标，并非针对某个人，只是表达方式少了缓冲</li><li>“不近人情”——被否定时 Fi 会明显受伤，他同样需要认可，只是不肯承认</li><li>“只看结果不看人”——他愿意长期投资可靠的人，只是不擅长用语言表达信任</li><li>“永远充满能量”——高强度背后常是透支，他用推进感盖住疲惫</li></ul></div>
     </section>
 
-    <section class="sec">
+        <section class="sec">
+      <h2 class="sec-title">ENTJ 与相邻类型有什么区别</h2>
+      <p class="cmp-intro">ENTJ 容易被三种人认错：ESTJ 同样爱拍板、同样讲效率，ENTP 同样外倾、同样强势、同样在挑战现状，ENFJ 同样能推动一群人、同样在人群中央说话。分界在于拍板依据是经验还是趋势，说出口的话是任务还是探针，以及推动人靠目标还是靠关系。</p>
+      <details class="cmp-detail" open>
+        <summary class="cmp-summary">
+          <span class="cmp-num">01</span>
+          <span class="cmp-main"><span class="cmp-badge">ENTJ × ESTJ</span><span class="cmp-q">都爱拍板、都讲效率，凭什么分成两种人？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在依据什么拍板：靠已经验证过的经验是 ESTJ，靠对趋势的推演是 ENTJ。</span></p>
+          <ul class="cmp-points">
+            <li>共享外倾思考：都要结果、都讨厌拖</li>
+            <li>信息源不同：一个看过去怎么做，一个看将来怎么走</li>
+            <li>风格：一个求稳，一个敢下注</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都以对外思考为主导，习惯把混乱变成任务清单，说话直接，对“再看看”没耐心。都能在没人负责的时候把事接过来。</p>
+              <p class="cmp-row"><b>关键差异：</b>第二位功能一个向内实感、一个向内直觉。ESTJ 相信被验证过的做法，先问以前怎么成的、哪里出过问题；ENTJ 更关心三年后要站在哪，愿意为没验证过的方向下注，并接受中途改路线。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>出现一个没做过的品类机会。ESTJ 先查同行怎么做的、成本结构能不能套，把风险压到最低再进；ENTJ 先定一个必须占住的位置，然后倒推现在该做什么，边打边调。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ENTJ</th><th scope="col">ESTJ</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ENTJ">Te（外倾思考）</td><td data-label="ESTJ">Te（外倾思考）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ENTJ">Ni（内倾直觉）</td><td data-label="ESTJ">Si（内倾实感）</td></tr>
+                  <tr><th scope="row">决策依据</th><td data-label="ENTJ">趋势与目标</td><td data-label="ESTJ">经验与先例</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ENTJ">被当成「赌性大」</td><td data-label="ESTJ">被当成「守旧」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">02</span>
+          <span class="cmp-main"><span class="cmp-badge">ENTJ × ENTP</span><span class="cmp-q">都爱挑战现状，为什么一个在拆、一个在建？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在挑战之后要不要负责建起来：ENTP 拆完就走，ENTJ 拆完得有人把新的立起来。</span></p>
+          <ul class="cmp-points">
+            <li>都外倾、都强势，都能快速看到关键</li>
+            <li>判断方式：一个要落地，一个要检验</li>
+            <li>对异议：一个压下去推进，一个挑起来看</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都不接受“一直这样做”，都敢在会议上说出别人不敢说的那句，都能把讨论从细节拉到结构层。</p>
+              <p class="cmp-row"><b>关键差异：</b>主导功能一个是思考、一个是直觉，方向也不同。ENTJ 用对外思考收敛，把讨论压成决定和分工；ENTP 用对外直觉发散，把讨论推开成更多可能。ENTJ 的成就感来自事情被推动，ENTP 的成就感来自边界被试探。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>团队定的方案有明显漏洞。ENTP 举出三个反例，把漏洞摊开，然后很有兴致地看大家怎么补；ENTJ 先承认漏洞，当场重新定标准和负责人，要求明天给新方案。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ENTJ</th><th scope="col">ENTP</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ENTJ">Te（外倾思考）</td><td data-label="ENTP">Ne（外倾直觉）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ENTJ">Ni（内倾直觉）</td><td data-label="ENTP">Ti（内倾思考）</td></tr>
+                  <tr><th scope="row">拆完之后</th><td data-label="ENTJ">接手重建</td><td data-label="ENTP">换下一个话题</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ENTJ">被当成「不近人情」</td><td data-label="ENTP">被当成「不负责」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">03</span>
+          <span class="cmp-main"><span class="cmp-badge">ENTJ × ENFJ</span><span class="cmp-q">都在人群中央说话、都能带动一群人，为什么氛围差这么多？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在推动人的依据：靠目标和规则把人带过去是 ENTJ，靠关系和共识把人带过去是 ENFJ。</span></p>
+          <ul class="cmp-points">
+            <li>都外倾、都有主导欲，都能让一群人动起来</li>
+            <li>判断依据：一个看事跑不跑得通，一个看人受不受得住</li>
+            <li>冲突处理：一个正面推进，一个先稳情绪</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都习惯站在前面，都能快速判断局势，也都不太需要别人给方向。都愿意为团队承担压力，也都不喜欢失控的场面。</p>
+              <p class="cmp-row"><b>关键差异：</b>主导功能一个是对外思考、一个是对外情感。ENTJ 先算资源和路径，人是要被安排进计划里的；ENFJ 先读气氛和关系，计划是为了让人愿意走。同样的决定，ENTJ 讲必要，ENFJ 讲值得。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>团队连续加班、有人开始抱怨。ENTJ 会把目标和每个人的任务重新对齐，砍掉不必要的工作，明确这段时间的边界；ENFJ 会先一个个谈，听清楚谁撑不住，再调整分工，让决定看起来像大家一起做的。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ENTJ</th><th scope="col">ENFJ</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ENTJ">Te（外倾思考）</td><td data-label="ENFJ">Fe（外倾情感）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ENTJ">Ni（内倾直觉）</td><td data-label="ENFJ">Ni（内倾直觉）</td></tr>
+                  <tr><th scope="row">说服方式</th><td data-label="ENTJ">讲必要和结果</td><td data-label="ENFJ">讲价值和关系</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ENTJ">被当成「冷」</td><td data-label="ENFJ">被当成「太好说话」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+    </section>
+<section class="sec">
       <h2 class="sec-title">与 ENTJ 型相处的三条提示</h2>
       <div class="card"><ul class="feature-list"><li>与 ENTJ 相处：结论先行、准备数据，他会把你当成可信的伙伴</li><li>提异议：在推进前说，而不是在结果后追责，他能接受有方案的反驳</li><li>关系维护：给他明确的肯定，他比表面看起来更需要被认可</li></ul></div>
     </section>

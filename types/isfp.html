@@ -183,6 +183,81 @@ footer a{color:var(--md-primary);font-weight:500}
 @media (max-width:760px){
   .ad-type-box{max-width:100%}
 }
+/* === 相邻类型区分（ADHD 友好版） === */
+.cmp-intro{margin:0 0 20px;color:var(--md-on-surface-variant);line-height:1.8;max-width:66ch}
+.cmp-detail{margin-bottom:16px;border-radius:var(--radius);background:var(--md-surface);
+  box-shadow:var(--elev-1);overflow:hidden;scroll-margin-top:84px}
+.cmp-detail:last-child{margin-bottom:0}
+.cmp-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;
+  gap:14px;align-items:start;padding:18px 20px;transition:background .18s ease}
+.cmp-summary::-webkit-details-marker{display:none}
+.cmp-summary:hover{background:var(--md-tonal-bg)}
+.cmp-summary:focus-visible{outline:2px solid var(--md-primary);outline-offset:-2px}
+.cmp-num{font-size:12.5px;font-weight:700;color:var(--md-secondary);letter-spacing:.08em;
+  font-variant-numeric:tabular-nums;padding-top:3px}
+.cmp-main{display:flex;flex-direction:column;gap:7px;min-width:0}
+.cmp-badge{align-self:flex-start;background:var(--md-primary);color:var(--md-on-primary);
+  border-radius:var(--radius-pill);padding:3px 11px;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.cmp-q{font-size:16.5px;font-weight:700;line-height:1.5;color:var(--md-on-surface)}
+.cmp-hint{font-size:13px;color:var(--md-on-surface-variant)}
+.cmp-arrow{flex:0 0 auto;width:8px;height:8px;margin:10px 2px 0 0;
+  border-right:2px solid var(--md-secondary);border-bottom:2px solid var(--md-secondary);
+  transform:rotate(45deg);transition:transform .18s ease}
+details[open]>.cmp-summary .cmp-arrow{transform:rotate(225deg)}
+details[open]>.cmp-summary{border-bottom:1px solid var(--md-outline-variant);cursor:default}
+details[open]>.cmp-summary .cmp-hint{display:none}
+details[open]>.cmp-summary:hover{background:transparent}
+.cmp-body{padding:18px 20px 20px}
+.cmp-tldr{display:flex;gap:10px;align-items:flex-start;margin:0 0 4px;
+  background:var(--md-primary-container);color:var(--md-on-primary-container);
+  border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.72;max-width:none}
+.cmp-tag{flex:0 0 auto;margin-top:3px;border-radius:var(--radius-pill);
+  background:var(--md-on-primary-container);color:var(--md-primary-container);
+  font-size:11.5px;font-weight:700;padding:2px 8px;letter-spacing:.04em}
+.cmp-points{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;max-width:66ch}
+.cmp-points li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.78}
+.cmp-points li::before{content:"";position:absolute;left:2px;top:.66em;width:7px;height:7px;
+  border-radius:50%;background:var(--md-primary)}
+.cmp-sub{margin-top:16px;padding-top:14px;border-top:1px dashed var(--md-outline-variant)}
+.cmp-subsummary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  font-size:14.5px;font-weight:600;color:var(--md-primary);line-height:1.6}
+.cmp-subsummary::-webkit-details-marker{display:none}
+.cmp-subsummary::before{content:"＋";font-weight:700}
+details[open]>.cmp-subsummary::before{content:"－"}
+.cmp-subsummary:hover{text-decoration:underline;text-underline-offset:3px}
+.cmp-subbody{padding-top:14px}
+.cmp-row{margin:0 0 12px;font-size:15.5px;line-height:1.88;max-width:66ch}
+.cmp-row b{color:var(--md-primary)}
+.cmp-row:last-of-type{margin-bottom:0}
+.cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0 0}
+.cmp-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:440px}
+.cmp-table th,.cmp-table td{padding:10px 12px;text-align:left;vertical-align:top;
+  line-height:1.7;border-bottom:1px solid var(--md-outline-variant)}
+.cmp-table thead th{background:var(--md-surface-container-low);color:var(--md-on-surface);
+  font-weight:700;font-size:13.5px;letter-spacing:.02em}
+.cmp-table tbody th{font-weight:600;color:var(--md-on-surface-variant);white-space:nowrap;width:30%}
+.cmp-table tbody tr:nth-child(even){background:var(--md-tonal-bg)}
+.cmp-table tbody tr:last-child th,.cmp-table tbody tr:last-child td{border-bottom:none}
+@media (max-width:760px){
+  .cmp-summary{padding:16px;gap:10px}
+  .cmp-q{font-size:15.5px}
+  .cmp-badge{font-size:12px;padding:3px 10px}
+  .cmp-hint{font-size:12.5px}
+  .cmp-body{padding:16px 16px 18px}
+  .cmp-tldr{font-size:15px;padding:11px 12px}
+  .cmp-points li{font-size:15px}
+  .cmp-row{font-size:15px}
+  .cmp-wrap{overflow-x:visible}
+  .cmp-table{min-width:0;display:block;font-size:14.5px}
+  .cmp-table thead{display:none}
+  .cmp-table tbody{display:block}
+  .cmp-table tbody tr{display:block;padding:.15rem 0 .55rem;border-bottom:1px solid var(--md-outline-variant)}
+  .cmp-table tbody tr:nth-child(even){background:transparent}
+  .cmp-table tbody tr:last-child{border-bottom:none;padding-bottom:0}
+  .cmp-table tbody th{display:block;width:auto;white-space:normal;padding:.55rem 0 .15rem;border:none}
+  .cmp-table tbody td{display:block;padding:.14rem 0;border:none}
+  .cmp-table tbody td::before{content:attr(data-label) "：";font-weight:600;color:var(--md-on-surface-variant)}
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://3310zx.github.io/mbti-test/types/isfp.html", "name": "ISFP 探险家型人格 - 认知功能栈·性格特征·代表人物 | MBTI 认知功能测试", "url": "https://3310zx.github.io/mbti-test/types/isfp.html", "inLanguage": "zh-CN", "isPartOf": {"@id": "https://3310zx.github.io/mbti-test/#website"}}</script>
@@ -347,7 +422,107 @@ footer a{color:var(--md-primary);font-weight:500}
       <div class="card"><ul class="feature-list"><li>“没有主见”——Fi 内核其实很坚定，他不解释不代表没有判断</li><li>“不上进”——只对认同的方向投入，一旦认定，专注度极高</li><li>“好脾气没底线”——他会忍让，但积累到阈值会直接切断关系</li><li>“太感性”——审美与感受力正是他最独特的能力资产</li></ul></div>
     </section>
 
-    <section class="sec">
+        <section class="sec">
+      <h2 class="sec-title">ISFP 与相邻类型有什么区别</h2>
+      <p class="cmp-intro">ISFP 常被三类人认错：ISTP 同样安静、同样动手强、同样不爱解释，ESFP 同样随性、同样活在当下、同样靠感受做决定，ISFJ 同样温和、同样退让、同样在意关系。分界在于判断依据是自己的真实感受还是现场逻辑，行动和感受谁先到，以及让步是为了关系还是为了不违背自己。</p>
+      <details class="cmp-detail" open>
+        <summary class="cmp-summary">
+          <span class="cmp-num">01</span>
+          <span class="cmp-main"><span class="cmp-badge">ISFP × ISTP</span><span class="cmp-q">都安静、都动手、都不解释，凭什么分成两种人？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在动手的理由：因为「这样不对、这样不美」的是 ISFP，因为「这样才通」的是 ISTP。</span></p>
+          <ul class="cmp-points">
+            <li>共享外倾实感：都活在当下、都靠体验学习</li>
+            <li>判断依据：一个凭感受，一个凭逻辑</li>
+            <li>被要求解释时：一个沉默，一个只讲结论</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都话少、都相信身体和经验，都不喜欢被抽象概念绕住。对形式主义和空喊口号都没耐心，也更愿意用做出来的东西说话。</p>
+              <p class="cmp-row"><b>关键差异：</b>主导功能一个是内倾情感、一个是内倾思考。ISFP 的第一判断是“这让我觉得对或不对、舒服或不舒服”，带着强烈的个人审美和价值观；ISTP 的第一判断是“这讲不讲得通、哪里卡住”，相对抽离，不牵动情绪。前者在做选择，后者在解决问题。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>要装修一间房。ISFP 会先确定想要的感觉，摸材质、比颜色、在意光落下来的那一小块；ISTP 会先看结构、走线、尺寸能不能实现，把功能问题都解决掉，剩下的交给别人决定。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ISFP</th><th scope="col">ISTP</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ISFP">Fi（内倾情感）</td><td data-label="ISTP">Ti（内倾思考）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ISFP">Se（外倾实感）</td><td data-label="ISTP">Se（外倾实感）</td></tr>
+                  <tr><th scope="row">第一判断</th><td data-label="ISFP">这让我觉得对</td><td data-label="ISTP">这讲得通</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ISFP">被当成「凭心情」</td><td data-label="ISTP">被当成「冷」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">02</span>
+          <span class="cmp-main"><span class="cmp-badge">ISFP × ESFP</span><span class="cmp-q">都随性、都活在当下、都跟着感觉走，差在哪一步？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在顺序：先感受再行动的是 ISFP，先行动再感受的是 ESFP。</span></p>
+          <ul class="cmp-points">
+            <li>前两位功能相同、顺序相反</li>
+            <li>社交电量：一个需要退场，一个越在场越活</li>
+            <li>决定方式：一个先在心里定，一个边说边定</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都以真实体验为准，都讨厌被计划和规矩束缚，都对具体的美、身体的感觉、当下的气氛特别敏感。都不喜欢空谈意义。</p>
+              <p class="cmp-row"><b>关键差异：</b>功能顺序反过来。ISFP 的情感在前，先在心里确认这件事对不对自己的味，再决定动不动，所以慢热、隐忍、有内在的坚持；ESFP 的实感在前，先投入现场，在互动中获得感受，所以外放、反应快、容易改主意。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>临时被叫去一个热闹的场合。ESFP 已经在换衣服，路上就开始期待会遇到谁；ISFP 会先想自己今天的状态能不能应付，去了也多半在角落，等气氛对上了才慢慢参与。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ISFP</th><th scope="col">ESFP</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ISFP">Fi（内倾情感）</td><td data-label="ESFP">Se（外倾实感）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ISFP">Se（外倾实感）</td><td data-label="ESFP">Fi（内倾情感）</td></tr>
+                  <tr><th scope="row">社交方式</th><td data-label="ISFP">小圈、慢热</td><td data-label="ESFP">现场、外放</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ISFP">被当成「不合群」</td><td data-label="ESFP">被当成「不认真」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">03</span>
+          <span class="cmp-main"><span class="cmp-badge">ISFP × ISFJ</span><span class="cmp-q">都温和、都退让、都不爱吵架，谁在守关系、谁在守自己？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在让步的底线：为了关系可以一直让的是 ISFJ，让到内心过不去就停的是 ISFP。</span></p>
+          <ul class="cmp-points">
+            <li>都内向、都温和、都回避正面冲突</li>
+            <li>一个顾群体和谐，一个顾内在真实</li>
+            <li>反驳方式：一个绕着说，一个直接走开</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都不喜欢争，都愿意配合别人，被批评时第一反应都是内收，不太会当场反击。也都会因为别人的情绪而调整自己。</p>
+              <p class="cmp-row"><b>关键差异：</b>判断功能一个是外倾情感、一个是内倾情感。ISFJ 的准则是“这样对大家好不好”，会主动调整去符合期待，并且记得住每个人的习惯；ISFP 的准则是“这样对不对得起自己”，表面上配合，心里一直在划线，过线就不再让步。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>被安排做一件不想做的事。ISFJ 会说好，然后尽量做好，最多私下说两句累；ISFP 可能先答应，但做的时候明显不在状态，如果反复被推，会突然说“这个我做不了”，之后不再解释。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ISFP</th><th scope="col">ISFJ</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ISFP">Fi（内倾情感）</td><td data-label="ISFJ">Si（内倾实感）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ISFP">Se（外倾实感）</td><td data-label="ISFJ">Fe（外倾情感）</td></tr>
+                  <tr><th scope="row">底线来自</th><td data-label="ISFP">自己的感受</td><td data-label="ISFJ">大家的期待</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ISFP">被当成「突然翻脸」</td><td data-label="ISFJ">被当成「没有主见」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+    </section>
+<section class="sec">
       <h2 class="sec-title">与 ISFP 型相处的三条提示</h2>
       <div class="card"><ul class="feature-list"><li>与 ISFP 相处：尊重他的节奏与品味，不要替他把一切安排好</li><li>沟通方式：温柔但明确地提需求，他会努力回应，暗示则常常错过</li><li>关系维护：尊重他的安静时间，也主动留意他不说出口的委屈</li></ul></div>
     </section>

@@ -183,6 +183,81 @@ footer a{color:var(--md-primary);font-weight:500}
 @media (max-width:760px){
   .ad-type-box{max-width:100%}
 }
+/* === 相邻类型区分（ADHD 友好版） === */
+.cmp-intro{margin:0 0 20px;color:var(--md-on-surface-variant);line-height:1.8;max-width:66ch}
+.cmp-detail{margin-bottom:16px;border-radius:var(--radius);background:var(--md-surface);
+  box-shadow:var(--elev-1);overflow:hidden;scroll-margin-top:84px}
+.cmp-detail:last-child{margin-bottom:0}
+.cmp-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;
+  gap:14px;align-items:start;padding:18px 20px;transition:background .18s ease}
+.cmp-summary::-webkit-details-marker{display:none}
+.cmp-summary:hover{background:var(--md-tonal-bg)}
+.cmp-summary:focus-visible{outline:2px solid var(--md-primary);outline-offset:-2px}
+.cmp-num{font-size:12.5px;font-weight:700;color:var(--md-secondary);letter-spacing:.08em;
+  font-variant-numeric:tabular-nums;padding-top:3px}
+.cmp-main{display:flex;flex-direction:column;gap:7px;min-width:0}
+.cmp-badge{align-self:flex-start;background:var(--md-primary);color:var(--md-on-primary);
+  border-radius:var(--radius-pill);padding:3px 11px;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.cmp-q{font-size:16.5px;font-weight:700;line-height:1.5;color:var(--md-on-surface)}
+.cmp-hint{font-size:13px;color:var(--md-on-surface-variant)}
+.cmp-arrow{flex:0 0 auto;width:8px;height:8px;margin:10px 2px 0 0;
+  border-right:2px solid var(--md-secondary);border-bottom:2px solid var(--md-secondary);
+  transform:rotate(45deg);transition:transform .18s ease}
+details[open]>.cmp-summary .cmp-arrow{transform:rotate(225deg)}
+details[open]>.cmp-summary{border-bottom:1px solid var(--md-outline-variant);cursor:default}
+details[open]>.cmp-summary .cmp-hint{display:none}
+details[open]>.cmp-summary:hover{background:transparent}
+.cmp-body{padding:18px 20px 20px}
+.cmp-tldr{display:flex;gap:10px;align-items:flex-start;margin:0 0 4px;
+  background:var(--md-primary-container);color:var(--md-on-primary-container);
+  border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.72;max-width:none}
+.cmp-tag{flex:0 0 auto;margin-top:3px;border-radius:var(--radius-pill);
+  background:var(--md-on-primary-container);color:var(--md-primary-container);
+  font-size:11.5px;font-weight:700;padding:2px 8px;letter-spacing:.04em}
+.cmp-points{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;max-width:66ch}
+.cmp-points li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.78}
+.cmp-points li::before{content:"";position:absolute;left:2px;top:.66em;width:7px;height:7px;
+  border-radius:50%;background:var(--md-primary)}
+.cmp-sub{margin-top:16px;padding-top:14px;border-top:1px dashed var(--md-outline-variant)}
+.cmp-subsummary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  font-size:14.5px;font-weight:600;color:var(--md-primary);line-height:1.6}
+.cmp-subsummary::-webkit-details-marker{display:none}
+.cmp-subsummary::before{content:"＋";font-weight:700}
+details[open]>.cmp-subsummary::before{content:"－"}
+.cmp-subsummary:hover{text-decoration:underline;text-underline-offset:3px}
+.cmp-subbody{padding-top:14px}
+.cmp-row{margin:0 0 12px;font-size:15.5px;line-height:1.88;max-width:66ch}
+.cmp-row b{color:var(--md-primary)}
+.cmp-row:last-of-type{margin-bottom:0}
+.cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0 0}
+.cmp-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:440px}
+.cmp-table th,.cmp-table td{padding:10px 12px;text-align:left;vertical-align:top;
+  line-height:1.7;border-bottom:1px solid var(--md-outline-variant)}
+.cmp-table thead th{background:var(--md-surface-container-low);color:var(--md-on-surface);
+  font-weight:700;font-size:13.5px;letter-spacing:.02em}
+.cmp-table tbody th{font-weight:600;color:var(--md-on-surface-variant);white-space:nowrap;width:30%}
+.cmp-table tbody tr:nth-child(even){background:var(--md-tonal-bg)}
+.cmp-table tbody tr:last-child th,.cmp-table tbody tr:last-child td{border-bottom:none}
+@media (max-width:760px){
+  .cmp-summary{padding:16px;gap:10px}
+  .cmp-q{font-size:15.5px}
+  .cmp-badge{font-size:12px;padding:3px 10px}
+  .cmp-hint{font-size:12.5px}
+  .cmp-body{padding:16px 16px 18px}
+  .cmp-tldr{font-size:15px;padding:11px 12px}
+  .cmp-points li{font-size:15px}
+  .cmp-row{font-size:15px}
+  .cmp-wrap{overflow-x:visible}
+  .cmp-table{min-width:0;display:block;font-size:14.5px}
+  .cmp-table thead{display:none}
+  .cmp-table tbody{display:block}
+  .cmp-table tbody tr{display:block;padding:.15rem 0 .55rem;border-bottom:1px solid var(--md-outline-variant)}
+  .cmp-table tbody tr:nth-child(even){background:transparent}
+  .cmp-table tbody tr:last-child{border-bottom:none;padding-bottom:0}
+  .cmp-table tbody th{display:block;width:auto;white-space:normal;padding:.55rem 0 .15rem;border:none}
+  .cmp-table tbody td{display:block;padding:.14rem 0;border:none}
+  .cmp-table tbody td::before{content:attr(data-label) "：";font-weight:600;color:var(--md-on-surface-variant)}
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://3310zx.github.io/mbti-test/types/entp.html", "name": "ENTP 辩论家型人格 - 认知功能栈·性格特征·代表人物 | MBTI 认知功能测试", "url": "https://3310zx.github.io/mbti-test/types/entp.html", "inLanguage": "zh-CN", "isPartOf": {"@id": "https://3310zx.github.io/mbti-test/#website"}}</script>
@@ -347,7 +422,107 @@ footer a{color:var(--md-primary);font-weight:500}
       <div class="card"><ul class="feature-list"><li>“不靠谱”——他把探索与承诺混在一起讲，需要你自己分辨哪一句是要负责的</li><li>“什么都只懂一点”——他擅长快速搭建框架，只要问题足够复杂，就会长期沉浸</li><li>“爱抬杠”——思辨是他建立连接的方式，他挑战观点却不针对人</li><li>“三分钟热度”——兴趣转移快，但对真正着迷的领域可以钻研许多年</li></ul></div>
     </section>
 
-    <section class="sec">
+        <section class="sec">
+      <h2 class="sec-title">ENTP 与相邻类型有什么区别</h2>
+      <p class="cmp-intro">ENTP 常被三类人混淆：INTP 同样想法多、同样抠逻辑，ESTP 同样临场反应快、同样敢试，ENTJ 同样强势、同样在推进事情。分界在于思考靠对话还是靠独处，兴奋来自新可能还是真实刺激，以及说出口的话要不要负责收尾。</p>
+      <details class="cmp-detail" open>
+        <summary class="cmp-summary">
+          <span class="cmp-num">01</span>
+          <span class="cmp-main"><span class="cmp-badge">ENTP × INTP</span><span class="cmp-q">同样想法一堆、都爱抠逻辑，区别到底在哪一步？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在开口的时机：ENTP 用说话思考，INTP 想完才说。</span></p>
+          <ul class="cmp-points">
+            <li>功能相同、顺序相反</li>
+            <li>一个靠对话推进，一个靠独处推进</li>
+            <li>观点成熟度：边讲边长，还是先长好再讲</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都以外倾直觉和内倾思考为主，都被“换个角度会怎样”勾住，都讨厌没有前提的断言。都需要一个能一起较真的对象，否则会觉得没劲。</p>
+              <p class="cmp-row"><b>关键差异：</b>ENTP 的直觉在前，思考跟在后面收拾，所以必须说出口才想得动；INTP 的思考在前，直觉负责供料，需要安静和完整的时间。这就是为什么 ENTP 开会像在思考，INTP 开会像在忍受。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>一个话题在群里被提起。ENTP 立刻回三条消息，第二条就推翻第一条，最后抛出一个谁都没想过的角度；INTP 看了、想了半小时，回一段逻辑很完整的话，然后关掉手机继续想。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ENTP</th><th scope="col">INTP</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ENTP">Ne（外倾直觉）</td><td data-label="INTP">Ti（内倾思考）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ENTP">Ti（内倾思考）</td><td data-label="INTP">Ne（外倾直觉）</td></tr>
+                  <tr><th scope="row">思考场景</th><td data-label="ENTP">对话中、有人接话时</td><td data-label="INTP">独处、无人打断时</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ENTP">被当成「想得不深」</td><td data-label="INTP">被当成「没有观点」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">02</span>
+          <span class="cmp-main"><span class="cmp-badge">ENTP × ESTP</span><span class="cmp-q">都在现场反应快、都爱试探边界，谁在玩、谁在算？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在一件事值不值得做：ESTP 先做再看结果，ENTP 先看有没有意思。</span></p>
+          <ul class="cmp-points">
+            <li>都外倾、都不怕临场，都讨厌被规矩框住</li>
+            <li>感知通道：一个想可能性，一个看当下实况</li>
+            <li>ENTP 常停在方案层，ESTP 一定落到动作层</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都在外部世界找刺激，反应快、敢开口、敢试错。都不喜欢冗长准备，也都能在混乱现场里找到乐子。</p>
+              <p class="cmp-row"><b>关键差异：</b>主导感知功能不同。ENTP 盯着“还可能是什么”，喜欢改规则、换前提、抬杠，乐趣在推演；ESTP 盯着“现在是什么”，靠身体和经验直接读场，乐趣在真实反馈。前者赢在角度，后者赢在手速。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>聚会临时要玩个游戏。ENTP 现场改规则，发明一个没人玩过的新玩法，边玩边加设定；ESTP 直接拿起道具开始，谁不服就比一场，输赢当场见。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ENTP</th><th scope="col">ESTP</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ENTP">Ne（外倾直觉）</td><td data-label="ESTP">Se（外倾实感）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ENTP">Ti（内倾思考）</td><td data-label="ESTP">Ti（内倾思考）</td></tr>
+                  <tr><th scope="row">兴奋来源</th><td data-label="ENTP">新可能、新角度</td><td data-label="ESTP">真实刺激、即时反馈</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ENTP">被当成「光说不练」</td><td data-label="ESTP">被当成「不顾后果」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">03</span>
+          <span class="cmp-main"><span class="cmp-badge">ENTP × ENTJ</span><span class="cmp-q">都是外倾的理性型，为什么一个爱拍板推进，一个爱抬杠拆台？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在说出口之后要不要负责收尾：ENTJ 说出口就得有人做，ENTP 说出口只想知道它能不能成立。</span></p>
+          <ul class="cmp-points">
+            <li>都以直觉加思考运作，都讨厌低效</li>
+            <li>判断方向：一个收敛成决定，一个检验成逻辑</li>
+            <li>对结论：一个要定，一个要留口</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都外倾、都强势、都不怕在人群里占位置。都能快速看到问题的关键，都不喜欢含糊的表态和冗长的铺垫。</p>
+              <p class="cmp-row"><b>关键差异：</b>第二位功能一个是对外思考、一个是对内思考。ENTJ 的话是任务，说出去就要落地，所以会算资源和责任；ENTP 的话是探针，说出去是为了看反应，所以会故意把结论推到极端。一个怕推不动，一个怕没试过。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>一个流程明显不合理。ENTJ 当场定新流程、指派人、给时间点，散会前就问谁有异议；ENTP 在会上把那套流程拆得七零八落，证明它自相矛盾，然后很享受地看着大家重新讨论。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ENTP</th><th scope="col">ENTJ</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ENTP">Ne（外倾直觉）</td><td data-label="ENTJ">Te（外倾思考）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ENTP">Ti（内倾思考）</td><td data-label="ENTJ">Ni（内倾直觉）</td></tr>
+                  <tr><th scope="row">话的作用</th><td data-label="ENTP">试探边界</td><td data-label="ENTJ">分配任务</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ENTP">被当成「不负责」</td><td data-label="ENTJ">被当成「太强硬」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+    </section>
+<section class="sec">
       <h2 class="sec-title">与 ENTP 型相处的三条提示</h2>
       <div class="card"><ul class="feature-list"><li>与 ENTP 相处：接受他的发散，同时把承诺落到文字与时间上</li><li>讨论问题：跟他辩论比跟他客气更有效，但要避免变成互相消耗的胜负局</li><li>关系维护：直接告诉他你的边界与期待，玩笑与转移话题会让他错过你的暗示</li></ul></div>
     </section>

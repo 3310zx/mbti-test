@@ -183,6 +183,81 @@ footer a{color:var(--md-primary);font-weight:500}
 @media (max-width:760px){
   .ad-type-box{max-width:100%}
 }
+/* === 相邻类型区分（ADHD 友好版） === */
+.cmp-intro{margin:0 0 20px;color:var(--md-on-surface-variant);line-height:1.8;max-width:66ch}
+.cmp-detail{margin-bottom:16px;border-radius:var(--radius);background:var(--md-surface);
+  box-shadow:var(--elev-1);overflow:hidden;scroll-margin-top:84px}
+.cmp-detail:last-child{margin-bottom:0}
+.cmp-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;
+  gap:14px;align-items:start;padding:18px 20px;transition:background .18s ease}
+.cmp-summary::-webkit-details-marker{display:none}
+.cmp-summary:hover{background:var(--md-tonal-bg)}
+.cmp-summary:focus-visible{outline:2px solid var(--md-primary);outline-offset:-2px}
+.cmp-num{font-size:12.5px;font-weight:700;color:var(--md-secondary);letter-spacing:.08em;
+  font-variant-numeric:tabular-nums;padding-top:3px}
+.cmp-main{display:flex;flex-direction:column;gap:7px;min-width:0}
+.cmp-badge{align-self:flex-start;background:var(--md-primary);color:var(--md-on-primary);
+  border-radius:var(--radius-pill);padding:3px 11px;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.cmp-q{font-size:16.5px;font-weight:700;line-height:1.5;color:var(--md-on-surface)}
+.cmp-hint{font-size:13px;color:var(--md-on-surface-variant)}
+.cmp-arrow{flex:0 0 auto;width:8px;height:8px;margin:10px 2px 0 0;
+  border-right:2px solid var(--md-secondary);border-bottom:2px solid var(--md-secondary);
+  transform:rotate(45deg);transition:transform .18s ease}
+details[open]>.cmp-summary .cmp-arrow{transform:rotate(225deg)}
+details[open]>.cmp-summary{border-bottom:1px solid var(--md-outline-variant);cursor:default}
+details[open]>.cmp-summary .cmp-hint{display:none}
+details[open]>.cmp-summary:hover{background:transparent}
+.cmp-body{padding:18px 20px 20px}
+.cmp-tldr{display:flex;gap:10px;align-items:flex-start;margin:0 0 4px;
+  background:var(--md-primary-container);color:var(--md-on-primary-container);
+  border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.72;max-width:none}
+.cmp-tag{flex:0 0 auto;margin-top:3px;border-radius:var(--radius-pill);
+  background:var(--md-on-primary-container);color:var(--md-primary-container);
+  font-size:11.5px;font-weight:700;padding:2px 8px;letter-spacing:.04em}
+.cmp-points{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;max-width:66ch}
+.cmp-points li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.78}
+.cmp-points li::before{content:"";position:absolute;left:2px;top:.66em;width:7px;height:7px;
+  border-radius:50%;background:var(--md-primary)}
+.cmp-sub{margin-top:16px;padding-top:14px;border-top:1px dashed var(--md-outline-variant)}
+.cmp-subsummary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  font-size:14.5px;font-weight:600;color:var(--md-primary);line-height:1.6}
+.cmp-subsummary::-webkit-details-marker{display:none}
+.cmp-subsummary::before{content:"＋";font-weight:700}
+details[open]>.cmp-subsummary::before{content:"－"}
+.cmp-subsummary:hover{text-decoration:underline;text-underline-offset:3px}
+.cmp-subbody{padding-top:14px}
+.cmp-row{margin:0 0 12px;font-size:15.5px;line-height:1.88;max-width:66ch}
+.cmp-row b{color:var(--md-primary)}
+.cmp-row:last-of-type{margin-bottom:0}
+.cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0 0}
+.cmp-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:440px}
+.cmp-table th,.cmp-table td{padding:10px 12px;text-align:left;vertical-align:top;
+  line-height:1.7;border-bottom:1px solid var(--md-outline-variant)}
+.cmp-table thead th{background:var(--md-surface-container-low);color:var(--md-on-surface);
+  font-weight:700;font-size:13.5px;letter-spacing:.02em}
+.cmp-table tbody th{font-weight:600;color:var(--md-on-surface-variant);white-space:nowrap;width:30%}
+.cmp-table tbody tr:nth-child(even){background:var(--md-tonal-bg)}
+.cmp-table tbody tr:last-child th,.cmp-table tbody tr:last-child td{border-bottom:none}
+@media (max-width:760px){
+  .cmp-summary{padding:16px;gap:10px}
+  .cmp-q{font-size:15.5px}
+  .cmp-badge{font-size:12px;padding:3px 10px}
+  .cmp-hint{font-size:12.5px}
+  .cmp-body{padding:16px 16px 18px}
+  .cmp-tldr{font-size:15px;padding:11px 12px}
+  .cmp-points li{font-size:15px}
+  .cmp-row{font-size:15px}
+  .cmp-wrap{overflow-x:visible}
+  .cmp-table{min-width:0;display:block;font-size:14.5px}
+  .cmp-table thead{display:none}
+  .cmp-table tbody{display:block}
+  .cmp-table tbody tr{display:block;padding:.15rem 0 .55rem;border-bottom:1px solid var(--md-outline-variant)}
+  .cmp-table tbody tr:nth-child(even){background:transparent}
+  .cmp-table tbody tr:last-child{border-bottom:none;padding-bottom:0}
+  .cmp-table tbody th{display:block;width:auto;white-space:normal;padding:.55rem 0 .15rem;border:none}
+  .cmp-table tbody td{display:block;padding:.14rem 0;border:none}
+  .cmp-table tbody td::before{content:attr(data-label) "：";font-weight:600;color:var(--md-on-surface-variant)}
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://3310zx.github.io/mbti-test/types/esfp.html", "name": "ESFP 表演者型人格 - 认知功能栈·性格特征·代表人物 | MBTI 认知功能测试", "url": "https://3310zx.github.io/mbti-test/types/esfp.html", "inLanguage": "zh-CN", "isPartOf": {"@id": "https://3310zx.github.io/mbti-test/#website"}}</script>
@@ -347,7 +422,107 @@ footer a{color:var(--md-primary);font-weight:500}
       <div class="card"><ul class="feature-list"><li>“肤浅爱玩”——他对情绪与现场的感知力是稀缺能力，温暖了很多场合</li><li>“不靠谱”——对在乎的人他投入极深，会排除万难出现在现场</li><li>“没有规划”——未来视角弱是真的，但只要给结构他就能补上</li><li>“太过情绪化”——他只是不隐藏感受，这同样意味着真诚不设防</li></ul></div>
     </section>
 
-    <section class="sec">
+        <section class="sec">
+      <h2 class="sec-title">ESFP 与相邻类型有什么区别</h2>
+      <p class="cmp-intro">ESFP 常被三类人认错：ISFP 同样随性、同样跟着感觉走，ESTP 同样爱刺激、同样临场反应快，ENFP 同样热情、同样讨厌束缚、同样一直在追新鲜。分界在于是先投入还是先感受，靠身体还是靠可能性，以及热情用在当下的体验还是未来的可能。</p>
+      <details class="cmp-detail" open>
+        <summary class="cmp-summary">
+          <span class="cmp-num">01</span>
+          <span class="cmp-main"><span class="cmp-badge">ESFP × ISFP</span><span class="cmp-q">都随性、都跟着感觉走、都不喜欢被安排，怎么区分？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在顺序：先投入现场再获得感受的是 ESFP，先确认内心感受才动的是 ISFP。</span></p>
+          <ul class="cmp-points">
+            <li>前两位功能相同、顺序相反</li>
+            <li>社交电量：一个越在场越活，一个需要退场</li>
+            <li>决定方式：一个边说边定，一个先在心里定</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都以真实体验为准，都讨厌被计划和规矩束缚，对具体的美、身体的感觉、当下的气氛都特别敏感。都不喜欢空谈意义和长远规划。</p>
+              <p class="cmp-row"><b>关键差异：</b>功能顺序反过来。ESFP 的实感在前，先跳进去，在互动里产生感受，所以外放、反应快、容易改主意；ISFP 的情感在前，先在心里确认这件事对不对自己的味，再决定动不动，所以慢热、隐忍，但内在的坚持很硬。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>朋友临时说走就走。ESFP 已经在门口了，路上才开始问去哪；ISFP 会先想自己今天有没有那个状态，去的话也更愿意跟着走，但一旦觉得氛围不对，会安静地提前离开。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ESFP</th><th scope="col">ISFP</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ESFP">Se（外倾实感）</td><td data-label="ISFP">Fi（内倾情感）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ESFP">Fi（内倾情感）</td><td data-label="ISFP">Se（外倾实感）</td></tr>
+                  <tr><th scope="row">社交方式</th><td data-label="ESFP">现场、外放</td><td data-label="ISFP">小圈、慢热</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ESFP">被当成「不认真」</td><td data-label="ISFP">被当成「不合群」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">02</span>
+          <span class="cmp-main"><span class="cmp-badge">ESFP × ESTP</span><span class="cmp-q">都爱刺激、都不怕现场、都反应快，谁在想、谁在玩？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在做之前有没有算：先想清怎么做最省力的是 ESTP，只因为好玩就上的是 ESFP。</span></p>
+          <ul class="cmp-points">
+            <li>共享外倾实感：都要真实反馈</li>
+            <li>判断依据：一个算逻辑，一个凭感受</li>
+            <li>失手之后：一个复盘，一个换个玩法</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都以实感为主导，都在现场最有活力，都不喜欢冗长的准备和会议。都敢试、都不怕出丑，也都能在压力下保持动作。</p>
+              <p class="cmp-row"><b>关键差异：</b>辅助功能一个是内倾思考、一个是内倾情感。ESTP 在动手之前会快速判断哪条路最有效，喜欢赢、喜欢掌控局面；ESFP 更在意这件事好不好玩、参不参与得进去，赢了很高兴，但不会为此硬拼。前者是竞技者，后者是体验者。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>一群人去玩一个新项目。ESTP 先观察规则和别人的破绽，第一次上手就想赢，输了会想再来一局；ESFP 上来就看这项目刺不刺激，玩得高兴最重要，玩腻了就想换个新鲜的。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ESFP</th><th scope="col">ESTP</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ESFP">Se（外倾实感）</td><td data-label="ESTP">Se（外倾实感）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ESFP">Fi（内倾情感）</td><td data-label="ESTP">Ti（内倾思考）</td></tr>
+                  <tr><th scope="row">动机</th><td data-label="ESFP">好不好玩</td><td data-label="ESTP">赢不赢得了</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ESFP">被当成「没胜负心」</td><td data-label="ESTP">被当成「太争」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">03</span>
+          <span class="cmp-main"><span class="cmp-badge">ESFP × ENFP</span><span class="cmp-q">都热情、都讨厌束缚、都一直在追新鲜，差在哪一步？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在新鲜落在哪里：落在当下体验的是 ESFP，落在未来可能的是 ENFP。</span></p>
+          <ul class="cmp-points">
+            <li>都外倾、都情绪外露、都容易被点燃</li>
+            <li>一个先体验，一个先想象</li>
+            <li>热情消退后：一个换活动，一个换方向</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都不喜欢被规矩框住，都很容易和人打成一片，都会为了一个瞬间的兴致改变计划。也都不擅长长期重复的琐事。</p>
+              <p class="cmp-row"><b>关键差异：</b>主导功能一个是外向实感、一个是外向直觉。ESFP 要真的在场、真的摸到看到，才觉得有意思；ENFP 靠想象就能兴奋，往往事情还没开始，已经在脑子里跑完了几种版本。前者热情落在做，后者热情落在想。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>听说有个新开的展览。ESFP 当天就约人去看，拍照、逛吃、玩到闭馆；ENFP 先在网上查了一圈，联想到五件相关的事，跟三个人聊过，可能最后没去，但已经收获了一堆新想法。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ESFP</th><th scope="col">ENFP</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ESFP">Se（外倾实感）</td><td data-label="ENFP">Ne（外倾直觉）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ESFP">Fi（内倾情感）</td><td data-label="ENFP">Fi（内倾情感）</td></tr>
+                  <tr><th scope="row">兴奋点</th><td data-label="ESFP">真实的当下</td><td data-label="ENFP">想象出来的可能</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ESFP">被当成「只顾玩」</td><td data-label="ENFP">被当成「光想不做」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+    </section>
+<section class="sec">
       <h2 class="sec-title">与 ESFP 型相处的三条提示</h2>
       <div class="card"><ul class="feature-list"><li>与 ESFP 相处：给他即时的反馈与陪伴，冷处理会让他慌乱</li><li>沟通方式：情绪高时先安抚，再谈事情，事后他会自己反省</li><li>关系维护：帮他把未来拆成具体安排，他会愿意跟着走</li></ul></div>
     </section>

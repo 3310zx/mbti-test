@@ -183,6 +183,81 @@ footer a{color:var(--md-primary);font-weight:500}
 @media (max-width:760px){
   .ad-type-box{max-width:100%}
 }
+/* === 相邻类型区分（ADHD 友好版） === */
+.cmp-intro{margin:0 0 20px;color:var(--md-on-surface-variant);line-height:1.8;max-width:66ch}
+.cmp-detail{margin-bottom:16px;border-radius:var(--radius);background:var(--md-surface);
+  box-shadow:var(--elev-1);overflow:hidden;scroll-margin-top:84px}
+.cmp-detail:last-child{margin-bottom:0}
+.cmp-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;
+  gap:14px;align-items:start;padding:18px 20px;transition:background .18s ease}
+.cmp-summary::-webkit-details-marker{display:none}
+.cmp-summary:hover{background:var(--md-tonal-bg)}
+.cmp-summary:focus-visible{outline:2px solid var(--md-primary);outline-offset:-2px}
+.cmp-num{font-size:12.5px;font-weight:700;color:var(--md-secondary);letter-spacing:.08em;
+  font-variant-numeric:tabular-nums;padding-top:3px}
+.cmp-main{display:flex;flex-direction:column;gap:7px;min-width:0}
+.cmp-badge{align-self:flex-start;background:var(--md-primary);color:var(--md-on-primary);
+  border-radius:var(--radius-pill);padding:3px 11px;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.cmp-q{font-size:16.5px;font-weight:700;line-height:1.5;color:var(--md-on-surface)}
+.cmp-hint{font-size:13px;color:var(--md-on-surface-variant)}
+.cmp-arrow{flex:0 0 auto;width:8px;height:8px;margin:10px 2px 0 0;
+  border-right:2px solid var(--md-secondary);border-bottom:2px solid var(--md-secondary);
+  transform:rotate(45deg);transition:transform .18s ease}
+details[open]>.cmp-summary .cmp-arrow{transform:rotate(225deg)}
+details[open]>.cmp-summary{border-bottom:1px solid var(--md-outline-variant);cursor:default}
+details[open]>.cmp-summary .cmp-hint{display:none}
+details[open]>.cmp-summary:hover{background:transparent}
+.cmp-body{padding:18px 20px 20px}
+.cmp-tldr{display:flex;gap:10px;align-items:flex-start;margin:0 0 4px;
+  background:var(--md-primary-container);color:var(--md-on-primary-container);
+  border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.72;max-width:none}
+.cmp-tag{flex:0 0 auto;margin-top:3px;border-radius:var(--radius-pill);
+  background:var(--md-on-primary-container);color:var(--md-primary-container);
+  font-size:11.5px;font-weight:700;padding:2px 8px;letter-spacing:.04em}
+.cmp-points{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;max-width:66ch}
+.cmp-points li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.78}
+.cmp-points li::before{content:"";position:absolute;left:2px;top:.66em;width:7px;height:7px;
+  border-radius:50%;background:var(--md-primary)}
+.cmp-sub{margin-top:16px;padding-top:14px;border-top:1px dashed var(--md-outline-variant)}
+.cmp-subsummary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  font-size:14.5px;font-weight:600;color:var(--md-primary);line-height:1.6}
+.cmp-subsummary::-webkit-details-marker{display:none}
+.cmp-subsummary::before{content:"＋";font-weight:700}
+details[open]>.cmp-subsummary::before{content:"－"}
+.cmp-subsummary:hover{text-decoration:underline;text-underline-offset:3px}
+.cmp-subbody{padding-top:14px}
+.cmp-row{margin:0 0 12px;font-size:15.5px;line-height:1.88;max-width:66ch}
+.cmp-row b{color:var(--md-primary)}
+.cmp-row:last-of-type{margin-bottom:0}
+.cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0 0}
+.cmp-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:440px}
+.cmp-table th,.cmp-table td{padding:10px 12px;text-align:left;vertical-align:top;
+  line-height:1.7;border-bottom:1px solid var(--md-outline-variant)}
+.cmp-table thead th{background:var(--md-surface-container-low);color:var(--md-on-surface);
+  font-weight:700;font-size:13.5px;letter-spacing:.02em}
+.cmp-table tbody th{font-weight:600;color:var(--md-on-surface-variant);white-space:nowrap;width:30%}
+.cmp-table tbody tr:nth-child(even){background:var(--md-tonal-bg)}
+.cmp-table tbody tr:last-child th,.cmp-table tbody tr:last-child td{border-bottom:none}
+@media (max-width:760px){
+  .cmp-summary{padding:16px;gap:10px}
+  .cmp-q{font-size:15.5px}
+  .cmp-badge{font-size:12px;padding:3px 10px}
+  .cmp-hint{font-size:12.5px}
+  .cmp-body{padding:16px 16px 18px}
+  .cmp-tldr{font-size:15px;padding:11px 12px}
+  .cmp-points li{font-size:15px}
+  .cmp-row{font-size:15px}
+  .cmp-wrap{overflow-x:visible}
+  .cmp-table{min-width:0;display:block;font-size:14.5px}
+  .cmp-table thead{display:none}
+  .cmp-table tbody{display:block}
+  .cmp-table tbody tr{display:block;padding:.15rem 0 .55rem;border-bottom:1px solid var(--md-outline-variant)}
+  .cmp-table tbody tr:nth-child(even){background:transparent}
+  .cmp-table tbody tr:last-child{border-bottom:none;padding-bottom:0}
+  .cmp-table tbody th{display:block;width:auto;white-space:normal;padding:.55rem 0 .15rem;border:none}
+  .cmp-table tbody td{display:block;padding:.14rem 0;border:none}
+  .cmp-table tbody td::before{content:attr(data-label) "：";font-weight:600;color:var(--md-on-surface-variant)}
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://3310zx.github.io/mbti-test/types/istj.html", "name": "ISTJ 物流师型人格 - 认知功能栈·性格特征·代表人物 | MBTI 认知功能测试", "url": "https://3310zx.github.io/mbti-test/types/istj.html", "inLanguage": "zh-CN", "isPartOf": {"@id": "https://3310zx.github.io/mbti-test/#website"}}</script>
@@ -347,7 +422,107 @@ footer a{color:var(--md-primary);font-weight:500}
       <div class="card"><ul class="feature-list"><li>“死板守旧”——他相信经验是因为经验可靠，有充分证据的变更他愿意接受</li><li>“不近人情”——他用按时赴约、把事情办好来表达在意，只是不说漂亮话</li><li>“不会变通”——他反感的是混乱与随意，而非新事物本身</li><li>“缺乏想象力”——务实是他的选择，不是能力的上限</li></ul></div>
     </section>
 
-    <section class="sec">
+        <section class="sec">
+      <h2 class="sec-title">ISTJ 与相邻类型有什么区别</h2>
+      <p class="cmp-intro">ISTJ 被认错的三条路径都很像：和 ISFJ 一起被归为“靠谱、守规矩、不爱出风头”，和 ESTJ 一起被归为“讲效率、爱管事”，和 ISTP 一起被归为“话少、动手强、不解释”。真正的分界在判断依据是标准还是人的感受，是先看先例还是先看目标，以及遇到问题靠既有经验还是靠现场逻辑。</p>
+      <details class="cmp-detail" open>
+        <summary class="cmp-summary">
+          <span class="cmp-num">01</span>
+          <span class="cmp-main"><span class="cmp-badge">ISTJ × ISFJ</span><span class="cmp-q">都靠经验和规矩做事，为什么一个像在守标准、一个像在护着人？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在拿什么当判断依据：拿标准和对错的是 ISTJ，拿人的感受和关系的是 ISFJ。</span></p>
+          <ul class="cmp-points">
+            <li>共享内倾实感：都相信被验证过的做法</li>
+            <li>判断依据：一个看对错，一个看影响</li>
+            <li>被求助时：一个给方案，一个先安抚</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都以向内实感为主导，都记得住细节、守得住承诺、不喜欢临时变卦。都愿意做那些没人注意但必须有人做的事。</p>
+              <p class="cmp-row"><b>关键差异：</b>辅助功能一个是对外思考、一个是对外情感。ISTJ 遇事先判断这件事合不合规矩、有没有按流程走；ISFJ 遇事先判断这件事会不会让谁难受、关系会不会受影响。同样拒绝，ISTJ 说的是“不合规定”，ISFJ 说的是“这样不太好”。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>同事想绕过流程插一件急单。ISTJ 会把流程要求讲清楚，指出绕过之后谁要承担风险，然后给出一个合规的加急办法；ISFJ 会先理解对方为什么急，帮他想怎么跟相关的人打招呼，把这件事办成又不让人难做。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ISTJ</th><th scope="col">ISFJ</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ISTJ">Si（内倾实感）</td><td data-label="ISFJ">Si（内倾实感）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ISTJ">Te（外倾思考）</td><td data-label="ISFJ">Fe（外倾情感）</td></tr>
+                  <tr><th scope="row">拒绝方式</th><td data-label="ISTJ">讲规定和风险</td><td data-label="ISFJ">讲关系和感受</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ISTJ">被当成「不近人情」</td><td data-label="ISFJ">被当成「不会拒绝」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">02</span>
+          <span class="cmp-main"><span class="cmp-badge">ISTJ × ESTJ</span><span class="cmp-q">都讲效率、都爱把事定下来，凭什么说我们不是一类？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在判断起点：先看有没有先例、能不能照做的是 ISTJ，先看目标和谁负责的是 ESTJ。</span></p>
+          <ul class="cmp-points">
+            <li>共享对外思考：都要结果、都讨厌拖</li>
+            <li>主导功能不同：一个先参照经验，一个先定目标</li>
+            <li>节奏：一个稳着推，一个压着推</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都把秩序当成效率的前提，说话直接、承诺可靠，都不喜欢反复改主意。都能在没有监督的情况下按标准交付。</p>
+              <p class="cmp-row"><b>关键差异：</b>主导功能一个是向内实感、一个是对外思考。ISTJ 先把事情放回既有框架里比对，找到可用的先例再动手，稳但慢热；ESTJ 先定目标和责任人，再补细节，快但容易忽略例外。前者怕做错，后者怕停住。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>接到一个从没做过的任务。ISTJ 会先找有没有类似的历史案例、别人怎么做的，把不确定压到最低再报方案；ESTJ 会先划出交付时间和必须达成的结果，把人分好，边做边补规范。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ISTJ</th><th scope="col">ESTJ</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ISTJ">Si（内倾实感）</td><td data-label="ESTJ">Te（外倾思考）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ISTJ">Te（外倾思考）</td><td data-label="ESTJ">Si（内倾实感）</td></tr>
+                  <tr><th scope="row">推进方式</th><td data-label="ISTJ">照先例稳步做</td><td data-label="ESTJ">定目标压着做</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ISTJ">被当成「太保守」</td><td data-label="ESTJ">被当成「太强硬」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">03</span>
+          <span class="cmp-main"><span class="cmp-badge">ISTJ × ISTP</span><span class="cmp-q">都话少、都务实、都不爱解释，怎么区分？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在处理问题时的依据：比照既有标准和责任的是 ISTJ，只认可行得通的现场逻辑的是 ISTP。</span></p>
+          <ul class="cmp-points">
+            <li>都内向、都务实、都不喜欢空谈</li>
+            <li>依据不同：一个靠积累的规范，一个靠当下的判断</li>
+            <li>对规则：一个维护，一个绕开</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组话都不多，都更愿意直接做事而不是讨论，都能长时间独自处理具体问题。对“先把口号喊起来”这种场面都没什么兴趣。</p>
+              <p class="cmp-row"><b>关键差异：</b>主导功能一个是向内实感、一个是内倾思考。ISTJ 先问这件事该按什么标准做、责任在哪，做法稳定可复用；ISTP 先问这件事的原理是什么、哪里卡住，做法灵活、按现场情况改。ISTJ 要一个能交代的流程，ISTP 要一个能用的解法。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>设备又出同一个故障。ISTJ 会翻记录、确认上次怎么修的、按规程走一遍，同时把这次的异常补进文档；ISTP 会觉得重复故障说明设计有问题，直接拆开找根因，修完也不一定写下来。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ISTJ</th><th scope="col">ISTP</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ISTJ">Si（内倾实感）</td><td data-label="ISTP">Ti（内倾思考）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ISTJ">Te（外倾思考）</td><td data-label="ISTP">Se（外倾实感）</td></tr>
+                  <tr><th scope="row">对流程</th><td data-label="ISTJ">维护并留档</td><td data-label="ISTP">能绕就绕</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ISTJ">被当成「死板」</td><td data-label="ISTP">被当成「不守规矩」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+    </section>
+<section class="sec">
       <h2 class="sec-title">与 ISTJ 型相处的三条提示</h2>
       <div class="card"><ul class="feature-list"><li>与 ISTJ 相处：提前告知变更，给他准备时间，他会配合得很好</li><li>沟通方式：事实、时间与责任说清楚，承诺务必兑现，这是他判断可信的方式</li><li>关系维护：具体地肯定他的付出，他嘴上不说，实际很需要被看见</li></ul></div>
     </section>

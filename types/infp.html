@@ -183,6 +183,81 @@ footer a{color:var(--md-primary);font-weight:500}
 @media (max-width:760px){
   .ad-type-box{max-width:100%}
 }
+/* === 相邻类型区分（ADHD 友好版） === */
+.cmp-intro{margin:0 0 20px;color:var(--md-on-surface-variant);line-height:1.8;max-width:66ch}
+.cmp-detail{margin-bottom:16px;border-radius:var(--radius);background:var(--md-surface);
+  box-shadow:var(--elev-1);overflow:hidden;scroll-margin-top:84px}
+.cmp-detail:last-child{margin-bottom:0}
+.cmp-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;
+  gap:14px;align-items:start;padding:18px 20px;transition:background .18s ease}
+.cmp-summary::-webkit-details-marker{display:none}
+.cmp-summary:hover{background:var(--md-tonal-bg)}
+.cmp-summary:focus-visible{outline:2px solid var(--md-primary);outline-offset:-2px}
+.cmp-num{font-size:12.5px;font-weight:700;color:var(--md-secondary);letter-spacing:.08em;
+  font-variant-numeric:tabular-nums;padding-top:3px}
+.cmp-main{display:flex;flex-direction:column;gap:7px;min-width:0}
+.cmp-badge{align-self:flex-start;background:var(--md-primary);color:var(--md-on-primary);
+  border-radius:var(--radius-pill);padding:3px 11px;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.cmp-q{font-size:16.5px;font-weight:700;line-height:1.5;color:var(--md-on-surface)}
+.cmp-hint{font-size:13px;color:var(--md-on-surface-variant)}
+.cmp-arrow{flex:0 0 auto;width:8px;height:8px;margin:10px 2px 0 0;
+  border-right:2px solid var(--md-secondary);border-bottom:2px solid var(--md-secondary);
+  transform:rotate(45deg);transition:transform .18s ease}
+details[open]>.cmp-summary .cmp-arrow{transform:rotate(225deg)}
+details[open]>.cmp-summary{border-bottom:1px solid var(--md-outline-variant);cursor:default}
+details[open]>.cmp-summary .cmp-hint{display:none}
+details[open]>.cmp-summary:hover{background:transparent}
+.cmp-body{padding:18px 20px 20px}
+.cmp-tldr{display:flex;gap:10px;align-items:flex-start;margin:0 0 4px;
+  background:var(--md-primary-container);color:var(--md-on-primary-container);
+  border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.72;max-width:none}
+.cmp-tag{flex:0 0 auto;margin-top:3px;border-radius:var(--radius-pill);
+  background:var(--md-on-primary-container);color:var(--md-primary-container);
+  font-size:11.5px;font-weight:700;padding:2px 8px;letter-spacing:.04em}
+.cmp-points{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;max-width:66ch}
+.cmp-points li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.78}
+.cmp-points li::before{content:"";position:absolute;left:2px;top:.66em;width:7px;height:7px;
+  border-radius:50%;background:var(--md-primary)}
+.cmp-sub{margin-top:16px;padding-top:14px;border-top:1px dashed var(--md-outline-variant)}
+.cmp-subsummary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  font-size:14.5px;font-weight:600;color:var(--md-primary);line-height:1.6}
+.cmp-subsummary::-webkit-details-marker{display:none}
+.cmp-subsummary::before{content:"＋";font-weight:700}
+details[open]>.cmp-subsummary::before{content:"－"}
+.cmp-subsummary:hover{text-decoration:underline;text-underline-offset:3px}
+.cmp-subbody{padding-top:14px}
+.cmp-row{margin:0 0 12px;font-size:15.5px;line-height:1.88;max-width:66ch}
+.cmp-row b{color:var(--md-primary)}
+.cmp-row:last-of-type{margin-bottom:0}
+.cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0 0}
+.cmp-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:440px}
+.cmp-table th,.cmp-table td{padding:10px 12px;text-align:left;vertical-align:top;
+  line-height:1.7;border-bottom:1px solid var(--md-outline-variant)}
+.cmp-table thead th{background:var(--md-surface-container-low);color:var(--md-on-surface);
+  font-weight:700;font-size:13.5px;letter-spacing:.02em}
+.cmp-table tbody th{font-weight:600;color:var(--md-on-surface-variant);white-space:nowrap;width:30%}
+.cmp-table tbody tr:nth-child(even){background:var(--md-tonal-bg)}
+.cmp-table tbody tr:last-child th,.cmp-table tbody tr:last-child td{border-bottom:none}
+@media (max-width:760px){
+  .cmp-summary{padding:16px;gap:10px}
+  .cmp-q{font-size:15.5px}
+  .cmp-badge{font-size:12px;padding:3px 10px}
+  .cmp-hint{font-size:12.5px}
+  .cmp-body{padding:16px 16px 18px}
+  .cmp-tldr{font-size:15px;padding:11px 12px}
+  .cmp-points li{font-size:15px}
+  .cmp-row{font-size:15px}
+  .cmp-wrap{overflow-x:visible}
+  .cmp-table{min-width:0;display:block;font-size:14.5px}
+  .cmp-table thead{display:none}
+  .cmp-table tbody{display:block}
+  .cmp-table tbody tr{display:block;padding:.15rem 0 .55rem;border-bottom:1px solid var(--md-outline-variant)}
+  .cmp-table tbody tr:nth-child(even){background:transparent}
+  .cmp-table tbody tr:last-child{border-bottom:none;padding-bottom:0}
+  .cmp-table tbody th{display:block;width:auto;white-space:normal;padding:.55rem 0 .15rem;border:none}
+  .cmp-table tbody td{display:block;padding:.14rem 0;border:none}
+  .cmp-table tbody td::before{content:attr(data-label) "：";font-weight:600;color:var(--md-on-surface-variant)}
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://3310zx.github.io/mbti-test/types/infp.html", "name": "INFP 调停者型人格 - 认知功能栈·性格特征·代表人物 | MBTI 认知功能测试", "url": "https://3310zx.github.io/mbti-test/types/infp.html", "inLanguage": "zh-CN", "isPartOf": {"@id": "https://3310zx.github.io/mbti-test/#website"}}</script>
@@ -347,6 +422,106 @@ footer a{color:var(--md-primary);font-weight:500}
       <div class="card"><ul class="feature-list"><li>“不切实际”——价值感是极强动机，只要认同方向，他的持久度常超出预期</li><li>“玻璃心”——他在意的是被尊重与理解，反馈方式比内容本身更能影响他</li><li>“不上进”——对不认同的目标他无法勉强投入，这不是懒</li><li>“优柔寡断”——他是在衡量这件事是否符合自己的真实心意</li></ul></div>
     </section>
 
+                <section class="sec">
+      <h2 class="sec-title">INFP 与相邻类型有什么区别</h2>
+      <p class="cmp-intro">INFP 常被三类型认错：ISFP 看起来同样安静自守，ENFP 看起来同样热衷可能性，INFJ 在字母上只差一个。真正拉开差别的不是标签，而是信息从哪里进来、判断依据是什么。下面按这三组分别说明。</p>
+      <details class="cmp-detail" open>
+        <summary class="cmp-summary">
+          <span class="cmp-num">01</span>
+          <span class="cmp-main"><span class="cmp-badge">INFP × ISFP</span><span class="cmp-q">为什么我明明很像 ISFP，却又不像？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>聊“如果将来怎样”时眼睛发亮的是 INFP，聊“这个地方摸起来、吃起来怎么样”时更来劲的是 ISFP。</span></p>
+          <ul class="cmp-points">
+            <li>驱动一致：都用 Fi，先问「这对我真不真」</li>
+            <li>入口不同：INFP 想「还能是什么」，ISFP 看「现在是什么」</li>
+            <li>节奏不同：一个先推演后动手，一个先动手后判断</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两者都由 Fi（内倾情感）主导，判断事情的起点都是“这对我来说是不是真的、对不对”，而不是外部规矩或效率。都不喜欢被人规定怎么做，被公开批评时会先关起来，而不是当场反驳；也都更愿意为自己认同的事情投入，而不是为考核指标投入。</p>
+              <p class="cmp-row"><b>关键差异：</b>差别在第二功能：INFP 用 Ne（外倾直觉）看可能性，习惯先想“它还可能是什么样”，因此在行动前会先在心里过很多版本；ISFP 用 Se（外倾感觉）接触眼前的具体事物，反应更快、更贴身体经验，先做了再判断。同样的价值观驱动，INFP 的出口是想象与表达，ISFP 的出口是动手与体验。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>朋友临时提议周末去一个谁都没去过的地方。INFP 会先在脑子里排出几个版本：天气、路程、氛围、这趟到底值不值，可能查了一晚上资料，最后还是没去，但脑子里已经“去过”了一遍；ISFP 更可能直接出发，到了再决定去哪，靠身体感受判断好不好玩，回来才知道这一趟对他意味着什么。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">INFP</th><th scope="col">ISFP</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="INFP">Fi（内倾情感）</td><td data-label="ISFP">Fi（内倾情感）</td></tr>
+                  <tr><th scope="row">信息入口</th><td data-label="INFP">Ne：联想、隐喻、多种可能</td><td data-label="ISFP">Se：当下细节、身体与感官</td></tr>
+                  <tr><th scope="row">压力下先崩的地方</th><td data-label="INFP">过度推演未来，陷入自我怀疑与拖延</td><td data-label="ISFP">被束缚、被否定时的固执，或突然的情绪爆发</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="INFP">被看成不切实际、想太多</td><td data-label="ISFP">被看成只想享乐、没什么深度</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">02</span>
+          <span class="cmp-main"><span class="cmp-badge">INFP × ENFP</span><span class="cmp-q">我和 ENFP 都爱想、都重感情，到底差在哪一步？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>想法先出口再筛选的是 ENFP，先在心里筛完才开口的是 INFP。</span></p>
+          <ul class="cmp-points">
+            <li>都用 Fi 与 Ne，都被「有没有意义」驱动</li>
+            <li>顺序相反：一个先筛价值，一个先向外扩</li>
+            <li>表现：ENFP 起得快、切换快，INFP 起得慢、撑得久</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两者使用同一组功能 Fi 与 Ne，都被“这件事有没有意义”驱动，也都能从一个人、一句话里延伸出许多联想。都不擅长长期做没有意义的重复工作，都对被框住的规则敏感；在人群里都可能显得热络，但都需要独处来回收精力。</p>
+              <p class="cmp-row"><b>关键差异：</b>差别是顺序。INFP 先用价值筛，再向外探索：想法要过得了自己这一关才愿意拿出来。ENFP 先向外扩展，再回头判断：说出来、被人回应，才知道自己到底认不认。表现出来就是启动速度与持续方式不同——ENFP 起得快、切换也快；INFP 起得慢，但认定之后很少改。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>团队开会征集新方向。ENFP 会边说边想，一口气抛出一串，别人一有反应他就更兴奋，思路当场长出来；INFP 心里其实也有想法，但会先自己否掉大半，觉得“还不够好”就不说，直到被点名追问，才把已经想得比较完整的那一个拿出来。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">INFP</th><th scope="col">ENFP</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="INFP">Fi（内倾情感）</td><td data-label="ENFP">Ne（外倾直觉）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="INFP">Ne：向外找可能，服务于价值</td><td data-label="ENFP">Fi：向外探索时用来判断值不值</td></tr>
+                  <tr><th scope="row">压力下先崩的地方</th><td data-label="INFP">关闭自己，陷入“我到底想要什么”的空转</td><td data-label="ENFP">过度承诺、同时开太多线，最后一齐拖住</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="INFP">被看成冷淡、玻璃心</td><td data-label="ENFP">被看成三分钟热度、不靠谱</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">03</span>
+          <span class="cmp-main"><span class="cmp-badge">INFP × INFJ</span><span class="cmp-q">只差一个字母，为什么像两种人？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>谈来谈去都在谈“我该怎么活”的是 INFP，谈来谈去都在谈“他该怎么办、这事情应该怎么弄”的是 INFJ。</span></p>
+          <ul class="cmp-points">
+            <li>都内向、都重意义，强冲突前都先退</li>
+            <li>判断起点：INFP 从自己出发，INFJ 从整体出发</li>
+            <li>典型话语：一个问「我该怎么活」，一个问「这事该怎么了」</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两者都是内向型，都对嘈杂、功利、纯社交的场合耗损得快；都重视意义，都在意人的内在状态；也都会在强冲突里第一反应是退，而不是正面冲上去。外人常把两者混成一个模糊印象：想得多、心软、不太现实。</p>
+              <p class="cmp-row"><b>关键差异：</b>认知路径几乎相反。INFP 从自己的价值出发看世界（Fi-Ne）：先确认“这是不是我要的”，再想能变成什么。INFJ 从对人和局势的整体直觉出发（Ni-Fe）：先感到“事情会往哪走、别人需要什么”，再决定自己怎么做。所以 INFP 的典型话语是“我要活得符合自己”，INFJ 的典型话语是“我得让这件事朝对的方向走”。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>朋友长期陷在一段消耗性的关系里。INFP 会先陪着，认真听，尽量不替对方判断，因为在她的框架里这是别人的人生，逼人做决定本身就是不尊重；INFJ 会很快看到这段关系可能走向哪里，忍不住给提醒、给路径，甚至帮对方把下一步安排出来，因为在他看来，看得见却不说是失职。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">INFP</th><th scope="col">INFJ</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="INFP">Fi（内倾情感）</td><td data-label="INFJ">Ni（内倾直觉）</td></tr>
+                  <tr><th scope="row">信息入口</th><td data-label="INFP">Ne：向外发散，保留多种可能</td><td data-label="INFJ">Ni：向内收敛，倾向于得出一个走向</td></tr>
+                  <tr><th scope="row">压力下先崩的地方</th><td data-label="INFP">失去意义感，怀疑自己整个人</td><td data-label="INFJ">替所有人承担，先垮的是身体</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="INFP">被看成任性、只顾自己</td><td data-label="INFJ">被看成控制欲强、好为人师</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+    </section>
     <section class="sec">
       <h2 class="sec-title">与 INFP 型相处的三条提示</h2>
       <div class="card"><ul class="feature-list"><li>与 INFP 相处：肯定他的感受与创作，而不是急着给出改进建议</li><li>沟通方式：用“我”开头表达需求，他会认真回应，指责只会让他关闭</li><li>关系维护：允许他有写下来、独处和慢慢决定的时刻，那不是在拒绝你</li></ul></div>

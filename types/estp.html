@@ -183,6 +183,81 @@ footer a{color:var(--md-primary);font-weight:500}
 @media (max-width:760px){
   .ad-type-box{max-width:100%}
 }
+/* === 相邻类型区分（ADHD 友好版） === */
+.cmp-intro{margin:0 0 20px;color:var(--md-on-surface-variant);line-height:1.8;max-width:66ch}
+.cmp-detail{margin-bottom:16px;border-radius:var(--radius);background:var(--md-surface);
+  box-shadow:var(--elev-1);overflow:hidden;scroll-margin-top:84px}
+.cmp-detail:last-child{margin-bottom:0}
+.cmp-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;
+  gap:14px;align-items:start;padding:18px 20px;transition:background .18s ease}
+.cmp-summary::-webkit-details-marker{display:none}
+.cmp-summary:hover{background:var(--md-tonal-bg)}
+.cmp-summary:focus-visible{outline:2px solid var(--md-primary);outline-offset:-2px}
+.cmp-num{font-size:12.5px;font-weight:700;color:var(--md-secondary);letter-spacing:.08em;
+  font-variant-numeric:tabular-nums;padding-top:3px}
+.cmp-main{display:flex;flex-direction:column;gap:7px;min-width:0}
+.cmp-badge{align-self:flex-start;background:var(--md-primary);color:var(--md-on-primary);
+  border-radius:var(--radius-pill);padding:3px 11px;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.cmp-q{font-size:16.5px;font-weight:700;line-height:1.5;color:var(--md-on-surface)}
+.cmp-hint{font-size:13px;color:var(--md-on-surface-variant)}
+.cmp-arrow{flex:0 0 auto;width:8px;height:8px;margin:10px 2px 0 0;
+  border-right:2px solid var(--md-secondary);border-bottom:2px solid var(--md-secondary);
+  transform:rotate(45deg);transition:transform .18s ease}
+details[open]>.cmp-summary .cmp-arrow{transform:rotate(225deg)}
+details[open]>.cmp-summary{border-bottom:1px solid var(--md-outline-variant);cursor:default}
+details[open]>.cmp-summary .cmp-hint{display:none}
+details[open]>.cmp-summary:hover{background:transparent}
+.cmp-body{padding:18px 20px 20px}
+.cmp-tldr{display:flex;gap:10px;align-items:flex-start;margin:0 0 4px;
+  background:var(--md-primary-container);color:var(--md-on-primary-container);
+  border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.72;max-width:none}
+.cmp-tag{flex:0 0 auto;margin-top:3px;border-radius:var(--radius-pill);
+  background:var(--md-on-primary-container);color:var(--md-primary-container);
+  font-size:11.5px;font-weight:700;padding:2px 8px;letter-spacing:.04em}
+.cmp-points{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;max-width:66ch}
+.cmp-points li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.78}
+.cmp-points li::before{content:"";position:absolute;left:2px;top:.66em;width:7px;height:7px;
+  border-radius:50%;background:var(--md-primary)}
+.cmp-sub{margin-top:16px;padding-top:14px;border-top:1px dashed var(--md-outline-variant)}
+.cmp-subsummary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  font-size:14.5px;font-weight:600;color:var(--md-primary);line-height:1.6}
+.cmp-subsummary::-webkit-details-marker{display:none}
+.cmp-subsummary::before{content:"＋";font-weight:700}
+details[open]>.cmp-subsummary::before{content:"－"}
+.cmp-subsummary:hover{text-decoration:underline;text-underline-offset:3px}
+.cmp-subbody{padding-top:14px}
+.cmp-row{margin:0 0 12px;font-size:15.5px;line-height:1.88;max-width:66ch}
+.cmp-row b{color:var(--md-primary)}
+.cmp-row:last-of-type{margin-bottom:0}
+.cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0 0}
+.cmp-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:440px}
+.cmp-table th,.cmp-table td{padding:10px 12px;text-align:left;vertical-align:top;
+  line-height:1.7;border-bottom:1px solid var(--md-outline-variant)}
+.cmp-table thead th{background:var(--md-surface-container-low);color:var(--md-on-surface);
+  font-weight:700;font-size:13.5px;letter-spacing:.02em}
+.cmp-table tbody th{font-weight:600;color:var(--md-on-surface-variant);white-space:nowrap;width:30%}
+.cmp-table tbody tr:nth-child(even){background:var(--md-tonal-bg)}
+.cmp-table tbody tr:last-child th,.cmp-table tbody tr:last-child td{border-bottom:none}
+@media (max-width:760px){
+  .cmp-summary{padding:16px;gap:10px}
+  .cmp-q{font-size:15.5px}
+  .cmp-badge{font-size:12px;padding:3px 10px}
+  .cmp-hint{font-size:12.5px}
+  .cmp-body{padding:16px 16px 18px}
+  .cmp-tldr{font-size:15px;padding:11px 12px}
+  .cmp-points li{font-size:15px}
+  .cmp-row{font-size:15px}
+  .cmp-wrap{overflow-x:visible}
+  .cmp-table{min-width:0;display:block;font-size:14.5px}
+  .cmp-table thead{display:none}
+  .cmp-table tbody{display:block}
+  .cmp-table tbody tr{display:block;padding:.15rem 0 .55rem;border-bottom:1px solid var(--md-outline-variant)}
+  .cmp-table tbody tr:nth-child(even){background:transparent}
+  .cmp-table tbody tr:last-child{border-bottom:none;padding-bottom:0}
+  .cmp-table tbody th{display:block;width:auto;white-space:normal;padding:.55rem 0 .15rem;border:none}
+  .cmp-table tbody td{display:block;padding:.14rem 0;border:none}
+  .cmp-table tbody td::before{content:attr(data-label) "：";font-weight:600;color:var(--md-on-surface-variant)}
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://3310zx.github.io/mbti-test/types/estp.html", "name": "ESTP 企业家型人格 - 认知功能栈·性格特征·代表人物 | MBTI 认知功能测试", "url": "https://3310zx.github.io/mbti-test/types/estp.html", "inLanguage": "zh-CN", "isPartOf": {"@id": "https://3310zx.github.io/mbti-test/#website"}}</script>
@@ -347,7 +422,107 @@ footer a{color:var(--md-primary);font-weight:500}
       <div class="card"><ul class="feature-list"><li>“莽撞冲动”——现场判断速度是他的优势，多数冒险经过计算</li><li>“爱玩不靠谱”——任务导向时他极为可靠，能在压力下把事办成</li><li>“不深情”——他的忠诚藏在行动里：赶过去、动手解决、随时出现</li><li>“没深度”——对现实问题的理解往往比旁人更准更快</li></ul></div>
     </section>
 
-    <section class="sec">
+        <section class="sec">
+      <h2 class="sec-title">ESTP 与相邻类型有什么区别</h2>
+      <p class="cmp-intro">ESTP 常被三类人认错：ISTP 同样安静、同样动手强、同样吃现场，ESFP 同样爱刺激、同样反应快、同样不喜欢被管，ENTP 同样敢挑战、同样话多、同样不怕冲突。分界在于是想清再动还是动着想，动力来自刺激还是来自可能，以及嘴上功夫是为了赢还是为了试。</p>
+      <details class="cmp-detail" open>
+        <summary class="cmp-summary">
+          <span class="cmp-num">01</span>
+          <span class="cmp-main"><span class="cmp-badge">ESTP × ISTP</span><span class="cmp-q">都在现场动手、都不爱解释，凭什么说我们不是一类？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在动作数量：只做一个准的是 ISTP，先试三个快的是 ESTP。</span></p>
+          <ul class="cmp-points">
+            <li>共享外向实感与内倾思考</li>
+            <li>顺序相反：一个判断在前，一个行动在前</li>
+            <li>社交电量：一个需要独处，一个越热闹越活</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都能在混乱里迅速找到抓手，都不怕上手试，都讨厌纸上谈兵。反应速度和现场感都很强，也都觉得冗长的会议是浪费。</p>
+              <p class="cmp-row"><b>关键差异：</b>主导功能一个是外向实感、一个是内倾思考。ESTP 先把身体投进去，在反馈中校正，动作多、试得快、也更容易踩坑；ISTP 先在内部判断怎么做才对，再选择动作，动作少但准，也更愿意一个人待着。前者投入，后者抽离。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>现场设备突然停了。ESTP 已经蹲下去开始拆，边拆边喊要工具，顺手试了两个方案；ISTP 站在旁边看了一分钟，找到关键那一步，然后只做一个动作。事后 ESTP 说过程刺激，ISTP 说没什么好说的。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ESTP</th><th scope="col">ISTP</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ESTP">Se（外倾实感）</td><td data-label="ISTP">Ti（内倾思考）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ESTP">Ti（内倾思考）</td><td data-label="ISTP">Se（外倾实感）</td></tr>
+                  <tr><th scope="row">行动节奏</th><td data-label="ESTP">多而快</td><td data-label="ISTP">少而准</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ESTP">被当成「莽」</td><td data-label="ISTP">被当成「慢」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">02</span>
+          <span class="cmp-main"><span class="cmp-badge">ESTP × ESFP</span><span class="cmp-q">都爱刺激、都不怕现场、都讨厌被管，差在哪一步？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在动机：要赢、要掌控的是 ESTP，要好玩、要投入的是 ESFP。</span></p>
+          <ul class="cmp-points">
+            <li>共享外向实感：都要真实反馈</li>
+            <li>判断依据：一个算，一个凭感受</li>
+            <li>失手之后：一个复盘再战，一个换个玩法</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都在现场最有活力，都不喜欢冗长准备，都敢试、不怕出丑，也都能在压力下保持动作。也都容易被人说“坐不住”。</p>
+              <p class="cmp-row"><b>关键差异：</b>辅助功能一个是内倾思考、一个是内倾情感。ESTP 动手前会快速判断哪条路最有效，享受赢和掌控，愿意为胜利硬拼；ESFP 更在意这件事好不好玩、自己投不投入，玩腻了就走，不会为结果硬撑。前者竞技，后者体验。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>尝试一个新项目。ESTP 先看规则和别人的破绽，第一次上手就想赢，输了会想再来一局；ESFP 上来就看刺不刺激，玩得高兴最重要，玩腻了立刻想换个新鲜的。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ESTP</th><th scope="col">ESFP</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ESTP">Se（外倾实感）</td><td data-label="ESFP">Se（外倾实感）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ESTP">Ti（内倾思考）</td><td data-label="ESFP">Fi（内倾情感）</td></tr>
+                  <tr><th scope="row">动机</th><td data-label="ESTP">赢不赢得了</td><td data-label="ESFP">好不好玩</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ESTP">被当成「太争」</td><td data-label="ESFP">被当成「没胜负心」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="cmp-detail">
+        <summary class="cmp-summary">
+          <span class="cmp-num">03</span>
+          <span class="cmp-main"><span class="cmp-badge">ESTP × ENTP</span><span class="cmp-q">都敢说敢试、都不怕冲突，为什么一个在试、一个在辩？</span><span class="cmp-hint">点开看 3 条差异</span></span>
+          <span class="cmp-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="cmp-body">
+          <p class="cmp-tldr"><span class="cmp-tag">结论</span><span>区别在别的地方：靠真实现场验证的是 ESTP，靠对话和假设推演的是 ENTP。</span></p>
+          <ul class="cmp-points">
+            <li>都外倾、反应快、都不服权威</li>
+            <li>一个要真实反馈，一个要新角度</li>
+            <li>话说出口为了什么：赢下场面，还是试出边界</li>
+          </ul>
+          <details class="cmp-sub">
+            <summary class="cmp-subsummary">展开完整对比（表格 + 具体情境）</summary>
+            <div class="cmp-subbody">
+              <p class="cmp-row"><b>相同点：</b>两组都不喜欢被规矩框住，都敢在场合里说出别人不敢说的那句，都能在混乱中迅速找到乐子。也都容易中途换目标。</p>
+              <p class="cmp-row"><b>关键差异：</b>主导感知功能一个是外向实感、一个是外向直觉。ESTP 只认真实发生的事，判断靠现场数据，所以要么当场试，要么不谈；ENTP 对假设本身就感兴趣，可以在没动手之前把三种可能都推一遍，喜欢改前提、抬杠、看逻辑崩在哪。前者赢在手速，后者赢在角度。</p>
+              <p class="cmp-row"><b>同一个情境下的两种反应：</b>有人提了个明显行不通的想法。ESTP 说“这个不行，我们试过，两分钟就出问题”，然后直接开始做能做的；ENTP 会顺着那个想法往下推，故意推得更极端，让大家看清逻辑崩点，然后再提一个完全不同的思路。</p>
+              <div class="cmp-wrap"><table class="cmp-table">
+                <thead><tr><th scope="col">对比维度</th><th scope="col">ESTP</th><th scope="col">ENTP</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">主导功能</th><td data-label="ESTP">Se（外倾实感）</td><td data-label="ENTP">Ne（外倾直觉）</td></tr>
+                  <tr><th scope="row">辅助功能</th><td data-label="ESTP">Ti（内倾思考）</td><td data-label="ENTP">Ti（内倾思考）</td></tr>
+                  <tr><th scope="row">验证方式</th><td data-label="ESTP">当场试</td><td data-label="ENTP">先推演</td></tr>
+                  <tr><th scope="row">常见误判</th><td data-label="ESTP">被当成「不爱想」</td><td data-label="ENTP">被当成「只会说」</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </details>
+        </div>
+      </details>
+    </section>
+<section class="sec">
       <h2 class="sec-title">与 ESTP 型相处的三条提示</h2>
       <div class="card"><ul class="feature-list"><li>与 ESTP 相处：有话直说，拖长讨论会让他迅速失去耐心</li><li>相处方式：一起做点什么胜过一起聊很久，行动是他的舒适区</li><li>关系维护：明确说出你对未来的期待，他会认真对待具体的承诺</li></ul></div>
     </section>
