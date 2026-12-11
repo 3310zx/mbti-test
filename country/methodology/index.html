@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>评分方法与数据说明：55 国 12 项世界银行指标如何算分｜MBTI 人生地理</title>
+<meta name="description" content="本页是「最适合生活的国家」全部国家数据页的方法说明：12 项世界银行指标的口径与指标代码、分位映射算法、六维度权重、18 道题的权重映射公式、缺失值处理、数据年份、已知局限与 CC BY 4.0 引用要求。">
+<link rel="canonical" href="https://3310zx.github.io/mbti-test/country/methodology/">
+<link rel="alternate" hreflang="zh-CN" href="https://3310zx.github.io/mbti-test/country/methodology/">
+<link rel="alternate" hreflang="x-default" href="https://3310zx.github.io/mbti-test/country/methodology/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="评分方法与数据说明：55 国 12 项世界银行指标如何算分">
+<meta property="og:description" content="12 项世界银行指标的口径与代码、分位映射算法、六维权重、18 题的权重映射、缺失值处理与已知局限，全部可逐项核对。">
+<meta property="og:url" content="https://3310zx.github.io/mbti-test/country/methodology/">
+<meta property="og:image" content="https://3310zx.github.io/mbti-test/images/og-share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="评分方法与数据说明｜MBTI 人生地理">
+<meta name="twitter:description" content="12 项世界银行指标的口径与代码、分位映射算法、六维权重、18 题的权重映射、缺失值处理与已知局限。">
+<meta name="theme-color" content="#0b1220">
+<meta name="google-adsense-account" content="ca-pub-8250844529483545">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/country.css?v=20261203a">
+<link rel="stylesheet" href="../assets/report.css?v=20261130b">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8250844529483545" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"评分方法与数据说明：55 国 12 项世界银行指标如何算分","inLanguage":"zh-CN","url":"https://3310zx.github.io/mbti-test/country/methodology/","datePublished":"2026-12-11","dateModified":"2026-12-11","author":{"@type":"Organization","name":"MBTI · 人生地理"},"publisher":{"@type":"Organization","name":"MBTI · 人生地理"},"isBasedOn":{"@type":"Dataset","name":"World Bank Open Data","url":"https://data.worldbank.org/","license":"https://creativecommons.org/licenses/by/4.0/"},"license":"https://creativecommons.org/licenses/by/4.0/","about":["世界银行公开数据","分位排名","多指标加权评分方法"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MBTI 人生地理","item":"https://3310zx.github.io/mbti-test/country/"},{"@type":"ListItem","position":2,"name":"评分方法与数据说明","item":"https://3310zx.github.io/mbti-test/country/methodology/"}]}
+</script>
+<style>
+.method-wrap{max-width:920px;margin:0 auto;padding:0 20px}
+.method-lede{font-size:1.05rem;line-height:1.85;opacity:.9}
+.method-sec{margin:56px 0}
+.method-sec h2{font-size:1.5rem;line-height:1.35;margin:0 0 8px}
+.method-sec h3{font-size:1.08rem;margin:28px 0 8px}
+.method-sec p,.method-sec li{line-height:1.85}
+.method-sec ul,.method-sec ol{padding-left:1.3em}
+.method-tbl-wrap{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid rgba(255,255,255,.12)}
+table.method-tbl{width:100%;border-collapse:collapse;font-size:.92rem;min-width:720px}
+table.method-tbl th,table.method-tbl td{padding:10px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}
+table.method-tbl thead th{font-weight:600;background:rgba(255,255,255,.05);white-space:nowrap}
+table.method-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.method-tbl tbody tr:last-child td{border-bottom:none}
+.method-note{font-size:.88rem;line-height:1.8;opacity:.75;margin-top:10px}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92rem;line-height:1.9;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px 16px;margin:14px 0;overflow-x:auto}
+.method-toc{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:18px 22px;margin:32px 0}
+.method-toc ol{margin:8px 0 0;padding-left:1.2em}
+.method-toc a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}
+.method-kicker{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin:0 0 6px}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../">MBTI·人生地理</a>
+    <nav>
+      <a href="../rank/">维度榜单</a>
+      <a href="../c/">国家数据</a>
+      <a href="../compare/">两国对比</a>
+      <a href="../updates/">最新动态</a>
+      <a href="../methodology/" aria-current="page">方法说明</a>
+      <a href="../../types/">人格类型</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="method-wrap">
+
+  <p class="method-kicker">Methodology · 2026-12-11</p>
+  <h1>评分方法与数据说明</h1>
+  <p class="method-lede">
+    这是「最适合生活的国家」系列全部国家数据页的方法说明。55 个国家与地区、12 项世界银行指标、6 个维度、18 道题，
+    每一步换算都写在这里，方便逐项核对。所有数值都取自世界银行公开数据的最新可用年份原始值，
+    未做估算、插值或填充。
+  </p>
+
+  <div class="method-toc">
+    <strong>目录</strong>
+    <ol>
+      <li><a href="#source">数据来源与授权</a></li>
+      <li><a href="#scope">候选范围：为什么是这 55 个国家与地区</a></li>
+      <li><a href="#indicators">12 项指标口径与指标代码</a></li>
+      <li><a href="#percentile">分位映射：原始值怎么变成 0–100 分</a></li>
+      <li><a href="#dims">六维度合成与维度内权重</a></li>
+      <li><a href="#weights">18 道题怎么变成你的维度权重</a></li>
+      <li><a href="#missing">缺失值处理与已知缺失清单</a></li>
+      <li><a href="#limits">已知局限</a></li>
+      <li><a href="#cite">引用、转载与署名</a></li>
+      <li><a href="#changelog">更新记录</a></li>
+    </ol>
+  </div>
+
+  <section class="method-sec" id="source">
+    <h2>1. 数据来源与授权</h2>
+    <ul>
+      <li>全部 12 项指标来自 <a href="https://data.worldbank.org/" target="_blank" rel="noopener">World Bank Open Data</a>，通过其公开 API 获取，原始数据采用 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 许可。</li>
+      <li>取数规则：每个国家每项指标取「最新可用年份」的原始值，不插值、不外推、不用 0 或均值填补。</li>
+      <li>本站数值是抓取时点的结果，页面不会自动刷新。当前数据批次时间：<strong>2026-11-06</strong>。</li>
+      <li>各指标年份并不统一，跨度从 2017 到 2025 年。每个国家数据页的表格里逐项标注了年份，可逐条对照世界银行原站。</li>
+      <li>城市一居室租金参考与签证门槛标签为编辑整理，非世界银行数据，也不是官方口径，仅作量级参考。</li>
+    </ul>
+  </section>
+
+  <section class="method-sec" id="scope">
+    <h2>2. 候选范围：为什么是这 55 个国家与地区</h2>
+    <p>
+      候选集为 55 个国家与地区，选取标准是同时满足三条：世界银行对该国 12 项指标基本都有收录、
+      在迁居与远程工作话题中被实际讨论、且覆盖不同收入水平与地区（东亚、东南亚、南亚、中东、欧洲、北美、拉美、大洋洲）。
+      这不是一份「全球国家全集」，而是一份可比较的候选清单——分位分只在内部 55 个对象之间排序，
+      不代表全球范围内的绝对位次。
+    </p>
+    <p class="method-note">
+      分位分的含义是「在 55 个候选对象里排在第几成」，不是国际通行评级，也不等同于移民难度或生活质量认证。
+    </p>
+  </section>
+
+  <section class="method-sec" id="indicators">
+    <h2>3. 12 项指标口径与指标代码</h2>
+    <p>
+      下表列出每项指标的原始口径、世界银行指标代码、单位、方向与所属维度权重。
+      「方向」决定分数换算方式：正向表示数值越高越符合偏好；反向表示数值越低越符合偏好；中性表示越接近中位数得分越高。
+    </p>
+    <div class="method-tbl-wrap">
+      <table class="method-tbl">
+        <thead>
+          <tr><th>指标</th><th>世界银行指标代码</th><th>单位</th><th>方向</th><th>所属维度（维度内权重）</th><th>数据年份</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>物价水平指数</td><td>PA.NUS.PPP ÷ PA.NUS.FCRF × 100</td><td>美国 = 100</td><td>反向</td><td>生活成本（1.0）</td><td class="num">2024–2025</td></tr>
+          <tr><td>人均 GDP（PPP）</td><td>NY.GDP.PCAP.PP.CD</td><td>国际元</td><td>正向</td><td>收入机会（0.5）</td><td class="num">2024–2025</td></tr>
+          <tr><td>预期寿命</td><td>SP.DYN.LE00.IN</td><td>岁</td><td>正向</td><td>医疗健康（0.55）</td><td class="num">2024</td></tr>
+          <tr><td>每十万人凶杀率</td><td>VC.IHR.PSRC.P5</td><td>起 / 十万人</td><td>反向</td><td>安全治安（1.0）</td><td class="num">2017–2023</td></tr>
+          <tr><td>PM2.5 年均浓度</td><td>EN.ATM.PM25.MC.M3</td><td>µg/m³</td><td>反向</td><td>自然环境（0.45）</td><td class="num">2023</td></tr>
+          <tr><td>森林覆盖率</td><td>AG.LND.FRST.ZS</td><td>%</td><td>正向</td><td>自然环境（0.35）</td><td class="num">2024</td></tr>
+          <tr><td>人口密度</td><td>EN.POP.DNST</td><td>人 / km²</td><td>中性</td><td>自然环境（0.2）</td><td class="num">2024</td></tr>
+          <tr><td>女性劳动参与率</td><td>SL.TLF.CACT.FE.ZS</td><td>%</td><td>正向</td><td>社会与数字化（0.3）</td><td class="num">2025</td></tr>
+          <tr><td>医疗支出占 GDP</td><td>SH.XPD.CHEX.GD.ZS</td><td>% of GDP</td><td>正向</td><td>医疗健康（0.45）</td><td class="num">2023–2024</td></tr>
+          <tr><td>互联网使用率</td><td>IT.NET.USER.ZS</td><td>%</td><td>正向</td><td>社会与数字化（0.4）</td><td class="num">2024–2025</td></tr>
+          <tr><td>失业率</td><td>SL.UEM.TOTL.ZS</td><td>%</td><td>反向</td><td>收入机会（0.5）</td><td class="num">2025</td></tr>
+          <tr><td>城市化率</td><td>SP.URB.TOTL.IN.ZS</td><td>%</td><td>正向</td><td>社会与数字化（0.3）</td><td class="num">2025</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="method-note">
+      口径细节：物价水平指数 = PPP 转换因子 ÷ 官方汇率 × 100（美国 = 100），衡量宏观价格水平，不含个人消费结构差异；
+      凶杀率只统计故意杀人案件；医疗支出占比反映投入强度，与医疗质量不是同一件事；
+      人口密度为中性指标，过密与过疏都扣分。
+    </p>
+  </section>
+
+  <section class="method-sec" id="percentile">
+    <h2>4. 分位映射：原始值怎么变成 0–100 分</h2>
+    <p>对每一项指标，在 55 个候选对象内部做分位换算，而不是直接比大小。原因是各指标单位差异极大（国际元 vs µg/m³ vs %），只有换算成同一尺度才能加权。</p>
+    <ol>
+      <li>取该项指标有数值的对象，按原始值<strong>升序</strong>排列，得到有效样本数 <code>n</code>（n ≤ 55）。</li>
+      <li>数值完全相同的对象共用同一个秩位置：取该组首尾名次的平均值 <code>(i + j) / 2</code>。</li>
+      <li>折算为百分位：<code>pct = ((i + j) / 2) / (n − 1) × 100</code>。</li>
+      <li>按方向转成得分：
+        <div class="formula">正向指标：score = pct<br>反向指标：score = 100 − pct<br>中性指标：score = max(0, 100 − 2 × |pct − 50|)</div>
+      </li>
+    </ol>
+    <p>
+      由此，正向指标中最低值得 0 分、最高值得 100 分；反向指标相反；中性指标的中位数得 100 分，两端最低可到 0 分。
+      当 <code>n = 1</code> 时该项直接记 50 分。
+    </p>
+    <p class="method-note">
+      分位制的效果是不受极端值影响：某个国家某项数值离谱地高或低，不会把其他国家的分数压扁，但代价是「差距大小」被抹平——
+      两个国家真实差距 0.1 与差距 10，分位分上可能只差 2 分。需要看实际差距时，请到各国数据页看原始值与年份。
+    </p>
+  </section>
+
+  <section class="method-sec" id="dims">
+    <h2>5. 六维度合成与维度内权重</h2>
+    <p>六个维度各自由一组指标加权平均得到：</p>
+    <div class="formula">维度分 = Σ(指标得分 × 指标权重) ÷ Σ(参与计算的指标权重)</div>
+    <div class="method-tbl-wrap">
+      <table class="method-tbl">
+        <thead>
+          <tr><th>维度</th><th>衡量什么</th><th>构成</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>生活成本</td><td>物价与日常开销压力，越低越轻松</td><td>物价水平指数 100%</td></tr>
+          <tr><td>收入机会</td><td>人均产出水平与就业市场松紧</td><td>人均 GDP（PPP）50% + 失业率 50%</td></tr>
+          <tr><td>安全治安</td><td>以每十万人凶杀率衡量的公共安全</td><td>凶杀率 100%</td></tr>
+          <tr><td>医疗健康</td><td>寿命水平与医疗体系投入强度</td><td>预期寿命 55% + 医疗支出占 GDP 45%</td></tr>
+          <tr><td>自然环境</td><td>空气质量、森林覆盖与人口密度</td><td>PM2.5 45% + 森林覆盖率 35% + 人口密度 20%</td></tr>
+          <tr><td>社会与数字化</td><td>互联网普及、城市化与女性就业参与</td><td>互联网使用率 40% + 城市化率 30% + 女性劳动参与率 30%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>总分是把六个维度按你的在意程度加权平均：</p>
+    <div class="formula">总分 = Σ(维度分 × 维度权重) ÷ Σ(维度权重)　（只累加有数据的维度）</div>
+    <p class="method-note">
+      同一个小镇青年与一个带娃家庭的问卷不同，维度权重就不同，同一国家的排名也随之不同。站内所有页面标注的「六维等权」分数，
+      即把六个维度权重都设为 1.0 时的结果，用于跨页面对照。
+    </p>
+  </section>
+
+  <section class="method-sec" id="weights">
+    <h2>6. 18 道题怎么变成你的维度权重</h2>
+    <ol>
+      <li>18 道场景题，每个选项给相关维度一个 <strong>0–3</strong> 的倾向分，一道题可以同时影响多个维度。</li>
+      <li>按维度把倾向分汇总，再除以「该维度在全部 18 题上最大可获得分之和」，消除各维度题目数量不等造成的偏差，得到 0–1 的占比 <code>p</code>。</li>
+      <li>线性映射到权重区间：<div class="formula">w = 0.4 + 2.2 × p　　（p = 0 时 w = 0.4；p = 1 时 w = 2.6）</div></li>
+      <li>结果页可拖动滑块自己改权重，页面按新权重实时重算，不重新答题也能试「如果我最在意治安会怎样」。</li>
+    </ol>
+  </section>
+
+  <section class="method-sec" id="missing">
+    <h2>7. 缺失值处理与已知缺失清单</h2>
+    <p>
+      世界银行未收录的值记为缺失，处理规则只有一条：<strong>该项不计入所在维度的分母，也不用 0 或平均值填补</strong>。
+      因此缺数据国家的维度分只由有数据的指标决定；若某维度全部指标都缺失，该维度不参与总分。
+    </p>
+    <p>当前数据批次（2026-11-06）的已知缺失共 5 处，全部如实保留：</p>
+    <div class="method-tbl-wrap">
+      <table class="method-tbl">
+        <thead><tr><th>国家 / 地区</th><th>缺失指标</th><th>对该国计分的影响</th></tr></thead>
+        <tbody>
+          <tr><td>泰国</td><td>每十万人凶杀率</td><td>安全治安维度不参与总分</td></tr>
+          <tr><td>越南</td><td>每十万人凶杀率</td><td>安全治安维度不参与总分</td></tr>
+          <tr><td>中国香港</td><td>PM2.5 年均浓度</td><td>自然环境维度改用森林覆盖率与人口密度加权</td></tr>
+          <tr><td>中国香港</td><td>森林覆盖率</td><td>同上</td></tr>
+          <tr><td>中国香港</td><td>医疗支出占 GDP</td><td>医疗健康维度只由预期寿命决定</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="method-note">
+      缺失不等于该国该指标真的很差或很好，只表示世界银行公开口径下当年没有可用数值。
+    </p>
+  </section>
+
+  <section class="method-sec" id="limits">
+    <h2>8. 已知局限</h2>
+    <ul>
+      <li><strong>国家均值 ≠ 生活体验</strong>：指标衡量的是国家层面统计平均，读法上对应「这个国家的普遍水平」，不是某个城市或街区。</li>
+      <li><strong>年份不一致</strong>：12 项指标年份从 2017 到 2025 不等，跨年比较会有轻微失真，各国页面逐项标注年份。</li>
+      <li><strong>物价是宏观口径</strong>：物价水平指数基于 PPP 与汇率，不含个人消费结构、房租占比与地区价差。</li>
+      <li><strong>投入不等于质量</strong>：医疗支出占 GDP 是投入强度，不代表医疗结果或可及性。</li>
+      <li><strong>覆盖不到的部分</strong>：签证与居留难度、税制、语言门槛、教育质量、社会治安感受、个人收入水平都不在 12 项指标内，需要另外查。</li>
+      <li><strong>候选集限制</strong>：只在 55 个对象内部排序，不构成全球位次。</li>
+      <li><strong>不是建议</strong>：本页所有内容仅供自我探索与参考，不构成移民、法律或税务建议。</li>
+    </ul>
+  </section>
+
+  <section class="method-sec" id="cite">
+    <h2>9. 引用、转载与署名</h2>
+    <ul>
+      <li>原始数据版权归世界银行所有，按其 CC BY 4.0 许可使用，须保留出处与许可说明。</li>
+      <li>本站在原始数据上的加工（分位换算、维度加权、文案与页面结构）由「MBTI · 人生地理」完成。转载或引用换算结果时，请注明：<code>数据整理：MBTI · 人生地理（https://3310zx.github.io/mbti-test/country/methodology/）</code>，并保留指向本页的链接。</li>
+      <li>若发现某国指标与<a href="https://data.worldbank.org/" target="_blank" rel="noopener">世界银行原站</a>不一致，以世界银行原站为准，并欢迎反馈以便下次更新修正。</li>
+    </ul>
+  </section>
+
+  <section class="method-sec" id="changelog">
+    <h2>10. 更新记录</h2>
+    <div class="method-tbl-wrap">
+      <table class="method-tbl">
+        <thead><tr><th>日期</th><th>变更</th></tr></thead>
+        <tbody>
+          <tr><td class="num">2026-12-11</td><td>建立本方法页：补齐指标代码、分位公式、维度权重、缺失清单与引用要求。</td></tr>
+          <tr><td class="num">2026-11-06</td><td>数据批次更新：55 个国家与地区、12 项指标重新抓取，国家数据页同步重建。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="method-sec">
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="../">做 18 道题，看最契合你的 3 个国家</a></li>
+      <li><a href="../c/">55 个国家与地区的指标档案</a></li>
+      <li><a href="../rank/">六个维度的单维度榜单</a></li>
+      <li><a href="../compare/">两国六维数据并排对比</a></li>
+      <li><a href="../updates/">签证与居留规则变动</a></li>
+    </ul>
+  </section>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="disc">免责声明：本页基于公开统计数据整理，非移民、法律或税务建议。任何迁居、签证、税务安排请咨询持牌专业人士。</p>
+    <p class="src">数据来源：世界银行公开数据（<a href="https://data.worldbank.org/" target="_blank" rel="noopener">World Bank Open Data</a>，CC BY 4.0），各指标年份单独标注。数据批次：2026-11-06；方法页建立：2026-12-11</p>
+    <p class="copy">MBTI · 人生地理 / Where To Live · <a href="https://3310zx.github.io/xuanxue-toolkit/">玄学小工具包（八字排盘）</a></p>
+  </div>
+</footer>
+
+<script src="../assets/nav.js?v=20261115c" defer></script>
+</body>
+</html>

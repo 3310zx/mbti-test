@@ -416,7 +416,8 @@ SHARE_JS = """
 """
 
 
-def foot():
+def foot(cp=""):
+    method_html = ""
     ok = "链接已复制" if LANG == "zh" else T("share_copied", "")
     ng = "复制失败" if LANG == "zh" else T("share_failed", "")
     share_js = SHARE_JS.replace("__OK__", ok).replace("__NG__", ng)
@@ -431,6 +432,10 @@ def foot():
                'World Bank Open Data</a>，CC BY 4.0），各指标年份单独标注；城市租金与签证标签为编辑整理，非官方数据。更新：' + UPDATED)
         copy = "MBTI · 人生地理 / Where To Live"
         data_t_share, data_t_copy = "分享本页", "复制链接"
+        if cp:
+            method_html = ('<p class="method-link" style="margin-top:6px">'
+                           '评分方法与数据说明（指标代码、分位公式、维度权重、缺失清单）：'
+                           f'<a href="{cp}methodology/">查看完整方法 →</a></p>')
     else:
         h2 = T("foot_share_h2", "")
         btn = T("foot_share_btn", "")
@@ -454,6 +459,7 @@ def foot():
   <div class="wrap">
     <p class="disc">{disc}</p>
     <p class="src">{src}</p>
+    {method_html}
     <p class="copy">{copy}</p>
   </div>
 </footer>
@@ -766,7 +772,7 @@ def country_page(iso):
   </div>
 </section>
 """
-    return head(title, desc, canon, alts, ctx, ld) + body + foot()
+    return head(title, desc, canon, alts, ctx, ld) + body + foot(ctx["cp"])
 
 
 def index_page():
@@ -867,7 +873,7 @@ def index_page():
 }})();
 </script>
 """
-    return head(title, desc, canon, alts, ctx) + body + foot()
+    return head(title, desc, canon, alts, ctx) + body + foot(cp)
 
 
 def build(lang):
