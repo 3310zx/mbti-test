@@ -23,6 +23,9 @@ HREFLANG_EXEMPT = {
     # 硬凑 11 条 hreflang 会向搜索引擎传递"存在 10 个语言变体"的错误信号。
     "country/index.html",
     "country/updates/index.html",
+    # country/methodology/index.html 为评分方法与数据说明页，当前只有中文版
+    # （页内声明 zh-CN + x-default 互指并自指 canonical），同属单语言页。
+    "country/methodology/index.html",
     "zh/index.html",
     # portraits/ 图鉴页当前只上线中文版（P1）。P2 生成 9 个语言镜像后
     # 必须把这一行从豁免名单移除，让 hreflang 11 条校验重新生效。
