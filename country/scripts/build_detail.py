@@ -15,7 +15,7 @@
 """
 import json, os, sys, html
 
-from site_meta import (analytics, adsense_head, ad_unit, share_image_meta, CSSV,
+from site_meta import (analytics, adsense_head, ad_unit, share_image_meta, CSSV, NAV_JS_V,
                        pairs_for, pair_slug)
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -28,6 +28,61 @@ BUILD_LANGS = ["zh", "ja", "en"]
 # hreflang 值与语言切换导航的文案
 HL = {"zh": "zh-CN", "ja": "ja", "en": "en"}
 LANG_LABEL = {"zh": "中文", "ja": "日本語", "en": "English"}
+
+# ---------- 线上后处理（CTA / 站点返回条 / 语言切换 / 库内导航）----------
+# 这些块此前由线上手工后处理注入，重建会丢失；现全部收拢为脚本正式模板。
+XUANXUE_URL = "https://3310zx.github.io/xuanxue-toolkit/"
+SITE_HOME_URL = "https://3310zx.github.io/"
+LIB_TYPES_URL = "types/index.html"
+LIB_NEED_URL = "high-need-test/index.html"
+
+# CTA 三语文案：(小标题, 说明 HTML（{types} 为类型页链接）, 按钮文案)
+CTA = {
+    "zh": ("MBTI 认知功能测试",
+           '这一页讲的是国家数据。想知道自己更适合哪种生活节奏，可以先做一次 18 题的国家偏好测试，'
+           '也可以先读 <a href="{types}">16 型人格的认知功能差异</a>，再回来看这些指标。',
+           "做一次国家偏好测试 &rarr;"),
+    "en": ("MBTI cognitive function test",
+           "This page is about country data. To see which pace of life fits you, take the 18-question "
+           'country preference test, or read the <a href="{types}">16 personality types</a> first and '
+           "come back to these numbers.",
+           "Take the country preference test &rarr;"),
+    "ja": ("MBTI認知機能テスト",
+           "このページは国のデータです。自分に合う生活のテンポを知りたいときは、18 問の国診断を受けるか、"
+           '先に<a href="{types}">16 タイプの認知機能</a>を読んでから、この数値に戻ってきてください。',
+           "国診断テストを受ける &rarr;"),
+}
+
+# 页脚前缀（其后统一追加玄学小工具包链接）
+COPY_BASE = {"zh": "MBTI · 人生地理 / Where To Live",
+             "en": "MBTI · Life Geography / Where To Live",
+             "ja": "MBTI・人生地理 / Where To Live"}
+XUANXUE_LABEL = {"zh": "玄学小工具包（八字排盘）",
+                 "en": "Mysticism Toolkit — Bazi chart (Chinese)",
+                 "ja": "玄学ツール集 — 八字（中国語）"}
+
+# 库内导航（类型页 / 高需求测试）与语言切换下拉的无障碍标签
+LIB_NAV_LABEL = {"zh": ("人格类型", "高需求测试"),
+                 "en": ("Personality types", "High-Need Test"),
+                 "ja": ("性格タイプ", "高需要テスト")}
+LANG_SWITCH_ARIA = {"zh": "语言", "en": "Language", "ja": "言語"}
+
+# 外语列表页的面包屑与测试入口文案（与线上保持一致）
+IDX_CRUMB_TEST = {"en": "Take the test", "ja": "診断テスト"}
+IDX_CRUMB_C = {"en": "Country data", "ja": "国データ"}
+# 外语详情页面包屑第一项（线上为测试页入口）
+DETAIL_CRUMB_TEST = {"en": "Home", "ja": "診断テスト"}
+CRUMB_HOME = {"zh": "首页", "en": "Home", "ja": "診断テスト"}
+# 外语详情页导航里指向测试页的条目（线上 ja 页重复 4 次，en 页无）
+NAV_TEST_LABEL = {"en": None, "ja": "診断テスト"}
+DETAIL_CRUMB_TEST_HREF = {"en": "../../", "ja": "../../"}
+# 线上外语详情页面包屑第二项层级：en 指向 ../（语言目录 c/），ja 指向 ../../（语言落地页）
+DETAIL_CRUMB_C_HREF = {"en": "../", "ja": "../../"}
+DETAIL_NAV_FIRST = {"en": "../", "ja": "../"}
+
+# 外语 SEO 描述长度上限（线上既有形态：超限时丢弃末尾补充句）
+DESC_MAX = 158
+DESC_TAIL = " 12 World Bank indicators, rents for 3 cities, visa routes."
 
 
 data = json.load(open(os.path.join(BASE, "data", "country_data.json"), encoding="utf-8"))
@@ -44,7 +99,7 @@ I18N = None          # data/i18n_<lang>.json 的内容；zh 为 None（直接用
 
 def lang_index_url(lang):
     """某语言国家索引页的绝对地址。"""
-    return f"{SITE}/country/c/" if lang == "zh" else f"{SITE}/country/{lang}/"
+    return f"{SITE}/country/c/" if lang == "zh" else f"{SITE}/country/{lang}/c/"
 
 
 def lang_country_url(lang, iso):
@@ -70,6 +125,8 @@ def other_lang_links(cp, iso=None):
             seg = "c/" if lg == "zh" else lg + "/c/"
             href = cp + seg + iso.lower() + "/"
         else:
+            # 列表页语言互链与线上一致：指向中文数据列表 country/c/，
+            # 但指向外语时用的是落地页 country/<lang>/（hreflang 才用 /c/）。
             href = cp + ("c/" if lg == "zh" else lg + "/")
         out.append((href, HL[lg], LANG_LABEL[lg]))
     return out
@@ -91,6 +148,13 @@ def T(key, zh, **kw):
         return zh
     s = I18N["ui"][key]
     return s.format(**kw) if kw else s
+
+
+def TOPT(key):
+    """取可选词条：缺失时返回空串（不抛 KeyError）。"""
+    if LANG == "zh" or I18N is None:
+        return ""
+    return I18N["ui"].get(key, "")
 
 
 def NM(iso):
@@ -338,13 +402,31 @@ def kv_strip(iso):
     return f'<div class="kv-strip">{"".join(cells)}</div>'
 
 
-def head(title, desc, canon, alts, ctx, extra=""):
+def head(title, desc, canon, alts, ctx, extra="", tw_title=None, tw_desc=None, ld_page="",
+         nav_current=-1):
     """ctx: sr(站点根相对) / cp(country 目录相对) / nav / langs[(href, hl, label)] / site_name
-    alts: 四语 hreflang 映射（zh-CN / ja / en / x-default）。"""
+    alts: 四语 hreflang 映射（zh-CN / ja / en / x-default）。
+    tw_title/tw_desc: twitter 卡片文案（线上详情页/列表页仍为改版前的长文案，与 title 不同）
+    ld_page: 列表页的 WebPage JSON-LD 片段，插在 twitter:title 之后
+    nav_current: 导航中当前页所在项的下标，输出 aria-current="page\""""
     sr, cp = ctx["sr"], ctx["cp"]
-    e = html.escape(desc, quote=True)
+    # description / og:description 与 title、twitter 卡的转义口径不同：
+    # 线上 meta description 中的 & 是字面量（例 "Best: Society & digital 83"），
+    # 因此这里只转义会破坏属性值的 < > "，保留 & 原样，保证重建与线上逐字节一致。
+    e = desc.replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
     t = html.escape(title, quote=True)
-    navs = "".join(f'      <a href="{h}">{lab}</a>\n' for h, lab in ctx["nav"])
+    twt = html.escape(title if tw_title is None else tw_title, quote=True)
+    twe = html.escape(desc if tw_desc is None else tw_desc, quote=True)
+    navs = "".join(
+        '      <a href="%s"%s>%s</a>\n' % (h, ' aria-current="page"' if i == nav_current else "", lab)
+        for i, (h, lab) in enumerate(ctx["nav"]))
+    nav_test = "".join(
+        f'      <a href="{h}">{lab}</a>\n' for h, lab in ctx.get("nav_test", []))
+    lib_a, lib_b = LIB_NAV_LABEL[LANG]
+    lib_entry = (f'      <a href="{sr}{LIB_TYPES_URL if LANG == "zh" else LANG + "/" + LIB_TYPES_URL}"'
+                 f' class="lib-nav-entry">{lib_a}</a>\n'
+                 f'      <a href="{sr}{LIB_NEED_URL}" class="lib-nav-entry">{lib_b}</a>\n')
+    sw_aria = LANG_SWITCH_ARIA[LANG]
     langline = "".join(
         f'      <a href="{h}" hreflang="{hl}" lang="{hl}">{lab}</a>\n' for h, hl, lab in ctx["langs"])
     html_lang = "zh-CN" if LANG == "zh" else I18N["html_lang"]
@@ -375,18 +457,21 @@ def head(title, desc, canon, alts, ctx, extra=""):
 <meta property="og:locale" content="{og_locale}">
 <meta property="og:site_name" content="{site_name}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{t}">
-<meta name="twitter:description" content="{e}">
+<meta name="twitter:title" content="{twt}">
+{ld_page}<meta name="twitter:description" content="{twe}">
 {share_image_meta(LANG)}{adsense_head()}{analytics()}<link rel="stylesheet" href="{cp}assets/country.css?v={CSSV}">
-<script defer src="{cp}assets/nav.js?v={CSSV}"></script>
-{extra}</head>
+<script defer src="{cp}assets/nav.js?v={NAV_JS_V}"></script>
+{extra}<script src="{sr}assets/lang-switch.js?v={CSSV}" defer></script>
+</head>
 <body>
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="{sr}">{brand}</a>
     <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="{toggle}"><i></i><i></i><i></i></button>
+    <select class="lang-switch" aria-label="{sw_aria}" hidden></select>
     <nav class="head-nav" id="site-nav">
-{navs}{langline}    </nav>
+{navs}{nav_test}
+{lib_entry}{langline}    </nav>
   </div>
 </header>
 <main id="main">
@@ -416,7 +501,55 @@ SHARE_JS = """
 """
 
 
-def foot(cp="", is_detail=False):
+def cta_block(sr, href):
+    """详情页/列表页主内容末尾的 MBTI 导流 CTA（线上手工注入，现收为模板）。"""
+    k, t, btn = CTA[LANG]
+    types = f"{sr}{LIB_TYPES_URL if LANG == 'zh' else LANG + '/' + LIB_TYPES_URL}"
+    return (f"  <!-- lib-xlink-cta -->\n"
+            f'  <section class="wrap section">\n'
+            f'    <div class="mbti-cta">\n'
+            f'      <p class="mbti-cta-k">{k}</p>\n'
+            f'      <p class="mbti-cta-t">{t.format(types=types)}</p>\n'
+            f'      <a class="btn primary" href="{href}">{btn}</a>\n'
+            f"    </div>\n"
+            f"  </section>\n")
+
+
+def site_home_return():
+    """页脚下方的站点主页返回条。"""
+    return (f'<div class="site-home-return" style="text-align:center;padding:10px 16px;'
+            f'font-size:13px;opacity:.72"><a href="{SITE_HOME_URL}" '
+            f'style="color:inherit;text-decoration:none">← 3310zx.github.io</a></div>\n')
+
+
+def list_ad():
+    """中文列表页表格下方的广告位（线上后处理注入，现收为模板）。"""
+    unit = ad_unit("广告", "广告")
+    indented = "\n".join("      " + ln if ln else ln for ln in unit.split("\n"))
+    return "\n" + indented + "\n"
+
+
+def ld_webpage(canon, name, desc):
+    """列表页 WebPage 结构化数据（线上后处理注入，位置固定在 twitter:title 之后）。
+
+    inLanguage 沿用线上现有值 zh-CN（三语列表页一致），不在此处改写。
+    """
+    return (f'<script type="application/ld+json">\n{{\n'
+            f' "@context": "https://schema.org",\n'
+            f' "@type": "WebPage",\n'
+            f' "@id": "{canon}",\n'
+            f' "name": "{name}",\n'
+            f' "url": "{canon}",\n'
+            f' "inLanguage": "zh-CN",\n'
+            f' "isPartOf": {{\n'
+            f'  "@id": "{SITE}/#website"\n'
+            f' }},\n'
+            f' "description": "{desc}",\n'
+            f' "image": "{SITE}/images/og-share.png"\n'
+            f'}}</script>\n')
+
+
+def foot(cp="", is_detail=False, sr="", cta_href=None, pre_cta="", pre_share=""):
     method_html = ""
     ok = "链接已复制" if LANG == "zh" else T("share_copied", "")
     ng = "复制失败" if LANG == "zh" else T("share_failed", "")
@@ -452,7 +585,10 @@ def foot(cp="", is_detail=False):
             method_html = ('<p class="method-link" style="margin-top:6px">'
                            + T("foot_method_pre", "")
                            + f'<a href="{method_prefix}methodology/">{T("foot_method_link", "")}</a></p>')
-    return f"""<section class="wrap section">
+    # 页脚版权位统一追加玄学小工具包链接（线上后处理，原先三语各自手工补）
+    copy = f'{COPY_BASE[LANG]} · <a href="{XUANXUE_URL}">{XUANXUE_LABEL[LANG]}</a>'
+    cta = cta_block(sr, cta_href if cta_href is not None else cp + "index.html")
+    return f"""{pre_share}<section class="wrap section">
   <h2>{h2}</h2>
   <div class="hero-actions" style="margin:0">
     <button class="btn primary" id="sharePage" type="button" data-t="{data_t_share}">{btn}</button>
@@ -461,6 +597,7 @@ def foot(cp="", is_detail=False):
   <p class="weight-note">{note}</p>
   <script>{share_js}</script>
 </section>
+{pre_cta}{cta}
 </main>
 <footer class="site-foot">
   <div class="wrap">
@@ -470,7 +607,7 @@ def foot(cp="", is_detail=False):
     <p class="copy">{copy}</p>
   </div>
 </footer>
-</body>
+{site_home_return()}</body>
 </html>
 """
 
@@ -508,14 +645,28 @@ def country_page(iso):
         nav = [(cp + "c/", "国家数据"), (cp + "rank/", "维度榜单"), (cp + "compare/", "对比")]
         home_main = sr
         crumb_c = cp + "c/"
+        nav_test = []
     else:
         sr, cp = "../../../../", "../../../"
-        nav = [(cp + "c/", T("nav_c", "")), (cp + "rank/", T("nav_rank", "")), (cp + "compare/", T("nav_compare", ""))]
-        home_main = sr + LANG + "/"
-        crumb_c = "../../"
+        # 线上外语详情页导航的第一项直接回本语言数据列表，不含 aria-current；
+        # ja 页另在 lib-nav-entry 之前重复 4 条测试页入口（原文如此，保持不动）。
+        nav = [(DETAIL_NAV_FIRST[LANG], T("nav_c", "")),
+               (cp + "rank/", T("nav_rank", "")),
+               (cp + "compare/", T("nav_compare", ""))]
+        home_main = DETAIL_CRUMB_TEST_HREF[LANG]
+        crumb_c = DETAIL_CRUMB_C_HREF[LANG]
+        # ja 页在 lib-nav-entry 之前重复 4 条测试页入口，层级比 cp 少一级（指向 country/<lang>/）
+        test_root = cp[: -len("../")] if cp.endswith("../") else cp
+        nav_label = NAV_TEST_LABEL[LANG]
+        nav_test = [(test_root + "#intro", nav_label)] * 4 if nav_label else []
+    # hero 主按钮：en 走 ../../#intro，ja 线上指向语言落地页 ../../../../ja/#intro，zh 走站点根
+    hero_test_href = home_main + "#intro"
+    if LANG == "ja":
+        hero_test_href = sr + "ja/#intro"
     canon = lang_country_url(LANG, iso)
     alts = hreflang_map(iso)
-    ctx = {"sr": sr, "cp": cp, "nav": nav, "langs": other_lang_links(cp, iso)}
+    ctx = {"sr": sr, "cp": cp, "nav": nav, "nav_test": nav_test,
+           "langs": other_lang_links(cp, iso)}
 
     tot = total_score(iso)
     best_d, best_s, best_fact, worst_d, worst_s, worst_fact = strength_text(iso)
@@ -533,10 +684,18 @@ def country_page(iso):
                 f'{DNAME(worst_d)}是它的短板（{worst_s:.0f} 分，第 {RANK[worst_d["key"]][iso]} 位）。\n'
                 f'    下面每一项都标注了世界银行的原始值、年份与在 55 国/地区中的分位分。')
     else:
-        title = T("d_title", "", name=zh, tot=f"{tot:.1f}", trank=TRANK[iso],
-                  best=DNAME(best_d), best_s=f"{best_s:.0f}", worst=DNAME(worst_d), worst_s=f"{worst_s:.0f}")
-        desc = T("d_desc", "", name=zh, tot=f"{tot:.1f}", trank=TRANK[iso], n=n_iso,
-                 best=DNAME(best_d), best_s=f"{best_s:.0f}", worst=DNAME(worst_d), worst_s=f"{worst_s:.0f}")
+        tkw = dict(name=zh, tot=f"{tot:.1f}", trank=TRANK[iso], n=n_iso,
+                   best=DNAME(best_d), best_s=f"{best_s:.0f}",
+                   worst=DNAME(worst_d), worst_s=f"{worst_s:.0f}")
+        title = T("d_title", "", **tkw)
+        desc = T("d_desc", "", **tkw)
+        # 外语描述在超长时丢弃末尾的补充句（线上既有形态：SEO 描述上限 158 字符）
+        if len(desc) > DESC_MAX:
+            cut = desc.find(DESC_TAIL)
+            if cut > 0:
+                desc = desc[:cut].rstrip()
+        tw_title = TOPT("d_tw_title").format(**tkw) or title
+        tw_desc = TOPT("d_tw_desc").format(**tkw) or desc
         h1 = T("d_h1", "", name=zh)
         kicker = T("d_kicker", "", region=RNAME(c["region"]))
         lede = T("d_lede", "", name=zh, tot=f"{tot:.1f}", trank=TRANK[iso], n=n_iso,
@@ -621,6 +780,8 @@ def country_page(iso):
         "inLanguage": "zh-CN" if LANG == "zh" else I18N["html_lang"],
         "mainEntity": [{"@type": "Question", "name": q,
                         "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq],
+        # 线上后处理补入的分享图，现正式并入模板
+        "image": f"{SITE}/images/og-share.png",
     }
     ld = ('<script type="application/ld+json">' + json.dumps(dataset, ensure_ascii=False) + '</script>\n'
           '<script type="application/ld+json">' + json.dumps(faqjson, ensure_ascii=False) + '</script>\n')
@@ -691,20 +852,22 @@ def country_page(iso):
         visa_tail = T("note_visa", "")
         visa_line = f'{EDF(iso, "visa_note")} {T("tip_prefix", "")}{EDF(iso, "tip")}'
         tbl_src = T("tbl_src", "")
-        peer_note = T("note_peer", "", rank_href=cp + "rank/", test_href=home_main + "#intro")
+        # ja 页此处的测试链接指向语言落地页（../../../../ja/#intro），与面包屑/hero 的 ../../ 层级不同
+        note_test_href = (sr + "ja/#intro") if LANG == "ja" else (home_main + "#intro")
+        peer_note = T("note_peer", "", rank_href=cp + "rank/", test_href=note_test_href)
         h2_dims, h2_sw, h2_city, h2_visa, h2_metrics, h2_peer, h2_faq = (
             T("sec_dims", ""), T("sec_sw", ""), T("sec_city", ""), T("sec_visa", ""),
             T("sec_metrics", ""), T("sec_peer", ""), T("sec_faq", ""))
         block_dim = T("block_dimdetail", "")
 
-    body = f"""{crumbs([(T("crumbs_home", "首页"), home_main), (T("crumbs_c", "国家数据"), crumb_c), (zh, "")])}
+    body = f"""{crumbs([(CRUMB_HOME[LANG], home_main), (T("crumbs_c", "国家数据"), crumb_c), (zh, "")])}
 <section class="page-hero">
   <div class="wrap">
     <p class="kicker">{kicker}</p>
     <h1>{h1}</h1>
     <p class="lede">{lede}</p>
     <div class="hero-actions">
-      <a class="btn primary" href="{home_main}#intro">{T("btn_test", "测一测我该去哪")}</a>
+      <a class="btn primary" href="{hero_test_href}">{T("btn_test", "测一测我该去哪")}</a>
       <a class="btn ghost" href="{compare_url}">{T("btn_compare", "与其它国家对比")}</a>
     </div>
     {kv_strip(iso)}
@@ -779,26 +942,39 @@ def country_page(iso):
   </div>
 </section>
 """
-    return head(title, desc, canon, alts, ctx, ld) + body + foot(ctx["cp"], is_detail=True)
+    # 外语页的 twitter 卡片沿用旧长文案（线上既存形态：标题/描述已换短版，twitter 未同步）
+    if LANG == "zh":
+        tw_title = title
+        tw_desc = desc
+    # 详情页 CTA 指向语言落地页：zh 为 country/index.html，外语为 country/<lang>/index.html
+    return (head(title, desc, canon, alts, ctx, ld, tw_title=tw_title, tw_desc=tw_desc)
+            + body + foot(ctx["cp"], is_detail=True, sr=sr, cta_href="../../index.html"))
 
 
 def index_page():
-    slug_dir = "" if LANG == "zh" else "c/"
+    # 列表页所在目录即行链接基准目录（zh 为 country/c/，en/ja 为 country/<lang>/c/），
+    # 行链接直接写 "<iso>/"；此前外语页多拼一层 "c/"，会生成 /c/c/<iso>/ 死链。
+    slug_dir = ""
     if LANG == "zh":
         sr, cp = "../../", "../"
         nav = [(cp + "c/", "国家数据"), (cp + "rank/", "维度榜单"), (cp + "compare/", "对比")]
         home_main = sr
         crumb_c = ""
         nav_c_self = cp + "c/"
+        nav_current = -1
     else:
-        sr, cp = "../../", "../"
-        nav = [("./", T("nav_c", "")), (cp + "rank/", T("nav_rank", "")), (cp + "compare/", T("nav_compare", ""))]
-        home_main = sr + LANG + "/"
+        # 外语列表页位于 country/<lang>/c/：cp 到 country/，sr 到站点根
+        sr, cp = "../../../", "../../"
+        # 第四项为测试页入口（country/<lang>/），线上三页导航均含此项
+        nav = [("./", T("nav_c", "")), (cp + "rank/", T("nav_rank", "")),
+               (cp + "compare/", T("nav_compare", "")), ("../", IDX_CRUMB_TEST[LANG])]
+        home_main = "../"
         crumb_c = ""
         nav_c_self = "./"
+        nav_current = 0
     canon = lang_index_url(LANG)
     alts = hreflang_map()
-    ctx = {"sr": sr, "cp": cp, "nav": nav, "langs": other_lang_links(cp)}
+    ctx = {"sr": sr, "cp": cp, "nav": nav, "nav_test": [], "langs": other_lang_links(cp)}
 
     n_iso = len(TOTAL)
     if LANG == "zh":
@@ -838,7 +1014,7 @@ def index_page():
              + "".join(f'<th data-sort="num" style="text-align:right">{DNAME(d)}</th>' for d in DIMS)
              + "</tr>")
     sort_locale = "zh-CN" if LANG == "zh" else LANG
-    body = f"""{crumbs([(T("crumbs_home", "首页"), home_main), (T("crumbs_c", "国家数据"), "")])}
+    body = f"""{crumbs([(CRUMB_HOME[LANG] if LANG == "zh" else IDX_CRUMB_TEST[LANG], home_main), (T("crumbs_c", "国家数据"), "")])}
 <section class="page-hero">
   <div class="wrap">
     <p class="kicker">{kicker}</p>
@@ -880,7 +1056,17 @@ def index_page():
 }})();
 </script>
 """
-    return head(title, desc, canon, alts, ctx) + body + foot(cp)
+    # 列表页 WebPage 结构化数据、twitter 旧长文案、导航当前项与广告位
+    # 均为线上后处理注入，现收为脚本正式输出。
+    tw_title, tw_desc = title, desc
+    if LANG != "zh":
+        tw_title = TOPT("idx_tw_title") or title
+        tw_desc = TOPT("idx_tw_desc") or desc
+    ld_page = ld_webpage(canon, html.escape(title, quote=True), html.escape(desc, quote=True))
+    pre_share = list_ad() if LANG == "zh" else ""
+    return (head(title, desc, canon, alts, ctx, tw_title=tw_title, tw_desc=tw_desc,
+                 ld_page=ld_page, nav_current=nav_current)
+            + body + foot(cp, sr=sr, cta_href="../index.html", pre_share=pre_share))
 
 
 def build(lang):
@@ -890,7 +1076,9 @@ def build(lang):
         idx_path = os.path.join(BASE, "c", "index.html")
     else:
         out_c = os.path.join(BASE, lang, "c")
-        idx_path = os.path.join(BASE, lang, "index.html")
+        # 外语列表页就在 country/<lang>/c/index.html；
+        # country/<lang>/index.html 是独立的落地页，不由本脚本生成，禁止覆盖。
+        idx_path = os.path.join(out_c, "index.html")
     os.makedirs(out_c, exist_ok=True)
     os.makedirs(os.path.dirname(idx_path), exist_ok=True)
     open(idx_path, "w", encoding="utf-8").write(index_page())

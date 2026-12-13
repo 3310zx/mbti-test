@@ -25,8 +25,11 @@ OG_IMAGE_ALT_BY_LANG = {
     "en": "MBTI Life Geography: World Bank country data on where you would live best",
 }
 
-# CSS 缓存版本：改 country.css 时同步 +1
-CSSV = "20261115c"
+# CSS 缓存版本：改 country.css 时同步 +1（与线上 country.css / lang-switch.js 一致）
+CSSV = "20261203a"
+
+# nav.js 未随 20261203 的样式改版一起更新，线上仍为 20261115c，单独保留版本号
+NAV_JS_V = "20261115c"
 
 
 def analytics():
