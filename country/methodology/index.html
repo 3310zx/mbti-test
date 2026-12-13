@@ -7,6 +7,8 @@
 <meta name="description" content="本页是「最适合生活的国家」全部国家数据页的方法说明：12 项世界银行指标的口径与指标代码、分位映射算法、六维度权重、18 道题的权重映射公式、缺失值处理、数据年份、已知局限与 CC BY 4.0 引用要求。">
 <link rel="canonical" href="https://3310zx.github.io/mbti-test/country/methodology/">
 <link rel="alternate" hreflang="zh-CN" href="https://3310zx.github.io/mbti-test/country/methodology/">
+<link rel="alternate" hreflang="en" href="https://3310zx.github.io/mbti-test/country/en/methodology/">
+<link rel="alternate" hreflang="ja" href="https://3310zx.github.io/mbti-test/country/ja/methodology/">
 <link rel="alternate" hreflang="x-default" href="https://3310zx.github.io/mbti-test/country/methodology/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="评分方法与数据说明：55 国 12 项世界银行指标如何算分">
@@ -24,42 +26,427 @@
 <link rel="stylesheet" href="../assets/report.css?v=20261130b">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8250844529483545" crossorigin="anonymous"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","headline":"评分方法与数据说明：55 国 12 项世界银行指标如何算分","inLanguage":"zh-CN","url":"https://3310zx.github.io/mbti-test/country/methodology/","datePublished":"2026-12-11","dateModified":"2026-12-11","author":{"@type":"Organization","name":"MBTI · 人生地理"},"publisher":{"@type":"Organization","name":"MBTI · 人生地理"},"isBasedOn":{"@type":"Dataset","name":"World Bank Open Data","url":"https://data.worldbank.org/","license":"https://creativecommons.org/licenses/by/4.0/"},"license":"https://creativecommons.org/licenses/by/4.0/","about":["世界银行公开数据","分位排名","多指标加权评分方法"]}
+{"@context":"https://schema.org","@type":"TechArticle","headline":"评分方法与数据说明：55 国 12 项世界银行指标如何算分","inLanguage":"zh-CN","url":"https://3310zx.github.io/mbti-test/country/methodology/","datePublished":"2026-12-11","dateModified":"2026-12-12","author":{"@type":"Organization","name":"MBTI · 人生地理"},"publisher":{"@type":"Organization","name":"MBTI · 人生地理"},"isBasedOn":{"@type":"Dataset","name":"World Bank Open Data","url":"https://data.worldbank.org/","license":"https://creativecommons.org/licenses/by/4.0/"},"license":"https://creativecommons.org/licenses/by/4.0/","about":["世界银行公开数据","分位排名","多指标加权评分方法"]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MBTI 人生地理","item":"https://3310zx.github.io/mbti-test/country/"},{"@type":"ListItem","position":2,"name":"评分方法与数据说明","item":"https://3310zx.github.io/mbti-test/country/methodology/"}]}
 </script>
 <style>
-.method-wrap{max-width:920px;margin:0 auto;padding:0 20px}
-.method-lede{font-size:1.05rem;line-height:1.85;opacity:.9}
-.method-sec{margin:56px 0}
-.method-sec h2{font-size:1.5rem;line-height:1.35;margin:0 0 8px}
-.method-sec h3{font-size:1.08rem;margin:28px 0 8px}
-.method-sec p,.method-sec li{line-height:1.85}
-.method-sec ul,.method-sec ol{padding-left:1.3em}
-.method-tbl-wrap{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid rgba(255,255,255,.12)}
-table.method-tbl{width:100%;border-collapse:collapse;font-size:.92rem;min-width:720px}
-table.method-tbl th,table.method-tbl td{padding:10px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}
-table.method-tbl thead th{font-weight:600;background:rgba(255,255,255,.05);white-space:nowrap}
-table.method-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* ============================================================
+   页面级语义变量（v3）：默认值 = 改造前硬编码色，亮色渲染零变化
+   暗色覆盖见文件末尾 @media (prefers-color-scheme: dark)
+   ============================================================ */
+:root{
+  --pg-card:#F4F2EC;          /* 首屏数据卡 / 候选对比卡底 */
+  --pg-surface:#EFEFEA;       /* 公式块 / code 底 */
+  --pg-thead:#EFECE6;         /* 指标表表头 */
+  --pg-chip:#ECECE6;          /* 移动端目录胶囊 */
+  --pg-tag:#F0F0EB;           /* 标签底 / 下一步入口 hover */
+  --pg-side-hover:#F0EFE9;    /* 侧栏折叠与二级目录 hover */
+  --pg-side-hover-1:#EFEFEA;  /* 侧栏一级目录 hover */
+  --pg-muted:#575E67;         /* 数据卡说明文字 */
+  --pg-dir-pos-bg:#E9F2E4;--pg-dir-pos-fg:#2C5A26;   /* 正向徽章 */
+  --pg-dir-neg-bg:#F8E7E2;--pg-dir-neg-fg:#7A2B1E;   /* 反向徽章 */
+  --pg-dir-neu-bg:#EDEAE1;--pg-dir-neu-fg:#4A4436;   /* 中性徽章 */
+  --pg-top-bg:var(--ink);--pg-top-fg:#fff;--pg-top-hover:#000;
+  --pg-lang-bd:#CFCBBE;--pg-lang-bd-hover:#8A8578;--pg-lang-bg:#fff;
+  --pg-lang-fg:#2C2C29;--pg-lang-fg-hover:#111;
+  /* 竖屏头部（亮色为暖纸底）：细分隔线与频道胶囊，亮色默认值 */
+  --pg-head-line:rgba(28,28,26,.14);         /* 频道条上方 1px 分隔线 / 胶囊描边 */
+  --pg-head-chip:rgba(28,28,26,.055);        /* 频道胶囊底 */
+  --pg-head-chip-hover:rgba(28,28,26,.10);   /* 频道胶囊 hover 底 */
+  --pg-head-current-bg:rgba(122,90,18,.12);  /* 当前频道弱 accent 底 */
+  --pg-head-accent:#6B4E10;                  /* 当前频道 / hover 文字，亮色需 ≥4.5:1 */
+  /* 回到顶部：半透明浮动胶囊，亮色为深底浅字 */
+  --pg-top-float-bg:rgba(24,34,52,.82);
+  --pg-top-float-bg-hover:rgba(17,26,42,.92);
+  --pg-top-float-fg:#F7F5F0;
+  --pg-top-float-bd:rgba(255,255,255,.24);
+  /* 卡片阴影：亮色轻量浅阴影，保留原有扁平质感 */
+  --shadow-card:0 1px 2px rgba(28,28,26,.04),0 2px 8px rgba(28,28,26,.05);
+  --shadow-card-hover:0 2px 6px rgba(28,28,26,.07),0 8px 20px rgba(28,28,26,.10);
+}
+.site-head .head-inner{display:flex;align-items:center;gap:12px}
+.site-head .lang-switch{height:44px;min-width:96px;max-width:140px;padding:0 12px;border:1px solid var(--pg-lang-bd);border-radius:999px;background:var(--pg-lang-bg);color:var(--pg-lang-fg);font-family:inherit;font-size:.86rem;letter-spacing:.01em;cursor:pointer;outline:none;-webkit-appearance:none;appearance:none}
+.site-head .lang-switch:hover{border-color:var(--pg-lang-bd-hover);color:var(--pg-lang-fg-hover)}
+.site-head .lang-switch:focus-visible{outline:2px solid var(--pg-lang-fg-hover);outline-offset:2px}
+.site-head .lang-switch option{background:var(--pg-lang-bg);color:var(--pg-lang-fg)}
+
+/* ADHD 友好基线样板页 · 视觉优化版
+   基线阈值来源：output/adhd_design_baseline_20261212.md
+   正文 17px / 行高 1.7 / 文本列 34em / 段距 1.6em / 点击目标 44px / 无动效依赖
+   本轮 9 条：侧栏 220px + 容器 1080 / 无框章节入口 / 首屏数据卡 / 候选口径双卡 /
+   折叠去框化 / 指标表精致化 / H1 下 24px / 语言切换入导航 / 标题上方仅一个标签 */
+
+/* ① 主容器 1080 居中 + 侧栏 220px */
+.method-layout{max-width:1080px;margin:0 auto;padding:40px 24px 0;box-sizing:border-box;
+  display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;align-items:start}
+.method-body{min-width:0}
+
+/* ⑧ 顶部导航：语言切换贴最右，导航吸收左余量 */
+.site-head .head-nav{margin-left:auto}
+.site-head .lang-switch{order:2;margin-left:14px;margin-right:0}
+.site-head .nav-toggle{order:3}
+
+/* 侧栏目录：粘顶常驻，不随滚动消失 */
+.method-side{position:sticky;top:76px;align-self:start;font-size:.92rem}
+.msn-title{margin:0 0 10px;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.method-side ol{list-style:none;margin:0;padding:0}
+.method-side ol li a{display:flex;align-items:center;min-height:44px;padding:8px 10px;border-radius:8px;text-decoration:none;
+  color:var(--body-c);line-height:1.4}
+.method-side ol li a:hover{background:var(--pg-side-hover-1);box-shadow:inset 3px 0 0 var(--ink)}
+.method-side ol li a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* ② 全部 10 节：无边框、无底色的文字链 */
+details.msn-more{margin:8px 0 0;padding:0;background:transparent;border:0}
+details.msn-more>summary{display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 10px;cursor:pointer;
+  list-style:none;background:transparent;border:0;border-radius:8px;
+  font-size:.9rem;line-height:1.5;color:var(--body-c);letter-spacing:.01em}
+details.msn-more>summary::-webkit-details-marker{display:none}
+details.msn-more>summary::marker{content:""}
+details.msn-more>summary:hover{background:var(--pg-side-hover);color:var(--ink)}
+details.msn-more>summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.msn-txt-open,.msn-more-arw.arw-up{display:none}
+details.msn-more[open] .msn-txt-closed,details.msn-more[open] .msn-more-arw.arw-dn{display:none}
+details.msn-more[open] .msn-txt-open,details.msn-more[open] .msn-more-arw.arw-up{display:inline}
+.msn-more-arw{flex:none;font-size:.8rem;line-height:1;color:var(--muted)}
+details.msn-more[open] .arw-dn{display:none}
+.arw-up{display:none}
+details.msn-more[open] .arw-up{display:inline}
+details.msn-more[open]>summary{color:var(--ink)}
+.msn-more-in{padding:2px 0 10px}
+.msn-more-in ol{list-style:none;margin:0;padding:0}
+.msn-more-in ol li a{display:flex;align-items:center;min-height:44px;padding:8px 4px;font-size:.9rem;border-radius:0;
+  color:var(--body-c);text-decoration:none;line-height:1.5}
+.msn-more-in ol li a:hover{background:var(--pg-side-hover);color:var(--ink)}
+.msn-more-in ol li a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* ⑨ 标题上方只保留一枚小标签 */
+.method-meta{margin:0 0 8px;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.method-langs{font-size:.95rem;line-height:1.7;margin:16px 0 0;color:var(--muted);max-width:34em}
+
+/* ⑦ H1 下留白 24px */
+.method-body>h1{margin:0 0 24px}
+
+/* 结论前置卡 */
+.method-answer{margin:0 0 4px;padding:18px 20px;background:var(--card);border:1px solid var(--line);
+  border-left:4px solid var(--orange);border-radius:12px;box-shadow:var(--shadow-card)}
+.method-answer p{margin:0;font-size:1.0625rem;line-height:1.7;max-width:34em;color:var(--body-c)}
+
+/* ③ 首屏 5 个数据卡：数字在上加粗，说明在下 */
+.ma-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;list-style:none;margin:18px 0 0;padding:0}
+.ma-stats li{background:var(--pg-card);border:0;border-radius:10px;padding:12px 13px 12px;box-shadow:var(--shadow-card)}
+.ma-stats li:hover{box-shadow:var(--shadow-card-hover)}
+.ma-stats .ms-n{display:block;font-family:var(--font-data);font-size:1.5rem;line-height:1.1;font-weight:700;
+  color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.ma-stats .ms-n-date{font-size:1.02rem;letter-spacing:0;line-height:1.5}
+.ma-stats .ms-l{display:block;margin-top:6px;font-size:.8rem;line-height:1.45;color:var(--pg-muted)}
+
+/* 章节节奏：上文 60px */
+.method-sec{margin:60px 0 0;scroll-margin-top:88px}
+.method-sec h2{font-size:1.5rem;line-height:1.35;margin:0 0 14px;scroll-margin-top:88px}
+.method-sec h3{font-size:1.06rem;margin:26px 0 10px}
+.method-sec p,.method-sec li{font-size:1.0625rem;line-height:1.7;max-width:34em}
+.method-sec p{margin:0 0 1.6em}
+.method-sec ul,.method-sec ol{padding-left:1.3em;max-width:34em}
+.method-sec li{margin:0 0 .55em}
+.method-sec li:last-child{margin-bottom:0}
+
+/* ④ 第 2 节：口径双卡左右并排 */
+.cmp-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 1.6em;max-width:34em}
+.cmp-card{background:var(--pg-card);border:0;border-radius:10px;padding:14px 16px 15px;box-shadow:var(--shadow-card)}
+.cmp-card:hover{box-shadow:var(--shadow-card-hover)}
+.cmp-card .cc-t{margin:0 0 6px;font-size:.95rem;line-height:1.5;font-weight:700;color:var(--ink);letter-spacing:.02em}
+.cmp-card .cc-d{margin:0;font-size:1.0625rem;line-height:1.7;color:var(--body-c)}
+
+/* 人话解释 + 公式 + 代入示例 */
+/* 公式卡：标题 + 范围标 + 大公式 + 变量释义 + 人话 */
+.formula-card{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  box-shadow:var(--shadow-card);overflow:hidden}
+.formula-card .formula-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:11px 16px;background:var(--pg-surface);border-bottom:1px solid var(--line-soft)}
+.formula-card .formula-header-title{margin:0;font-family:var(--font-body);font-size:1.0625rem;line-height:1.5;
+  font-weight:700;color:var(--ink);letter-spacing:.01em}
+.formula-card .formula-range{flex:none;margin-left:auto;font-family:var(--font-data);font-size:.78rem;line-height:1.4;
+  letter-spacing:.04em;color:var(--pg-muted);background:var(--pg-chip);border:1px solid var(--line-soft);
+  border-radius:999px;padding:3px 10px;white-space:nowrap}
+.formula-card .formula-math-stage{padding:18px 16px 4px;overflow-x:auto}
+.formula-card .formula-equation{margin:0;font-family:var(--font-data);font-size:1.22rem;line-height:1.75;
+  font-weight:600;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.formula-card .fe-line{display:block}
+.formula-card .formula-legend{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px dashed var(--line);
+  font-size:1.0625rem;line-height:1.7;color:var(--body-c)}
+.formula-card .formula-legend li{margin:0;max-width:none}
+.formula-card .formula-legend li+li{margin-top:4px}
+.formula-card .formula-legend var{font-family:var(--font-data);font-style:normal;font-weight:700;color:var(--ink);
+  background:var(--pg-tag);border:1px solid var(--line-soft);border-radius:5px;padding:1px 7px;margin-right:7px;
+  white-space:nowrap}
+.formula-card .formula-plain-talk{margin:0;padding:12px 16px 14px;border-top:1px solid var(--line-soft);
+  background:var(--pg-card);font-size:1.0625rem;line-height:1.7;color:var(--body-c);max-width:none}
+.plain-talk-tag{display:inline-block;font-size:.78rem;line-height:1.4;letter-spacing:.06em;
+  background:var(--pg-tag);border:1px solid var(--line);border-radius:6px;padding:2px 7px;margin-right:8px;
+  color:var(--muted);vertical-align:1px}
+
+/* 情形网格：编号 + 名称 + 步骤 + 结果 */
+.worked-examples-box{margin:18px 0;padding:16px;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;box-shadow:var(--shadow-card)}
+.worked-examples-box .examples-box-header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.worked-examples-box .examples-box-title{margin:0;font-family:var(--font-body);font-size:1.0625rem;line-height:1.5;
+  font-weight:700;color:var(--ink)}
+.worked-examples-box .examples-box-sub{margin:0;font-size:.95rem;line-height:1.5;color:var(--muted);max-width:none}
+.cases-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cases-grid.cases-grid-one{grid-template-columns:minmax(0,1fr)}
+.case-item{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;min-width:0;font-size:1.0625rem;line-height:1.7;
+  padding:14px 14px 13px;background:var(--pg-card);border:1px solid var(--line-soft);border-radius:10px}
+.case-item .case-main{flex:1 1 170px;min-width:0}
+.case-item .case-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.case-item .case-index{flex:none;font-family:var(--font-data);font-size:.82rem;line-height:1.4;
+  letter-spacing:.08em;color:var(--pg-muted)}
+.case-item .case-name{margin:0;font-family:var(--font-body);font-size:1.0625rem;line-height:1.5;
+  font-weight:700;color:var(--ink)}
+.case-item .case-steps{list-style:none;margin:0;padding:0;font-size:1.0625rem;line-height:1.7;
+  color:var(--body-c);overflow-wrap:anywhere}
+.case-item .case-steps li{margin:0;max-width:none}
+.case-item .case-steps li+li{margin-top:2px}
+.case-item .cs-eq{font-family:var(--font-data);font-variant-numeric:tabular-nums}
+.case-item .case-result{flex:none;min-width:94px;padding-left:14px;border-left:1px solid var(--line);text-align:right}
+.case-item .case-result-label{display:block;font-size:.78rem;line-height:1.4;letter-spacing:.04em;color:var(--pg-muted)}
+.case-item .case-result-score{display:block;margin-top:2px;font-family:var(--font-data);font-size:1.42rem;
+  line-height:1.25;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* 指标名 / 代码：等宽 + 独立视觉块 */
+code{font-family:var(--font-data);font-size:.92em;background:var(--pg-surface);border:1px solid var(--line-soft);
+  border-radius:5px;padding:1px 6px}
+
+/* ⑥ 表格：表头 #EFECE6 / 数字列右对齐等宽 / 方向徽章 */
+.method-tbl-wrap{margin:16px 0;max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);box-shadow:var(--shadow-card)}
+.method-tbl-wrap:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+table.method-tbl{width:100%;border-collapse:collapse;font-size:.95rem;min-width:640px}
+table.method-tbl th,table.method-tbl td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top}
+table.method-tbl thead th{position:sticky;top:0;z-index:1;background:var(--pg-thead);font-weight:600;white-space:nowrap;
+  font-size:.88rem;letter-spacing:.02em;color:var(--ink)}
+table.method-tbl th.num,table.method-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.method-tbl td.num{font-family:var(--font-data);font-size:.9rem}
 table.method-tbl tbody tr:last-child td{border-bottom:none}
-.method-note{font-size:.88rem;line-height:1.8;opacity:.75;margin-top:10px}
-.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92rem;line-height:1.9;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px 16px;margin:14px 0;overflow-x:auto}
-.method-toc{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:18px 22px;margin:32px 0}
-.method-toc ol{margin:8px 0 0;padding-left:1.2em}
-.method-toc a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}
-.method-kicker{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin:0 0 6px}
+.dir{display:inline-block;font-size:.78rem;line-height:1.45;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.dir-pos{background:var(--pg-dir-pos-bg);color:var(--pg-dir-pos-fg)}
+.dir-neg{background:var(--pg-dir-neg-bg);color:var(--pg-dir-neg-fg)}
+.dir-neu{background:var(--pg-dir-neu-bg);color:var(--pg-dir-neu-fg)}
+.tbl-hint{display:none;font-size:.84rem;color:var(--muted);margin:-8px 0 14px}
+
+/* 辅助说明：色阶替代 opacity，保证对比度 */
+.method-note{font-size:.95rem;line-height:1.7;color:var(--muted);margin:10px 0 0;max-width:34em}
+
+/* ⑤ 折叠面板去框化：仅上下细分割线 + 右侧小箭头 */
+details.method-more{margin:0;padding:0;background:transparent;border:0;border-top:1px solid var(--line-soft);
+  border-bottom:1px solid var(--line-soft);border-radius:0}
+details.method-more+details.method-more{border-top:0}
+details.method-more>summary{display:flex;align-items:center;gap:12px;min-height:44px;padding:10px 2px;cursor:pointer;
+  list-style:none;font-size:.98rem;line-height:1.5;color:var(--body-c);background:transparent;border:0;border-radius:0}
+details.method-more>summary::-webkit-details-marker{display:none}
+details.method-more>summary::marker{content:""}
+details.method-more>summary:hover{color:var(--ink)}
+details.method-more>summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+details.method-more>summary::after{content:"\25BE";flex:none;margin-left:auto;font-size:.8rem;line-height:1;color:var(--muted)}
+details.method-more[open]>summary{color:var(--ink)}
+details.method-more[open]>summary::after{content:"\25B4"}
+.sm-sum{flex:1;min-width:0}
+.method-more-in{padding:2px 2px 14px}
+.method-more-in p:last-child,.method-more-in ul:last-child{margin-bottom:0}
+
+/* 下一步入口 */
+.method-next{margin:56px 0 0;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-card)}
+.method-next h2{margin:0 0 10px;font-size:1.1rem}
+.method-next ul{list-style:none;margin:0;padding:0}
+.method-next li a{display:flex;align-items:center;min-height:44px;padding:8px 10px;border-radius:8px;text-decoration:none;
+  color:var(--body-c);border:1px solid var(--line);margin-bottom:8px;line-height:1.5}
+.method-next li:last-child a{margin-bottom:0}
+.method-next li a:hover{background:var(--pg-tag);border-color:var(--body-c);box-shadow:var(--shadow-card-hover)}
+.method-next li a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.method-next li a b{font-weight:600;margin-right:6px}
+
+/* 回到顶部：即时属性反馈，无过渡 */
+.method-top{position:fixed;right:18px;bottom:18px;z-index:50;display:inline-flex;align-items:center;justify-content:center;
+  min-width:52px;min-height:48px;padding:0 16px;border-radius:999px;background:var(--pg-top-bg);color:var(--pg-top-fg);
+  text-decoration:none;font-size:.9rem;border:0}
+.method-top:hover{background:var(--pg-top-hover)}
+.method-top:focus-visible{outline:2px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 5px var(--paper)}
+
+/* ============================================================
+   竖屏 / 窄屏专项适配（≤860px）：原 1023px 断点迁移至此
+   ① 头部两行：品牌 + 语言切换第一行，频道导航整行下移
+   ② 频道导航改为全宽单行横滑胶囊条（取代汉堡抽屉）
+   ③ 侧栏目录折叠为静态紧凑横条，不再粘顶
+   ============================================================ */
+@media (max-width:860px){
+  /* ① 头部两行：品牌 + 语言切换第一行，频道导航整行下移 */
+  .site-head .head-inner{display:flex;flex-wrap:wrap;align-items:center;height:auto;gap:0 10px;
+    padding-top:9px;padding-bottom:0}
+  .site-head .brand{order:1;flex:0 0 auto;max-width:100%}
+  .site-head .lang-switch{order:2;margin-left:auto;margin-right:0}
+
+  /* ② 频道导航：全宽单行横滑胶囊条，汉堡按钮隐藏、导航常显可聚焦 */
+  .site-head .nav-toggle{display:none}
+  .site-head .head-nav{
+    order:3;flex:1 1 100%;width:100%;margin:9px 0 0;position:static;left:auto;right:auto;top:auto;
+    display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:8px;
+    background:transparent;border:0;border-top:1px solid var(--pg-head-line);box-shadow:none;
+    max-height:none;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;
+    padding:9px 0 10px}
+  .site-head .head-nav::-webkit-scrollbar{display:none;width:0;height:0}
+  .site-head .head-nav a{flex:0 0 auto;margin:0;display:inline-flex;align-items:center;justify-content:center;
+    min-height:44px;padding:0 14px;border:1px solid var(--pg-head-line);border-radius:999px;
+    background:var(--pg-head-chip);color:var(--body-c);
+    font-size:.84rem;letter-spacing:.02em;white-space:nowrap}
+  .site-head .head-nav a:hover{background:var(--pg-head-chip-hover);color:var(--pg-head-accent)}
+  .site-head .head-nav a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .site-head .head-nav a[aria-current="page"]{background:var(--pg-head-current-bg);
+    border-color:var(--pg-head-accent);color:var(--pg-head-accent)}
+
+  /* ③ 单列版心 + 侧栏目录折叠为静态紧凑横条 */
+  .method-layout{grid-template-columns:minmax(0,1fr);gap:14px;padding:32px 16px 0}
+  .method-side{position:static;top:auto;z-index:auto;align-self:auto;margin:0;
+    background:var(--pg-card);border:1px solid var(--line);border-radius:12px;
+    padding:12px 13px;font-size:.9rem;box-shadow:var(--shadow-card)}
+  .msn-title{display:none}
+  .method-side ol{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;padding:0}
+  .method-side ol li a{min-height:44px;padding:0 12px;border:1px solid transparent;border-radius:999px;
+    background:var(--pg-chip);white-space:nowrap;font-size:.84rem;line-height:1.4}
+  .method-side ol li a:hover{background:var(--pg-tag);border-color:var(--line);box-shadow:none}
+  .method-side ol li a[aria-current="page"]{background:var(--pg-tag);border-color:var(--gold);color:var(--ink)}
+  .method-side ol li a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .method-side details.msn-more{display:block;margin:8px 0 0}
+  .method-side details.msn-more>summary{min-height:44px;padding:0 12px;border-radius:999px;
+    background:var(--pg-tag);border:1px solid var(--line);font-size:.82rem}
+  .method-side .msn-more-in ol{padding:8px 0 0}
+  .method-side .msn-more-in ol li a{min-height:44px;padding:0 12px;border-radius:999px;
+    background:var(--pg-chip);border:1px solid transparent;font-size:.82rem}
+  .method-side .msn-more-in ol li a:hover{background:var(--pg-tag);border-color:var(--line)}
+
+  .ma-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .method-sec{margin:44px 0 0;scroll-margin-top:140px}
+  .method-sec h2{scroll-margin-top:140px}
+  .tbl-hint{display:block}
+  .cases-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ============================================================
+   窄屏专项适配（≤520px）：原 560px 断点迁移至此
+   首屏 5 卡改 2×2 + 第 5 张日期跨列脚注条；回顶按钮柔化
+   ============================================================ */
+@media (max-width:520px){
+  .ma-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ma-stats li:last-child{grid-column:1 / -1;display:flex;align-items:baseline;justify-content:space-between;
+    gap:10px;padding:10px 14px}
+  .ma-stats li:last-child .ms-n{font-size:1.05rem;line-height:1.4;margin:0;letter-spacing:0}
+  .ma-stats li:last-child .ms-l{margin:0;text-align:right;font-size:.78rem}
+  .cmp-pair{grid-template-columns:1fr}
+  .formula-card .formula-math-stage{padding:16px 14px 4px}
+  .formula-card .formula-equation{font-size:1.02rem}
+  .worked-examples-box{padding:14px 12px}
+  .case-item{gap:10px}
+  .case-item .case-result{flex:1 1 100%;min-width:0;padding:10px 0 0;border-left:0;
+    border-top:1px solid var(--line);text-align:left;display:flex;align-items:baseline;gap:8px}
+  .case-item .case-result-score{display:inline;margin:0}
+  /* 回到顶部：半透明小胶囊 + 毛玻璃，亮暗都柔和不刺眼 */
+  .method-top{right:16px;bottom:18px;min-width:0;min-height:44px;padding:7px 13px;font-size:.75rem;
+    line-height:1.3;border:1px solid var(--pg-top-float-bd);border-radius:999px;
+    background:var(--pg-top-float-bg);color:var(--pg-top-float-fg);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    box-shadow:0 6px 18px rgba(10,16,28,.20)}
+  .method-top:hover{background:var(--pg-top-float-bg-hover);color:var(--pg-top-float-fg)}
+  .method-top:focus-visible{outline:2px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 5px var(--paper)}
+}
+
+/* ============================================================
+   暗色模式：纸底 / 卡片 / 文字 / 分隔线 / 表头 / 公式 / code /
+   标签 / 方向徽章 / 回顶按钮 / 语言切换 / 站点头部与底部
+   ============================================================ */
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#15161A;--card:#1E2027;--ink:#EDEAE2;--body-c:#E6E2DA;--muted:#B4AFA6;
+    --line:#33353D;--line-soft:#282A31;
+    --navy:#0E1117;--gold:#D8BC80;--gold-soft:#E3D3B4;--body:#DCD8D0;
+    --pg-card:#1E2027;--pg-surface:#212329;--pg-thead:#24262E;--pg-chip:#26282F;
+    --pg-tag:#26282F;--pg-side-hover:#26282F;--pg-side-hover-1:#23252C;
+    --pg-muted:#B4AFA6;
+    --pg-dir-pos-bg:#1E3320;--pg-dir-pos-fg:#A9D69E;
+    --pg-dir-neg-bg:#3A2320;--pg-dir-neg-fg:#F0B4A6;
+    --pg-dir-neu-bg:#2E2C26;--pg-dir-neu-fg:#D9D2C2;
+    --pg-top-bg:#EDEAE2;--pg-top-fg:#15161A;--pg-top-hover:#FFFFFF;
+    --pg-lang-bd:#3A3C44;--pg-lang-bd-hover:#757985;--pg-lang-bg:#1E2027;
+    --pg-lang-fg:#E6E2DA;--pg-lang-fg-hover:#FFFFFF;
+    /* 竖屏头部（近黑底）：分隔线与频道胶囊，暗色取值 */
+    --pg-head-line:rgba(255,248,238,.16);
+    --pg-head-chip:rgba(255,248,238,.08);
+    --pg-head-chip-hover:rgba(255,248,238,.15);
+    --pg-head-current-bg:rgba(216,188,128,.16);
+    --pg-head-accent:#D8BC80;
+    /* 回到顶部：暗色为深底浅字，不出现刺眼亮块 */
+    --pg-top-float-bg:rgba(30,32,39,.82);
+    --pg-top-float-bg-hover:rgba(38,40,47,.92);
+    --pg-top-float-fg:#E6E2DA;
+    --pg-top-float-bd:rgba(255,248,238,.20);
+    --shadow-card: inset 0 1px 0 rgba(255, 248, 238, 0.06), 0 4px 16px rgba(0, 0, 0, 0.35);
+    --shadow-card-hover: inset 0 1px 0 rgba(255, 248, 238, 0.1), 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+  html{color-scheme:dark}
+  body{background:var(--paper);color:var(--body-c)}
+  /* 站点头部 / 底部（country.css 局部覆盖） */
+  .site-head{background:#0E1117;border-bottom-color:#8A7443}
+  .brand{color:#F3EFE7}
+  .head-nav a{color:#CFC9BB}
+  .head-nav a:hover{color:#E7CE97}
+  .site-foot{background:#0E1117;border-top-color:#8A7443}
+  .skip{background:var(--ink);color:var(--paper)}
+  .method-tbl-wrap{background:var(--card)}
+  /* code：country.css 有 .method-body code 硬编码暖底，此处同特异度收口到暗色面 */
+  .method-body code,code{background:var(--pg-surface);color:#EAE6DE;border-color:var(--line-soft)}
+  /* 竖屏新增组件（频道胶囊条 / 目录横条 / 回顶胶囊）暗色收口
+     仅作用于对应断点，桌面暗色外观保持不变 */
+  @media (max-width:860px){
+    .site-head .nav-toggle{display:none}
+    .site-head .head-nav{border-top-color:var(--pg-head-line);scrollbar-color:transparent transparent}
+    .site-head .head-nav a{background:var(--pg-head-chip);border-color:var(--pg-head-line);color:var(--body-c)}
+    .site-head .head-nav a:hover{background:var(--pg-head-chip-hover);color:var(--pg-head-accent)}
+    .site-head .head-nav a[aria-current="page"]{background:var(--pg-head-current-bg);
+      border-color:var(--pg-head-accent);color:var(--pg-head-accent)}
+    .method-side{background:var(--pg-card);border-color:var(--line)}
+    .method-side ol li a{background:var(--pg-chip);color:var(--body-c)}
+    .method-side ol li a:hover{background:var(--pg-tag);border-color:var(--line)}
+    .method-side details.msn-more>summary{background:var(--pg-tag);border-color:var(--line);color:var(--body-c)}
+  }
+  @media (max-width:520px){
+    .method-top{background:var(--pg-top-float-bg);color:var(--pg-top-float-fg);border-color:var(--pg-top-float-bd);
+      box-shadow:0 6px 18px rgba(0,0,0,.45)}
+    .method-top:hover{background:var(--pg-top-float-bg-hover);color:var(--pg-top-float-fg)}
+  }
+}
+  /* 公式卡 / 情形网格（新增组件） */
+  .formula-card{background:var(--pg-card);border-color:var(--line)}
+  .formula-card .formula-header{background:var(--pg-surface);border-bottom-color:var(--line)}
+  .formula-card .formula-range{background:var(--pg-chip);border-color:var(--line);color:var(--muted)}
+  .formula-card .formula-legend{border-top-color:var(--line)}
+  .formula-card .formula-legend var{background:var(--pg-tag);border-color:var(--line-soft);color:var(--ink)}
+  .formula-card .formula-plain-talk{background:var(--pg-surface);border-top-color:var(--line);color:var(--body-c)}
+  .worked-examples-box{background:var(--card);border-color:var(--line)}
+  .case-item{background:var(--pg-surface);border-color:var(--line-soft)}
+  .case-item .case-result{border-left-color:var(--line)}
+  .case-item .case-result-score{color:var(--ink)}
 </style>
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JCKX59J312"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JCKX59J312',{anonymize_ip:true});</script>
 </head>
-<body>
-<a class="skip-link" href="#main">跳到正文</a>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
 <header class="site-head">
-  <div class="wrap">
-    <a class="brand" href="../">MBTI·人生地理</a>
-    <nav>
+  <div class="wrap head-inner">
+    <a class="brand" href="../">MBTI<em>·</em>人生地理</a>
+    <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="打开导航"><i></i><i></i><i></i></button>
+    <select class="lang-switch" aria-label="语言" hidden></select>
+    <nav class="head-nav" id="site-nav">
       <a href="../rank/">维度榜单</a>
       <a href="../c/">国家数据</a>
       <a href="../compare/">两国对比</a>
@@ -71,219 +458,476 @@ table.method-tbl tbody tr:last-child td{border-bottom:none}
 </header>
 
 <main id="main">
-<div class="method-wrap">
+<div class="method-layout">
+  <aside class="method-side">
+    <nav aria-label="页内目录">
+      <p class="msn-title">本页导航</p>
+      <ol>
+        <li><a href="#source">1 数据从哪来</a></li>
+        <li><a href="#indicators">2 指标与分位算法</a></li>
+        <li><a href="#dims">3 六维与权重</a></li>
+        <li><a href="#missing">4 缺失与局限</a></li>
+        <li><a href="#cite">5 引用与更新</a></li>
+      </ol>
+      <details class="msn-more">
+        <summary><span class="msn-txt msn-txt-closed">展开全部 10 节</span><span class="msn-txt msn-txt-open">收起全部 10 节</span><span class="msn-more-arw arw-dn" aria-hidden="true">↓</span><span class="msn-more-arw arw-up" aria-hidden="true">↑</span></summary>
+        <div class="msn-more-in">
+          <ol>
+            <li><a href="#source">1 数据来源与授权</a></li>
+            <li><a href="#scope">2 候选范围：55 国</a></li>
+            <li><a href="#indicators">3 12 项指标口径与代码</a></li>
+            <li><a href="#percentile">4 分位映射算法</a></li>
+            <li><a href="#dims">5 六维度合成</a></li>
+            <li><a href="#weights">6 18 题权重映射</a></li>
+            <li><a href="#missing">7 缺失值处理</a></li>
+            <li><a href="#limits">8 已知局限</a></li>
+            <li><a href="#cite">9 引用与署名</a></li>
+            <li><a href="#changelog">10 更新记录</a></li>
+          </ol>
+        </div>
+      </details>
+    </nav>
+  </aside>
 
-  <p class="method-kicker">Methodology · 2026-12-11</p>
-  <h1>评分方法与数据说明</h1>
-  <p class="method-lede">
-    这是「最适合生活的国家」系列全部国家数据页的方法说明。55 个国家与地区、12 项世界银行指标、6 个维度、18 道题，
-    每一步换算都写在这里，方便逐项核对。所有数值都取自世界银行公开数据的最新可用年份原始值，
-    未做估算、插值或填充。
-  </p>
+  <div class="method-body" id="method-body">
+    <p class="method-meta">METHODOLOGY · 更新于 2026-12-12</p>
+    <h1>评分方法与数据说明</h1>
 
-  <div class="method-toc">
-    <strong>目录</strong>
-    <ol>
-      <li><a href="#source">数据来源与授权</a></li>
-      <li><a href="#scope">候选范围：为什么是这 55 个国家与地区</a></li>
-      <li><a href="#indicators">12 项指标口径与指标代码</a></li>
-      <li><a href="#percentile">分位映射：原始值怎么变成 0–100 分</a></li>
-      <li><a href="#dims">六维度合成与维度内权重</a></li>
-      <li><a href="#weights">18 道题怎么变成你的维度权重</a></li>
-      <li><a href="#missing">缺失值处理与已知缺失清单</a></li>
-      <li><a href="#limits">已知局限</a></li>
-      <li><a href="#cite">引用、转载与署名</a></li>
-      <li><a href="#changelog">更新记录</a></li>
-    </ol>
+    <section class="method-answer" aria-label="本页一句话结论">
+      <p><strong>一句话：</strong>分数只有三步——先在 55 国内部按分位排名换成 0–100 分，再按维度加权，最后按你 18 题的答案定权重。</p>
+      <ul class="ma-stats">
+        <li><span class="ms-n">55</span><span class="ms-l">个国家与地区</span></li>
+        <li><span class="ms-n">12</span><span class="ms-l">项世界银行指标</span></li>
+        <li><span class="ms-n">6</span><span class="ms-l">个评分维度</span></li>
+        <li><span class="ms-n">18</span><span class="ms-l">道情景题</span></li>
+        <li><span class="ms-n ms-n-date">2026-11-06</span><span class="ms-l">数据批次</span></li>
+      </ul>
+    </section>
+    <p class="method-langs">各指标取世界银行「最新可用年份」原始值，不插值、不外推；5 处缺失如实保留并在第 4 节列出。</p>
+
+    <section class="method-sec" id="source">
+      <h2>1. 数据来源与授权</h2>
+      <p>12 项指标全部来自 <a href="https://data.worldbank.org/" target="_blank" rel="noopener">World Bank Open Data</a> 公开 API，原始数据采用 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 许可；本站只做换算与排版，不改原始值。</p>
+      <p>数据批次为 <strong>2026-11-06</strong>，页面不会自动刷新；各指标年份并不统一（2017–2025），各国数据页逐项标注了年份，可逐条对照世界银行原站。</p>
+      <details class="method-more">
+        <summary><span class="sm-sum">取数规则与非世界银行字段说明</span></summary>
+        <div class="method-more-in">
+          <ul>
+            <li>取数规则：每个国家每项指标取「最新可用年份」的原始值，不插值、不外推、不用 0 或均值填补。</li>
+            <li>城市一居室租金参考与签证门槛标签为编辑整理，非世界银行数据，也不是官方口径，仅作量级参考。</li>
+            <li>本站数值为抓取时点的结果，与今日世界银行原站可能存在后续修订差异。</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <section class="method-sec" id="scope">
+      <h2>2. 候选范围：为什么是这 55 个国家与地区</h2>
+      <div class="cmp-pair">
+        <div class="cmp-card">
+          <p class="cc-t">可比较候选清单</p>
+          <p class="cc-d">55 个对象都在同一套 12 项指标下算分，因此可以横向比较。</p>
+        </div>
+        <div class="cmp-card">
+          <p class="cc-t">非全球全集</p>
+          <p class="cc-d">不等于全球所有国家；没进清单不代表更差，只是不在比较范围。</p>
+        </div>
+      </div>
+      <p>分位分只在内部 55 个对象之间排序，<strong>不代表全球范围的绝对位次</strong>。</p>
+      <details class="method-more">
+        <summary><span class="sm-sum">入选标准：三项同时满足</span></summary>
+        <div class="method-more-in">
+          <ul>
+            <li>世界银行对该国 12 项指标基本都有收录。</li>
+            <li>在迁居与远程工作话题中被实际讨论。</li>
+            <li>覆盖不同收入水平与地区（东亚、东南亚、南亚、中东、欧洲、北美、拉美、大洋洲）。</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <section class="method-sec" id="indicators">
+      <h2>3. 12 项指标口径与指标代码</h2>
+      <p>下表列出 12 项指标的原始口径、世界银行指标代码、单位、方向与维度内权重。</p>
+      <p><strong>方向决定换算时是否翻转分数：</strong>正向越高越好、反向越低越好、中性越接近中位越好。</p>
+      <p class="tbl-hint">表格可左右滑动，表头会固定。</p>
+      <div class="method-tbl-wrap" role="region" aria-label="12 项指标口径表" tabindex="0">
+        <table class="method-tbl">
+          <thead>
+            <tr><th>指标</th><th>世界银行指标代码</th><th>单位</th><th>方向</th><th>所属维度（维度内权重）</th><th class="num">数据年份</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>物价水平指数</td><td><code>PA.NUS.PPP ÷ PA.NUS.FCRF × 100</code></td><td>美国 = 100</td><td><span class="dir dir-neg">反向</span></td><td>生活成本（1.0）</td><td class="num">2024–2025</td></tr>
+            <tr><td>人均 GDP（PPP）</td><td><code>NY.GDP.PCAP.PP.CD</code></td><td>国际元</td><td><span class="dir dir-pos">正向</span></td><td>收入机会（0.5）</td><td class="num">2024–2025</td></tr>
+            <tr><td>预期寿命</td><td><code>SP.DYN.LE00.IN</code></td><td>岁</td><td><span class="dir dir-pos">正向</span></td><td>医疗健康（0.55）</td><td class="num">2024</td></tr>
+            <tr><td>每十万人凶杀率</td><td><code>VC.IHR.PSRC.P5</code></td><td>起 / 十万人</td><td><span class="dir dir-neg">反向</span></td><td>安全治安（1.0）</td><td class="num">2017–2023</td></tr>
+            <tr><td>PM2.5 年均浓度</td><td><code>EN.ATM.PM25.MC.M3</code></td><td>µg/m³</td><td><span class="dir dir-neg">反向</span></td><td>自然环境（0.45）</td><td class="num">2023</td></tr>
+            <tr><td>森林覆盖率</td><td><code>AG.LND.FRST.ZS</code></td><td>%</td><td><span class="dir dir-pos">正向</span></td><td>自然环境（0.35）</td><td class="num">2024</td></tr>
+            <tr><td>人口密度</td><td><code>EN.POP.DNST</code></td><td>人 / km²</td><td><span class="dir dir-neu">中性</span></td><td>自然环境（0.2）</td><td class="num">2024</td></tr>
+            <tr><td>女性劳动参与率</td><td><code>SL.TLF.CACT.FE.ZS</code></td><td>%</td><td><span class="dir dir-pos">正向</span></td><td>社会与数字化（0.3）</td><td class="num">2025</td></tr>
+            <tr><td>医疗支出占 GDP</td><td><code>SH.XPD.CHEX.GD.ZS</code></td><td>% of GDP</td><td><span class="dir dir-pos">正向</span></td><td>医疗健康（0.45）</td><td class="num">2023–2024</td></tr>
+            <tr><td>互联网使用率</td><td><code>IT.NET.USER.ZS</code></td><td>%</td><td><span class="dir dir-pos">正向</span></td><td>社会与数字化（0.4）</td><td class="num">2024–2025</td></tr>
+            <tr><td>失业率</td><td><code>SL.UEM.TOTL.ZS</code></td><td>%</td><td><span class="dir dir-neg">反向</span></td><td>收入机会（0.5）</td><td class="num">2025</td></tr>
+            <tr><td>城市化率</td><td><code>SP.URB.TOTL.IN.ZS</code></td><td>%</td><td><span class="dir dir-pos">正向</span></td><td>社会与数字化（0.3）</td><td class="num">2025</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="method-tbl-wrap" role="region" aria-label="六维度与总分权重表" tabindex="0" style="max-height:none">
+        <table class="method-tbl" style="min-width:520px">
+          <tbody>
+            <tr><td style="width:34%"><strong>生活成本</strong></td><td>物价水平指数 100%</td></tr>
+            <tr><td><strong>收入机会</strong></td><td>人均 GDP（PPP）50% + 失业率 50%</td></tr>
+            <tr><td><strong>安全治安</strong></td><td>凶杀率 100%</td></tr>
+            <tr><td><strong>医疗健康</strong></td><td>预期寿命 55% + 医疗支出占 GDP 45%</td></tr>
+            <tr><td><strong>自然环境</strong></td><td>PM2.5 45% + 森林覆盖率 35% + 人口密度 20%</td></tr>
+            <tr><td><strong>社会与数字化</strong></td><td>互联网使用率 40% + 城市化率 30% + 女性劳动参与率 30%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="method-more">
+        <summary><span class="sm-sum">四条口径细节（物价 / 凶杀率 / 医疗支出 / 人口密度）</span></summary>
+        <div class="method-more-in">
+          <ul>
+            <li>物价水平指数 = PPP 转换因子 ÷ 官方汇率 × 100（美国 = 100），衡量宏观价格水平，不含个人消费结构差异。</li>
+            <li>凶杀率只统计故意杀人案件。</li>
+            <li>医疗支出占比反映投入强度，与医疗质量不是同一件事。</li>
+            <li>人口密度为中性指标，过密与过疏都扣分。</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <section class="method-sec" id="percentile">
+      <h2>4. 分位映射：原始值怎么变成 0–100 分</h2>
+      <div class="formula-card">
+        <div class="formula-header">
+          <h3 class="formula-header-title">分位公式</h3>
+          <span class="formula-range">RANGE: 0.0 – 100.0</span>
+        </div>
+        <div class="formula-math-stage">
+          <p class="formula-equation">pct = 名次 / (n − 1) × 100</p>
+          <ul class="formula-legend">
+            <li><var>名次</var>并列组的平均位次 (i + j) / 2，从 0 起计</li>
+            <li><var>n</var>参与排序的国家数量，当前 55 国，故 n − 1 = 54</li>
+          </ul>
+        </div>
+        <p class="formula-plain-talk"><span class="plain-talk-tag">人话</span>各项指标单位差得太远（国际元、µg/m³、百分比没法直接比大小），所以不比绝对值，只看「在 55 国里排第几名」，再把名次折算成 0–100 分。</p>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <h3 class="formula-header-title">按方向转成得分</h3>
+          <span class="formula-range">正向 / 反向 / 中性</span>
+        </div>
+        <div class="formula-math-stage">
+          <p class="formula-equation"><span class="fe-line">正向　score = pct</span><span class="fe-line">反向　score = 100 − pct</span><span class="fe-line">中性　score = max(0, 100 − 2 × |pct − 50|)</span></p>
+          <ul class="formula-legend">
+            <li><var>pct</var>分位公式算出的百分位，取值 0–100</li>
+            <li><var>score</var>该项指标的最终得分，取值 0–100</li>
+          </ul>
+        </div>
+        <p class="formula-plain-talk"><span class="plain-talk-tag">人话</span>正向指标越高越好，直接用名次分；反向指标越低越好，所以拿 100 减；中性指标两头都扣分，最接近中位的国家拿满分 100。</p>
+      </div>
+
+      <div class="worked-examples-box">
+        <div class="examples-box-header">
+          <h3 class="examples-box-title">代入示例（4 种情形）</h3>
+          <p class="examples-box-sub">同一个公式，按方向与并列规则各走一遍</p>
+        </div>
+        <div class="cases-grid">
+          <div class="case-item">
+            <div class="case-main">
+              <div class="case-head"><span class="case-index">01</span><h4 class="case-name">正向 · 预期寿命</h4></div>
+              <ul class="case-steps">
+                <li>55 国全有数据，某国升序位次 40</li>
+                <li><span class="cs-eq">pct = 40 ÷ 54 × 100 ≈ 74.1</span></li>
+              </ul>
+            </div>
+            <div class="case-result">
+              <span class="case-result-label">得分 score</span>
+              <span class="case-result-score">≈ 74.1</span>
+            </div>
+          </div>
+          <div class="case-item">
+            <div class="case-main">
+              <div class="case-head"><span class="case-index">02</span><h4 class="case-name">反向 · 凶杀率</h4></div>
+              <ul class="case-steps">
+                <li><span class="cs-eq">pct = 20</span></li>
+                <li><span class="cs-eq">score = 100 − 20</span></li>
+              </ul>
+            </div>
+            <div class="case-result">
+              <span class="case-result-label">得分 score</span>
+              <span class="case-result-score">80</span>
+            </div>
+          </div>
+          <div class="case-item">
+            <div class="case-main">
+              <div class="case-head"><span class="case-index">03</span><h4 class="case-name">中性 · 人口密度</h4></div>
+              <ul class="case-steps">
+                <li><span class="cs-eq">pct = 90</span></li>
+                <li><span class="cs-eq">score = max(0, 100 − 2 × |90 − 50|)</span></li>
+              </ul>
+            </div>
+            <div class="case-result">
+              <span class="case-result-label">得分 score</span>
+              <span class="case-result-score">20</span>
+            </div>
+          </div>
+          <div class="case-item">
+            <div class="case-main">
+              <div class="case-head"><span class="case-index">04</span><h4 class="case-name">并列 · 取平均位次</h4></div>
+              <ul class="case-steps">
+                <li>两国位次 10 与 11</li>
+                <li><span class="cs-eq">(10 + 11) ÷ 2 = 10.5</span></li>
+                <li><span class="cs-eq">pct = 10.5 ÷ 54 × 100 ≈ 19.4</span></li>
+              </ul>
+            </div>
+            <div class="case-result">
+              <span class="case-result-label">得分 score</span>
+              <span class="case-result-score">≈ 19.4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p>单点样本：当 <code>n = 1</code> 时该项直接记 50 分。</p>
+      <details class="method-more">
+        <summary><span class="sm-sum">分位制的代价：极端值不压扁，但差距被抹平</span></summary>
+        <div class="method-more-in">
+          <p class="method-note">优点是不受极端值影响：某国某项数值离谱地高或低，不会把其他国家的分数压扁。</p>
+          <p class="method-note">代价是「差距大小」被抹平：真实差距 0.1 与差距 10 的国家，分位分上可能只差 2 分。要看实际差距请到各国数据页看原始值与年份。</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="method-sec" id="dims">
+      <h2>5. 六维度合成与维度内权重</h2>
+      <div class="formula-card">
+        <div class="formula-header">
+          <h3 class="formula-header-title">维度分</h3>
+          <span class="formula-range">SCALE: 0 – 100 分</span>
+        </div>
+        <div class="formula-math-stage">
+          <p class="formula-equation">维度分 = Σ(指标得分 × 指标权重) ÷ Σ(参与计算的指标权重)</p>
+          <ul class="formula-legend">
+            <li><var>指标得分</var>每项指标换算后的 0–100 分</li>
+            <li><var>指标权重</var>维度内固定分配的比例</li>
+            <li><var>分母</var>只累加参与计算的指标权重，缺数据项不计入、也不补 0</li>
+          </ul>
+        </div>
+        <p class="formula-plain-talk"><span class="plain-talk-tag">人话</span>12 项指标先各自变成 0–100 分，再按固定比例合并成 6 个维度分；维度内每一项都按权重摊，缺数据的项不参与、也不补 0。</p>
+      </div>
+
+      <div class="worked-examples-box">
+        <div class="examples-box-header">
+          <h3 class="examples-box-title">代入示例（自然环境）</h3>
+          <p class="examples-box-sub">三项指标按各自权重摊成一个维度分</p>
+        </div>
+        <div class="cases-grid cases-grid-one">
+          <div class="case-item">
+            <div class="case-main">
+              <div class="case-head"><span class="case-index">01</span><h4 class="case-name">自然环境维度</h4></div>
+              <ul class="case-steps">
+                <li>PM2.5 得 60（权重 0.45）、森林覆盖得 80（权重 0.35）、人口密度得 70（权重 0.2）</li>
+                <li><span class="cs-eq">(60 × 0.45 + 80 × 0.35 + 70 × 0.2) ÷ (0.45 + 0.35 + 0.2)</span></li>
+              </ul>
+            </div>
+            <div class="case-result">
+              <span class="case-result-label">维度分</span>
+              <span class="case-result-score">69.0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <h3 class="formula-header-title">总分</h3>
+          <span class="formula-range">只累加有数据的维度</span>
+        </div>
+        <div class="formula-math-stage">
+          <p class="formula-equation">总分 = Σ(维度分 × 维度权重) ÷ Σ(维度权重)</p>
+          <ul class="formula-legend">
+            <li><var>维度分</var>六个维度各自的 0–100 分</li>
+            <li><var>维度权重</var>答题算出的权重（0.4–2.6），也可在结果页滑块手动调整</li>
+            <li><var>分母</var>只累加有数据的维度权重</li>
+          </ul>
+        </div>
+        <p class="formula-plain-talk"><span class="plain-talk-tag">人话</span>总分则是把你的 6 个维度分按你在意的程度加权平均：在意治安就把治安维度权重调高，它自然更拉总分。</p>
+      </div>
+
+      <div class="worked-examples-box">
+        <div class="examples-box-header">
+          <h3 class="examples-box-title">代入示例（六维等权）</h3>
+          <p class="examples-box-sub">权重都取 1.0 时，总分就是六维算术平均</p>
+        </div>
+        <div class="cases-grid cases-grid-one">
+          <div class="case-item">
+            <div class="case-main">
+              <div class="case-head"><span class="case-index">01</span><h4 class="case-name">六维等权</h4></div>
+              <ul class="case-steps">
+                <li>六维分 68 / 70 / 62 / 75 / 69 / 71，权重都是 1.0</li>
+                <li><span class="cs-eq">(68 + 70 + 62 + 75 + 69 + 71) ÷ 6</span></li>
+              </ul>
+            </div>
+            <div class="case-result">
+              <span class="case-result-label">总分</span>
+              <span class="case-result-score">69.2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <details class="method-more">
+        <summary><span class="sm-sum">「六维等权」是什么意思</span></summary>
+        <div class="method-more-in">
+          <p class="method-note">同一国家在小镇青年与带娃家庭两份问卷里权重不同，排名也会不同。</p>
+          <p class="method-note">站内标注的「六维等权」分数，即六个维度权重都设为 1.0 的结果，用于跨页面对照。</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="method-sec" id="weights">
+      <h2>6. 18 道题怎么变成你的维度权重</h2>
+      <ol>
+        <li>18 道场景题，每个选项给相关维度一个 <strong>0–3</strong> 的倾向分，一道题可以同时影响多个维度。</li>
+        <li>按维度汇总倾向分，除以「该维度在 18 题上最大可获得分之和」，消除各维度题目数量不等造成的偏差，得到 0–1 的占比 <code>p</code>。</li>
+        <li>线性映射到权重区间：</li>
+      </ol>
+      <div class="formula-card">
+        <div class="formula-header">
+          <h3 class="formula-header-title">权重映射</h3>
+          <span class="formula-range">w ∈ 0.4 – 2.6</span>
+        </div>
+        <div class="formula-math-stage">
+          <p class="formula-equation">w = 0.4 + 2.2 × p</p>
+          <ul class="formula-legend">
+            <li><var>p</var>倾向分汇总后除以该维度在 18 题上最大可获得分之和，得到 0–1 的占比</li>
+            <li><var>w</var>维度权重；p = 0 时 w = 0.4，p = 1 时 w = 2.6</li>
+          </ul>
+        </div>
+        <p class="formula-plain-talk"><span class="plain-talk-tag">人话</span>你每选一个选项，就给相关维度记一点倾向分；答完 18 题，各维度拿到的倾向分越多，说明你越在意它，权重就越高（0.4 到 2.6 之间）。</p>
+      </div>
+
+      <div class="worked-examples-box">
+        <div class="examples-box-header">
+          <h3 class="examples-box-title">代入示例</h3>
+          <p class="examples-box-sub">占比落在区间不同位置时，权重各是多少</p>
+        </div>
+        <div class="cases-grid">
+          <div class="case-item">
+            <div class="case-main">
+              <div class="case-head"><span class="case-index">01</span><h4 class="case-name">占比偏低</h4></div>
+              <ul class="case-steps">
+                <li>某维度占比 <span class="cs-eq">p = 0.35</span></li>
+                <li><span class="cs-eq">w = 0.4 + 2.2 × 0.35</span></li>
+              </ul>
+            </div>
+            <div class="case-result">
+              <span class="case-result-label">权重 w</span>
+              <span class="case-result-score">1.17</span>
+            </div>
+          </div>
+          <div class="case-item">
+            <div class="case-main">
+              <div class="case-head"><span class="case-index">02</span><h4 class="case-name">占比偏高</h4></div>
+              <ul class="case-steps">
+                <li>某维度占比 <span class="cs-eq">p = 0.90</span></li>
+                <li><span class="cs-eq">w = 0.4 + 2.2 × 0.90</span></li>
+              </ul>
+            </div>
+            <div class="case-result">
+              <span class="case-result-label">权重 w</span>
+              <span class="case-result-score">2.38</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p>结果页可拖动滑块自己改权重，页面按新权重实时重算，不重新答题也能试「如果我最在意治安会怎样」。</p>
+    </section>
+
+    <section class="method-sec" id="missing">
+      <h2>7. 缺失值处理与已知缺失清单</h2>
+      <p><strong>规则只有一条：缺失项既不计入分母，也不用 0 或均值填补。</strong>因此缺数据国家的维度分只由有数据的指标决定；某维度全部指标都缺失时，该维度不参与总分。</p>
+      <p>当前批次（2026-11-06）已知缺失共 <strong>5 处</strong>，全部如实保留：</p>
+      <p class="tbl-hint">表格可左右滑动，表头会固定。</p>
+      <div class="method-tbl-wrap" role="region" aria-label="已知缺失清单" tabindex="0">
+        <table class="method-tbl">
+          <thead><tr><th>国家 / 地区</th><th>缺失指标</th><th>对该国计分的影响</th></tr></thead>
+          <tbody>
+            <tr><td>泰国</td><td>每十万人凶杀率</td><td>安全治安维度不参与总分</td></tr>
+            <tr><td>越南</td><td>每十万人凶杀率</td><td>安全治安维度不参与总分</td></tr>
+            <tr><td>中国香港</td><td>PM2.5 年均浓度</td><td>自然环境维度改用森林覆盖率与人口密度加权</td></tr>
+            <tr><td>中国香港</td><td>森林覆盖率</td><td>同上</td></tr>
+            <tr><td>中国香港</td><td>医疗支出占 GDP</td><td>医疗健康维度只由预期寿命决定</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="method-note">缺失不等于该国该指标真的很差或很好，只表示世界银行公开口径下当年没有可用数值。</p>
+    </section>
+
+    <section class="method-sec" id="limits">
+      <h2>8. 已知局限</h2>
+      <ul>
+        <li><strong>国家均值 ≠ 生活体验</strong>：指标衡量国家层面统计平均，读法上对应「这个国家的普遍水平」，不是某个城市或街区。</li>
+        <li><strong>年份不一致</strong>：12 项指标年份从 2017 到 2025 不等，跨年比较会有轻微失真。</li>
+        <li><strong>物价是宏观口径</strong>：基于 PPP 与汇率，不含个人消费结构、房租占比与地区价差。</li>
+        <li><strong>投入不等于质量</strong>：医疗支出占 GDP 是投入强度，不代表医疗结果或可及性。</li>
+        <li><strong>覆盖不到的部分</strong>：签证与居留难度、税制、语言门槛、教育质量、治安感受、个人收入都不在 12 项指标内。</li>
+        <li><strong>候选集限制</strong>：只在 55 个对象内部排序，不构成全球位次。</li>
+        <li><strong>不是建议</strong>：本页内容仅供自我探索与参考，不构成移民、法律或税务建议。</li>
+      </ul>
+    </section>
+
+    <section class="method-sec" id="cite">
+      <h2>9. 引用、转载与署名</h2>
+      <p>原始数据版权归世界银行所有，按其 CC BY 4.0 许可使用；本站的换算与文案由「MBTI · 人生地理」完成。</p>
+      <details class="method-more">
+        <summary><span class="sm-sum">转载时的署名格式与纠错方式</span></summary>
+        <div class="method-more-in">
+          <ul>
+            <li>转载或引用换算结果时，请注明「数据整理：MBTI · 人生地理」。</li>
+            <li>须保留指向本页的链接：<code>3310zx.github.io/mbti-test/country/methodology/</code></li>
+            <li>须保留世界银行出处与 CC BY 4.0 许可说明。</li>
+            <li>若发现某国指标与<a href="https://data.worldbank.org/" target="_blank" rel="noopener">世界银行原站</a>不一致，以世界银行原站为准，并欢迎反馈以便下次更新修正。</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <section class="method-sec" id="changelog">
+      <h2>10. 更新记录</h2>
+      <p>最近一次更新是 <strong>2026-12-12</strong>：新增英文与日文要点版方法页，三语版本互相声明 hreflang 与页面内语言入口。</p>
+      <details class="method-more">
+        <summary><span class="sm-sum">完整更新记录（3 条）</span></summary>
+        <div class="method-more-in">
+          <div class="method-tbl-wrap" role="region" aria-label="更新记录表" tabindex="0" style="max-height:none">
+            <table class="method-tbl" style="min-width:520px">
+              <thead><tr><th>日期</th><th>变更</th></tr></thead>
+              <tbody>
+                <tr><td class="num">2026-12-12</td><td>本页按 ADHD 友好基线重排：结论前置、辅助说明折叠、正文 17px、页内导航与回到顶部。</td></tr>
+                <tr><td class="num">2026-12-12</td><td>新增英文与日文要点版方法页，三语版本互相声明 hreflang 与页面内语言入口。</td></tr>
+                <tr><td class="num">2026-12-11</td><td>建立本方法页：补齐指标代码、分位公式、维度权重、缺失清单与引用要求。</td></tr>
+                <tr><td class="num">2026-11-06</td><td>数据批次更新：55 个国家与地区、12 项指标重新抓取，国家数据页同步重建。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="method-next" aria-label="下一步">
+      <h2>下一步</h2>
+      <ul>
+        <li><a href="../"><b>做 18 道题</b>看最契合你的 3 个国家</a></li>
+        <li><a href="../c/"><b>查 55 国档案</b>逐项看原始指标与年份</a></li>
+        <li><a href="../rank/"><b>看单维榜单</b>六个维度各自的前后位次</a></li>
+        <li><a href="../compare/"><b>两国对比</b>六维数据并排</a></li>
+        <li><a href="../updates/"><b>最新动态</b>签证与居留规则变动</a></li>
+      </ul>
+    </section>
   </div>
-
-  <section class="method-sec" id="source">
-    <h2>1. 数据来源与授权</h2>
-    <ul>
-      <li>全部 12 项指标来自 <a href="https://data.worldbank.org/" target="_blank" rel="noopener">World Bank Open Data</a>，通过其公开 API 获取，原始数据采用 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 许可。</li>
-      <li>取数规则：每个国家每项指标取「最新可用年份」的原始值，不插值、不外推、不用 0 或均值填补。</li>
-      <li>本站数值是抓取时点的结果，页面不会自动刷新。当前数据批次时间：<strong>2026-11-06</strong>。</li>
-      <li>各指标年份并不统一，跨度从 2017 到 2025 年。每个国家数据页的表格里逐项标注了年份，可逐条对照世界银行原站。</li>
-      <li>城市一居室租金参考与签证门槛标签为编辑整理，非世界银行数据，也不是官方口径，仅作量级参考。</li>
-    </ul>
-  </section>
-
-  <section class="method-sec" id="scope">
-    <h2>2. 候选范围：为什么是这 55 个国家与地区</h2>
-    <p>
-      候选集为 55 个国家与地区，选取标准是同时满足三条：世界银行对该国 12 项指标基本都有收录、
-      在迁居与远程工作话题中被实际讨论、且覆盖不同收入水平与地区（东亚、东南亚、南亚、中东、欧洲、北美、拉美、大洋洲）。
-      这不是一份「全球国家全集」，而是一份可比较的候选清单——分位分只在内部 55 个对象之间排序，
-      不代表全球范围内的绝对位次。
-    </p>
-    <p class="method-note">
-      分位分的含义是「在 55 个候选对象里排在第几成」，不是国际通行评级，也不等同于移民难度或生活质量认证。
-    </p>
-  </section>
-
-  <section class="method-sec" id="indicators">
-    <h2>3. 12 项指标口径与指标代码</h2>
-    <p>
-      下表列出每项指标的原始口径、世界银行指标代码、单位、方向与所属维度权重。
-      「方向」决定分数换算方式：正向表示数值越高越符合偏好；反向表示数值越低越符合偏好；中性表示越接近中位数得分越高。
-    </p>
-    <div class="method-tbl-wrap">
-      <table class="method-tbl">
-        <thead>
-          <tr><th>指标</th><th>世界银行指标代码</th><th>单位</th><th>方向</th><th>所属维度（维度内权重）</th><th>数据年份</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>物价水平指数</td><td>PA.NUS.PPP ÷ PA.NUS.FCRF × 100</td><td>美国 = 100</td><td>反向</td><td>生活成本（1.0）</td><td class="num">2024–2025</td></tr>
-          <tr><td>人均 GDP（PPP）</td><td>NY.GDP.PCAP.PP.CD</td><td>国际元</td><td>正向</td><td>收入机会（0.5）</td><td class="num">2024–2025</td></tr>
-          <tr><td>预期寿命</td><td>SP.DYN.LE00.IN</td><td>岁</td><td>正向</td><td>医疗健康（0.55）</td><td class="num">2024</td></tr>
-          <tr><td>每十万人凶杀率</td><td>VC.IHR.PSRC.P5</td><td>起 / 十万人</td><td>反向</td><td>安全治安（1.0）</td><td class="num">2017–2023</td></tr>
-          <tr><td>PM2.5 年均浓度</td><td>EN.ATM.PM25.MC.M3</td><td>µg/m³</td><td>反向</td><td>自然环境（0.45）</td><td class="num">2023</td></tr>
-          <tr><td>森林覆盖率</td><td>AG.LND.FRST.ZS</td><td>%</td><td>正向</td><td>自然环境（0.35）</td><td class="num">2024</td></tr>
-          <tr><td>人口密度</td><td>EN.POP.DNST</td><td>人 / km²</td><td>中性</td><td>自然环境（0.2）</td><td class="num">2024</td></tr>
-          <tr><td>女性劳动参与率</td><td>SL.TLF.CACT.FE.ZS</td><td>%</td><td>正向</td><td>社会与数字化（0.3）</td><td class="num">2025</td></tr>
-          <tr><td>医疗支出占 GDP</td><td>SH.XPD.CHEX.GD.ZS</td><td>% of GDP</td><td>正向</td><td>医疗健康（0.45）</td><td class="num">2023–2024</td></tr>
-          <tr><td>互联网使用率</td><td>IT.NET.USER.ZS</td><td>%</td><td>正向</td><td>社会与数字化（0.4）</td><td class="num">2024–2025</td></tr>
-          <tr><td>失业率</td><td>SL.UEM.TOTL.ZS</td><td>%</td><td>反向</td><td>收入机会（0.5）</td><td class="num">2025</td></tr>
-          <tr><td>城市化率</td><td>SP.URB.TOTL.IN.ZS</td><td>%</td><td>正向</td><td>社会与数字化（0.3）</td><td class="num">2025</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="method-note">
-      口径细节：物价水平指数 = PPP 转换因子 ÷ 官方汇率 × 100（美国 = 100），衡量宏观价格水平，不含个人消费结构差异；
-      凶杀率只统计故意杀人案件；医疗支出占比反映投入强度，与医疗质量不是同一件事；
-      人口密度为中性指标，过密与过疏都扣分。
-    </p>
-  </section>
-
-  <section class="method-sec" id="percentile">
-    <h2>4. 分位映射：原始值怎么变成 0–100 分</h2>
-    <p>对每一项指标，在 55 个候选对象内部做分位换算，而不是直接比大小。原因是各指标单位差异极大（国际元 vs µg/m³ vs %），只有换算成同一尺度才能加权。</p>
-    <ol>
-      <li>取该项指标有数值的对象，按原始值<strong>升序</strong>排列，得到有效样本数 <code>n</code>（n ≤ 55）。</li>
-      <li>数值完全相同的对象共用同一个秩位置：取该组首尾名次的平均值 <code>(i + j) / 2</code>。</li>
-      <li>折算为百分位：<code>pct = ((i + j) / 2) / (n − 1) × 100</code>。</li>
-      <li>按方向转成得分：
-        <div class="formula">正向指标：score = pct<br>反向指标：score = 100 − pct<br>中性指标：score = max(0, 100 − 2 × |pct − 50|)</div>
-      </li>
-    </ol>
-    <p>
-      由此，正向指标中最低值得 0 分、最高值得 100 分；反向指标相反；中性指标的中位数得 100 分，两端最低可到 0 分。
-      当 <code>n = 1</code> 时该项直接记 50 分。
-    </p>
-    <p class="method-note">
-      分位制的效果是不受极端值影响：某个国家某项数值离谱地高或低，不会把其他国家的分数压扁，但代价是「差距大小」被抹平——
-      两个国家真实差距 0.1 与差距 10，分位分上可能只差 2 分。需要看实际差距时，请到各国数据页看原始值与年份。
-    </p>
-  </section>
-
-  <section class="method-sec" id="dims">
-    <h2>5. 六维度合成与维度内权重</h2>
-    <p>六个维度各自由一组指标加权平均得到：</p>
-    <div class="formula">维度分 = Σ(指标得分 × 指标权重) ÷ Σ(参与计算的指标权重)</div>
-    <div class="method-tbl-wrap">
-      <table class="method-tbl">
-        <thead>
-          <tr><th>维度</th><th>衡量什么</th><th>构成</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>生活成本</td><td>物价与日常开销压力，越低越轻松</td><td>物价水平指数 100%</td></tr>
-          <tr><td>收入机会</td><td>人均产出水平与就业市场松紧</td><td>人均 GDP（PPP）50% + 失业率 50%</td></tr>
-          <tr><td>安全治安</td><td>以每十万人凶杀率衡量的公共安全</td><td>凶杀率 100%</td></tr>
-          <tr><td>医疗健康</td><td>寿命水平与医疗体系投入强度</td><td>预期寿命 55% + 医疗支出占 GDP 45%</td></tr>
-          <tr><td>自然环境</td><td>空气质量、森林覆盖与人口密度</td><td>PM2.5 45% + 森林覆盖率 35% + 人口密度 20%</td></tr>
-          <tr><td>社会与数字化</td><td>互联网普及、城市化与女性就业参与</td><td>互联网使用率 40% + 城市化率 30% + 女性劳动参与率 30%</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>总分是把六个维度按你的在意程度加权平均：</p>
-    <div class="formula">总分 = Σ(维度分 × 维度权重) ÷ Σ(维度权重)　（只累加有数据的维度）</div>
-    <p class="method-note">
-      同一个小镇青年与一个带娃家庭的问卷不同，维度权重就不同，同一国家的排名也随之不同。站内所有页面标注的「六维等权」分数，
-      即把六个维度权重都设为 1.0 时的结果，用于跨页面对照。
-    </p>
-  </section>
-
-  <section class="method-sec" id="weights">
-    <h2>6. 18 道题怎么变成你的维度权重</h2>
-    <ol>
-      <li>18 道场景题，每个选项给相关维度一个 <strong>0–3</strong> 的倾向分，一道题可以同时影响多个维度。</li>
-      <li>按维度把倾向分汇总，再除以「该维度在全部 18 题上最大可获得分之和」，消除各维度题目数量不等造成的偏差，得到 0–1 的占比 <code>p</code>。</li>
-      <li>线性映射到权重区间：<div class="formula">w = 0.4 + 2.2 × p　　（p = 0 时 w = 0.4；p = 1 时 w = 2.6）</div></li>
-      <li>结果页可拖动滑块自己改权重，页面按新权重实时重算，不重新答题也能试「如果我最在意治安会怎样」。</li>
-    </ol>
-  </section>
-
-  <section class="method-sec" id="missing">
-    <h2>7. 缺失值处理与已知缺失清单</h2>
-    <p>
-      世界银行未收录的值记为缺失，处理规则只有一条：<strong>该项不计入所在维度的分母，也不用 0 或平均值填补</strong>。
-      因此缺数据国家的维度分只由有数据的指标决定；若某维度全部指标都缺失，该维度不参与总分。
-    </p>
-    <p>当前数据批次（2026-11-06）的已知缺失共 5 处，全部如实保留：</p>
-    <div class="method-tbl-wrap">
-      <table class="method-tbl">
-        <thead><tr><th>国家 / 地区</th><th>缺失指标</th><th>对该国计分的影响</th></tr></thead>
-        <tbody>
-          <tr><td>泰国</td><td>每十万人凶杀率</td><td>安全治安维度不参与总分</td></tr>
-          <tr><td>越南</td><td>每十万人凶杀率</td><td>安全治安维度不参与总分</td></tr>
-          <tr><td>中国香港</td><td>PM2.5 年均浓度</td><td>自然环境维度改用森林覆盖率与人口密度加权</td></tr>
-          <tr><td>中国香港</td><td>森林覆盖率</td><td>同上</td></tr>
-          <tr><td>中国香港</td><td>医疗支出占 GDP</td><td>医疗健康维度只由预期寿命决定</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="method-note">
-      缺失不等于该国该指标真的很差或很好，只表示世界银行公开口径下当年没有可用数值。
-    </p>
-  </section>
-
-  <section class="method-sec" id="limits">
-    <h2>8. 已知局限</h2>
-    <ul>
-      <li><strong>国家均值 ≠ 生活体验</strong>：指标衡量的是国家层面统计平均，读法上对应「这个国家的普遍水平」，不是某个城市或街区。</li>
-      <li><strong>年份不一致</strong>：12 项指标年份从 2017 到 2025 不等，跨年比较会有轻微失真，各国页面逐项标注年份。</li>
-      <li><strong>物价是宏观口径</strong>：物价水平指数基于 PPP 与汇率，不含个人消费结构、房租占比与地区价差。</li>
-      <li><strong>投入不等于质量</strong>：医疗支出占 GDP 是投入强度，不代表医疗结果或可及性。</li>
-      <li><strong>覆盖不到的部分</strong>：签证与居留难度、税制、语言门槛、教育质量、社会治安感受、个人收入水平都不在 12 项指标内，需要另外查。</li>
-      <li><strong>候选集限制</strong>：只在 55 个对象内部排序，不构成全球位次。</li>
-      <li><strong>不是建议</strong>：本页所有内容仅供自我探索与参考，不构成移民、法律或税务建议。</li>
-    </ul>
-  </section>
-
-  <section class="method-sec" id="cite">
-    <h2>9. 引用、转载与署名</h2>
-    <ul>
-      <li>原始数据版权归世界银行所有，按其 CC BY 4.0 许可使用，须保留出处与许可说明。</li>
-      <li>本站在原始数据上的加工（分位换算、维度加权、文案与页面结构）由「MBTI · 人生地理」完成。转载或引用换算结果时，请注明：<code>数据整理：MBTI · 人生地理（https://3310zx.github.io/mbti-test/country/methodology/）</code>，并保留指向本页的链接。</li>
-      <li>若发现某国指标与<a href="https://data.worldbank.org/" target="_blank" rel="noopener">世界银行原站</a>不一致，以世界银行原站为准，并欢迎反馈以便下次更新修正。</li>
-    </ul>
-  </section>
-
-  <section class="method-sec" id="changelog">
-    <h2>10. 更新记录</h2>
-    <div class="method-tbl-wrap">
-      <table class="method-tbl">
-        <thead><tr><th>日期</th><th>变更</th></tr></thead>
-        <tbody>
-          <tr><td class="num">2026-12-11</td><td>建立本方法页：补齐指标代码、分位公式、维度权重、缺失清单与引用要求。</td></tr>
-          <tr><td class="num">2026-11-06</td><td>数据批次更新：55 个国家与地区、12 项指标重新抓取，国家数据页同步重建。</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="method-sec">
-    <h2>相关页面</h2>
-    <ul>
-      <li><a href="../">做 18 道题，看最契合你的 3 个国家</a></li>
-      <li><a href="../c/">55 个国家与地区的指标档案</a></li>
-      <li><a href="../rank/">六个维度的单维度榜单</a></li>
-      <li><a href="../compare/">两国六维数据并排对比</a></li>
-      <li><a href="../updates/">签证与居留规则变动</a></li>
-    </ul>
-  </section>
-
 </div>
+<a class="method-top" href="#top">回到顶部</a>
 </main>
 
 <footer class="site-foot">
@@ -295,5 +939,6 @@ table.method-tbl tbody tr:last-child td{border-bottom:none}
 </footer>
 
 <script src="../assets/nav.js?v=20261115c" defer></script>
+<script src="../../assets/lang-switch.js?v=20261203a" defer></script>
 </body>
 </html>
