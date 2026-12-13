@@ -205,8 +205,12 @@ def build():
             idx.append(f"    <lastmod>{lm}</lastmod>")
         idx.append("  </sitemap>")
     idx.append("</sitemapindex>")
-    with open(os.path.join(BASE, "sitemap-index.xml"), "w", encoding="utf-8") as f:
-        f.write("\n".join(idx) + "\n")
+    # 索引同时写出两个文件名：sitemap-index.xml（原入口）与 sitemap-index-v2.xml
+    # （2026-12-13 换名的 GSC 重提交入口），两者内容必须完全一致，避免 v2 静默过期
+    index_body = "\n".join(idx) + "\n"
+    for index_name in ("sitemap-index.xml", "sitemap-index-v2.xml"):
+        with open(os.path.join(BASE, index_name), "w", encoding="utf-8") as f:
+            f.write(index_body)
 
     fix_legacy({r[2]: r[3] for r in repaired})
 
