@@ -23,9 +23,9 @@ HREFLANG_EXEMPT = {
     # 硬凑 11 条 hreflang 会向搜索引擎传递"存在 10 个语言变体"的错误信号。
     "country/index.html",
     "country/updates/index.html",
-    # country/methodology/index.html 为评分方法与数据说明页，当前只有中文版
-    # （页内声明 zh-CN + x-default 互指并自指 canonical），同属单语言页。
-    "country/methodology/index.html",
+    # country/methodology/index.html 已从单语言页升级为三语方法页
+    # （zh-CN / en / ja / x-default 四条互指），不再适合"单语言豁免"，
+    # 改由下方 HREFLANG_METHOD_PAGES 按 4 条单独校验。
     "zh/index.html",
     # portraits/ 图鉴页当前只上线中文版（P1）。P2 生成 9 个语言镜像后
     # 必须把这一行从豁免名单移除，让 hreflang 11 条校验重新生效。
@@ -46,6 +46,18 @@ HREFLANG_EXEMPT_PREFIX = (
     # zh-CN / ja / en / x-default 四条互指），同样按前缀豁免。
     "country/en/",
 )
+
+# country 子站"评分方法与数据说明"三语版：中文根页 + en / ja 要点版。
+# 这三页不属于主站 10 语言镜像体系，而是 zh-CN / en / ja + x-default 四条互指，
+# 故不走 11 条校验，也不走 country/en/ 、country/ja/ 的前缀豁免，
+# 单独按 head 内 <link rel="alternate" hreflang> 的条数校验为 4 条。
+# 注意只数 head 中的 link 声明：页内语言入口 <a ... hreflang="xx"> 不计入。
+HREFLANG_METHOD_PAGES = {
+    "country/methodology/index.html",
+    "country/en/methodology/index.html",
+    "country/ja/methodology/index.html",
+}
+HREFLANG_METHOD_EXPECTED = 4
 
 errors = []
 warnings = []
@@ -86,12 +98,25 @@ def check_hreflang():
 
     豁免是逐文件白名单而非目录前缀放行：在该目录下新增任何页面都会
     自动回到 11 条校验范围，必须显式加入白名单才可豁免。
+
+    例外是 HREFLANG_METHOD_PAGES：country 子站方法页三语版（中文根页、
+    country/en/methodology/、country/ja/methodology/）按 zh-CN / en / ja /
+    x-default 四条互指校验，条数由 HREFLANG_METHOD_EXPECTED 单独给出，
+    且该判断先于 country/en/ 、country/ja/ 的前缀豁免生效。
     """
     for page in sorted(glob.glob(os.path.join(ROOT, "**", "*.html"), recursive=True)):
         rel = os.path.relpath(page, ROOT).replace(os.sep, "/")
+        text = open(page, encoding="utf-8").read()
+        if rel in HREFLANG_METHOD_PAGES:
+            n = len(re.findall(r'<link rel="alternate" hreflang=', text))
+            if n != HREFLANG_METHOD_EXPECTED:
+                errors.append(
+                    "[hreflang] %s 方法页期望 %d 条，实际 %d 条"
+                    % (rel, HREFLANG_METHOD_EXPECTED, n)
+                )
+            continue
         if rel in HREFLANG_EXEMPT or rel.startswith(HREFLANG_EXEMPT_PREFIX):
             continue
-        text = open(page, encoding="utf-8").read()
         n = len(re.findall(r"hreflang=", text))
         if n != 11:
             errors.append("[hreflang] %s 期望 11 条，实际 %d 条" % (rel, n))

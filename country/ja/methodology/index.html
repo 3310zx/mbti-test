@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>評価方法とデータの説明：55か国・12指標の採点方法｜MBTI 人生地理</title>
+<meta name="description" content="各国データページの採点方法をまとめたページです。12指標の定義と世界銀行の指標コード、パーセンタイル変換の式、プラス方向・逆方向・中立の扱い、6観点の重み、欠損値の処理と欠損リスト、CC BY 4.0 の出典表示までを記載しています。">
+<link rel="canonical" href="https://3310zx.github.io/mbti-test/country/ja/methodology/">
+<link rel="alternate" hreflang="ja" href="https://3310zx.github.io/mbti-test/country/ja/methodology/">
+<link rel="alternate" hreflang="en" href="https://3310zx.github.io/mbti-test/country/en/methodology/">
+<link rel="alternate" hreflang="zh-CN" href="https://3310zx.github.io/mbti-test/country/methodology/">
+<link rel="alternate" hreflang="x-default" href="https://3310zx.github.io/mbti-test/country/methodology/">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="article">
+<meta property="og:title" content="評価方法とデータの説明：55か国・12指標の採点方法">
+<meta property="og:description" content="指標コード、パーセンタイル変換の式、6観点の重み、欠損値の処理と既知の欠損リスト。すべて項目ごとに確認できます。">
+<meta property="og:url" content="https://3310zx.github.io/mbti-test/country/ja/methodology/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Where Should You Live">
+<meta property="og:image" content="https://3310zx.github.io/mbti-test/images/og-share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="評価方法とデータの説明｜MBTI 人生地理">
+<meta name="twitter:description" content="12指標の世界銀行コード、パーセンタイル変換、6観点の重み、欠損値の処理と既知の限界。">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://3310zx.github.io/mbti-test/images/og-share.png">
+<meta name="theme-color" content="#0b1220">
+<meta name="google-adsense-account" content="ca-pub-8250844529483545">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/country.css?v=20261203a">
+<link rel="stylesheet" href="../../assets/report.css?v=20261130b">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8250844529483545" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"評価方法とデータの説明：55か国・12指標の採点方法","inLanguage":"ja","url":"https://3310zx.github.io/mbti-test/country/ja/methodology/","datePublished":"2026-12-12","dateModified":"2026-12-12","author":{"@type":"Organization","name":"MBTI・人生地理"},"publisher":{"@type":"Organization","name":"MBTI・人生地理"},"isBasedOn":{"@type":"Dataset","name":"World Bank Open Data","url":"https://data.worldbank.org/","license":"https://creativecommons.org/licenses/by/4.0/"},"license":"https://creativecommons.org/licenses/by/4.0/","about":["世界銀行オープンデータ","パーセンタイル順位","複数指標の加重評価手法"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MBTI・人生地理","item":"https://3310zx.github.io/mbti-test/country/ja/"},{"@type":"ListItem","position":2,"name":"評価方法とデータの説明","item":"https://3310zx.github.io/mbti-test/country/ja/methodology/"}]}
+</script>
+<style>
+.method-wrap{max-width:920px;margin:0 auto;padding:0 20px}
+.method-lede{font-size:1.05rem;line-height:1.9;opacity:.9}
+.method-sec{margin:56px 0}
+.method-sec h2{font-size:1.5rem;line-height:1.4;margin:0 0 8px}
+.method-sec h3{font-size:1.08rem;margin:28px 0 8px}
+.method-sec p,.method-sec li{line-height:1.9}
+.method-sec ul,.method-sec ol{padding-left:1.3em}
+.method-tbl-wrap{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid rgba(255,255,255,.12)}
+table.method-tbl{width:100%;border-collapse:collapse;font-size:.92rem;min-width:720px}
+table.method-tbl th,table.method-tbl td{padding:10px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}
+table.method-tbl thead th{font-weight:600;background:rgba(255,255,255,.05);white-space:nowrap}
+table.method-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.method-tbl tbody tr:last-child td{border-bottom:none}
+.method-note{font-size:.88rem;line-height:1.85;opacity:.75;margin-top:10px}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92rem;line-height:1.9;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px 16px;margin:14px 0;overflow-x:auto}
+.method-toc{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:18px 22px;margin:32px 0}
+.method-toc ol{margin:8px 0 0;padding-left:1.2em}
+.method-toc a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}
+.method-kicker{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin:0 0 6px}
+.method-langs{font-size:.88rem;line-height:1.85;opacity:.75;margin:0 0 12px}
+</style>
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JCKX59J312"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JCKX59J312',{anonymize_ip:true});</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../../../">MBTI<em>・</em>人生地理</a>
+    <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く"><i></i><i></i><i></i></button>
+    <nav class="head-nav" id="site-nav">
+      <a href="../../rank/">観点別ランキング</a>
+      <a href="../c/">国データ</a>
+      <a href="../../compare/">比較</a>
+      <a href="./" aria-current="page">評価方法</a>
+      <a href="../">診断をはじめる</a>
+      <a href="../../../ja/types/index.html" class="lib-nav-entry">性格タイプ</a>
+      <a href="../../../high-need-test/index.html" class="lib-nav-entry">高需要テスト</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="method-wrap">
+
+  <p class="method-kicker">Methodology · 2026-12-12</p>
+  <h1>評価方法とデータの説明</h1>
+  <p class="method-langs">言語：<strong>日本語</strong> · <a href="../../methodology/" hreflang="zh-CN" lang="zh-CN">中文</a> · <a href="../../en/methodology/" hreflang="en" lang="en">English</a></p>
+  <p class="method-lede">
+    このページは「住むならどこがいいか」シリーズの各国データページの採点方法をまとめたものです。
+    55の国・地域、世界銀行の12指標、6つの観点、18問。換算の各段階をここに書き出してあるので、項目ごとに確認できます。
+    数値はすべて世界銀行オープンデータが公表する最新入手年次の実値で、推計・補間・補完は行っていません。
+  </p>
+
+  <div class="method-toc">
+    <strong>目次</strong>
+    <ol>
+      <li><a href="#source">データの出典とライセンス</a></li>
+      <li><a href="#scope">対象範囲：なぜこの55の国・地域なのか</a></li>
+      <li><a href="#indicators">12指標の定義と世界銀行の指標コード</a></li>
+      <li><a href="#percentile">パーセンタイル変換：実値を0〜100点にする方法</a></li>
+      <li><a href="#dims">6観点の合成と観点内の重み</a></li>
+      <li><a href="#weights">18問があなたの観点の重みになるまで</a></li>
+      <li><a href="#missing">欠損値の処理と既知の欠損リスト</a></li>
+      <li><a href="#limits">既知の限界</a></li>
+      <li><a href="#cite">引用・転載・出典表示</a></li>
+      <li><a href="#changelog">更新履歴</a></li>
+    </ol>
+  </div>
+
+  <section class="method-sec" id="source">
+    <h2>1. データの出典とライセンス</h2>
+    <ul>
+      <li>12指標はすべて<a href="https://data.worldbank.org/" target="_blank" rel="noopener">世界銀行オープンデータ</a>から公開API経由で取得しています。元データは<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>ライセンスです。</li>
+      <li>取得ルール：国ごと・指標ごとに「最新入手年次」の実値をそのまま使います。補間も外挿もせず、0や平均値での補完も行いません。</li>
+      <li>本サイトの数値は取得時点のスナップショットで、ページが自動更新されることはありません。現在のデータバッチ：<strong>2026-11-06</strong>。</li>
+      <li>指標の年次は揃っておらず、2017年から2025年にまたがります。各国データページの表には各値の年次を表示しているので、世界銀行の元サイトと1件ずつ照合できます。</li>
+      <li>都市の1LDK家賃の参考値とビザ要件のラベルは編集部が整理したもので、世界銀行のデータでも公式な基準でもありません。桁感の参考としてのみ掲載しています。</li>
+    </ul>
+  </section>
+
+  <section class="method-sec" id="scope">
+    <h2>2. 対象範囲：なぜこの55の国・地域なのか</h2>
+    <p>
+      対象は55の国・地域で、次の3条件を同時に満たすことを基準にしました。世界銀行が12指標のほとんどを収録していること、
+      移住やリモートワークの文脈で実際に話題になること、そして所得水準と地域（東アジア、東南アジア、南アジア、中東、ヨーロッパ、北米、ラテンアメリカ、オセアニア）が偏らないことです。
+      世界の全国家ではなく、比較可能な候補リストであり、パーセンタイル点はこの55対象の内部での順位にすぎません。
+      世界全体での絶対的な位置を示すものではありません。
+    </p>
+    <p class="method-note">
+      パーセンタイル点の意味は「55の候補の中で上位何割に入るか」です。国際的な格付けではなく、移住の難易度や生活の質の認定でもありません。
+    </p>
+  </section>
+
+  <section class="method-sec" id="indicators">
+    <h2>3. 12指標の定義と世界銀行の指標コード</h2>
+    <p>
+      下表は各指標の元の定義、世界銀行の指標コード、単位、方向、そして所属する観点と観点内の重みをまとめたものです。
+      「方向」が点数の換算方法を決めます。プラス方向は値が高いほど好みに合う、逆方向は値が低いほど好みに合う、中立は中央値に近いほど高得点になります。
+    </p>
+    <div class="method-tbl-wrap">
+      <table class="method-tbl">
+        <thead>
+          <tr><th>指標</th><th>世界銀行の指標コード</th><th>単位</th><th>方向</th><th>所属観点（観点内の重み）</th><th>データ年次</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>物価水準指数</td><td>PA.NUS.PPP ÷ PA.NUS.FCRF × 100</td><td>米国 = 100</td><td>逆方向</td><td>生活コスト（1.0）</td><td class="num">2024–2025</td></tr>
+          <tr><td>1人当たりGDP（PPP）</td><td>NY.GDP.PCAP.PP.CD</td><td>国際ドル</td><td>プラス方向</td><td>収入機会（0.5）</td><td class="num">2024–2025</td></tr>
+          <tr><td>平均寿命</td><td>SP.DYN.LE00.IN</td><td>歳</td><td>プラス方向</td><td>医療・健康（0.55）</td><td class="num">2024</td></tr>
+          <tr><td>10万人当たり殺人件数</td><td>VC.IHR.PSRC.P5</td><td>件 / 10万人</td><td>逆方向</td><td>安全・治安（1.0）</td><td class="num">2017–2023</td></tr>
+          <tr><td>PM2.5年平均濃度</td><td>EN.ATM.PM25.MC.M3</td><td>µg/m³</td><td>逆方向</td><td>自然環境（0.45）</td><td class="num">2023</td></tr>
+          <tr><td>森林率</td><td>AG.LND.FRST.ZS</td><td>%（国土面積比）</td><td>プラス方向</td><td>自然環境（0.35）</td><td class="num">2024</td></tr>
+          <tr><td>人口密度</td><td>EN.POP.DNST</td><td>人 / km²</td><td>中立</td><td>自然環境（0.2）</td><td class="num">2024</td></tr>
+          <tr><td>女性の労働力率</td><td>SL.TLF.CACT.FE.ZS</td><td>%（15歳以上女性人口比）</td><td>プラス方向</td><td>社会とデジタル（0.3）</td><td class="num">2025</td></tr>
+          <tr><td>医療支出のGDP比</td><td>SH.XPD.CHEX.GD.ZS</td><td>% of GDP</td><td>プラス方向</td><td>医療・健康（0.45）</td><td class="num">2023–2024</td></tr>
+          <tr><td>インターネット利用率</td><td>IT.NET.USER.ZS</td><td>%（人口比）</td><td>プラス方向</td><td>社会とデジタル（0.4）</td><td class="num">2024–2025</td></tr>
+          <tr><td>失業率</td><td>SL.UEM.TOTL.ZS</td><td>%（労働力人口比）</td><td>逆方向</td><td>収入機会（0.5）</td><td class="num">2025</td></tr>
+          <tr><td>都市人口比率</td><td>SP.URB.TOTL.IN.ZS</td><td>%（総人口比）</td><td>プラス方向</td><td>社会とデジタル（0.3）</td><td class="num">2025</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="method-note">
+      定義の補足：物価水準指数＝PPP換算係数÷公定為替レート×100（米国＝100）で、マクロの物価水準であり個人の支出構成の違いは反映しません。
+      殺人件数は故意の殺人のみを数えます。医療支出のGDP比は「どれだけ投入しているか」であり、医療の質と同じ意味ではありません。
+      人口密度は中立指標で、過密も過疎も減点されます。
+    </p>
+  </section>
+
+  <section class="method-sec" id="percentile">
+    <h2>4. パーセンタイル変換：実値を0〜100点にする方法</h2>
+    <p>各指標は、55の候補対象の内部でパーセンタイル換算します。単位が大きく異なるため（国際ドル、µg/m³、%）、同じ尺度にしないと加重できません。</p>
+    <ol>
+      <li>その指標に値がある対象を取り、実値の<strong>昇順</strong>に並べます。有効サンプル数を <code>n</code> とします（n ≤ 55）。</li>
+      <li>値が完全に同じ対象は同じ順位を共有します。その同値グループの最初と最後の順位の平均 <code>(i + j) / 2</code> を使います。</li>
+      <li>パーセンタイルに換算します：<code>pct = ((i + j) / 2) / (n − 1) × 100</code>。</li>
+      <li>方向に応じて点数にします：
+        <div class="formula">プラス方向：score = pct<br>逆方向：score = 100 − pct<br>中立：score = max(0, 100 − 2 × |pct − 50|)</div>
+      </li>
+    </ol>
+    <p>
+      この結果、プラス方向の指標では最小値が0点、最大値が100点になります。逆方向はその逆です。
+      中立指標は中央値が100点で、両端は0点まで下がります。<code>n = 1</code> のときは50点として扱います。
+    </p>
+    <p class="method-note">
+      パーセンタイル方式の利点は外れ値に強いことです。ある国のある指標が極端に高くても低くても、他の国の点数が押しつぶされません。
+      代わりに「差の大きさ」は平準化されます。実値で0.1の差と10の差が、パーセンタイル点では2点しか違わないことがあります。
+      実際の差を見たいときは、各国データページの実値と年次をご覧ください。
+    </p>
+  </section>
+
+  <section class="method-sec" id="dims">
+    <h2>5. 6観点の合成と観点内の重み</h2>
+    <p>6つの観点は、それぞれ指標の加重平均で求めます。</p>
+    <div class="formula">観点スコア = Σ(指標スコア × 指標の重み) ÷ Σ(計算に使った指標の重み)</div>
+    <div class="method-tbl-wrap">
+      <table class="method-tbl">
+        <thead>
+          <tr><th>観点</th><th>何を測るか</th><th>構成</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>生活コスト</td><td>日常支出の物価圧力。低いほど楽</td><td>物価水準指数 100%</td></tr>
+          <tr><td>収入機会</td><td>1人当たりの産出と労働市場の緩み</td><td>1人当たりGDP（PPP）50% + 失業率 50%</td></tr>
+          <tr><td>安全・治安</td><td>10万人当たり殺人件数で測る公共の安全</td><td>殺人件数 100%</td></tr>
+          <tr><td>医療・健康</td><td>寿命の水準と医療制度の投入量</td><td>平均寿命 55% + 医療支出のGDP比 45%</td></tr>
+          <tr><td>自然環境</td><td>大気質、森林率、人口密度</td><td>PM2.5 45% + 森林率 35% + 人口密度 20%</td></tr>
+          <tr><td>社会とデジタル</td><td>インターネット普及、都市化、女性の就業参加</td><td>インターネット利用率 40% + 都市人口比率 30% + 女性の労働力率 30%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>総合スコアは、6つの観点をあなたの重視度で加重平均したものです。</p>
+    <div class="formula">総合 = Σ(観点スコア × 観点の重み) ÷ Σ(観点の重み)　（データのある観点のみ合算）</div>
+    <p class="method-note">
+      単身の若者と子ども連れの家庭では回答が変わり、観点の重みも変わり、同じ国の順位も変わります。
+      サイト内で「6観点等重み」と表示しているスコアは、6つの重みをすべて1.0にした場合の値で、ページ間の照合用です。
+    </p>
+  </section>
+
+  <section class="method-sec" id="weights">
+    <h2>6. 18問があなたの観点の重みになるまで</h2>
+    <ol>
+      <li>18問のシナリオ設問は、各選択肢が関連する観点に<strong>0〜3</strong>の傾き点を与えます。1問が複数の観点に同時に影響することもあります。</li>
+      <li>観点ごとに傾き点を合計し、「その観点が18問全体で取りうる最大点の合計」で割ります。これで観点ごとの出題数の偏りを消し、0〜1の割合 <code>p</code> が得られます。</li>
+      <li>重みの区間へ線形に写像します：<div class="formula">w = 0.4 + 2.2 × p　　（p = 0 なら w = 0.4、p = 1 なら w = 2.6）</div></li>
+      <li>結果ページではスライダーを動かして重みを自分で変えられ、ページはその場で再計算します。答え直さずに「治安を最も重視したらどうなるか」を試せます。</li>
+    </ol>
+  </section>
+
+  <section class="method-sec" id="missing">
+    <h2>7. 欠損値の処理と既知の欠損リスト</h2>
+    <p>
+      世界銀行が公表していない値は欠損として扱い、ルールはただ1つです。<strong>その指標は所属観点の分母から外し、0や平均値で埋めない</strong>。
+      そのため欠損のある国は、持っている指標だけで評価されます。ある観点の指標がすべて欠けている場合、その観点は総合に参加しません。
+    </p>
+    <p>現在のデータバッチ（2026-11-06）で既知の欠損は5件で、すべてそのまま残しています。</p>
+    <div class="method-tbl-wrap">
+      <table class="method-tbl">
+        <thead><tr><th>国・地域</th><th>欠損している指標</th><th>その国の採点への影響</th></tr></thead>
+        <tbody>
+          <tr><td>タイ</td><td>10万人当たり殺人件数</td><td>安全・治安の観点が総合から外れる</td></tr>
+          <tr><td>ベトナム</td><td>10万人当たり殺人件数</td><td>安全・治安の観点が総合から外れる</td></tr>
+          <tr><td>中国香港</td><td>PM2.5年平均濃度</td><td>自然環境は森林率と人口密度のみで評価</td></tr>
+          <tr><td>中国香港</td><td>森林率</td><td>同上</td></tr>
+          <tr><td>中国香港</td><td>医療支出のGDP比</td><td>医療・健康は平均寿命のみで評価</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="method-note">
+      欠損は、その国のその指標が実際に良い・悪いという意味ではありません。世界銀行の公開定義でその年に使える数値がなかった、というだけです。
+    </p>
+  </section>
+
+  <section class="method-sec" id="limits">
+    <h2>8. 既知の限界</h2>
+    <ul>
+      <li><strong>国の平均 ≠ 生活体験</strong>：指標は国全体の統計平均です。「この国のおおよその水準」として読み、特定の都市や街区の値として読まないでください。</li>
+      <li><strong>年次が不揃い</strong>：12指標の年次は2017年から2025年にまたがるため、年をまたぐ比較には小さな歪みが残ります。各国ページは各値の年次を表示しています。</li>
+      <li><strong>物価はマクロ指標</strong>：物価水準指数はPPPと為替レートに基づき、個人の支出構成、家賃の比率、地域差は含みません。</li>
+      <li><strong>投入 ≠ 質</strong>：医療支出のGDP比は投入の強さであり、医療の結果やアクセスを意味しません。</li>
+      <li><strong>扱っていない領域</strong>：ビザと在留の難易度、税制、言語の壁、教育の質、治安の体感、個人の所得水準は12指標に含まれず、別途調べる必要があります。</li>
+      <li><strong>候補集の制約</strong>：順位は55の対象の内部のみで、世界全体の位置ではありません。</li>
+      <li><strong>助言ではありません</strong>：本ページの内容は自己探索と参考のためのもので、移住・法律・税務の助言ではありません。</li>
+    </ul>
+  </section>
+
+  <section class="method-sec" id="cite">
+    <h2>9. 引用・転載・出典表示</h2>
+    <ul>
+      <li>元データの著作権は世界銀行にあり、CC BY 4.0 ライセンスに従って利用しています。出典とライセンスの表示を残す必要があります。</li>
+      <li>元データに対する本サイトの加工（パーセンタイル換算、観点の加重、文章とページ構成）は「MBTI・人生地理」が行いました。換算結果を転載・引用する際は <code>データ整理：MBTI・人生地理（https://3310zx.github.io/mbti-test/country/ja/methodology/）</code> と明記し、本ページへのリンクを残してください。</li>
+      <li>いずれかの国の指標が<a href="https://data.worldbank.org/" target="_blank" rel="noopener">世界銀行の元サイト</a>と異なる場合は、世界銀行の値を優先します。次回更新で修正できるよう、ご指摘も歓迎します。</li>
+    </ul>
+  </section>
+
+  <section class="method-sec" id="changelog">
+    <h2>10. 更新履歴</h2>
+    <div class="method-tbl-wrap">
+      <table class="method-tbl">
+        <thead><tr><th>日付</th><th>変更内容</th></tr></thead>
+        <tbody>
+          <tr><td class="num">2026-12-12</td><td>日本語の要点版を公開：指標コード、パーセンタイル式、6観点の重み、欠損値の処理、出典表示を掲載。</td></tr>
+          <tr><td class="num">2026-11-06</td><td>データバッチ更新：55の国・地域、12指標を再取得し、各国データページを再構築。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="method-sec">
+    <h2>関連ページ</h2>
+    <ul>
+      <li><a href="../">18問に答えて、あなたに合う3つの国を見る</a></li>
+      <li><a href="../c/">55の国・地域の指標プロフィール</a></li>
+      <li><a href="../../rank/">6観点それぞれの単独ランキング</a></li>
+      <li><a href="../../compare/">2か国の6観点を並べて比較</a></li>
+      <li><a href="../../updates/">ビザ・在留ルールの変更</a></li>
+    </ul>
+  </section>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="shell foot-grid">
+    <p class="foot-p">データ出典：世界銀行オープンデータ（CC BY 4.0）・個人の参考用に整理したものです。移住・法律・税務の助言ではありません。</p>
+    <p class="foot-meta">データバッチ：2026-11-06／方法ページ公開：2026-12-12 · MBTI・人生地理 / WHERE TO LIVE · <a href="https://3310zx.github.io/xuanxue-toolkit/">玄学ツール集 — 八字（中国語）</a></p>
+  </div>
+</footer>
+
+<script src="../../assets/nav.js?v=20261115c" defer></script>
+</body>
+</html>

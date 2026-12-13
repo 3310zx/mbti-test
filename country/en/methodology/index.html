@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scoring Method and Data Notes: 55 Countries, 12 World Bank Indicators | MBTI Life Geography</title>
+<meta name="description" content="How every country page in this series is scored: the 12 World Bank indicators with their codes, the percentile mapping formula, positive / reverse / neutral handling, the six dimension weights, missing-value rules, the known gap list, and CC BY 4.0 attribution.">
+<link rel="canonical" href="https://3310zx.github.io/mbti-test/country/en/methodology/">
+<link rel="alternate" hreflang="en" href="https://3310zx.github.io/mbti-test/country/en/methodology/">
+<link rel="alternate" hreflang="ja" href="https://3310zx.github.io/mbti-test/country/ja/methodology/">
+<link rel="alternate" hreflang="zh-CN" href="https://3310zx.github.io/mbti-test/country/methodology/">
+<link rel="alternate" hreflang="x-default" href="https://3310zx.github.io/mbti-test/country/methodology/">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Scoring Method and Data Notes: 55 Countries, 12 World Bank Indicators">
+<meta property="og:description" content="Indicator codes, the percentile mapping formula, the six dimension weights, missing-value rules and the known gap list, all checkable line by line.">
+<meta property="og:url" content="https://3310zx.github.io/mbti-test/country/en/methodology/">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Where Should You Live">
+<meta property="og:image" content="https://3310zx.github.io/mbti-test/images/og-share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scoring Method and Data Notes | MBTI Life Geography">
+<meta name="twitter:description" content="The 12 World Bank indicator codes, percentile mapping, six dimension weights, missing-value rules and known limitations.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://3310zx.github.io/mbti-test/images/og-share.png">
+<meta name="theme-color" content="#0b1220">
+<meta name="google-adsense-account" content="ca-pub-8250844529483545">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/country.css?v=20261203a">
+<link rel="stylesheet" href="../../assets/report.css?v=20261130b">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8250844529483545" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Scoring Method and Data Notes: 55 Countries, 12 World Bank Indicators","inLanguage":"en","url":"https://3310zx.github.io/mbti-test/country/en/methodology/","datePublished":"2026-12-12","dateModified":"2026-12-12","author":{"@type":"Organization","name":"MBTI · Life Geography"},"publisher":{"@type":"Organization","name":"MBTI · Life Geography"},"isBasedOn":{"@type":"Dataset","name":"World Bank Open Data","url":"https://data.worldbank.org/","license":"https://creativecommons.org/licenses/by/4.0/"},"license":"https://creativecommons.org/licenses/by/4.0/","about":["World Bank open data","percentile ranking","multi-indicator weighted scoring method"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MBTI Life Geography","item":"https://3310zx.github.io/mbti-test/country/en/"},{"@type":"ListItem","position":2,"name":"Scoring method and data notes","item":"https://3310zx.github.io/mbti-test/country/en/methodology/"}]}
+</script>
+<style>
+.method-wrap{max-width:920px;margin:0 auto;padding:0 20px}
+.method-lede{font-size:1.05rem;line-height:1.85;opacity:.9}
+.method-sec{margin:56px 0}
+.method-sec h2{font-size:1.5rem;line-height:1.35;margin:0 0 8px}
+.method-sec h3{font-size:1.08rem;margin:28px 0 8px}
+.method-sec p,.method-sec li{line-height:1.85}
+.method-sec ul,.method-sec ol{padding-left:1.3em}
+.method-tbl-wrap{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid rgba(255,255,255,.12)}
+table.method-tbl{width:100%;border-collapse:collapse;font-size:.92rem;min-width:720px}
+table.method-tbl th,table.method-tbl td{padding:10px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}
+table.method-tbl thead th{font-weight:600;background:rgba(255,255,255,.05);white-space:nowrap}
+table.method-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.method-tbl tbody tr:last-child td{border-bottom:none}
+.method-note{font-size:.88rem;line-height:1.8;opacity:.75;margin-top:10px}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92rem;line-height:1.9;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px 16px;margin:14px 0;overflow-x:auto}
+.method-toc{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:18px 22px;margin:32px 0}
+.method-toc ol{margin:8px 0 0;padding-left:1.2em}
+.method-toc a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}
+.method-kicker{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin:0 0 6px}
+.method-langs{font-size:.88rem;line-height:1.8;opacity:.75;margin:0 0 12px}
+</style>
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JCKX59J312"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JCKX59J312',{anonymize_ip:true});</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../../../">MBTI<em>·</em>Life Geography</a>
+    <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><i></i><i></i><i></i></button>
+    <nav class="head-nav" id="site-nav">
+      <a href="../../rank/">Dimension rankings</a>
+      <a href="../c/">Country data</a>
+      <a href="../../compare/">Compare</a>
+      <a href="./" aria-current="page">Scoring method</a>
+      <a href="../">Start the test</a>
+      <a href="../../../en/types/index.html" class="lib-nav-entry">Personality types</a>
+      <a href="../../../high-need-test/index.html" class="lib-nav-entry">High-Need Test</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="method-wrap">
+
+  <p class="method-kicker">Methodology · 2026-12-12</p>
+  <h1>Scoring method and data notes</h1>
+  <p class="method-langs">Language: <strong>English</strong> · <a href="../../methodology/" hreflang="zh-CN" lang="zh-CN">中文</a> · <a href="../../ja/methodology/" hreflang="ja" lang="ja">日本語</a></p>
+  <p class="method-lede">
+    This page explains how every country profile in this series is scored: 55 countries and regions,
+    12 World Bank indicators, 6 dimensions, 18 questions. Each conversion step is written down here
+    so it can be checked item by item. All values are raw figures for the latest available year
+    published by the World Bank, with no estimates, interpolation or imputation.
+  </p>
+
+  <div class="method-toc">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#source">Data source and licence</a></li>
+      <li><a href="#scope">Candidate universe: why these 55 countries and regions</a></li>
+      <li><a href="#indicators">The 12 indicators, their definitions and World Bank codes</a></li>
+      <li><a href="#percentile">Percentile mapping: turning raw values into 0–100 scores</a></li>
+      <li><a href="#dims">Six dimensions and within-dimension weights</a></li>
+      <li><a href="#weights">How 18 questions become your dimension weights</a></li>
+      <li><a href="#missing">Missing values and the known gap list</a></li>
+      <li><a href="#limits">Known limitations</a></li>
+      <li><a href="#cite">Citation, reuse and attribution</a></li>
+      <li><a href="#changelog">Changelog</a></li>
+    </ol>
+  </div>
+
+  <section class="method-sec" id="source">
+    <h2>1. Data source and licence</h2>
+    <ul>
+      <li>All 12 indicators come from <a href="https://data.worldbank.org/" target="_blank" rel="noopener">World Bank Open Data</a>, retrieved through its public API. The underlying data is published under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</li>
+      <li>Retrieval rule: for each country and each indicator we take the raw value of the latest available year. No interpolation, no extrapolation, and no filling with 0 or an average.</li>
+      <li>The numbers on this site are a snapshot taken at retrieval time and the pages do not refresh themselves. Current data batch: <strong>2026-11-06</strong>.</li>
+      <li>Indicator years are not aligned; they range from 2017 to 2025. Every value in the country tables carries its own year label, so each figure can be traced back to the World Bank site.</li>
+      <li>The one-bedroom city rent reference and the visa threshold labels are editorial notes, not World Bank data and not an official measure; they serve as rough magnitude only.</li>
+    </ul>
+  </section>
+
+  <section class="method-sec" id="scope">
+    <h2>2. Candidate universe: why these 55 countries and regions</h2>
+    <p>
+      The candidate set holds 55 countries and regions and had to meet three conditions at once:
+      the World Bank covers most of the 12 indicators for the country, the country is actually discussed
+      in relocation and remote-work contexts, and the set spans different income levels and regions
+      (East Asia, Southeast Asia, South Asia, the Middle East, Europe, North America, Latin America, Oceania).
+      This is not the full set of countries in the world, but a comparable candidate list: percentile scores
+      are ranked only among these 55 objects and do not represent a global absolute position.
+    </p>
+    <p class="method-note">
+      A percentile score means "which decile this country falls into among the 55 candidates". It is not an
+      international rating, and it is not a certification of migration difficulty or quality of life.
+    </p>
+  </section>
+
+  <section class="method-sec" id="indicators">
+    <h2>3. The 12 indicators, their definitions and World Bank codes</h2>
+    <p>
+      The table below lists each indicator's raw definition, its World Bank code, unit, direction and the
+      dimension it belongs to together with its within-dimension weight. "Direction" decides how the raw
+      value is converted into a score: positive means a higher value matches the preference better, reverse
+      means a lower value does, and neutral means the closer to the median the higher the score.
+    </p>
+    <div class="method-tbl-wrap">
+      <table class="method-tbl">
+        <thead>
+          <tr><th>Indicator</th><th>World Bank code</th><th>Unit</th><th>Direction</th><th>Dimension (weight within it)</th><th>Data year</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Price level index</td><td>PA.NUS.PPP ÷ PA.NUS.FCRF × 100</td><td>United States = 100</td><td>Reverse</td><td>Cost of living (1.0)</td><td class="num">2024–2025</td></tr>
+          <tr><td>GDP per capita (PPP)</td><td>NY.GDP.PCAP.PP.CD</td><td>International $</td><td>Positive</td><td>Income opportunity (0.5)</td><td class="num">2024–2025</td></tr>
+          <tr><td>Life expectancy</td><td>SP.DYN.LE00.IN</td><td>Years</td><td>Positive</td><td>Health (0.55)</td><td class="num">2024</td></tr>
+          <tr><td>Homicides per 100,000</td><td>VC.IHR.PSRC.P5</td><td>per 100,000 people</td><td>Reverse</td><td>Safety (1.0)</td><td class="num">2017–2023</td></tr>
+          <tr><td>PM2.5 annual mean</td><td>EN.ATM.PM25.MC.M3</td><td>µg/m³</td><td>Reverse</td><td>Natural environment (0.45)</td><td class="num">2023</td></tr>
+          <tr><td>Forest cover</td><td>AG.LND.FRST.ZS</td><td>% of land area</td><td>Positive</td><td>Natural environment (0.35)</td><td class="num">2024</td></tr>
+          <tr><td>Population density</td><td>EN.POP.DNST</td><td>people / km²</td><td>Neutral</td><td>Natural environment (0.2)</td><td class="num">2024</td></tr>
+          <tr><td>Female labour force participation</td><td>SL.TLF.CACT.FE.ZS</td><td>% of female population 15+</td><td>Positive</td><td>Society and digital (0.3)</td><td class="num">2025</td></tr>
+          <tr><td>Health spending</td><td>SH.XPD.CHEX.GD.ZS</td><td>% of GDP</td><td>Positive</td><td>Health (0.45)</td><td class="num">2023–2024</td></tr>
+          <tr><td>Internet users</td><td>IT.NET.USER.ZS</td><td>% of population</td><td>Positive</td><td>Society and digital (0.4)</td><td class="num">2024–2025</td></tr>
+          <tr><td>Unemployment rate</td><td>SL.UEM.TOTL.ZS</td><td>% of labour force</td><td>Reverse</td><td>Income opportunity (0.5)</td><td class="num">2025</td></tr>
+          <tr><td>Urban population</td><td>SP.URB.TOTL.IN.ZS</td><td>% of total population</td><td>Positive</td><td>Society and digital (0.3)</td><td class="num">2025</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="method-note">
+      Definition details: the price level index = PPP conversion factor ÷ official exchange rate × 100
+      (United States = 100), a macro price level that does not capture differences in personal spending
+      patterns; the homicide rate counts intentional homicide only; health spending as a share of GDP
+      measures input, which is not the same thing as care quality; population density is neutral, so both
+      very dense and very sparse are penalised.
+    </p>
+  </section>
+
+  <section class="method-sec" id="percentile">
+    <h2>4. Percentile mapping: turning raw values into 0–100 scores</h2>
+    <p>Every indicator is converted inside the 55-object candidate set rather than compared directly, because the units differ wildly (international dollars vs µg/m³ vs %). Only on a shared scale can indicators be weighted together.</p>
+    <ol>
+      <li>Take the objects that have a value for the indicator and sort the raw values in <strong>ascending</strong> order; the effective sample size is <code>n</code> (n ≤ 55).</li>
+      <li>Objects with identical values share one rank position: the average of the first and last rank in that tie group, <code>(i + j) / 2</code>.</li>
+      <li>Convert to a percentile: <code>pct = ((i + j) / 2) / (n − 1) × 100</code>.</li>
+      <li>Turn it into a score according to direction:
+        <div class="formula">Positive indicator: score = pct<br>Reverse indicator: score = 100 − pct<br>Neutral indicator: score = max(0, 100 − 2 × |pct − 50|)</div>
+      </li>
+    </ol>
+    <p>
+      As a result, a positive indicator gives 0 to the lowest value and 100 to the highest; a reverse
+      indicator works the other way round; a neutral indicator gives 100 at the median and can fall to 0 at
+      either end. When <code>n = 1</code>, the indicator is recorded as 50.
+    </p>
+    <p class="method-note">
+      The benefit of percentile scoring is immunity to outliers: one country with an absurdly high or low
+      value does not squash everyone else's score. The cost is that the size of a real gap is flattened —
+      a true gap of 0.1 and a true gap of 10 may differ by only 2 points on the percentile scale. To see
+      real distances, read the raw value and its year on the country page.
+    </p>
+  </section>
+
+  <section class="method-sec" id="dims">
+    <h2>5. Six dimensions and within-dimension weights</h2>
+    <p>Each of the six dimensions is the weighted average of its indicators:</p>
+    <div class="formula">dimension score = Σ(indicator score × indicator weight) ÷ Σ(weights of the indicators used)</div>
+    <div class="method-tbl-wrap">
+      <table class="method-tbl">
+        <thead>
+          <tr><th>Dimension</th><th>What it measures</th><th>Composition</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Cost of living</td><td>Price pressure of everyday spending; the lower, the lighter</td><td>Price level index 100%</td></tr>
+          <tr><td>Income opportunity</td><td>Output per head and how tight the labour market is</td><td>GDP per capita (PPP) 50% + unemployment rate 50%</td></tr>
+          <tr><td>Safety</td><td>Public safety measured by homicides per 100,000 people</td><td>Homicide rate 100%</td></tr>
+          <tr><td>Health</td><td>Longevity and how much the health system puts in</td><td>Life expectancy 55% + health spending % of GDP 45%</td></tr>
+          <tr><td>Natural environment</td><td>Air quality, forest cover and population density</td><td>PM2.5 45% + forest cover 35% + population density 20%</td></tr>
+          <tr><td>Society and digital</td><td>Internet reach, urbanisation and female employment participation</td><td>Internet users 40% + urban population 30% + female labour force participation 30%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The total score is the weighted average of the six dimensions according to how much you care about each:</p>
+    <div class="formula">total = Σ(dimension score × dimension weight) ÷ Σ(dimension weight)　(only dimensions with data are summed)</div>
+    <p class="method-note">
+      A single young renter and a family with children produce different questionnaires, hence different
+      dimension weights, hence a different ranking for the same country. Any score labelled "equal six
+      dimensions" across the site is what you get when all six weights are set to 1.0; it exists for
+      cross-page comparison.
+    </p>
+  </section>
+
+  <section class="method-sec" id="weights">
+    <h2>6. How 18 questions become your dimension weights</h2>
+    <ol>
+      <li>The 18 scenario questions each give related dimensions an inclination score from <strong>0 to 3</strong>; one question can move several dimensions at once.</li>
+      <li>Inclination scores are summed per dimension, then divided by the maximum score that dimension could obtain across all 18 questions. That removes the bias caused by dimensions appearing a different number of times, leaving a share <code>p</code> between 0 and 1.</li>
+      <li>The share is mapped linearly into the weight interval: <div class="formula">w = 0.4 + 2.2 × p　　(p = 0 gives w = 0.4; p = 1 gives w = 2.6)</div></li>
+      <li>On the result page you can drag the sliders to change weights yourself; the page recalculates live, so you can test "what if safety mattered most to me" without answering again.</li>
+    </ol>
+  </section>
+
+  <section class="method-sec" id="missing">
+    <h2>7. Missing values and the known gap list</h2>
+    <p>
+      A value the World Bank does not publish is treated as missing, and there is exactly one rule:
+      <strong>it is dropped from the dimension denominator and is never filled with 0 or an average</strong>.
+      A country with gaps is therefore scored only on the indicators it has; if every indicator of a
+      dimension is missing, that dimension does not enter the total.
+    </p>
+    <p>The current data batch (2026-11-06) has 5 known gaps, all kept as they are:</p>
+    <div class="method-tbl-wrap">
+      <table class="method-tbl">
+        <thead><tr><th>Country / region</th><th>Missing indicator</th><th>Effect on that country's score</th></tr></thead>
+        <tbody>
+          <tr><td>Thailand</td><td>Homicides per 100,000</td><td>Safety dimension excluded from the total</td></tr>
+          <tr><td>Vietnam</td><td>Homicides per 100,000</td><td>Safety dimension excluded from the total</td></tr>
+          <tr><td>Hong Kong SAR, China</td><td>PM2.5 annual mean</td><td>Natural environment scored on forest cover and density only</td></tr>
+          <tr><td>Hong Kong SAR, China</td><td>Forest cover</td><td>As above</td></tr>
+          <tr><td>Hong Kong SAR, China</td><td>Health spending % of GDP</td><td>Health dimension scored on life expectancy only</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="method-note">
+      A gap does not mean the country is genuinely good or bad on that indicator; it only means no usable
+      figure was published under the World Bank's open data definition for that year.
+    </p>
+  </section>
+
+  <section class="method-sec" id="limits">
+    <h2>8. Known limitations</h2>
+    <ul>
+      <li><strong>National average ≠ lived experience</strong>: the indicators are country-level statistical averages, to be read as "the general level in this country", not as a specific city or neighbourhood.</li>
+      <li><strong>Uneven years</strong>: the 12 indicators range from 2017 to 2025, so cross-year comparison carries a mild distortion; every country table labels the year of each value.</li>
+      <li><strong>Macro price level</strong>: the price level index is built from PPP and exchange rates and excludes personal spending patterns, rent shares and regional price differences.</li>
+      <li><strong>Input ≠ quality</strong>: health spending as a share of GDP measures input intensity, not outcomes or access.</li>
+      <li><strong>Not covered</strong>: visa and residence difficulty, tax systems, language barriers, education quality, perceived safety and personal income level are not among the 12 indicators and must be researched separately.</li>
+      <li><strong>Candidate-set limit</strong>: ranking happens only among the 55 objects and is not a global position.</li>
+      <li><strong>Not advice</strong>: everything on this page is for self-exploration and reference only and does not constitute immigration, legal or tax advice.</li>
+    </ul>
+  </section>
+
+  <section class="method-sec" id="cite">
+    <h2>9. Citation, reuse and attribution</h2>
+    <ul>
+      <li>The original data is copyright of the World Bank and is used under its CC BY 4.0 licence; the source and the licence notice must be retained.</li>
+      <li>The processing applied on top of the raw data (percentile conversion, dimension weighting, copy and page structure) was done by MBTI · Life Geography. When republishing or quoting a converted result, please credit: <code>Data processing: MBTI · Life Geography (https://3310zx.github.io/mbti-test/country/en/methodology/)</code> and keep a link to this page.</li>
+      <li>If any figure disagrees with the <a href="https://data.worldbank.org/" target="_blank" rel="noopener">World Bank site</a>, the World Bank prevails; feedback is welcome so the next update can correct it.</li>
+    </ul>
+  </section>
+
+  <section class="method-sec" id="changelog">
+    <h2>10. Changelog</h2>
+    <div class="method-tbl-wrap">
+      <table class="method-tbl">
+        <thead><tr><th>Date</th><th>Change</th></tr></thead>
+        <tbody>
+          <tr><td class="num">2026-12-12</td><td>English key-points version published: indicator codes, percentile formula, six dimension weights, missing-value rules and attribution.</td></tr>
+          <tr><td class="num">2026-11-06</td><td>Data batch refreshed: 55 countries and regions, 12 indicators re-retrieved and country profiles rebuilt.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="method-sec">
+    <h2>Related pages</h2>
+    <ul>
+      <li><a href="../">Take the 18 questions and see the 3 places that fit you</a></li>
+      <li><a href="../c/">Indicator profiles for the 55 countries and regions</a></li>
+      <li><a href="../../rank/">Single-dimension rankings for the six dimensions</a></li>
+      <li><a href="../../compare/">Six-dimension side-by-side comparison of two countries</a></li>
+      <li><a href="../../updates/">Visa and residence rule changes</a></li>
+    </ul>
+  </section>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="shell foot-grid">
+    <p class="foot-p">Data source: World Bank Open Data (CC BY 4.0) · For self-exploration and reference only. Not immigration, legal or tax advice.</p>
+    <p class="foot-meta">Batch: 2026-11-06; method page published: 2026-12-12 · MBTI · Life Geography / WHERE TO LIVE · <a href="https://3310zx.github.io/xuanxue-toolkit/">Mysticism Toolkit — Bazi chart (Chinese)</a></p>
+  </div>
+</footer>
+
+<script src="../../assets/nav.js?v=20261115c" defer></script>
+</body>
+</html>
