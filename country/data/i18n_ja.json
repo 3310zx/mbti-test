@@ -165,7 +165,9 @@
     "th_region": "地域",
     "th_country": "国・地域",
     "th_total": "総合スコア",
-    "ad_aria": "広告"
+    "ad_aria": "広告",
+    "foot_method_pre": "スコア算出方法とデータの説明（指標コード、パーセンタイル式、次元の重み、欠損データ一覧）：",
+    "foot_method_link": "詳しい方法を見る →"
   },
   "countries": {
     "USA": {

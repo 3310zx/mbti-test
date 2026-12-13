@@ -169,7 +169,9 @@
     "th_country": "Country",
     "th_total": "Overall",
     "og_site_name": "Where To Live · Country Data",
-    "ad_aria": "Advertisement"
+    "ad_aria": "Advertisement",
+    "foot_method_pre": "Scoring method and data notes (indicator codes, percentile formula, dimension weights, missing-data list): ",
+    "foot_method_link": "View full methodology →"
   },
   "countries": {
     "USA": {

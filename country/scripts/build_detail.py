@@ -416,7 +416,7 @@ SHARE_JS = """
 """
 
 
-def foot(cp=""):
+def foot(cp="", is_detail=False):
     method_html = ""
     ok = "链接已复制" if LANG == "zh" else T("share_copied", "")
     ng = "复制失败" if LANG == "zh" else T("share_failed", "")
@@ -445,6 +445,13 @@ def foot(cp=""):
         src = T("foot_src", "", updated=UPDATED)
         copy = T("foot_copy", "")
         data_t_share, data_t_copy = btn, copy_btn
+        if cp and is_detail:
+            # 外语详情页位于 country/<lang>/c/<iso>/，方法页位于 country/<lang>/methodology/：
+            # cp 指向 country/，语言根目录比它少一级，前缀由实际层级推导（不写死）。
+            method_prefix = cp[: -len("../")] if cp.endswith("../") else cp
+            method_html = ('<p class="method-link" style="margin-top:6px">'
+                           + T("foot_method_pre", "")
+                           + f'<a href="{method_prefix}methodology/">{T("foot_method_link", "")}</a></p>')
     return f"""<section class="wrap section">
   <h2>{h2}</h2>
   <div class="hero-actions" style="margin:0">
@@ -772,7 +779,7 @@ def country_page(iso):
   </div>
 </section>
 """
-    return head(title, desc, canon, alts, ctx, ld) + body + foot(ctx["cp"])
+    return head(title, desc, canon, alts, ctx, ld) + body + foot(ctx["cp"], is_detail=True)
 
 
 def index_page():
