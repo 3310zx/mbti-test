@@ -897,3 +897,37 @@ body{font-variant-numeric:tabular-nums}
   .site-head .lang-switch{height:30px;max-width:104px;padding:0 6px;margin-left:auto;margin-right:8px;font-size:11.5px}
   .site-head .nav-toggle{order:2;margin-left:0}
 }
+
+/* ===== JA-LOCALE-FONT-PATCH-20261214 =====
+   日文页面本地化：字体与断行规则。
+   全部规则以 :lang(ja) / html[lang="ja"] 为作用域，中文页(zh)与英文页(en)不受影响。
+   原字体栈含 PingFang SC / Hiragino Sans GB / Microsoft YaHei / Songti SC 等简体中文字体，
+   日文汉字会被按中文字形渲染，故在此覆盖为日文字体链。 */
+html[lang="ja"] body,
+:lang(ja) body{
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Meiryo","Noto Sans JP","Helvetica Neue",sans-serif;
+  line-break:strict;
+  word-break:normal;
+  overflow-wrap:break-word;
+}
+/* 标题衬线：中文宋体(Songti SC / Noto Serif SC)替换为日文明朝体 */
+html[lang="ja"] h1,
+html[lang="ja"] h2,
+html[lang="ja"] h3,
+html[lang="ja"] h4,
+html[lang="ja"] .serif,
+:lang(ja) h1,
+:lang(ja) h2,
+:lang(ja) h3,
+:lang(ja) h4,
+:lang(ja) .serif{
+  font-family:Georgia,"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Times New Roman",serif;
+  font-feature-settings:"palt" 1;
+}
+/* 导航与品牌字标同样避免中文字体 */
+html[lang="ja"] .brand,
+html[lang="ja"] .site-head,
+html[lang="ja"] .site-head .lang-switch,
+html[lang="ja"] .mbti-type{
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Meiryo","Noto Sans JP",sans-serif;
+}
