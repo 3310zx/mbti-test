@@ -34,6 +34,10 @@ HREFLANG_EXEMPT = {
     # /ja/high-need-test/ 等镜像源文件；原先指向各语言首页的 9 条 alternate
     # 属单向声明（首页不指回），会被搜索引擎整组忽略，已按单语页豁免移除。
     "high-need-test/index.html",
+    # updates/index.html 为 /mbti-test/updates/ 的 0 秒跳转页（meta refresh +
+    # 自指 canonical 指向 country/updates/），是跳转页而非多语言页面，
+    # 不具备也不应具备 11 条 hreflang。
+    "updates/index.html",
 }
 
 # country/ 下由 scripts/build_*.py 静态生成的子目录（国家数据 / 维度榜单 / 两国对比），
