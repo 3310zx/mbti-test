@@ -1064,6 +1064,7 @@ function bootMain(DATA, EDITORIAL) {
     state.idx = 0;
     state.answers = new Array(N).fill(null);
     try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    if (typeof gtag === 'function') { gtag('event', 'test_start', { test_type:'country_fit', question_total:N, entry_page:'country' }); } /* GA4 test_start：仅点开始触发 */
     goQuiz();
   });
 
@@ -1243,6 +1244,10 @@ function bootMain(DATA, EDITORIAL) {
     elIntro.hidden = true;
     elResult.hidden = false;
     window.scrollTo({ top: 0, behavior: "auto" });
+    /* GA4 test_complete：仅「真做完」上报；分享链接恢复(restored)、滑块重算(restored)、续答恢复均跳过 */
+    if (!restored && typeof gtag === 'function') {
+      gtag('event', 'test_complete', { test_type:'country_fit', question_total:N, entry_page:'country', result_type: top3[0].c.iso3 });
+    }
   }
 
   /* =========================================================

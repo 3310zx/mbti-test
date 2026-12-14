@@ -1396,8 +1396,18 @@ function freshOrder(){
 }
 function resetOrder(){ ORDER = freshOrder(); }
 
-/* ---- 数据埋点：可插拔上报钩子（默认空实现；未来接入 GA4 / 自建上报接口时替换 window.__mbtiTrack 即可），事件仅含聚合结果、不含题目答案明文 ---- */
-window.__mbtiTrack = window.__mbtiTrack || function(evt){ /* 空实现：可在此接入 GA4 / 自建接口上报 */ };
+/* ---- 数据埋点：可插拔上报钩子，已接入 GA4（test_start / test_complete）；无 gtag 或被广告拦截时静默跳过，事件仅含聚合值、不含答案明文 ---- */
+var PAGE_LANG = (function(){
+  var seg = location.pathname.split('/').filter(function(s){ return s && s.indexOf('.') === -1; });
+  var langs = ['en','ja','ru','yue','pt','bo','ko','fr','es'];
+  for(var i = seg.length - 1; i >= 0; i--){ if(langs.indexOf(seg[i]) !== -1) return seg[i]; }
+  return 'root';
+})();
+window.__mbtiTrack = function(evt){
+  if(typeof gtag !== 'function' || !evt) return; /* 无 GA / 被拦截时静默跳过，不影响答题 */
+  if(evt.evt === 'start') gtag('event', 'test_start', { test_type:'mbti_cognitive', question_total:QUESTIONS.length, entry_page:PAGE_LANG });
+  if(evt.evt === 'complete') gtag('event', 'test_complete', { test_type:'mbti_cognitive', question_total:QUESTIONS.length, entry_page:PAGE_LANG, result_type:evt.mbti });
+};
 function pushEvent(evt){
   try {
     if(typeof window.__mbtiTrack === 'function'){ window.__mbtiTrack(evt); }
@@ -1489,6 +1499,7 @@ function updateSideDims(){
 function startTest(){
   resetOrder(); /* 每次开始/重测重新洗牌，避免固定顺序作答 */
   window.__mbtiStartTs = Date.now(); /* 供埋点统计耗时 */
+  pushEvent({ evt: 'start', ts: Date.now() }); /* GA4 test_start：仅真实点击开始触发，续答恢复不触发 */
   document.getElementById('start').style.display = 'none';
   document.getElementById('quiz').style.display = 'block';
   render();
