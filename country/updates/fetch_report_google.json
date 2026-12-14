@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T09:09:36Z",
+  "generated_at": "2026-12-14T14:59:09Z",
   "branch": "drafts",
   "channel": "google",
   "cache_enabled": true,
@@ -10,7 +10,7 @@
       "http_status": 200,
       "transport": "curl",
       "attempts": 1,
-      "items": 61,
+      "items": 62,
       "excerpt_ok": 8,
       "url_resolved": 0,
       "error": "",
@@ -24,11 +24,11 @@
       "transport": "curl",
       "attempts": 1,
       "items": 100,
-      "excerpt_ok": 8,
+      "excerpt_ok": 7,
       "url_resolved": 0,
       "error": "",
       "noise_dropped": 0,
-      "kept": 8
+      "kept": 7
     },
     {
       "channel": "google",
@@ -36,12 +36,12 @@
       "http_status": 200,
       "transport": "curl",
       "attempts": 1,
-      "items": 60,
-      "excerpt_ok": 6,
+      "items": 55,
+      "excerpt_ok": 7,
       "url_resolved": 0,
       "error": "",
       "noise_dropped": 0,
-      "kept": 6
+      "kept": 7
     },
     {
       "channel": "google",
@@ -49,12 +49,12 @@
       "http_status": 200,
       "transport": "curl",
       "attempts": 1,
-      "items": 21,
-      "excerpt_ok": 6,
+      "items": 27,
+      "excerpt_ok": 8,
       "url_resolved": 0,
       "error": "",
       "noise_dropped": 0,
-      "kept": 6
+      "kept": 8
     },
     {
       "channel": "google",
@@ -62,12 +62,12 @@
       "http_status": 200,
       "transport": "curl",
       "attempts": 1,
-      "items": 61,
-      "excerpt_ok": 8,
+      "items": 65,
+      "excerpt_ok": 3,
       "url_resolved": 0,
       "error": "",
       "noise_dropped": 0,
-      "kept": 8
+      "kept": 3
     },
     {
       "channel": "google",
@@ -76,11 +76,11 @@
       "transport": "curl",
       "attempts": 1,
       "items": 100,
-      "excerpt_ok": 9,
+      "excerpt_ok": 6,
       "url_resolved": 0,
       "error": "",
       "noise_dropped": 0,
-      "kept": 9
+      "kept": 6
     },
     {
       "channel": "google",
@@ -88,7 +88,7 @@
       "http_status": 200,
       "transport": "curl",
       "attempts": 1,
-      "items": 24,
+      "items": 21,
       "excerpt_ok": 5,
       "url_resolved": 0,
       "error": "",
@@ -101,12 +101,12 @@
       "http_status": 200,
       "transport": "curl",
       "attempts": 1,
-      "items": 83,
-      "excerpt_ok": 6,
+      "items": 71,
+      "excerpt_ok": 3,
       "url_resolved": 0,
       "error": "",
       "noise_dropped": 0,
-      "kept": 6
+      "kept": 3
     }
   ],
   "logs": [
@@ -118,16 +118,36 @@
     "  [google] Japan OR Korea OR Taiwan OR Singapore visa OR residence when:14d",
     "  [google] Mexico OR Panama OR Georgia OR Serbia \"residence permit\" when:14d",
     "  [google] Italy OR Spain OR Greece OR Hungary \"digital nomad\" OR visa when:14d",
-    "写入 country/updates/raw_candidates.json（池内 439 条，本次新增 56 条）"
+    "写入 country/updates/raw_candidates.json（池内 486 条，本次新增 47 条）"
   ],
   "google": {
     "queries": 8,
-    "raw_total": 510,
-    "added": 56,
-    "duplicate_dropped": 10
+    "raw_total": 501,
+    "added": 47,
+    "duplicate_dropped": 23
   },
-  "added": 56,
+  "added": 47,
   "pool": {
+    "total": 486,
+    "with_excerpt": 155,
+    "url_resolved": 154,
+    "by_source_tier": {
+      "none": 305,
+      "media": 10,
+      "aggregator": 17,
+      "official": 154
+    },
+    "by_fetched_via": {
+      "google_news": 332,
+      "html": 125,
+      "rss": 29
+    },
+    "by_origin": {
+      "legacy": 229,
+      "live": 257
+    }
+  },
+  "pool_before": {
     "total": 439,
     "with_excerpt": 108,
     "url_resolved": 154,
@@ -143,28 +163,8 @@
       "rss": 29
     },
     "by_origin": {
-      "live": 210,
-      "legacy": 229
-    }
-  },
-  "pool_before": {
-    "total": 383,
-    "with_excerpt": 52,
-    "url_resolved": 154,
-    "by_source_tier": {
-      "none": 202,
-      "media": 10,
-      "aggregator": 17,
-      "official": 154
-    },
-    "by_fetched_via": {
-      "google_news": 229,
-      "html": 125,
-      "rss": 29
-    },
-    "by_origin": {
-      "live": 154,
-      "legacy": 229
+      "legacy": 229,
+      "live": 210
     }
   }
 }
