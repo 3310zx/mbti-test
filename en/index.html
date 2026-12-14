@@ -8,7 +8,8 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
-  gtag('config', 'G-JCKX59J312');
+  if(/[?&]debug_mode=1(?:&|$)/.test(location.search)){ gtag('config', 'G-JCKX59J312', { debug_mode: true }); } /* debug_mode=1 时进 DebugView，企业/生产口径不变 */
+  else{ gtag('config', 'G-JCKX59J312'); }
 </script>
 
 <meta charset="UTF-8">

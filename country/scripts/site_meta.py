@@ -37,11 +37,18 @@ NAV_JS_V = "20261115c"
 
 def analytics():
     """GA4 基础埋点。"""
+    # debug_mode=1 时启用 GA4 调试模式（DebugView），否则保持原调用不变
+    config_js = (
+        "gtag('js',new Date());"
+        "if(/[?&]debug_mode=1(?:&|$)/.test(location.search))"
+        "{gtag('config','" + GA_ID + "',{anonymize_ip:true,debug_mode:true});}"
+        "else{gtag('config','" + GA_ID + "',{anonymize_ip:true});}</script>\n"
+    )
     return (
         '<link rel="preconnect" href="https://www.googletagmanager.com">\n'
         f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>\n'
         '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
-        f"gtag('js',new Date());gtag('config','{GA_ID}',{{anonymize_ip:true}});</script>\n"
+        + config_js
     )
 
 
