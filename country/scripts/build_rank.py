@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """生成 /country/rank/ 榜单总览与 6 个维度榜单页。"""
 import os
-from site_meta import ad_unit
+from site_meta import ad_unit, AD_SLOT_SECONDARY
 from build_detail import (BASE, SITE, data, ed, INDS, COUNTRY, ED, DIMS, RANK, TOTAL, TRANK,
                           SCORES, dim_score, total_score, fmt, fact, UNIT_TAIL, head, crumbs, FOOT)
 
@@ -139,7 +139,7 @@ def index_page():
   <p class="tbl-src">综合分为六个维度的等权平均。想换成自己的权重，<a href="{sr}#intro">答完 18 道题</a>后在结果页拖动滑块即可重算。</p>
 </section>
 
-{ad_unit("广告 · 下方可进入单国详情")}
+{ad_unit("广告 · 下方可进入单国详情", "广告", AD_SLOT_SECONDARY)}
 """
     return head(title, desc, canon, sr=sr, cp=cp) + body + FOOT
 

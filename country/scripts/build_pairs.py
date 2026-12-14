@@ -11,7 +11,7 @@ import json
 from build_detail import (BASE, SITE, data, INDS, COUNTRY, ED, DIMS, RANK,
                           dim_score, total_score, fmt, UNIT_TAIL, TRANK,
                           head, crumbs, FOOT)
-from site_meta import PAIRS, pair_slug, ad_unit
+from site_meta import PAIRS, pair_slug, ad_unit, AD_SLOT_SECONDARY
 
 
 # ---------- 取数 ----------
@@ -389,7 +389,7 @@ def page(a, b):
   {scenario_blocks(a, b, rows)}
 </section>
 
-{ad_unit("广告 · 下方为常见问题")}
+{ad_unit("广告 · 下方为常见问题", "广告", AD_SLOT_SECONDARY)}
 
 <section class="wrap section">
   <h2>常见问题</h2>

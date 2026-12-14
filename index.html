@@ -1402,7 +1402,18 @@
  * 留空则页面不加载任何广告。
  * ============================================================ */
 var ADS_CLIENT = 'ca-pub-8250844529483545';   // 已配置发布商ID
-var ADS_SLOT   = '5966315493';   // mbti_result_ad 广告单元
+var ADS_SLOT   = '5966315493';   // mbti_result_ad 广告单元（同页第一个广告位）
+var ADS_SLOT_2 = '7428955806';   // mbti_type_secondary_ad 广告单元（同页第二个广告位，避免同页复用同一单元）
+var ADS_SLOT_SEQ = [ADS_SLOT, ADS_SLOT_2];
+
+/* 按位在文档中的先后顺序取单元：靠前的位用主位单元，第二位起用次位单元。
+   用 DOM 顺序而非调用顺序，避免「首屏位后初始化」时主次颠倒。 */
+function slotForBox(box){
+  var all = document.querySelectorAll('.ad-box');
+  var pos = Array.prototype.indexOf.call(all, box);
+  if(pos < 0) pos = 0;
+  return ADS_SLOT_SEQ[Math.min(pos, ADS_SLOT_SEQ.length - 1)];
+}
 
 function initAds(scope){
   var root = scope || document;
@@ -1420,12 +1431,14 @@ function initAds(scope){
   boxes.forEach(function(box){
     if(box.dataset.adInit === '1') return;  /* 幂等：同一位二次调用不再发起请求 */
     box.dataset.adInit = '1';
+    /* 同页多位的按 DOM 先后取单元：第一个用主位，之后用次位，避免同页重复 slot */
+    var slot = slotForBox(box);
     /* 固定 rectangle + 非自适应：实测开启 full-width-responsive 后移动端广告
        高度由 280px 撑到 412px，占 823px 视口约 50%，首屏体验代价过大且未证实
        提升填充率，故维持固定尺寸。 */
     box.innerHTML = '<ins class="adsbygoogle" style="display:block" '
       + 'data-ad-client="' + ADS_CLIENT + '"'
-      + ' data-ad-slot="' + ADS_SLOT + '"'
+      + ' data-ad-slot="' + slot + '"'
       + ' data-ad-format="rectangle" data-full-width-responsive="false"></ins>';
     (window.adsbygoogle = window.adsbygoogle || []).push({});
   });

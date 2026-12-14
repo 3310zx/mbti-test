@@ -16,7 +16,7 @@
 import json, os, sys, html
 
 from site_meta import (analytics, adsense_head, ad_unit, share_image_meta, CSSV, NAV_JS_V,
-                       pairs_for, pair_slug)
+                       pairs_for, pair_slug, AD_SLOT_SECONDARY)
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(BASE)
@@ -934,7 +934,7 @@ def country_page(iso):
   <p class="weight-note">{peer_note}</p>
 </section>
 
-{pair_html}{ad_unit(T("ad2", "广告 · 下方为常见问题"), T("ad_aria", "广告"))}
+{pair_html}{ad_unit(T("ad2", "广告 · 下方为常见问题"), T("ad_aria", "广告"), AD_SLOT_SECONDARY)}
 <section class="wrap section">
   <h2>{h2_faq}</h2>
   <div class="faq-grid">

@@ -12,6 +12,9 @@ GA_ID = "G-JCKX59J312"
 # 与主站共用同一 AdSense 账号；广告单元沿用主站的响应式单元
 ADS_CLIENT = "ca-pub-8250844529483545"
 AD_SLOT = "5966315493"
+# 同页第二个广告位统一改用 mbti_type_secondary_ad，避免同页出现两个相同 slot
+# （历史问题：详情页 ad1/ad2 同为 5966315493，导致后位长期无填充）
+AD_SLOT_SECONDARY = "7428955806"
 
 # 分享卡：沿用主站 1200x630 品牌图，避免未审核期的外链图片依赖
 OG_IMAGE = SITE + "/images/og-share.png"
@@ -51,11 +54,14 @@ def adsense_head():
     )
 
 
-def ad_unit(label="广告", aria="广告"):
-    """单个自适应广告单元。放在正文段落之间，不打断首屏与表格。"""
+def ad_unit(label="广告", aria="广告", slot=AD_SLOT):
+    """单个自适应广告单元。放在正文段落之间，不打断首屏与表格。
+
+    slot 默认主位单元；同页第二个广告位传 AD_SLOT_SECONDARY，避免同页复用同一单元。
+    """
     return f"""<aside class="ad-slot" aria-label="{aria}">
   <p class="ad-label">{label}</p>
-  <ins class="adsbygoogle" style="display:block" data-ad-client="{ADS_CLIENT}" data-ad-slot="{AD_SLOT}" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="{ADS_CLIENT}" data-ad-slot="{slot}" data-ad-format="auto" data-full-width-responsive="true"></ins>
   <script>(adsbygoogle=window.adsbygoogle||[]).push({{}});</script>
 </aside>
 """
