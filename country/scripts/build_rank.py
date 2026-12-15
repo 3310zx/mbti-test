@@ -4,7 +4,7 @@
 import os
 from site_meta import ad_unit, AD_SLOT_SECONDARY
 from build_detail import (BASE, SITE, data, ed, INDS, COUNTRY, ED, DIMS, RANK, TOTAL, TRANK,
-                          SCORES, dim_score, total_score, fmt, fact, UNIT_TAIL, head, crumbs, FOOT)
+                          SCORES, dim_score, total_score, fmt, fact, UNIT_TAIL, head, crumbs, foot)
 
 DIM_PAGE_EXTRA = {
     "cost": "物价水平指数是 PPP 转换因子与市场汇率之比（美国=100），衡量的是宏观价格水平；它不含个人消费结构，也不等于「生活贵不贵」的全部。",

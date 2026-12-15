@@ -10,7 +10,7 @@ import json
 
 from build_detail import (BASE, SITE, data, INDS, COUNTRY, ED, DIMS, RANK,
                           dim_score, total_score, fmt, UNIT_TAIL, TRANK,
-                          head, crumbs, FOOT)
+                          head, crumbs, foot)
 from site_meta import PAIRS, pair_slug, ad_unit, AD_SLOT_SECONDARY
 
 
@@ -126,7 +126,7 @@ def verdict_cards(a, b):
     if pa and pb:
         cheap = a if pa < pb else b
         cheap_zh = COUNTRY[cheap]["zh"]
-        pct = abs(rel_pct(pa, pb)) if cheap == b else abs(rel_pct(pb, pa))
+        pct = (1 - min(pa, pb) / max(pa, pb)) * 100
         cost_txt = (f"{zh_a} {pa:.0f} 对 {zh_b} {pb:.0f}（美国=100）；"
                     f"{cheap_zh}的宏观价格水平低 {pct:.0f}%。")
     else:
@@ -136,7 +136,7 @@ def verdict_cards(a, b):
     if ga and gb:
         rich = a if ga > gb else b
         rich_zh = COUNTRY[rich]["zh"]
-        pct = abs(rel_pct(ga, gb)) if rich == b else abs(rel_pct(gb, ga))
+        pct = (max(ga, gb) / min(ga, gb) - 1) * 100
         inc_txt = (f"{zh_a} {ga:,.0f} 对 {zh_b} {gb:,.0f} 国际元；{rich_zh}高 {pct:.0f}%。")
     else:
         inc_txt = "人均 GDP 有一方缺失，无法比较。"
@@ -250,7 +250,7 @@ def faq_items(a, b, rows):
     q2 = f"{zh_a}和{zh_b}的生活成本差多少？"
     if pa and pb:
         cheap = zh_a if pa < pb else zh_b
-        pct = abs(rel_pct(max(pa, pb), min(pa, pb)))
+        pct = (1 - min(pa, pb) / max(pa, pb)) * 100
         a2 = (f"按世界银行物价水平指数（美国=100），{zh_a} 为 {pa:.0f}，{zh_b} 为 {pb:.0f}，"
               f"{cheap}的宏观价格水平低约 {pct:.0f}%。这个指数只反映一篮子商品的相对价格，"
               f"不含住房制度、税负与个人消费结构，实际落差要看具体城市。")
@@ -471,10 +471,13 @@ def main():
     n = 0
     for a, b in PAIRS:
         d = os.path.join(outdir, pair_slug(a, b))
+        # 先渲染再写盘：渲染抛异常时不会把已存在的线上页面截断成 0 字节
+        html = page(a, b)
         os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(a, b))
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
         n += 1
-    open(os.path.join(outdir, "index.html"), "w", encoding="utf-8").write(index_page())
+    idx = index_page()
+    open(os.path.join(outdir, "index.html"), "w", encoding="utf-8").write(idx)
     print(f"generated {n} pair pages + compare index under compare/")
 
 

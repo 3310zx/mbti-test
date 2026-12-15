@@ -3,7 +3,7 @@
 """生成 /country/compare/ 两国对比页：静态直出默认对，JS 支持 ?a=&b= 切换。"""
 import os, json
 from build_detail import (BASE, SITE, data, ed, INDS, COUNTRY, ED, DIMS, RANK, TOTAL, TRANK,
-                          SCORES, dim_score, total_score, fmt, UNIT_TAIL, head, crumbs, FOOT)
+                          SCORES, dim_score, total_score, fmt, UNIT_TAIL, head, crumbs, foot)
 from site_meta import ad_unit, PAIRS, pair_slug
 
 A, B = TOTAL[0], TOTAL[1]

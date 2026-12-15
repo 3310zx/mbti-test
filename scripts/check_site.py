@@ -67,6 +67,28 @@ HREFLANG_METHOD_PAGES = {
 }
 HREFLANG_METHOD_EXPECTED = 4
 
+# 主站 10 语言镜像首页：彼此是手工副本，新增埋点/广告位时必须逐页同步。
+# 该断言只比对"计数类"字段，不比对正文长度与文案，避免把正常的翻译差异误判为缺陷。
+LANG_MIRROR_PAGES = (
+    "index.html",
+    "en/index.html",
+    "ja/index.html",
+    "ru/index.html",
+    "yue/index.html",
+    "pt/index.html",
+    "bo/index.html",
+    "ko/index.html",
+    "fr/index.html",
+    "es/index.html",
+)
+
+# (展示名, 正则) —— 每组在 10 份镜像页里的出现次数必须相同。
+PARITY_METRICS = (
+    ("AdSense ins 位", r'class="adsbygoogle"'),
+    ("gtag 调用", r"gtag\("),
+    ("dataLayer.push", r"dataLayer\.push"),
+)
+
 errors = []
 warnings = []
 
@@ -148,6 +170,35 @@ def check_lang_switch():
                     "[lang-switch] %s 中 selected option 数量为 %d（期望 1）"
                     % (rel, len(sel_opts))
                 )
+
+
+def check_lang_mirror_parity():
+    """10 语言镜像首页的埋点 / 广告位计数必须一致（防手工副本漂移）。"""
+    table = {}
+    for rel in LANG_MIRROR_PAGES:
+        path = os.path.join(ROOT, rel)
+        if not os.path.isfile(path):
+            errors.append("[lang-parity] 缺少语言镜像页 %s" % rel)
+            continue
+        text = open(path, encoding="utf-8").read()
+        table[rel] = [len(re.findall(pat, text)) for _, pat in PARITY_METRICS]
+    if len(table) < 2:
+        return
+    for idx, (label, _) in enumerate(PARITY_METRICS):
+        counts = {}
+        for rel, vals in table.items():
+            counts.setdefault(vals[idx], []).append(rel)
+        if len(counts) == 1:
+            continue
+        # 基准取出现次数最多的计数；并列时取较小值，保证报错稳定可复现
+        base = sorted(counts, key=lambda k: (-len(counts[k]), k))[0]
+        for val, pages in sorted(counts.items()):
+            if val == base:
+                continue
+            errors.append(
+                "[lang-parity] %s 数量为 %d，多数页为 %d：%s"
+                % (label, val, base, "、".join(sorted(pages)))
+            )
 
 
 def check_tag_pairs():
@@ -387,6 +438,7 @@ def main():
     check_hreflang()
     check_lang_switch()
     check_tag_pairs()
+    check_lang_mirror_parity()
     check_ternary()
     check_branch_isolation()
     if errors:
@@ -395,7 +447,7 @@ def main():
             print(" -", e)
         sys.exit(1)
     print(
-        "CHECK PASSED: 死链 / hreflang / lang-switch / 标签配对 / JS 三元表达式 / 草稿隔离 全部通过 (%d 个 HTML)"
+        "CHECK PASSED: 死链 / hreflang / lang-switch / 标签配对 / 语种页计数一致 / JS 三元表达式 / 草稿隔离 全部通过 (%d 个 HTML)"
         % len(glob.glob(os.path.join(ROOT, "**", "*.html"), recursive=True))
     )
 

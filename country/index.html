@@ -1190,7 +1190,7 @@ function bootMain(DATA, EDITORIAL) {
     var top3 = scored.slice(0, 3);
     var topDim = dimByKey(pref.topKey);
 
-    if (window.__lastTop3) window.__lastTop3 = top3.map(function (x) { return x.c.iso3; });
+    window.__lastTop3 = top3.map(function (x) { return x.c.iso3; });
 
     var wSorted = DIMS.slice().sort(function (a, b) { return weights[b.key] - weights[a.key]; });
     var leadTxt;
