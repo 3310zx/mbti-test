@@ -1,55 +1,656 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>页面不存在 - MBTI 认知功能测试</title>
-<meta name="description" content="您访问的页面不存在或已被移动。返回 MBTI 认知功能测试首页，或使用语言切换选择您的语言版本。">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="canonical" href="https://3310zx.github.io/mbti-test/404.html">
-<link rel="alternate" hreflang="zh-CN" href="https://3310zx.github.io/mbti-test/404.html">
-<link rel="alternate" hreflang="en" href="https://3310zx.github.io/mbti-test/en/">
-<link rel="alternate" hreflang="ja" href="https://3310zx.github.io/mbti-test/ja/">
-<link rel="alternate" hreflang="ko" href="https://3310zx.github.io/mbti-test/ko/">
-<link rel="alternate" hreflang="fr" href="https://3310zx.github.io/mbti-test/fr/">
-<link rel="alternate" hreflang="ru" href="https://3310zx.github.io/mbti-test/ru/">
-<link rel="alternate" hreflang="bo" href="https://3310zx.github.io/mbti-test/bo/">
-<link rel="alternate" hreflang="yue" href="https://3310zx.github.io/mbti-test/yue/">
-<link rel="alternate" hreflang="es" href="https://3310zx.github.io/mbti-test/es/">
-<link rel="alternate" hreflang="pt" href="https://3310zx.github.io/mbti-test/pt/">
-<link rel="alternate" hreflang="x-default" href="https://3310zx.github.io/mbti-test/404.html">
-<style>
-  body { background: #f5f5f7; color: #1d1d1f; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif; margin: 0; padding: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; }
-  .wrap { padding: 48px 24px; max-width: 620px; }
-  .code { font-size: 72px; font-weight: 700; letter-spacing: -2px; margin: 0 0 8px; }
-  .msg { font-size: 28px; font-weight: 600; margin: 0 0 12px; }
-  .desc { font-size: 17px; color: #6e6e73; line-height: 1.6; margin: 0 0 28px; }
-  .btn { display: inline-block; background: #0071e3; color: #fff; text-decoration: none; font-size: 17px; font-weight: 500; padding: 12px 28px; border-radius: 980px; border: none; cursor: pointer; transition: background .2s; }
-  .btn:hover { background: #0077ed; }
-  .lang { margin-top: 24px; font-size: 14px; color: #6e6e73; }
-  .lang select { margin-top: 8px; padding: 6px 12px; border-radius: 8px; border: 1px solid #d2d2d7; background: #fff; font-size: 14px; color: #1d1d1f; }
-</style>
-<meta name="robots" content="noindex,follow,max-image-preview:large">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 · 没找到这一页 · MBTI 认知功能测试</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-subtle: #f0f2f5;
+      --text-main: #1d1d1f;
+      --text-secondary: #515154;
+      --text-muted: #86868b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: rgba(0, 0, 0, 0.08);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+    }
+
+    :root[data-theme="dark"],
+    .dark {
+      --bg: #0f1115;
+      --surface: #181b20;
+      --surface-subtle: #20242b;
+      --text-main: #f5f5f7;
+      --text-secondary: #a1a1a6;
+      --text-muted: #6e6e73;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --border: rgba(255, 255, 255, 0.09);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background-color: var(--accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 20px;
+    }
+
+    .card {
+      position: relative;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      max-width: 520px;
+      width: 100%;
+      padding: 32px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .code-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background-color: var(--surface-subtle);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+
+    .desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .xiaom-404 {
+      flex-shrink: 0;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 8px rgba(15, 23, 42, 0.1));
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 10px;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surface-subtle);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
+
+    .btn-secondary:hover {
+      opacity: 0.88;
+    }
+
+    .sub-links {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 13px;
+    }
+
+    .sub-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .sub-links a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 20px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .adhd-mode .xiaom-404,
+    [data-adhd="true"] .xiaom-404 {
+      display: none !important;
+    }
+
+    @media (max-width: 540px) {
+      .card {
+        padding: 24px 20px;
+      }
+      .xiaom-404 {
+        width: 58px;
+        height: 58px;
+      }
+    }
+
+    /* 站内实际 ADHD 机制：documentElement.setAttribute('data-adhd','on') */
+    html[data-adhd="on"] .xiaom-404 {
+      display: none !important;
+    }
+
+    .lang-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: var(--surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.4;
+      padding: 7px 10px;
+      cursor: pointer;
+      max-width: 140px;
+    }
+
+    .lang-select:hover,
+    .lang-select:focus {
+      color: var(--text-main);
+    }
+
+    html.i18n-pending body {
+      opacity: 0;
+    }
+
+    @media (max-width: 540px) {
+      .nav-inner {
+        flex-wrap: wrap;
+      }
+      .lang-select {
+        max-width: 120px;
+      }
+    }
+  </style>
+  <meta name="robots" content="noindex, follow" />
+  <script>
+  (function () {
+    var root = document.documentElement;
+    try { root.classList.add('i18n-pending'); } catch (e) {}
+    var t = null;
+    try { t = localStorage.getItem('mbti-theme'); } catch (e) {}
+    if (t !== 'dark' && t !== 'light') {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    root.setAttribute('data-theme', t);
+    var a = null;
+    try { a = localStorage.getItem('mbti-adhd'); } catch (e) {}
+    root.setAttribute('data-adhd', a === '1' ? 'on' : 'off');
+  })();
+  </script>
 </head>
 <body>
-<div class="wrap">
-  <p class="code">404</p>
-  <h1 class="msg" style="margin:0">页面不存在</h1>
-  <p class="desc">您访问的页面不存在或已被移动，请返回首页继续测试，或选择您的语言。</p>
-  <a class="btn" href="index.html">返回首页</a>
-  <div class="lang">
-    <label for="lang-switch">切换语言 / Language：</label><br>
-    <select id="lang-switch" onchange="location.href=this.value">
-      <option value="index.html">ZH</option><option value="en/index.html">EN</option><option value="ja/index.html">JA</option><option value="ko/index.html">KO</option><option value="fr/index.html">FR</option><option value="ru/index.html">RU</option><option value="es/index.html">ES</option><option value="pt/index.html">PT</option><option value="yue/index.html">YUE</option><option value="bo/index.html">BO</option>
-    </select>
+  <header>
+    <div class="nav-inner">
+      <a href="/mbti-test/" class="brand">
+        <span class="brand-badge">M</span>
+        <span>MBTI 认知功能测试</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="/mbti-test/">测试首页</a>
+        <a href="/mbti-test/country/">国家数据</a>
+        <a href="/">主站</a>
+      </nav>
+        <select id="lang-select" class="lang-select" aria-label="Language">
+          <option value="/mbti-test/">简体中文</option>
+          <option value="/mbti-test/en/">English</option>
+          <option value="/mbti-test/ja/">日本語</option>
+          <option value="/mbti-test/ko/">한국어</option>
+          <option value="/mbti-test/fr/">Français</option>
+          <option value="/mbti-test/ru/">Русский</option>
+          <option value="/mbti-test/bo/">བོད་སྐད།</option>
+          <option value="/mbti-test/yue/">粵語</option>
+          <option value="/mbti-test/es/">Español</option>
+          <option value="/mbti-test/pt/">Português</option>
+        </select>
+
+    </div>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="not-found-title">
+      <div class="card-top">
+        <div>
+          <span class="code-pill">404 · PAGE NOT FOUND</span>
+          <h1 id="not-found-title">这一页好像走丢了</h1>
+        </div>
+
+        <svg
+          class="xiaom-404"
+          width="72"
+          height="72"
+          viewBox="0 0 120 120"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="困惑找路中的小M"
+        >
+          <g stroke-linecap="round" stroke-width="3.5">
+            <line x1="17" y1="32" x2="26" y2="38" stroke="#4285F4" />
+            <line x1="13" y1="44" x2="24" y2="46" stroke="#34A853" />
+            <line x1="18" y1="56" x2="27" y2="53" stroke="#FBBC05" />
+          </g>
+          <g stroke-linecap="round" stroke-width="3.5">
+            <line x1="94" y1="22" x2="101" y2="16" stroke="#EA4335" />
+            <line x1="101" y1="29" x2="110" y2="27" stroke="#4285F4" />
+          </g>
+          <text
+            x="92"
+            y="44"
+            fill="#4285F4"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+            font-size="20"
+            font-weight="700"
+          >?</text>
+
+          <path
+            d="M44 90 C42 97, 36 100, 34 102 C33 103, 35 105, 41 105 C46 105, 49 101, 50 92 Z"
+            fill="#CBD5E1"
+          />
+          <path
+            d="M72 90 C74 97, 80 100, 82 102 C83 103, 81 105, 75 105 C70 105, 67 101, 66 92 Z"
+            fill="#CBD5E1"
+          />
+
+          <path
+            d="M32 67 C24 67, 21 61, 24 57 C26 54, 30 56, 30 60 C30 62, 32 63, 35 63 Z"
+            fill="#F8FAFC"
+          />
+          <path
+            d="M84 67 C92 67, 95 61, 92 57 C90 54, 86 56, 86 60 C86 62, 84 63, 81 63 Z"
+            fill="#F8FAFC"
+          />
+
+          <defs>
+            <linearGradient id="xiaomMbti404Grad" x1="31" y1="33" x2="85" y2="94" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="72%" stop-color="#F1F5F9" />
+              <stop offset="100%" stop-color="#DCE3EC" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M31 86 V45 C31 35, 44 33, 50 42 L58 54 L66 42 C72 33, 85 35, 85 45 V86 C85 91, 80 94, 74 94 H42 C36 94, 31 91, 31 86 Z"
+            fill="url(#xiaomMbti404Grad)"
+            stroke="#CBD5E1"
+            stroke-width="1.2"
+          />
+
+          <ellipse cx="48" cy="64" rx="3.2" ry="5.2" fill="#1E293B" />
+          <ellipse cx="68" cy="64" rx="3.2" ry="5.2" fill="#1E293B" />
+          <circle cx="49" cy="61.5" r="1.1" fill="#FFFFFF" opacity="0.9" />
+          <circle cx="69" cy="61.5" r="1.1" fill="#FFFFFF" opacity="0.9" />
+        </svg>
+      </div>
+
+      <p class="desc">
+        链接可能已经失效，或者这个路径还没建好。没关系，小M陪你一起往回走——你可以回到测试首页重新开始，或者去看看别的小工具。
+      </p>
+
+      <div class="actions">
+        <a href="/mbti-test/" class="btn-primary">回到测试首页</a>
+        <a href="/mbti-test/country/" class="btn-secondary">最适合生活的国家</a>
+      </div>
+
+      <div class="sub-links">
+        <a href="/">← 返回 3310zx 个人站</a>
+        <a href="/xuanxue-toolkit/">玄学小工具包</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 MBTI 认知功能测试 · 仅供自我认知参考
+  </footer>
+
+  <div id="cookieBanner" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:rgba(250,250,250,0.97);color:#333;font-size:12px;line-height:1.5;border-top:1px solid rgba(0,0,0,0.08);box-shadow:0 -1px 8px rgba(0,0,0,0.05);font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;">
+    <span id="cookie-text">本站使用 Cookie 以改善浏览体验，继续访问即表示同意。</span>
+    <button id="cookieOk" style="flex:none;padding:5px 16px;border:0;border-radius:980px;background:#0071e3;color:#fff;font-size:12px;font-weight:600;cursor:pointer;">同意</button>
   </div>
-</div>
-<div id="cookieBanner" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:rgba(250,250,250,0.97);color:#333;font-size:12px;line-height:1.5;border-top:1px solid rgba(0,0,0,0.08);box-shadow:0 -1px 8px rgba(0,0,0,0.05);font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;">
-  <span>本站使用 Cookie 以改善浏览体验，继续访问即表示同意。</span>
-  <button id="cookieOk" style="flex:none;padding:5px 16px;border:0;border-radius:980px;background:#0071e3;color:#fff;font-size:12px;font-weight:600;cursor:pointer;">同意</button>
-</div>
-<script>
-(function(){var k='mbti_cookie_ok',b=document.getElementById('cookieBanner');if(!b)return;var ok=false;try{ok=localStorage.getItem(k)==='1';}catch(e){}if(ok){b.style.display='none';return;}b.querySelector('#cookieOk').addEventListener('click',function(){try{localStorage.setItem(k,'1');}catch(e){}b.style.display='none';});})();
-</script>
+  <script>
+  (function(){
+    var k='mbti_cookie_ok',b=document.getElementById('cookieBanner');if(!b)return;
+    function pad(){
+      var hidden = getComputedStyle(b).display === 'none';
+      document.body.style.paddingBottom = hidden ? '0px' : (b.offsetHeight + 8) + 'px';
+    }
+    var ok=false;try{ok=localStorage.getItem(k)==='1';}catch(e){}
+    if(ok){b.style.display='none';pad();return;}
+    b.querySelector('#cookieOk').addEventListener('click',function(){
+      try{localStorage.setItem(k,'1');}catch(e){}
+      b.style.display='none';pad();
+    });
+    if(window.ResizeObserver){new ResizeObserver(pad).observe(b);}
+    window.addEventListener('resize',pad);
+    pad();setTimeout(pad,120);setTimeout(pad,600);
+  })();
+  </script>
+  <script>
+  (function () {
+    var S = {
+      'zh-CN': {
+        htmlLang: 'zh-CN',
+        title: '404 · 没找到这一页 · MBTI 认知功能测试',
+        h1: '这一页好像走丢了',
+        desc: '链接可能已经失效，或者这个路径还没建好。没关系，小M陪你一起往回走——你可以回到测试首页重新开始，或者去看看别的小工具。',
+        b1: '回到测试首页',
+        b2: '最适合生活的国家',
+        s1: '← 返回 3310zx 个人站',
+        s2: '玄学小工具包',
+        n1: '测试首页', n2: '国家数据', n3: '主站',
+        foot: '© 2026 MBTI 认知功能测试 · 仅供自我认知参考',
+        aria: '困惑找路中的小M',
+        cookie: '本站使用 Cookie 以改善浏览体验，继续访问即表示同意。', cookieOk: '同意',
+        langLabel: '语言'
+      },
+      en: {
+        htmlLang: 'en',
+        title: '404 · Page Not Found · MBTI Cognitive Function Test',
+        h1: 'This page seems to have wandered off',
+        desc: "The link may have expired, or this path hasn't been built yet. No worries — Xiao M will walk back with you. Head back to the test home page to start again, or go explore the other little tools.",
+        b1: 'Back to test home',
+        b2: 'Best Countries to Live In',
+        s1: "← Back to 3310zx's site",
+        s2: 'Metaphysics Toolkit',
+        n1: 'Test Home', n2: 'Country Data', n3: 'Main Site',
+        foot: '© 2026 MBTI Cognitive Function Test · For self-reflection only',
+        aria: 'Xiao M, puzzled and looking for the way',
+        cookie: 'This site uses cookies to improve your browsing experience. Continuing to browse means you agree.', cookieOk: 'Agree',
+        langLabel: 'Language'
+      },
+      ja: {
+        htmlLang: 'ja',
+        title: '404 · ページが見つかりません · MBTI認知機能テスト',
+        h1: 'このページは迷子になりました',
+        desc: 'リンクが切れているか、このパスはまだ作られていません。大丈夫、小Mが一緒に戻ります。テストのトップに戻ってやり直すか、ほかの小さなツールを覗いてみてください。',
+        b1: 'テストのトップへ戻る',
+        b2: '住みやすい国ランキング',
+        s1: '← 3310zx 個人サイトへ戻る',
+        s2: '占いツールキット',
+        n1: 'テストのトップ', n2: '国データ', n3: 'メインサイト',
+        foot: '© 2026 MBTI認知機能テスト · 自己理解の参考までに',
+        aria: '道に迷って困っている小M',
+        cookie: '当サイトでは Cookie を使用して閲覧体験を向上しています。閲覧を続けると同意したものとみなされます。', cookieOk: '同意する',
+        langLabel: '言語'
+      },
+      ko: {
+        htmlLang: 'ko',
+        title: '404 · 페이지를 찾을 수 없습니다 · MBTI 인지 기능 테스트',
+        h1: '이 페이지는 길을 잃었어요',
+        desc: '링크가 만료되었거나 이 경로가 아직 만들어지지 않았어요. 괜찮아요, 小M가 함께 돌아갈게요. 테스트 첫 화면으로 돌아가 다시 시작하거나 다른 작은 도구들을 둘러보세요.',
+        b1: '테스트 첫 화면으로',
+        b2: '살기 좋은 나라',
+        s1: '← 3310zx 개인 사이트로',
+        s2: '점술 툴킷',
+        n1: '테스트 홈', n2: '국가 데이터', n3: '메인 사이트',
+        foot: '© 2026 MBTI 인지 기능 테스트 · 자기 이해 참고용',
+        aria: '길을 잃어 당황한 小M',
+        cookie: '이 사이트는 더 나은 브라우징 환경을 위해 쿠키를 사용합니다. 계속 둘러보시면 동의한 것으로 간주됩니다.', cookieOk: '동의',
+        langLabel: '언어'
+      },
+      fr: {
+        htmlLang: 'fr',
+        title: '404 · Page introuvable · Test MBTI des fonctions cognitives',
+        h1: "Cette page s'est égarée",
+        desc: "Le lien a peut-être expiré, ou ce chemin n'a pas encore été créé. Pas d'inquiétude : Xiao M revient avec vous. Retournez à l'accueil du test pour recommencer, ou allez voir les autres petits outils.",
+        b1: "Retour à l'accueil du test",
+        b2: 'Les pays où il fait bon vivre',
+        s1: '← Retour au site de 3310zx',
+        s2: 'Boîte à outils métaphysique',
+        n1: 'Accueil du test', n2: 'Données pays', n3: 'Site principal',
+        foot: '© 2026 Test MBTI des fonctions cognitives · À titre indicatif',
+        aria: 'Xiao M, perplexe et cherchant son chemin',
+        cookie: 'Ce site utilise des cookies pour améliorer votre expérience de navigation. Continuer à naviguer vaut acceptation.', cookieOk: 'Accepter',
+        langLabel: 'Langue'
+      },
+      es: {
+        htmlLang: 'es',
+        title: '404 · Página no encontrada · Test MBTI de funciones cognitivas',
+        h1: 'Esta página se ha perdido',
+        desc: 'Puede que el enlace haya caducado o que esta ruta aún no exista. No pasa nada: Xiao M vuelve contigo. Vuelve al inicio del test para empezar de nuevo o echa un vistazo a las otras herramientas.',
+        b1: 'Volver al inicio del test',
+        b2: 'Los mejores países para vivir',
+        s1: '← Volver al sitio de 3310zx',
+        s2: 'Kit de herramientas metafísicas',
+        n1: 'Inicio del test', n2: 'Datos de países', n3: 'Sitio principal',
+        foot: '© 2026 Test MBTI de funciones cognitivas · Solo orientativo',
+        aria: 'Xiao M, desconcertado y buscando el camino',
+        cookie: 'Este sitio usa cookies para mejorar tu experiencia de navegación. Seguir navegando implica que aceptas.', cookieOk: 'Aceptar',
+        langLabel: 'Idioma'
+      },
+      pt: {
+        htmlLang: 'pt',
+        title: '404 · Página não encontrada · Teste MBTI de Funções Cognitivas',
+        h1: 'Esta página se perdeu',
+        desc: 'O link pode ter expirado ou este caminho ainda não foi criado. Não tem problema: Xiao M volta junto com você. Volte ao início do teste para recomeçar ou explore as outras ferramentas.',
+        b1: 'Voltar ao início do teste',
+        b2: 'Os melhores países para viver',
+        s1: '← Voltar ao site de 3310zx',
+        s2: 'Kit de ferramentas metafísicas',
+        n1: 'Início do teste', n2: 'Dados de países', n3: 'Site principal',
+        foot: '© 2026 Teste MBTI de Funções Cognitivas · Apenas orientativo',
+        aria: 'Xiao M, confuso e procurando o caminho',
+        cookie: 'Este site usa cookies para melhorar sua experiência de navegação. Continuar navegando significa que você concorda.', cookieOk: 'Aceitar',
+        langLabel: 'Idioma'
+      },
+      ru: {
+        htmlLang: 'ru',
+        title: '404 · Страница не найдена · Тест MBTI когнитивных функций',
+        h1: 'Эта страница заблудилась',
+        desc: 'Возможно, ссылка устарела или этот путь ещё не создан. Ничего страшного — Сяо М вернётся вместе с вами. Вернитесь на главную страницу теста, чтобы начать заново, или загляните в другие небольшие инструменты.',
+        b1: 'Вернуться на главную теста',
+        b2: 'Лучшие страны для жизни',
+        s1: '← Вернуться на сайт 3310zx',
+        s2: 'Инструменты метафизики',
+        n1: 'Главная теста', n2: 'Данные стран', n3: 'Основной сайт',
+        foot: '© 2026 Тест MBTI когнитивных функций · Только для самоанализа',
+        aria: 'Сяо М растерянно ищет дорогу',
+        cookie: 'Сайт использует cookie для улучшения работы с сайтом. Продолжая просмотр, вы соглашаетесь.', cookieOk: 'Согласен',
+        langLabel: 'Язык'
+      },
+      bo: {
+        htmlLang: 'bo',
+        title: '404 · ཤོག་ངོས་མ་རྙེད། · MBTI ཤེས་བྱེད་ལས་འགུལ་གྱི་ཚོད་ལྟ།',
+        h1: 'ཤོག་ངོས་འདི་མ་རྙེད།',
+        desc: 'སྦྲེལ་ཐག་རྒྱུན་ལྡན་མིན་པའམ་ལམ་འདི་ད་དུང་བཟོ་མེད་པ་ཡིན་སྲིད། སེམས་ཁྲལ་མེད། 小M ཁྱོད་དང་མཉམ་དུ་ཕྱིར་ལོག་རྒྱུ་ཡིན། ཚོད་ལྟའི་དངོས་ཤོག་ལ་ལོག་ནས་བསྐྱར་དུ་ཚོད་ལྟ་བྱོས།',
+        b1: 'ཚོད་ལྟའི་དངོས་ཤོག་ལ་ལོག',
+        b2: 'འཚོ་གནས་ཆེས་བཟང་བའི་རྒྱལ་ཁབ',
+        s1: '← 3310zx སྒེར་གྱི་དྲ་བར་ལོག',
+        s2: 'ལྐོག་གྱུར་རིག་པའི་ལག་ཆའི་སྒྲིག་ཆས',
+        n1: 'ཚོད་ལྟའི་དངོས་ཤོག', n2: 'རྒྱལ་ཁབ་ཀྱི་གཞི་གྲངས', n3: 'དྲ་ཚིགས་གཙོ་བོ',
+        foot: '© 2026 MBTI ཤེས་བྱེད་ལས་འགུལ་གྱི་ཚོད་ལྟ། · རང་ངོས་ངོས་འཛིན་གྱི་དཔྱད་གཞི་ཙམ་ཡིན།',
+        aria: 'ལམ་འཚོལ་བཞིན་པའི་小M',
+        cookie: 'དྲ་ཚིགས་འདིས་ཕྱོགས་ལྟའི་ཉམས་མྱོང་ལེགས་སུ་གཏོང་བར་ Cookie བེད་སྤྱོད་བྱེད་ཀྱི་ཡོད། མུ་མཐུད་དུ་ལྟ་ན་ཁས་ལེན་བྱས་པར་བརྩི།', cookieOk: 'ཁས་ལེན།',
+        langLabel: 'སྐད་རིགས།'
+      },
+      yue: {
+        htmlLang: 'yue',
+        title: '404 · 搵唔到呢一頁 · MBTI 認知功能測試',
+        h1: '呢一頁好似蕩失咗路',
+        desc: '條連結可能已經失效，或者呢條路徑仲未整好。唔緊要，小M陪你一齊行返轉頭——你可以返去測試首頁重新開始，或者去睇下其他小工具。',
+        b1: '返去測試首頁',
+        b2: '最適合生活嘅國家',
+        s1: '← 返回 3310zx 個人站',
+        s2: '玄學小工具包',
+        n1: '測試首頁', n2: '國家數據', n3: '主站',
+        foot: '© 2026 MBTI 認知功能測試 · 只供自我認識參考',
+        aria: '蕩失路嘅小M',
+        cookie: '本站用 Cookie 改善瀏覽體驗，繼續睇即表示同意。', cookieOk: '同意',
+        langLabel: '語言'
+      }
+    };
+
+    var PREFIX = { zh: 'zh-CN', en: 'en', ja: 'ja', ko: 'ko', fr: 'fr', ru: 'ru', bo: 'bo', yue: 'yue', es: 'es', pt: 'pt' };
+
+    function detect() {
+      var m = (location.pathname || '').match(/\/mbti-test\/(zh|en|ja|ko|fr|ru|bo|yue|es|pt)(\/|$)/);
+      if (m) return PREFIX[m[1]];
+      return 'zh-CN';
+    }
+
+    function setText(sel, val) {
+      var el = document.querySelector(sel);
+      if (el && val) el.textContent = val;
+    }
+
+    function render(lang) {
+      var d = S[lang] || S['zh-CN'];
+      document.documentElement.setAttribute('lang', d.htmlLang);
+      document.title = d.title;
+      setText('#not-found-title', d.h1);
+      setText('.desc', d.desc);
+      setText('.actions .btn-primary', d.b1);
+      setText('.actions .btn-secondary', d.b2);
+      setText('.sub-links a:nth-child(1)', d.s1);
+      setText('.sub-links a:nth-child(2)', d.s2);
+      setText('.nav-links a:nth-child(1)', d.n1);
+      setText('.nav-links a:nth-child(2)', d.n2);
+      setText('.nav-links a:nth-child(3)', d.n3);
+      setText('footer', d.foot);
+      setText('#cookie-text', d.cookie);
+      setText('#cookieOk', d.cookieOk);
+      var svg = document.querySelector('.xiaom-404');
+      if (svg) svg.setAttribute('aria-label', d.aria);
+      var sel = document.getElementById('lang-select');
+      if (sel) {
+        sel.setAttribute('aria-label', d.langLabel);
+        var v = lang === 'zh-CN' ? '/mbti-test/' : '/mbti-test/' + lang + '/';
+        sel.value = v;
+      }
+    }
+
+    var cur = detect();
+    try { render(cur); } catch (e) {}
+    document.documentElement.classList.remove('i18n-pending');
+
+    var sel = document.getElementById('lang-select');
+    if (sel) {
+      sel.addEventListener('change', function () {
+        if (this.value) location.href = this.value;
+      });
+    }
+    setTimeout(function () {
+      document.documentElement.classList.remove('i18n-pending');
+    }, 800);
+  })();
+  </script>
 </body>
 </html>
