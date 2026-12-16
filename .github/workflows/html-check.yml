@@ -20,3 +20,6 @@ jobs:
 
       - name: Run site check
         run: python scripts/check_site.py
+
+      - name: Run 404 i18n check
+        run: python scripts/check_404_i18n.py

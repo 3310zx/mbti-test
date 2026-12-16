@@ -13,6 +13,17 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_PREFIX = ("http://", "https://", "mailto:", "tel:", "javascript:", "data:", "//", "#")
 
+# 站内绝对路径的解析基准：线上站点根 = /mbti-test/，对应本仓库根目录。
+# 404.html 会被 GitHub Pages 用于任意深度的不存在路径，页内链接必须写线上绝对路径
+# 才能正确跳转（相对路径在 /zh/deep/a/b/ 下会解析错）。本地做存在性校验时必须把
+# /mbti-test/xxx 映射回仓库根再判断，否则 os.path.join 遇到前导 / 会丢弃仓库根，
+# 变成检查文件系统根下的 /mbti-test/xxx，从而整片误报死链。
+SITE_ROOT_PREFIX = "/mbti-test"
+
+# 同域其他站点（诗词主站根 /、玄学站 /xuanxue-toolkit/ 等）的绝对路径：在线上有效，
+# 但源文件在别的仓库，本仓库无法判定存在性，只记 warning 不记 error。
+# 规则按"非本站点根前缀"整体收纳，新增跨站引用无需再逐个登记白名单。
+
 # hreflang 校验豁免白名单（相对仓库根目录的 POSIX 路径）。
 # 只按文件名逐个列出，不做目录级放行：新增页面默认回到 11 条校验范围，
 # 必须显式登记才会被豁免，避免 ai/ 之外的新页面因目录前缀被误放行。
@@ -38,6 +49,11 @@ HREFLANG_EXEMPT = {
     # 自指 canonical 指向 country/updates/），是跳转页而非多语言页面，
     # 不具备也不应具备 11 条 hreflang。
     "updates/index.html",
+    # 404.html 是 10 语言单文件：GitHub Pages 只允许根目录一个 404.html，
+    # 语言切换靠 JS 读 URL 前缀（/en/、/ja/ ...）后即时翻译，不存在独立的
+    # 各语言 HTML 文件，因此无法也不需要 11 条 <link rel="alternate" hreflang>。
+    # 该页的多语言完整性改由 scripts/check_404_i18n.py 单独校验。
+    "404.html",
 }
 
 # country/ 下由 scripts/build_*.py 静态生成的子目录（国家数据 / 维度榜单 / 两国对比），
@@ -111,7 +127,16 @@ def check_links():
                 clean = target.split("#", 1)[0].split("?", 1)[0]
                 if not clean:
                     continue
-                resolved = os.path.normpath(os.path.join(base, clean))
+                if clean.startswith("/"):
+                    # 线上绝对路径：本站点根前缀映射回仓库根，其余视为跨站，不做存在性判定。
+                    if clean == SITE_ROOT_PREFIX or clean.startswith(SITE_ROOT_PREFIX + "/"):
+                        rest = clean[len(SITE_ROOT_PREFIX):].lstrip("/")
+                        resolved = os.path.normpath(os.path.join(ROOT, rest))
+                    else:
+                        warnings.append("[跨站绝对路径-跳过] %s (%s=%s)" % (rel, attr, target))
+                        continue
+                else:
+                    resolved = os.path.normpath(os.path.join(base, clean))
                 if not os.path.exists(resolved):
                     errors.append("[死链] %s -> %s (%s=%s)" % (rel, resolved, attr, target))
 
@@ -446,6 +471,10 @@ def main():
         for e in errors:
             print(" -", e)
         sys.exit(1)
+    if warnings:
+        print("提示: %d 条跨站绝对路径已跳过存在性校验（源文件在其他仓库）" % len(warnings))
+        for w in warnings:
+            print(" -", w)
     print(
         "CHECK PASSED: 死链 / hreflang / lang-switch / 标签配对 / 语种页计数一致 / JS 三元表达式 / 草稿隔离 全部通过 (%d 个 HTML)"
         % len(glob.glob(os.path.join(ROOT, "**", "*.html"), recursive=True))
