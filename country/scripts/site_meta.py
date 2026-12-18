@@ -41,9 +41,10 @@ def analytics():
     return (
         '<script data-ga4-guard="1">(function(){'
         "var h=(location.hostname||'').toLowerCase();"
-        "if(h==='localhost'||h==='127.0.0.1'||h==='0.0.0.0'||h==='::1'||h==='[::1]')return;"
+        "if(!h||h==='localhost'||h==='127.0.0.1'||h==='0.0.0.0'||h==='::1'||h==='[::1]')return;"
         "window.dataLayer=window.dataLayer||[];"
         "function gtag(){dataLayer.push(arguments);}"
+        "window.gtag=gtag;"
         "gtag('js',new Date());"
         "if(/[?&]debug_mode=1(?:&|$)/.test(location.search))"
         "{gtag('config','" + GA_ID + "',{anonymize_ip:true,debug_mode:true});}"
@@ -61,7 +62,7 @@ def adsense_head():
         f'<meta name="google-adsense-account" content="{ADS_CLIENT}">\n'
         '<script data-ads-guard="1">(function(){'
         "var h=(location.hostname||'').toLowerCase();"
-        "if(h==='localhost'||h==='127.0.0.1'||h==='0.0.0.0'||h==='::1'||h==='[::1]')return;"
+        "if(!h||h==='localhost'||h==='127.0.0.1'||h==='0.0.0.0'||h==='::1'||h==='[::1]')return;"
         "var s=document.createElement('script');s.async=true;"
         "s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + ADS_CLIENT + "';"
         "s.crossOrigin='anonymous';document.head.appendChild(s);"

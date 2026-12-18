@@ -419,9 +419,11 @@ def check_tracking_guard_templates():
         errors.append("[tracking-guard] 公共模板无法导入：%s" % exc)
         return
 
+    ga4_url = "googletagmanager.com/gtag/js"
+    ads_url = "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
     checks = (
-        ("GA4", module.analytics(), "data-ga4-guard", "googletagmanager.com/gtag/js"),
-        ("AdSense", module.adsense_head(), "data-ads-guard", "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"),
+        ("GA4", module.analytics(), "data-ga4-guard", ga4_url),
+        ("AdSense", module.adsense_head(), "data-ads-guard", ads_url),
     )
     local_hosts = ("localhost", "127.0.0.1", "0.0.0.0", "::1", "[::1]")
     for label, snippet, marker, external_url in checks:
@@ -431,41 +433,87 @@ def check_tracking_guard_templates():
             errors.append("[tracking-guard] %s 模板缺少预期外部加载地址" % label)
         if "document.createElement('script')" not in snippet:
             errors.append("[tracking-guard] %s 必须通过 hostname 判断后动态加载脚本" % label)
+        if "location.hostname" not in snippet:
+            errors.append("[tracking-guard] %s 模板未读取 location.hostname" % label)
+        if "!h" not in snippet:
+            # file:// 直接打开时 location.hostname 为空，缺这一条会把本机当生产环境
+            errors.append(
+                "[tracking-guard] %s 模板未拦截空 hostname（file:// 打开时会加载生产脚本）" % label
+            )
         for host in local_hosts:
             if host not in snippet:
                 errors.append("[tracking-guard] %s 模板未拦截本机 hostname %s" % (label, host))
-        if re.search(r'<script\\b[^>]+\\bsrc=', snippet):
+        if re.search(r"<script\b[^>]+\bsrc=", snippet):
             errors.append("[tracking-guard] %s 仍使用无条件静态外部脚本标签" % label)
 
-    # 当前已发布 HTML 的 AdSense guard 应持续存在；GA4 旧页面会在生成器重建时逐步迁移。
-    country_pages = glob.glob(os.path.join(ROOT, "country", "**", "*.html"), recursive=True)
+    # 迁移不得破坏广告位初始化：ad_unit() 仍需 adsbygoogle.push
+    ad_unit_snippet = module.ad_unit()
+    if 'class="adsbygoogle"' not in ad_unit_snippet:
+        errors.append("[tracking-guard] ad_unit() 输出缺少 adsbygoogle 广告容器")
+    elif "(adsbygoogle=window.adsbygoogle||[]).push" not in ad_unit_snippet:
+        errors.append("[tracking-guard] ad_unit() 输出缺少 adsbygoogle.push，广告位不会初始化")
+
+    # 生成器源码里不允许出现无条件静态外部脚本标签（正则用字面量拼接，避免自匹配）
+    static_patterns = (
+        (re.compile(r'<script[^>]+src="https://www\.' + r"googletagmanager\.com/gtag/js"), "GA4"),
+        (
+            re.compile(r'<script[^>]+src="https://pagead2\.' + r"googlesyndication\.com/pagead/js/adsbygoogle\.js"),
+            "AdSense",
+        ),
+    )
+    for base in ("scripts", "country/scripts"):
+        for py in sorted(glob.glob(os.path.join(ROOT, base, "**", "*.py"), recursive=True)):
+            try:
+                src = io_open(py)
+            except OSError:
+                continue
+            rel_py = os.path.relpath(py, ROOT).replace(os.sep, "/")
+            for pattern, name in static_patterns:
+                if pattern.search(src):
+                    errors.append(
+                        "[tracking-guard] %s 用静态标签加载 %s，必须改为 hostname guard 后动态加载"
+                        % (rel_py, name)
+                    )
+
+    # 全站 HTML：任何 GA4 / AdSense 外部加载都必须带 guard，同页不得重复加载
+    ga4_pages = 0
     ads_pages = 0
+    unguarded_ga4 = []
     missing_ads_guard = []
-    unguarded_ga4 = 0
-    for page in country_pages:
+    duplicated = []
+    for page in sorted(glob.glob(os.path.join(ROOT, "**", "*.html"), recursive=True)):
         try:
-            body = open(page, encoding="utf-8").read()
+            body = io_open(page)
         except OSError:
             continue
         rel_page = os.path.relpath(page, ROOT).replace(os.sep, "/")
-        if "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" in body:
+        if ga4_url in body:
+            ga4_pages += 1
+            if 'data-ga4-guard="1"' not in body:
+                unguarded_ga4.append(rel_page)
+            if body.count(ga4_url) > 1:
+                duplicated.append(rel_page + " 重复加载 GA4")
+            for gid in sorted(set(re.findall(r"gtag/js\?id=([A-Za-z0-9\-]+)", body))):
+                if gid != module.GA_ID:
+                    errors.append("[tracking-guard] %s 使用非生产 GA4 ID %s" % (rel_page, gid))
+        if ads_url in body:
             ads_pages += 1
             if 'data-ads-guard="1"' not in body:
                 missing_ads_guard.append(rel_page)
-        if "googletagmanager.com/gtag/js" in body and 'data-ga4-guard="1"' not in body:
-            unguarded_ga4 += 1
+            if body.count(ads_url) > 1:
+                duplicated.append(rel_page + " 重复加载 AdSense")
 
+    for page in unguarded_ga4:
+        errors.append("[tracking-guard] %s 仍以静态标签加载 GA4，本机访问会污染生产统计" % page)
     for page in missing_ads_guard:
         errors.append("[tracking-guard] %s 含 AdSense 加载器但缺少 guard" % page)
-    if unguarded_ga4:
-        warnings.append(
-            "[tracking-guard] country/ 下 %d 个现有 HTML 仍是旧版 GA4 加载器；"
-            "需运行页面生成器并将重建产物纳入本次 PR" % unguarded_ga4
-        )
+    for item in duplicated:
+        errors.append("[tracking-guard] %s" % item)
+
     print(
-        "[tracking-guard] 模板 GA4 / AdSense 均有本机保护；"
-        "country/ AdSense 页面 %d，缺少 guard %d，旧版 GA4 页面 %d"
-        % (ads_pages, len(missing_ads_guard), unguarded_ga4)
+        "[tracking-guard] 公共模板 GA4 / AdSense 均有本机 hostname 保护；"
+        "全站 GA4 页面 %d（未迁移 %d），AdSense 页面 %d（缺 guard %d）"
+        % (ga4_pages, len(unguarded_ga4), ads_pages, len(missing_ads_guard))
     )
 
 
