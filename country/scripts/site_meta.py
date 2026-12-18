@@ -51,21 +51,21 @@ def analytics():
         "var s=document.createElement('script');s.async=true;"
         "s.src='https://www.googletagmanager.com/gtag/js?id=" + GA_ID + "';"
         "document.head.appendChild(s);"
-        "})();</script>\\n"
+        "})();</script>\n"
     )
 
 
 def adsense_head():
     """AdSense 账号声明 + 本机保护加载器（真实广告单元由 ad_unit() 插入）。"""
     return (
-        f'<meta name="google-adsense-account" content="{ADS_CLIENT}">\\n'
+        f'<meta name="google-adsense-account" content="{ADS_CLIENT}">\n'
         '<script data-ads-guard="1">(function(){'
         "var h=(location.hostname||'').toLowerCase();"
         "if(h==='localhost'||h==='127.0.0.1'||h==='0.0.0.0'||h==='::1'||h==='[::1]')return;"
         "var s=document.createElement('script');s.async=true;"
         "s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + ADS_CLIENT + "';"
         "s.crossOrigin='anonymous';document.head.appendChild(s);"
-        "})();</script>\\n"
+        "})();</script>\n"
     )
 
 def ad_unit(label="广告", aria="广告", slot=AD_SLOT):
