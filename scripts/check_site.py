@@ -434,7 +434,7 @@ def check_tracking_guard_templates():
         for host in local_hosts:
             if host not in snippet:
                 errors.append("[tracking-guard] %s 模板未拦截本机 hostname %s" % (label, host))
-        if re.search(r'<script[^>]+src=["\\'][^"\\']*%s' % re.escape(external_url), snippet):
+        if re.search(r'<script\\b[^>]+\\bsrc=', snippet):
             errors.append("[tracking-guard] %s 仍使用无条件静态外部脚本标签" % label)
 
     # 当前已发布 HTML 的 AdSense guard 应持续存在；GA4 旧页面会在生成器重建时逐步迁移。
@@ -545,11 +545,11 @@ def main():
             print(" -", e)
         sys.exit(1)
     if warnings:
-        print("提示: %d 条跨站绝对路径已跳过存在性校验（源文件在其他仓库）" % len(warnings))
+        print("提示: %d 条非阻断警告" % len(warnings))
         for w in warnings:
             print(" -", w)
     print(
-        "CHECK PASSED: 死链 / hreflang / lang-switch / 标签配对 / 语种页计数一致 / JS 三元表达式 / 草稿隔离 全部通过 (%d 个 HTML)"
+        "CHECK PASSED: 死链 / hreflang / lang-switch / 标签配对 / 语种页计数一致 / 追踪脚本本机保护 / JS 三元表达式 / 草稿隔离 全部通过 (%d 个 HTML)"
         % len(glob.glob(os.path.join(ROOT, "**", "*.html"), recursive=True))
     )
 
