@@ -36,30 +36,38 @@ NAV_JS_V = "20261115c"
 
 
 def analytics():
-    """GA4 基础埋点。"""
-    # debug_mode=1 时启用 GA4 调试模式（DebugView），否则保持原调用不变
-    config_js = (
+    """GA4 基础埋点；本机 hostname 不加载 gtag.js，避免开发访问污染生产统计。"""
+    # 保留显式 debug_mode=1 的 DebugView 行为，但本机 hostname 始终跳过生产 GA4。
+    return (
+        '<script data-ga4-guard="1">(function(){'
+        "var h=(location.hostname||'').toLowerCase();"
+        "if(!h||h==='localhost'||h==='127.0.0.1'||h==='0.0.0.0'||h==='::1'||h==='[::1]')return;"
+        "window.dataLayer=window.dataLayer||[];"
+        "function gtag(){dataLayer.push(arguments);}"
+        "window.gtag=gtag;"
         "gtag('js',new Date());"
         "if(/[?&]debug_mode=1(?:&|$)/.test(location.search))"
         "{gtag('config','" + GA_ID + "',{anonymize_ip:true,debug_mode:true});}"
-        "else{gtag('config','" + GA_ID + "',{anonymize_ip:true});}</script>\n"
-    )
-    return (
-        '<link rel="preconnect" href="https://www.googletagmanager.com">\n'
-        f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>\n'
-        '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
-        + config_js
+        "else{gtag('config','" + GA_ID + "',{anonymize_ip:true});}"
+        "var s=document.createElement('script');s.async=true;"
+        "s.src='https://www.googletagmanager.com/gtag/js?id=" + GA_ID + "';"
+        "document.head.appendChild(s);"
+        "})();</script>\n"
     )
 
 
 def adsense_head():
-    """AdSense 账号声明 + 加载器（真实广告单元由 ad_unit() 插入）。"""
+    """AdSense 账号声明 + 本机保护加载器（真实广告单元由 ad_unit() 插入）。"""
     return (
         f'<meta name="google-adsense-account" content="{ADS_CLIENT}">\n'
-        f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADS_CLIENT}"'
-        ' crossorigin="anonymous"></script>\n'
+        '<script data-ads-guard="1">(function(){'
+        "var h=(location.hostname||'').toLowerCase();"
+        "if(!h||h==='localhost'||h==='127.0.0.1'||h==='0.0.0.0'||h==='::1'||h==='[::1]')return;"
+        "var s=document.createElement('script');s.async=true;"
+        "s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + ADS_CLIENT + "';"
+        "s.crossOrigin='anonymous';document.head.appendChild(s);"
+        "})();</script>\n"
     )
-
 
 def ad_unit(label="广告", aria="广告", slot=AD_SLOT):
     """单个自适应广告单元。放在正文段落之间，不打断首屏与表格。
