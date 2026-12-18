@@ -397,6 +397,78 @@ def check_ternary():
                 )
 
 
+
+def check_tracking_guard_templates():
+    """商业化脚本模板必须在本机 hostname 上跳过 GA4 / AdSense 外部加载。"""
+    import importlib.util
+
+    rel = "country/scripts/site_meta.py"
+    module_path = os.path.join(ROOT, rel)
+    if not os.path.isfile(module_path):
+        errors.append("[tracking-guard] 缺少公共模板 %s" % rel)
+        return
+
+    spec = importlib.util.spec_from_file_location("country_site_meta", module_path)
+    if spec is None or spec.loader is None:
+        errors.append("[tracking-guard] 无法加载公共模板 %s" % rel)
+        return
+    module = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(module)
+    except Exception as exc:
+        errors.append("[tracking-guard] 公共模板无法导入：%s" % exc)
+        return
+
+    checks = (
+        ("GA4", module.analytics(), "data-ga4-guard", "googletagmanager.com/gtag/js"),
+        ("AdSense", module.adsense_head(), "data-ads-guard", "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"),
+    )
+    local_hosts = ("localhost", "127.0.0.1", "0.0.0.0", "::1", "[::1]")
+    for label, snippet, marker, external_url in checks:
+        if marker not in snippet:
+            errors.append("[tracking-guard] %s 模板缺少 %s" % (label, marker))
+        if external_url not in snippet:
+            errors.append("[tracking-guard] %s 模板缺少预期外部加载地址" % label)
+        if "document.createElement('script')" not in snippet:
+            errors.append("[tracking-guard] %s 必须通过 hostname 判断后动态加载脚本" % label)
+        for host in local_hosts:
+            if host not in snippet:
+                errors.append("[tracking-guard] %s 模板未拦截本机 hostname %s" % (label, host))
+        if re.search(r'<script[^>]+src=["\\'][^"\\']*%s' % re.escape(external_url), snippet):
+            errors.append("[tracking-guard] %s 仍使用无条件静态外部脚本标签" % label)
+
+    # 当前已发布 HTML 的 AdSense guard 应持续存在；GA4 旧页面会在生成器重建时逐步迁移。
+    country_pages = glob.glob(os.path.join(ROOT, "country", "**", "*.html"), recursive=True)
+    ads_pages = 0
+    missing_ads_guard = []
+    unguarded_ga4 = 0
+    for page in country_pages:
+        try:
+            body = open(page, encoding="utf-8").read()
+        except OSError:
+            continue
+        rel_page = os.path.relpath(page, ROOT).replace(os.sep, "/")
+        if "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" in body:
+            ads_pages += 1
+            if 'data-ads-guard="1"' not in body:
+                missing_ads_guard.append(rel_page)
+        if "googletagmanager.com/gtag/js" in body and 'data-ga4-guard="1"' not in body:
+            unguarded_ga4 += 1
+
+    for page in missing_ads_guard:
+        errors.append("[tracking-guard] %s 含 AdSense 加载器但缺少 guard" % page)
+    if unguarded_ga4:
+        warnings.append(
+            "[tracking-guard] country/ 下 %d 个现有 HTML 仍是旧版 GA4 加载器；"
+            "需运行页面生成器并将重建产物纳入本次 PR" % unguarded_ga4
+        )
+    print(
+        "[tracking-guard] 模板 GA4 / AdSense 均有本机保护；"
+        "country/ AdSense 页面 %d，缺少 guard %d，旧版 GA4 页面 %d"
+        % (ads_pages, len(missing_ads_guard), unguarded_ga4)
+    )
+
+
 def check_branch_isolation():
     """草稿隔离：main 分支不得携带会被 Pages 发布的草稿内容。
 
@@ -464,6 +536,7 @@ def main():
     check_lang_switch()
     check_tag_pairs()
     check_lang_mirror_parity()
+    check_tracking_guard_templates()
     check_ternary()
     check_branch_isolation()
     if errors:
