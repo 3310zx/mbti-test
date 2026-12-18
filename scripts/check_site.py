@@ -398,6 +398,88 @@ def check_ternary():
 
 
 
+# --- HTML 级 guard 语义断言（基准：country/scripts/site_meta.py 的真实产出结构） ---
+GUARD_LOCAL_HOSTS = ("localhost", "127.0.0.1", "0.0.0.0", "::1", "[::1]")
+GUARD_HOSTNAME_READ_RE = re.compile(r"([A-Za-z_$][\w$]*)\s*=\s*\(\s*location\s*\.\s*hostname")
+GUARD_INSERT_RE = re.compile(r"\.\s*(?:appendChild|append|insertBefore|prepend)\s*\(")
+GUARD_CREATE_SCRIPT_RE = re.compile(r"document\s*\.\s*createElement\s*\(\s*['\"]script['\"]\s*\)")
+STATIC_GA4_TAG_RE = re.compile(
+    r"<script\b[^>]*\bsrc\s*=\s*[\"']https://www\.googletagmanager\.com/gtag/js", re.I
+)
+STATIC_ADS_TAG_RE = re.compile(
+    r"<script\b[^>]*\bsrc\s*=\s*[\"']https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js",
+    re.I,
+)
+
+
+def guard_block_pattern(key):
+    """匹配带 guard marker 的脚本块，key 为 ga4 / ads。"""
+    return re.compile(r'<script\b[^>]*data-%s-guard="1"[^>]*>(.*?)</script>' % key, re.S | re.I)
+
+
+def check_html_guard_block(rel_page, label, block, expected_url, ga_id=None):
+    """校验单个页面内 guard 脚本块的语义，而非只认 marker 字符串。
+
+    要求：IIFE 包裹、读取 location.hostname、拦截空 hostname 与五种本机 hostname、
+    hostname 判断先于外部脚本插入文档、通过动态 script.src 加载预期第三方地址。
+    ::1 与 [::1] 在源码层面各自独立要求，不假设两者运行时 hostname 表现相同。
+    """
+    prefix = "[tracking-guard] %s %s" % (rel_page, label)
+    if not re.search(r"\(\s*function\s*\(\s*\)\s*\{", block) or not re.search(
+        r"\}\s*\)\s*\(\s*\)", block
+    ):
+        errors.append("%s guard 未用 IIFE 包裹，判断作用域不可控" % prefix)
+    host_var = None
+    host_read = GUARD_HOSTNAME_READ_RE.search(block)
+    if host_read:
+        host_var = host_read.group(1)
+        host_guard_pos = host_read.start()
+    else:
+        host_guard_pos = block.find("location.hostname")
+        if host_guard_pos < 0:
+            errors.append("%s guard 未读取 location.hostname，无法识别本机访问" % prefix)
+    if host_var:
+        empty_patterns = (
+            r"!\s*%s\b" % re.escape(host_var),
+            r"%s\s*===?\s*['\"]{2}" % re.escape(host_var),
+            r"%s\s*\.\s*length\s*===?\s*0" % re.escape(host_var),
+        )
+        if not any(re.search(pat, block) for pat in empty_patterns):
+            errors.append("%s guard 未拦截空 hostname（file:// 打开时会加载生产脚本）" % prefix)
+        for host in GUARD_LOCAL_HOSTS:
+            if not re.search(
+                r"%s\s*===?\s*['\"]%s['\"]" % (re.escape(host_var), re.escape(host)),
+                block,
+                re.I,
+            ):
+                errors.append("%s guard 未拦截本机 hostname %s" % (prefix, host))
+    else:
+        for host in GUARD_LOCAL_HOSTS:
+            if host not in block:
+                errors.append("%s guard 未拦截本机 hostname %s" % (prefix, host))
+    if not GUARD_CREATE_SCRIPT_RE.search(block):
+        errors.append("%s guard 未通过 document.createElement('script') 动态加载脚本" % prefix)
+    src_values = re.findall(r"\.\s*src\s*=\s*['\"]([^'\"]+)['\"]", block)
+    if not src_values:
+        errors.append("%s guard 缺少动态 script.src 赋值，外部脚本不会被加载" % prefix)
+    else:
+        matched = [value for value in src_values if expected_url in value]
+        if not matched:
+            errors.append(
+                "%s guard 动态 src 未指向预期地址 %s（实际：%s）"
+                % (prefix, expected_url, ", ".join(src_values))
+            )
+        elif ga_id and not any(ga_id in value for value in matched):
+            errors.append("%s guard 动态 src 未携带生产 GA4 ID %s" % (prefix, ga_id))
+    insert_match = GUARD_INSERT_RE.search(block)
+    if not insert_match:
+        errors.append("%s guard 未把脚本插入文档，仅有 src 不会触发浏览器请求" % prefix)
+    elif host_guard_pos >= 0 and host_guard_pos > insert_match.start():
+        errors.append(
+            "%s guard 先加载外部脚本再判断 hostname，本机访问仍会请求生产脚本" % prefix
+        )
+
+
 def check_tracking_guard_templates():
     """商业化脚本模板必须在本机 hostname 上跳过 GA4 / AdSense 外部加载。"""
     import importlib.util
@@ -476,32 +558,69 @@ def check_tracking_guard_templates():
                     )
 
     # 全站 HTML：任何 GA4 / AdSense 外部加载都必须带 guard，同页不得重复加载
+    # 除 marker / 计数外，逐个页面做 guard 语义断言（GA4 与 AdSense 独立检查）
     ga4_pages = 0
     ads_pages = 0
     unguarded_ga4 = []
     missing_ads_guard = []
     duplicated = []
+    # 页面归属判定不能只看外部地址：删掉动态 src 或把地址写错时仍须识别为追踪页面
+    guard_specs = (
+        (
+            "GA4",
+            ga4_url,
+            'data-ga4-guard="1"',
+            "ga4",
+            module.GA_ID,
+            STATIC_GA4_TAG_RE,
+            ("googletagmanager.com/gtag/js", 'data-ga4-guard="1"', "gtag("),
+        ),
+        (
+            "AdSense",
+            ads_url,
+            'data-ads-guard="1"',
+            "ads",
+            None,
+            STATIC_ADS_TAG_RE,
+            ("adsbygoogle.js", 'data-ads-guard="1"'),
+        ),
+    )
     for page in sorted(glob.glob(os.path.join(ROOT, "**", "*.html"), recursive=True)):
         try:
             body = io_open(page)
         except OSError:
             continue
         rel_page = os.path.relpath(page, ROOT).replace(os.sep, "/")
-        if ga4_url in body:
-            ga4_pages += 1
-            if 'data-ga4-guard="1"' not in body:
-                unguarded_ga4.append(rel_page)
-            if body.count(ga4_url) > 1:
-                duplicated.append(rel_page + " 重复加载 GA4")
-            for gid in sorted(set(re.findall(r"gtag/js\?id=([A-Za-z0-9\-]+)", body))):
-                if gid != module.GA_ID:
-                    errors.append("[tracking-guard] %s 使用非生产 GA4 ID %s" % (rel_page, gid))
-        if ads_url in body:
-            ads_pages += 1
-            if 'data-ads-guard="1"' not in body:
-                missing_ads_guard.append(rel_page)
-            if body.count(ads_url) > 1:
-                duplicated.append(rel_page + " 重复加载 AdSense")
+        for label, url, marker, key, ga_id, static_re, hints in guard_specs:
+            if not any(hint in body for hint in hints):
+                continue
+            if label == "GA4":
+                ga4_pages += 1
+            else:
+                ads_pages += 1
+            blocks = guard_block_pattern(key).findall(body)
+            if marker not in body or not blocks:
+                if label == "GA4":
+                    unguarded_ga4.append(rel_page)
+                else:
+                    missing_ads_guard.append(rel_page)
+            if body.count(url) > 1:
+                duplicated.append("%s 重复加载 %s" % (rel_page, label))
+            if static_re.search(body):
+                errors.append(
+                    "[tracking-guard] %s 存在绕过 guard 的静态 %s 外部标签" % (rel_page, label)
+                )
+            if label == "GA4":
+                for gid in sorted(set(re.findall(r"gtag/js\?id=([A-Za-z0-9\-]+)", body))):
+                    if gid != module.GA_ID:
+                        errors.append("[tracking-guard] %s 使用非生产 GA4 ID %s" % (rel_page, gid))
+            if len(blocks) > 1:
+                errors.append(
+                    "[tracking-guard] %s 存在 %d 个 %s guard 块，必须唯一"
+                    % (rel_page, len(blocks), label)
+                )
+            elif len(blocks) == 1:
+                check_html_guard_block(rel_page, label, blocks[0], url, ga_id)
 
     for page in unguarded_ga4:
         errors.append("[tracking-guard] %s 仍以静态标签加载 GA4，本机访问会污染生产统计" % page)
