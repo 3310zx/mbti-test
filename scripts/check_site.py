@@ -636,6 +636,102 @@ def check_tracking_guard_templates():
     )
 
 
+AD_SLOT_PAGES = ("index.html",) + tuple(
+    "%s/index.html" % lang for lang in ("en", "ja", "ko", "bo", "yue", "es", "fr", "pt", "ru")
+)
+
+
+def check_ad_slot_readiness():
+    """广告位初始化必须经过统一就绪判断（P0 隐藏广告请求回归断言）。
+
+    规则：已初始化 / 无布局盒 / visibility:hidden 三种状态一律拒绝初始化，
+    且未就绪时绝不能写入 dataset.adInit（否则恢复可见后永久空槽）。
+    ADHD 关闭与 share-mode restore 后必须在 requestAnimationFrame 内重新判断。
+    """
+    ready_body_keys = (
+        ("dataset.adInit === '1'", "未拒绝已初始化容器"),
+        ("getClientRects().length === 0", "未拒绝无布局盒（display:none / 未渲染）容器"),
+        ("visibility === 'hidden'", "未拒绝 visibility:hidden 容器"),
+    )
+    legacy_idempotent = "if(box.dataset.adInit === '1') return;"
+
+    for rel_page in AD_SLOT_PAGES:
+        path = os.path.join(ROOT, rel_page)
+        if not os.path.isfile(path):
+            errors.append("[ad-slot] 缺少页面 %s" % rel_page)
+            continue
+        try:
+            body = io_open(path)
+        except OSError:
+            errors.append("[ad-slot] 无法读取 %s" % rel_page)
+            continue
+
+        if "function adBoxReady(box){" not in body:
+            errors.append("[ad-slot] %s 缺少统一就绪判断函数 adBoxReady()" % rel_page)
+            continue
+
+        match = re.search(r"function adBoxReady\(box\)\{.*?\n\}", body, re.S)
+        ready_src = match.group(0) if match else ""
+        for needle, desc in ready_body_keys:
+            if needle not in ready_src:
+                errors.append("[ad-slot] %s 的 adBoxReady 未生效：%s" % (rel_page, desc))
+        if "return false;" not in ready_src:
+            errors.append("[ad-slot] %s 的 adBoxReady 未返回 false 拒绝初始化" % rel_page)
+
+        init_match = re.search(r"function initAds\([^)]*\)\{.*?\n\}\n", body, re.S)
+        if not init_match:
+            errors.append("[ad-slot] %s 未找到 initAds() 定义" % rel_page)
+            continue
+        init_src = init_match.group(0)
+
+        if init_src.count("if(!adBoxReady(box)) return;") < 2:
+            errors.append(
+                "[ad-slot] %s 的 initAds() 未在两个分支都调用 adBoxReady，存在绕过就绪判断的初始化路径"
+                % rel_page
+            )
+        if legacy_idempotent in init_src:
+            errors.append(
+                "[ad-slot] %s 的 initAds() 仍使用仅判 adInit 的幂等逻辑，会为隐藏容器发起请求"
+                % rel_page
+            )
+
+        # 每一处 adInit 写入之前，同一分支内必须先做就绪判断
+        for hit in re.finditer(r"box\.dataset\.adInit = '1';", body):
+            head = body[max(0, hit.start() - 240):hit.start()]
+            if "adBoxReady(box)" not in head:
+                line = body[:hit.start()].count("\n") + 1
+                errors.append(
+                    "[ad-slot] %s:%d 在未通过 adBoxReady 检查时就写入 dataset.adInit，会让隐藏容器变永久空槽"
+                    % (rel_page, line)
+                )
+
+        # 可见性恢复后必须补一次初始化：ADHD 关闭分支（主站与语言页同构）
+        adhd_match = re.search(r"window\.toggleAdhd = function\(\)\{.*?\n  \};", body, re.S)
+        if not adhd_match:
+            errors.append("[ad-slot] %s 未找到 toggleAdhd()，无法确认 ADHD 关闭后的补初始化" % rel_page)
+        else:
+            adhd_src = adhd_match.group(0)
+            if "requestAnimationFrame(function(){" not in adhd_src or "initAds(" not in adhd_src:
+                errors.append(
+                    "[ad-slot] %s 的 toggleAdhd 关闭 ADHD 后未在 rAF 中补初始化广告位，恢复可见后可能永久空槽"
+                    % rel_page
+                )
+            if not re.search(r"\}\s*else\s*\{", adhd_src):
+                errors.append(
+                    "[ad-slot] %s 的 toggleAdhd 未使用 else 分支承载关闭后的补初始化（与主站实现分叉）"
+                    % rel_page
+                )
+
+        # share-mode restore 后的补初始化（仅使用 body.share-mode 的语种页需要）
+        restore_hit = re.search(r"classList\.remove\(['\"]share-mode['\"]\)(.{0,500})", body, re.S)
+        if restore_hit:
+            seg = restore_hit.group(1)
+            if "requestAnimationFrame(function(){" not in seg or "initAds(" not in seg:
+                errors.append(
+                    "[ad-slot] %s 的 share-mode restore 之后未在 rAF 中补初始化广告位" % rel_page
+                )
+
+
 def check_branch_isolation():
     """草稿隔离：main 分支不得携带会被 Pages 发布的草稿内容。
 
@@ -705,6 +801,7 @@ def main():
     check_lang_mirror_parity()
     check_tracking_guard_templates()
     check_ternary()
+    check_ad_slot_readiness()
     check_branch_isolation()
     if errors:
         print("CHECK FAILED: %d 个问题" % len(errors))
@@ -716,7 +813,7 @@ def main():
         for w in warnings:
             print(" -", w)
     print(
-        "CHECK PASSED: 死链 / hreflang / lang-switch / 标签配对 / 语种页计数一致 / 追踪脚本本机保护 / JS 三元表达式 / 草稿隔离 全部通过 (%d 个 HTML)"
+        "CHECK PASSED: 死链 / hreflang / lang-switch / 标签配对 / 语种页计数一致 / 追踪脚本本机保护 / JS 三元表达式 / 广告位就绪判断 / 草稿隔离 全部通过 (%d 个 HTML)"
         % len(glob.glob(os.path.join(ROOT, "**", "*.html"), recursive=True))
     )
 

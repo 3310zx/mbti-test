@@ -975,6 +975,12 @@
         bgmAudioEl.pause();
         if (bgmToggleEl) bgmToggleEl.textContent = '播放';
       }
+    } else {
+      /* 关闭 ADHD 后容器恢复可见：等一帧让 display 生效，再补初始化。
+         回调内由 adBoxReady 重新判断容器是否真的可见，不假定状态已恢复。 */
+      requestAnimationFrame(function(){
+        if (typeof initAds === 'function') initAds();
+      });
     }
   };
 })();
@@ -1415,12 +1421,22 @@ function slotForBox(box){
   return ADS_SLOT_SEQ[Math.min(pos, ADS_SLOT_SEQ.length - 1)];
 }
 
+/* 广告容器就绪判断：已初始化 / 无布局盒（display:none、未渲染）/ visibility:hidden 均拒绝。
+   未就绪时绝不写 dataset.adInit='1'，避免隐藏容器被标记为已初始化后，恢复可见时永久空槽。 */
+function adBoxReady(box){
+  if(!box) return false;
+  if(box.dataset.adInit === '1') return false;
+  if(box.getClientRects().length === 0) return false;
+  if(window.getComputedStyle(box).visibility === 'hidden') return false;
+  return true;
+}
+
 function initAds(scope){
   var root = scope || document;
   var boxes = root.querySelectorAll('.ad-box');
   if(!ADS_CLIENT || !ADS_SLOT){
     boxes.forEach(function(box){
-      if(box.dataset.adInit === '1') return;
+      if(!adBoxReady(box)) return;
       box.dataset.adInit = '1';
       box.innerHTML = '<div class="ad-placeholder">广告位（Google AdSense · '
         + (ADS_CLIENT ? '待配置广告单元 ADS_SLOT' : '配置 ADS_CLIENT 后生效')
@@ -1429,7 +1445,7 @@ function initAds(scope){
     return;
   }
   boxes.forEach(function(box){
-    if(box.dataset.adInit === '1') return;  /* 幂等：同一位二次调用不再发起请求 */
+    if(!adBoxReady(box)) return;  /* 统一就绪判断：已初始化 / 无布局盒 / visibility:hidden 均拒绝，且此时不写 adInit */
     box.dataset.adInit = '1';
     /* 同页多位的按 DOM 先后取单元：第一个用主位，之后用次位，避免同页重复 slot */
     var slot = slotForBox(box);

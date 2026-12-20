@@ -794,6 +794,12 @@
         bgmAudioEl.pause();
         if (bgmToggleEl) bgmToggleEl.textContent = 'Play';
       }
+    } else {
+      /* 关闭 ADHD 后容器恢复可见：等一帧让 display 生效，再补初始化。
+         回调内由 adBoxReady 重新判断容器是否真的可见，不假定状态已恢复。 */
+      requestAnimationFrame(function(){
+        if (typeof initAds === 'function') initAds();
+      });
     }
   };
 })();
@@ -1204,16 +1210,31 @@
 var ADS_CLIENT = 'ca-pub-8250844529483545';   // 已配置发布商ID
 var ADS_SLOT   = '5966315493';   // mbti_result_ad 广告单元
 
-function initAds(){
+/* 广告容器就绪判断：已初始化 / 无布局盒（display:none、未渲染）/ visibility:hidden 均拒绝。
+   未就绪时绝不写 dataset.adInit='1'，避免隐藏容器被标记为已初始化后，恢复可见时永久空槽。 */
+function adBoxReady(box){
+  if(!box) return false;
+  if(box.dataset.adInit === '1') return false;
+  if(box.getClientRects().length === 0) return false;
+  if(window.getComputedStyle(box).visibility === 'hidden') return false;
+  return true;
+}
+
+function initAds(scope){
+  var root = scope || document;
   if(!ADS_CLIENT || !ADS_SLOT){
-    document.querySelectorAll('.ad-box').forEach(function(box){
+    root.querySelectorAll('.ad-box').forEach(function(box){
+      if(!adBoxReady(box)) return;   /* 统一就绪判断：未就绪时返回，且不写 adInit */
+      box.dataset.adInit = '1';
       box.innerHTML = '<div class="ad-placeholder">広告枠（Google AdSense · '
         + (ADS_CLIENT ? '広告ユニット ADS_SLOT 設定待ち' : 'ADS_CLIENT 設定後に有効になります')
         + '）</div>';
     });
     return;
   }
-  document.querySelectorAll('.ad-box').forEach(function(box){
+  root.querySelectorAll('.ad-box').forEach(function(box){
+    if(!adBoxReady(box)) return;   /* 统一就绪判断：未就绪时返回，且不写 adInit */
+    box.dataset.adInit = '1';
     box.innerHTML = '<ins class="adsbygoogle" style="display:block" '
       + 'data-ad-client="' + ADS_CLIENT + '"'
       + ' data-ad-slot="' + ADS_SLOT + '"'
@@ -1944,6 +1965,11 @@ function renderShareShot(){
     document.body.classList.remove('share-mode');
     document.body.style.width = _bodyPrevW;
     if(foot && foot.parentNode){ foot.parentNode.removeChild(foot); }
+    /* share-mode 结束、容器恢复可见后补一次初始化：等一帧后重新判断就绪，
+       已初始化过的位由 adBoxReady 幂等拒绝，不会重复 push。 */
+    requestAnimationFrame(function(){
+      if(typeof initAds === 'function') initAds();
+    });
   }
 
   /* 3. 截图组件 html-to-image 已由 shareResult() 动态注入保证就绪；
