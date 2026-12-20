@@ -636,6 +636,363 @@ def check_tracking_guard_templates():
     )
 
 
+AD_SLOT_PAGES = ("index.html",) + tuple(
+    "%s/index.html" % lang for lang in ("en", "ja", "ko", "bo", "yue", "es", "fr", "pt", "ru")
+)
+
+
+# ---------------------------------------------------------------------------
+# 轻量 JS token 结构分析（不是 AST）
+#
+# Python 无法解析 JavaScript，因此这里不使用 Python AST。旧实现依赖固定字符串
+# （如 "if(!adBoxReady(box)) return;"）与 240 字符窗口，产生两类问题：
+#   * 漏报：只要字符串还在就通过，批量提前写 adInit / 空块幂等也能 PASS；
+#   * 误报：仅调整空格、缩进或把 rAF 回调改成具名都会 FAIL。
+# 这里改为先把目标函数体词法切分为 token 序列，再基于 token 顺序 + 括号配平做
+# 结构化断言：
+#   * adBoxReady 的每类拒绝必须是「条件命中 + 分支以 return/continue/throw 终止」；
+#   * dataset.adInit 的写入必须落在某个分支块内，且该块内写之前存在终止型就绪守卫；
+#   * rAF 补初始化必须是 requestAnimationFrame 的「实参函数体」里调用 initAds，
+#     匿名 / 具名回调、箭头函数都算通过。
+# 这能校验控制流先后与终止语义，但不等同于完整 AST / 类型语义分析，也不能证明
+# 运行期行为；运行期结论仍须 mock 或线上数据支撑。
+# ---------------------------------------------------------------------------
+
+_JS_TOKEN_RE = re.compile(
+    r"""
+      (?P<ws>\s+)
+    | (?P<comment>//[^\n]*|/\*.*?\*/)
+    | (?P<str>'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`)
+    | (?P<num>\d+(?:\.\d+)?)
+    | (?P<id>[A-Za-z_$][A-Za-z0-9_$]*)
+    | (?P<op>===|!==|==|!=|=>|\|\||&&|\+\+|--|[{}()\[\];,.<>=+\-*/%!?:~^&|])
+    """,
+    re.X | re.S,
+)
+
+_JS_OPEN_CLOSE = {"{": "}", "(": ")", "[": "]"}
+_JS_TERMINATORS = ("return", "continue", "throw")
+
+
+def _js_tokens(src):
+    """把 JS 源码切成 (kind, value, offset) token 序列，丢弃空白与注释。"""
+    toks = []
+    for m in _JS_TOKEN_RE.finditer(src):
+        kind = m.lastgroup
+        if kind in ("ws", "comment"):
+            continue
+        toks.append((kind, m.group(0), m.start()))
+    return toks
+
+
+def _js_v(toks, i):
+    return toks[i][1] if 0 <= i < len(toks) else ""
+
+
+def _js_text(toks, start, end=None):
+    """token 区间还原成无空白的规范化文本，用于与格式无关的比对。"""
+    end = len(toks) if end is None else end
+    return "".join(t[1] for t in toks[start:end])
+
+
+def _js_line_of(src, pos):
+    return src.count("\n", 0, pos) + 1
+
+
+def _js_match(toks, i):
+    """toks[i] 这个开括号对应的闭括号下标（按同类型括号配平）。"""
+    open_tok = _js_v(toks, i)
+    close_tok = _JS_OPEN_CLOSE.get(open_tok)
+    if not close_tok:
+        return i
+    depth = 0
+    for j in range(i, len(toks)):
+        v = _js_v(toks, j)
+        if v == open_tok:
+            depth += 1
+        elif v == close_tok:
+            depth -= 1
+            if depth == 0:
+                return j
+    return len(toks) - 1
+
+
+def _js_branch(toks, i, end):
+    """解析 i 起始的语句分支，返回 (body_start, body_end, next_index)。"""
+    if i >= end:
+        return (i, i, i)
+    if _js_v(toks, i) == "{":
+        close = _js_match(toks, i)
+        return (i + 1, close, close + 1)
+    j = i
+    depth = 0
+    while j < end:
+        v = _js_v(toks, j)
+        if v in ("{", "(", "["):
+            depth += 1
+        elif v in ("}", ")", "]"):
+            depth -= 1
+            if depth < 0:
+                return (i, j, j)
+        elif v == ";" and depth == 0:
+            return (i, j + 1, j + 1)
+        j += 1
+    return (i, j, j)
+
+
+def _js_if_list(toks, start, end):
+    """列出区间内所有 if 语句。
+
+    返回 (if_index, cond_start, cond_end, then_start, then_end, else_branch)。
+    """
+    out = []
+    for i in range(start, end):
+        if _js_v(toks, i) != "if" or _js_v(toks, i + 1) != "(":
+            continue
+        cond_end = _js_match(toks, i + 1)
+        then_start, then_end, nxt = _js_branch(toks, cond_end + 1, end)
+        else_branch = None
+        if nxt < end and _js_v(toks, nxt) == "else":
+            es, ee, _nxt = _js_branch(toks, nxt + 1, end)
+            else_branch = (es, ee)
+        out.append((i, i + 2, cond_end, then_start, then_end, else_branch))
+    return out
+
+
+def _js_function_bodies(toks, name, start=0, end=None):
+    """定位 function name(...){...} 与 name = function(...){...} 的函数体区间。"""
+    end = len(toks) if end is None else end
+    spans = []
+    for i in range(start, end - 1):
+        if _js_v(toks, i) != "function" or _js_v(toks, i + 1) != name:
+            continue
+        j = i + 2
+        if _js_v(toks, j) == "(":
+            j = _js_match(toks, j) + 1
+        if _js_v(toks, j) == "{":
+            spans.append((j + 1, _js_match(toks, j)))
+    for i in range(start, end - 2):
+        if _js_v(toks, i) != name or _js_v(toks, i + 1) != "=":
+            continue
+        if _js_v(toks, i + 2) != "function":
+            continue
+        j = i + 3
+        if j < end and toks[j][0] == "id":
+            j += 1
+        if _js_v(toks, j) == "(":
+            j = _js_match(toks, j) + 1
+        if _js_v(toks, j) == "{":
+            spans.append((j + 1, _js_match(toks, j)))
+    return spans
+
+
+def _js_ready_guards(toks, start, end):
+    """收集「取反 adBoxReady 且拒绝分支会终止」的就绪守卫 if 语句。"""
+    guards = []
+    for if_index, cs, ce, ts, te, _else in _js_if_list(toks, start, end):
+        cond = _js_text(toks, cs, ce)
+        if "!adBoxReady(" not in cond:
+            continue
+        terminated = any(_js_v(toks, k) in _JS_TERMINATORS for k in range(ts, te))
+        guards.append({"index": if_index, "cond": cond, "terminated": terminated})
+    return guards
+
+
+def _js_inner_blocks(toks, start, end):
+    """区间内所有嵌套块（函数体 / for·while 体），用作「分支边界」。"""
+    blocks = []
+    for i in range(start, end):
+        v = _js_v(toks, i)
+        j = -1
+        if v == "function":
+            j = i + 1
+            if j < end and toks[j][0] == "id":
+                j += 1
+            if _js_v(toks, j) == "(":
+                j = _js_match(toks, j) + 1
+        elif v in ("for", "while"):
+            j = i + 1
+            if _js_v(toks, j) == "(":
+                j = _js_match(toks, j) + 1
+        if j >= 0 and _js_v(toks, j) == "{":
+            blocks.append((j + 1, _js_match(toks, j)))
+    return blocks
+
+
+def _js_ad_init_writes(toks, start, end):
+    """列出区间内 dataset.adInit 的写入位置（排除 === / == 读取）。"""
+    hits = []
+    for i in range(start, max(start, end - 3)):
+        if _js_v(toks, i) != "dataset" or _js_v(toks, i + 1) != "." or _js_v(toks, i + 2) != "adInit":
+            continue
+        if _js_v(toks, i + 3) == "=":
+            hits.append(i)
+    return hits
+
+
+def _js_raf_init_hits(toks, start, end):
+    """列出 requestAnimationFrame 实参函数体内调用 initAds 的位置（匿名/具名/箭头均可）。"""
+    hits = []
+    for i in range(start, end):
+        if _js_v(toks, i) != "requestAnimationFrame" or _js_v(toks, i + 1) != "(":
+            continue
+        close = _js_match(toks, i + 1)
+        arg = _js_text(toks, i + 2, close)
+        if not (arg.startswith("function") or arg.startswith("(") or "=>" in arg):
+            continue
+        if "initAds(" not in arg:
+            continue
+        hits.append((i, close))
+    return hits
+
+
+def _js_enclosing_block(toks, index):
+    """返回包含 index 的最内层 {} 块区间。"""
+    depth = 0
+    for i in range(index - 1, -1, -1):
+        v = _js_v(toks, i)
+        if v == "}":
+            depth += 1
+        elif v == "{":
+            if depth == 0:
+                return (i + 1, _js_match(toks, i))
+            depth -= 1
+    return None
+
+
+def check_ad_slot_readiness():
+    """广告位初始化必须经过统一就绪判断（P0 隐藏广告请求回归断言）。
+
+    规则：已初始化 / 无布局盒 / visibility:hidden 三种状态一律拒绝初始化，
+    且未就绪时绝不能写入 dataset.adInit（否则恢复可见后永久空槽）。
+    ADHD 关闭与 share-mode restore 后必须在 requestAnimationFrame 内重新判断。
+
+    断言基于 JS token 结构与括号配平，而非固定字符串与字符窗口，因此：
+    * 空格 / 换行 / 缩进 / rAF 回调是否具名等纯格式差异不再触发误报；
+    * 就绪守卫必须出现在 adInit 写入之前且拒绝分支必须终止，提前批量写入
+      adInit、把幂等拒绝改成空块都会被判为失败。
+    """
+    ready_needles = (
+        (("dataset.adInit==='1'", 'dataset.adInit=="1"', "dataset.adInit=='1'"),
+         "未拒绝已初始化容器"),
+        (("getClientRects().length===0", "getClientRects().length==0"),
+         "未拒绝无布局盒（display:none / 未渲染）容器"),
+        (("visibility==='hidden'", 'visibility=="hidden"'),
+         "未拒绝 visibility:hidden 容器"),
+    )
+
+    for rel_page in AD_SLOT_PAGES:
+        path = os.path.join(ROOT, rel_page)
+        if not os.path.isfile(path):
+            errors.append("[ad-slot] 缺少页面 %s" % rel_page)
+            continue
+        try:
+            body = io_open(path)
+        except OSError:
+            errors.append("[ad-slot] 无法读取 %s" % rel_page)
+            continue
+
+        toks = _js_tokens(body)
+
+        # --- adBoxReady：三类拒绝都必须存在，且拒绝分支必须终止（M3 / M4 / M7） ---
+        ready_spans = _js_function_bodies(toks, "adBoxReady")
+        if not ready_spans:
+            errors.append("[ad-slot] %s 缺少统一就绪判断函数 adBoxReady()" % rel_page)
+            continue
+        ready_start, ready_end = ready_spans[0]
+        ready_ifs = _js_if_list(toks, ready_start, ready_end)
+        for needles, desc in ready_needles:
+            hit = None
+            for if_index, cs, ce, ts, te, _else in ready_ifs:
+                cond = _js_text(toks, cs, ce)
+                if any(n in cond for n in needles):
+                    hit = (ts, te)
+                    break
+            if hit is None:
+                errors.append("[ad-slot] %s 的 adBoxReady 未生效：%s" % (rel_page, desc))
+                continue
+            if "returnfalse" not in _js_text(toks, hit[0], hit[1]):
+                errors.append(
+                    "[ad-slot] %s 的 adBoxReady 拒绝分支未终止：%s 时没有 return false，"
+                    "该状态不会被拒绝" % (rel_page, desc)
+                )
+        if "returntrue" not in _js_text(toks, ready_start, ready_end):
+            errors.append("[ad-slot] %s 的 adBoxReady 未返回 false 拒绝初始化" % rel_page)
+
+        # --- initAds：初始化标记必须写在终止型就绪守卫之后（M2 / M6） ---
+        init_spans = _js_function_bodies(toks, "initAds")
+        if not init_spans:
+            errors.append("[ad-slot] %s 未找到 initAds() 定义" % rel_page)
+            continue
+        init_start, init_end = init_spans[0]
+        guards = _js_ready_guards(toks, init_start, init_end)
+        blocks = _js_inner_blocks(toks, init_start, init_end)
+        for w in _js_ad_init_writes(toks, init_start, init_end):
+            enclosing = [(bs, be) for bs, be in blocks if bs <= w < be]
+            guarded = False
+            if enclosing:
+                bs, be = min(enclosing, key=lambda p: p[1] - p[0])
+                for g in guards:
+                    if g["terminated"] and bs <= g["index"] < be and g["index"] < w:
+                        guarded = True
+                        break
+            if not guarded:
+                errors.append(
+                    "[ad-slot] %s:%d 在未通过 adBoxReady 检查时就写入 dataset.adInit，"
+                    "会让隐藏容器变永久空槽"
+                    % (rel_page, _js_line_of(body, toks[w][2]))
+                )
+        if len(guards) < 2:
+            errors.append(
+                "[ad-slot] %s 的 initAds() 未在两个分支都调用 adBoxReady，存在绕过就绪判断的初始化路径"
+                % rel_page
+            )
+        for if_index, cs, ce, ts, te, _else in _js_if_list(toks, init_start, init_end):
+            if "dataset.adInit" in _js_text(toks, cs, ce):
+                errors.append(
+                    "[ad-slot] %s 的 initAds() 仍使用仅判 adInit 的幂等逻辑，会为隐藏容器发起请求"
+                    % rel_page
+                )
+                break
+
+        # --- ADHD 关闭分支：补初始化必须由 else 分支内的 rAF 承载（M1） ---
+        adhd_spans = _js_function_bodies(toks, "toggleAdhd")
+        if not adhd_spans:
+            errors.append("[ad-slot] %s 未找到 toggleAdhd()，无法确认 ADHD 关闭后的补初始化" % rel_page)
+        else:
+            adhd_start, adhd_end = adhd_spans[0]
+            else_branches = [item[5] for item in _js_if_list(toks, adhd_start, adhd_end) if item[5]]
+            raf_hits = _js_raf_init_hits(toks, adhd_start, adhd_end)
+            raf_in_else = [
+                hit for hit in raf_hits
+                if any(es <= hit[0] < ee for es, ee in else_branches)
+            ]
+            if not raf_in_else:
+                errors.append(
+                    "[ad-slot] %s 的 toggleAdhd 关闭 ADHD 后未在 rAF 中补初始化广告位，"
+                    "恢复可见后可能永久空槽" % rel_page
+                )
+            if not else_branches:
+                errors.append(
+                    "[ad-slot] %s 的 toggleAdhd 未使用 else 分支承载关闭后的补初始化（与主站实现分叉）"
+                    % rel_page
+                )
+
+        # --- share-mode restore 之后必须补一次 rAF 初始化（M5） ---
+        share_targets = ("classList.remove('share-mode')", 'classList.remove("share-mode")')
+        for i in range(0, max(0, len(toks) - 5)):
+            if _js_text(toks, i, i + 6) not in share_targets:
+                continue
+            block = _js_enclosing_block(toks, i)
+            if not block:
+                continue
+            if not _js_raf_init_hits(toks, i, block[1]):
+                errors.append(
+                    "[ad-slot] %s 的 share-mode restore 之后未在 rAF 中补初始化广告位" % rel_page
+                )
+                break
+
+
 def check_branch_isolation():
     """草稿隔离：main 分支不得携带会被 Pages 发布的草稿内容。
 
@@ -705,6 +1062,7 @@ def main():
     check_lang_mirror_parity()
     check_tracking_guard_templates()
     check_ternary()
+    check_ad_slot_readiness()
     check_branch_isolation()
     if errors:
         print("CHECK FAILED: %d 个问题" % len(errors))
@@ -716,7 +1074,7 @@ def main():
         for w in warnings:
             print(" -", w)
     print(
-        "CHECK PASSED: 死链 / hreflang / lang-switch / 标签配对 / 语种页计数一致 / 追踪脚本本机保护 / JS 三元表达式 / 草稿隔离 全部通过 (%d 个 HTML)"
+        "CHECK PASSED: 死链 / hreflang / lang-switch / 标签配对 / 语种页计数一致 / 追踪脚本本机保护 / JS 三元表达式 / 广告位就绪判断 / 草稿隔离 全部通过 (%d 个 HTML)"
         % len(glob.glob(os.path.join(ROOT, "**", "*.html"), recursive=True))
     )
 
