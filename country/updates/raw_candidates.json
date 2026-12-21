@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T14:59:43Z",
+  "generated_at": "2026-12-21T06:34:54Z",
   "note": "P2 抓取层产物：每条候选带 headline_orig / excerpt / url_resolved / source_tier / content_hash。落 drafts 分支，不进 main。",
   "schema_version": 2,
   "field_contract": [
@@ -21,23 +21,23 @@
   ],
   "migrated_from": "",
   "stats": {
-    "total": 486,
-    "with_excerpt": 155,
+    "total": 534,
+    "with_excerpt": 203,
     "url_resolved": 154,
     "by_source_tier": {
-      "none": 305,
+      "none": 353,
       "media": 10,
       "aggregator": 17,
       "official": 154
     },
     "by_fetched_via": {
-      "google_news": 332,
+      "google_news": 380,
       "html": 125,
       "rss": 29
     },
     "by_origin": {
       "legacy": 229,
-      "live": 257
+      "live": 305
     }
   },
   "candidates": [
@@ -9906,6 +9906,966 @@
       "source_tier": "none",
       "fetched_via": "google_news",
       "content_hash": "b6acd7a8c3863a661a809bdf99ed93e0971dd30025afb50cf71b094c95e7f806",
+      "topic_queries": [
+        "Italy OR Spain OR Greece OR Hungary \"digital nomad\" OR visa when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u4fb11aeca8",
+      "title": "Poland Proposed Faster Residence Permit Processing - Erickson Immigration Group",
+      "headline_orig": "Poland Proposed Faster Residence Permit Processing - Erickson Immigration Group",
+      "excerpt": "Poland Proposed Faster Residence Permit Processing Erickson Immigration Group",
+      "excerpt_len": 77,
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8zbDRqRV9jRVNHNTZxMUJ3V0RRZ2NXUE45VkFKZW5kaFY0MHYzeVpBNjVtS0JaRGlPb0tCS1RralZYWXZGZFl5cFZTYVVMSVp2OElORjVqZldHSUw5amo4YmhpSHBaRmFLQjNwNkJB?oc=5",
+      "url_resolved": false,
+      "publisher": "\"\"digital nomad visa\" OR \"residence permit\" when:14d\" - Google News",
+      "published_at": "2026-12-17",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "eae6348beebb9092342849ed67effd3e776be0e0d33c0c1268d9c4f079e2ac0b",
+      "topic_queries": [
+        "\"digital nomad visa\" OR \"residence permit\" when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u2cd8401170",
+      "title": "Digital Nomad Visa Argentina: A 360-Day Budget, Calendar and Operations Plan - Global Advisory Experts",
+      "headline_orig": "Digital Nomad Visa Argentina: A 360-Day Budget, Calendar and Operations Plan - Global Advisory Experts",
+      "excerpt": "Digital Nomad Visa Argentina: A 360-Day Budget, Calendar and Operations Plan Global Advisory Experts",
+      "excerpt_len": 100,
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQbTlmZ2VtZGhWczRyX09YekdNLUxXVGNGb3paRzZuaWlycU5wN1hiaFJpbllZdXo3QVNwRGhnRm1VeEJPSWJiVVNCTGpGbG5MNEoxTGxXRG1IN242NVpfMWR5X2pNdjBhVTdIY002ZTFPN05NYUpoSVpGQU1TWDZiY0hYUDRVdlVtOVlLaW53V19SUQ?oc=5",
+      "url_resolved": false,
+      "publisher": "\"\"digital nomad visa\" OR \"residence permit\" when:14d\" - Google News",
+      "published_at": "2026-12-15",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "7785baa159467fa3fd00392bd2542988154fe3c56cbe106fba78778c7a54e1f1",
+      "topic_queries": [
+        "\"digital nomad visa\" OR \"residence permit\" when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u304c1ef16f",
+      "title": "Turkey’s Investor Residence Permit Should Accept Dollar and Euro Deposits - IMI Daily",
+      "headline_orig": "Turkey’s Investor Residence Permit Should Accept Dollar and Euro Deposits - IMI Daily",
+      "excerpt": "Turkey’s Investor Residence Permit Should Accept Dollar and Euro Deposits IMI Daily",
+      "excerpt_len": 83,
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPa1hOZnY2MVJKZU1VeHZObnVabWFIVFhERmtDWUwzY2JwdDJWTDNmUzl6bUx5WHBXMU1YbXdSVHo0TTlwSlhNYTY0bXhuc2UzSkl6a0Z1cEZONmN3US1xNFg1REhITjNQXzExbUlFX0hzTk1LN3pvejRwdVc1cEJScFFjbGJDMWdyTC1nN3E4QnVSMXZRdDBzUTBVYU15TjRXMm9veWhkWDZPdw?oc=5",
+      "url_resolved": false,
+      "publisher": "\"\"digital nomad visa\" OR \"residence permit\" when:14d\" - Google News",
+      "published_at": "2026-12-17",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "32a959218d23073723f488d31acf582edf9372e94dbc29bb6bc82c9c2ceae0ad",
+      "topic_queries": [
+        "\"digital nomad visa\" OR \"residence permit\" when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u8600385a1f",
+      "title": "Türkiye simplifies residence permit extensions for int'l students | Daily Sabah - Daily Sabah",
+      "headline_orig": "Türkiye simplifies residence permit extensions for int'l students | Daily Sabah - Daily Sabah",
+      "excerpt": "Türkiye simplifies residence permit extensions for int'l students | Daily Sabah Daily Sabah",
+      "excerpt_len": 91,
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNWWVpaFduOFVPVktYMzIxRjRlSFVZVUZlUFZnMDc3ME9NTFhkMDVDeC1tNTR0T2kwdXY4eXBGZWdXR2k4bGtyZXgxc085cV9Tc3kyYnJYQUszZDJDZ0pvejBCMGtZMWo1RjVoZEF2UVNMWl8wZmRfc20weU0yWExWRUloSkw2UjhrWnV4RE5HYU93bXNJWU92TGhUWG90SDRfS3lETndRWdIBrAFBVV95cUxOYkdwVlZmNFZZUWp1ZzlwWDdIUDZYZC1CRW1LTUFYMTY4YWpjVmF5SlRGTFE1anlmZFB1eTVyV0NsSHdHbWpFVEdVWGdpTnBuQXJWYU9wbXE5WEhWdnY1V3B5S2pPU2R0bDJYdkNiYTNaeDR3R1pHTFB1QUFoWUVxVE93UkZyY0RCckVoYTNqTUd2bzA1U2NnTmhsU2lGdk9JSlhld3ZjUXluYUx1?oc=5",
+      "url_resolved": false,
+      "publisher": "\"\"digital nomad visa\" OR \"residence permit\" when:14d\" - Google News",
+      "published_at": "2026-12-14",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "86ca235e1bd42c897ef8732e7c87be77538a6e7984d84aa6740ddf1e9a87abbe",
+      "topic_queries": [
+        "\"digital nomad visa\" OR \"residence permit\" when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u7788700b31",
+      "title": "Finland Tightens Student Residence Permit Rules on Social Assistance - Erickson Immigration Group",
+      "headline_orig": "Finland Tightens Student Residence Permit Rules on Social Assistance - Erickson Immigration Group",
+      "excerpt": "Finland Tightens Student Residence Permit Rules on Social Assistance Erickson Immigration Group",
+      "excerpt_len": 95,
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPbkpCVUNyM3NKMEVqY21jRngxM1NtcElDN0pMTXlxb1psRjdISGtTOHdRc1BmN0dmYWptZ3owcE1OTVozRWt5N010b1JrSld6TTNGdzFYRTFxdmJBaFJ3TjA3ejEtYXJpclpidU92M21TN3pQbHFCNjhiYWxpMHJOdTNlaURmWUF2RW9aRFdjTHhSZw?oc=5",
+      "url_resolved": false,
+      "publisher": "\"\"digital nomad visa\" OR \"residence permit\" when:14d\" - Google News",
+      "published_at": "2026-12-09",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "76e9a9f9cf20861e62ac25fe6080af66668a38921ab0cca870d8c0abeaa41582",
+      "topic_queries": [
+        "\"digital nomad visa\" OR \"residence permit\" when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u2d7fff8293",
+      "title": "Russians in the EU Will Be Able to Open Bank Accounts Without Having a Residence Permit Yet - SFG Media",
+      "headline_orig": "Russians in the EU Will Be Able to Open Bank Accounts Without Having a Residence Permit Yet - SFG Media",
+      "excerpt": "Russians in the EU Will Be Able to Open Bank Accounts Without Having a Residence Permit Yet SFG Media",
+      "excerpt_len": 101,
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBnNjh4X20zSm8yRFJKSmFWaldSTHByRGVYQllzaXdRc2F5YXRkb1FjMzNRVkItT0w2VncxSVFzOEVoVmstNVFPZXdPR3FaOWFkc2ZpZVllUlR0aVkwbVFtMGQtUW1yUmRmZWZxeHZoSDU3UkxQZFd6ZDF3aHBWZk0?oc=5",
+      "url_resolved": false,
+      "publisher": "\"\"digital nomad visa\" OR \"residence permit\" when:14d\" - Google News",
+      "published_at": "2026-12-17",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "e2cbb179127d70ef321824f671edcae08a3a8a478dab2ada6f99cb1cc14dc6af",
+      "topic_queries": [
+        "\"digital nomad visa\" OR \"residence permit\" when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u5b099e6967",
+      "title": "Expired passport, real life: How Belarusians navigate Europe's bureaucracy - Belsat",
+      "headline_orig": "Expired passport, real life: How Belarusians navigate Europe's bureaucracy - Belsat",
+      "excerpt": "Expired passport, real life: How Belarusians navigate Europe's bureaucracy Belsat",
+      "excerpt_len": 81,
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQcmYxNFVwSEhSd3VkS3N2X3dweFE4S2xiR2JrTXVLYWM2U3B5X2M2b3ZHcnoxRnQ4T294RUxCZzhxb05XWmlrV1N2RVpIbVduWnU4MHgyUk9BN21VNFdET3BzY1dQRjFQRHp5R0RuSnJHbjI0OXAxTmJ6NkFFQnAzS0lCMkJ0TF9wZ2I4VGhGQTZKa1pNVVN5NV9MeGtXcFRGZ3cw?oc=5",
+      "url_resolved": false,
+      "publisher": "\"\"digital nomad visa\" OR \"residence permit\" when:14d\" - Google News",
+      "published_at": "2026-12-09",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "151fa753ea3c392eedcaea56ff188c5eb77f436884536636326598b8e5db8531",
+      "topic_queries": [
+        "\"digital nomad visa\" OR \"residence permit\" when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u28dba1a09d",
+      "title": "I Looked at 9 Pros & 7 Cons of Portugal’s Golden Visa – Here’s My Opinion - Portugalist",
+      "headline_orig": "I Looked at 9 Pros & 7 Cons of Portugal’s Golden Visa – Here’s My Opinion - Portugalist",
+      "excerpt": "I Looked at 9 Pros & 7 Cons of Portugal’s Golden Visa – Here’s My Opinion Portugalist",
+      "excerpt_len": 85,
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE50NUFEdVlhbWVOTWU4LVlwZ1JiV1BFTElhMDduUVRncEt0bE9yQzJRZl9NVHVIS01ILXhNN0poWUxmalNqcmQwbmwwZHBpV1FjN2MybHMtRHczSEZXQ3Vv?oc=5",
+      "url_resolved": false,
+      "publisher": "\"\"golden visa\" OR \"citizenship by investment\" when:14d\" - Google News",
+      "published_at": "2026-12-11",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "3bf7af26baa8bdc4f3722f8c47ebe507e9f760fef1649516b0abb4fee6453e86",
+      "topic_queries": [
+        "\"golden visa\" OR \"citizenship by investment\" when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "ub63ad79328",
+      "title": "Turkish investors double in Greece’s Golden Visa program - Hürriyet Daily News",
+      "headline_orig": "Turkish investors double in Greece’s Golden Visa program - Hürriyet Daily News",
+      "excerpt": "Turkish investors double in Greece’s Golden Visa program Hürriyet Daily News",
+      "excerpt_len": 76,
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQd2U5V2NQOC1KeWVQOUNJdENPM2w3QW8xMEotZWRxa3RNa19BSWlSVGxlYzlTVHF4XzUzcVlLYVRyeXlSWC1tdzZiZWJ1di1VbWlQVndKS1ZLN2FZYnNKUUY3YU5GNEVEamhvYko0SXdVYndobHQ0VEQzMmtBazc0a29Ybms0YVAxOU5CWXY4VUhYV1NBOWc5RHl1YUc?oc=5",
+      "url_resolved": false,
+      "publisher": "\"\"golden visa\" OR \"citizenship by investment\" when:14d\" - Google News",
+      "published_at": "2026-12-08",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "767ad58bbcade43f75d131ebf128fe196d5895f146538c0a2f00442ae0e0d6c5",
+      "topic_queries": [
+        "\"golden visa\" OR \"citizenship by investment\" when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u5380db6cda",
+      "title": "Latvia's 'golden visa' scheme under renewed scrutiny / Article - Latvian Public Media",
+      "headline_orig": "Latvia's 'golden visa' scheme under renewed scrutiny / Article - Latvian Public Media",
+      "excerpt": "Latvia's 'golden visa' scheme under renewed scrutiny / Article Latvian Public Media",
+      "excerpt_len": 83,
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPanZZQkQxdk82UWVuV2FWMnRsOVlWQWR3SXVFSHN5UG90NFBHaUhNcHVnOTRzZmFXRWgyUXkxM2poamxCV1Q3UnhtOHhNSjFWSnNLS2FBQnF3eVp2cWp2VDk1NjJwbFUtV29BYkY4SExwQ3JGcnROdFM3Yjl3TjFTVXViNEUtV0JQN21oZ3IxYnc3b1ZnNmJxS0xlVTZmVnVfbjRRRUVhckhHQmhWZlBJMUF3?oc=5",
+      "url_resolved": false,
+      "publisher": "\"\"golden visa\" OR \"citizenship by investment\" when:14d\" - Google News",
+      "published_at": "2026-12-20",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "997171249c7b52c7cb074b06ddbc6f5678e8f0a902bd678dac9a6d8f3d5a496c",
+      "topic_queries": [
+        "\"golden visa\" OR \"citizenship by investment\" when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u0f8a88bdf6",
+      "title": "Turkish Investors in Greece’s Golden Visa Program Nearly Double in a Year - GreekReporter.com",
+      "headline_orig": "Turkish Investors in Greece’s Golden Visa Program Nearly Double in a Year - GreekReporter.com",
+      "excerpt": "Turkish Investors in Greece’s Golden Visa Program Nearly Double in a Year GreekReporter.com",
+      "excerpt_len": 91,
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5RQk54YlJLdXZVcGY3cmd4YS15TWt3SzlKbTYzMzlXNXdPbEFjbW9MMTRrM3BHUTVWWW5ZcGxka0dxcVNCcEJvU1dWaUpUTVc0TUtXX1BsT2xPdS0xUDVjemRVSHV4RWlRcGE3aHEyRkRmTEVMcXp6YXZNT3JDRlk?oc=5",
+      "url_resolved": false,
+      "publisher": "\"\"golden visa\" OR \"citizenship by investment\" when:14d\" - Google News",
+      "published_at": "2026-12-19",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "9bdd278525e5c3394be03a3eecce8d5af32d140c4701812b288a755fa3fd74d1",
+      "topic_queries": [
+        "\"golden visa\" OR \"citizenship by investment\" when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u782f04c15c",
+      "title": "Latvia Golden Visa: Requirements and Benefits - IMI Daily",
+      "headline_orig": "Latvia Golden Visa: Requirements and Benefits - IMI Daily",
+      "excerpt": "Latvia Golden Visa: Requirements and Benefits IMI Daily",
+      "excerpt_len": 55,
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1tSEl1VHk1ZU1pZHJtOHpRa09LUjdJZTJwdEJsMnZyV3V6YXVZR3lrRVI2UmY4NjFfVXJuLW5wX0FYU1VFRDBVcnNTcS1YY1FOemJkbGhWejdyc3ZfSlNnSWhIWmRyZHc?oc=5",
+      "url_resolved": false,
+      "publisher": "\"\"golden visa\" OR \"citizenship by investment\" when:14d\" - Google News",
+      "published_at": "2026-12-18",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "c719893b1bd79c11d0b38c371db456a6880d7296def79a11b1bdc1a295db8c2d",
+      "topic_queries": [
+        "\"golden visa\" OR \"citizenship by investment\" when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u714696b5f6",
+      "title": "UAE Golden Visa Eligibility 2026: Who Qualifies and How - Legal Desire",
+      "headline_orig": "UAE Golden Visa Eligibility 2026: Who Qualifies and How - Legal Desire",
+      "excerpt": "UAE Golden Visa Eligibility 2026: Who Qualifies and How Legal Desire",
+      "excerpt_len": 68,
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5zUURKM1ZJdUpGOW83ZDhiZGltSUNwQlJZVm5HUHFCQ0tiSlAtTko5Y1gtenR5LUVCVndDOTl2RmxnODVGMXBRd215MFo0aXhzZG5VS2JOOHVsR1RGR1VBQjFn?oc=5",
+      "url_resolved": false,
+      "publisher": "\"\"golden visa\" OR \"citizenship by investment\" when:14d\" - Google News",
+      "published_at": "2026-12-20",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "e384617d8036530d2a06931ba824ee872413d7a50131ee0453c7d76bf891b64e",
+      "topic_queries": [
+        "\"golden visa\" OR \"citizenship by investment\" when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u2f0a0156dc",
+      "title": "A World of Difference in Immigration - Immigration attorneys, solicitors, and consultants worldwide - Fragomen",
+      "headline_orig": "A World of Difference in Immigration - Immigration attorneys, solicitors, and consultants worldwide - Fragomen",
+      "excerpt": "A World of Difference in Immigration - Immigration attorneys, solicitors, and consultants worldwide Fragomen",
+      "excerpt_len": 108,
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOZWhGT2FfLVFxM2QyazBvTlkwNWZqWFNuMm9CZS14RDM5VnFyZVZIWGZMbU1sTmJ3UmNNLTU1aWlBR0EtNVNQZmNER1hhZ21XTmVmT2NMcEhoODg5VW9GWnp5dEFVTWZHY0hldlIyZmprXzZTbDlpcU9DMGlwUEhTU3VjRW5va3JCMTVYNFBNRkVLbVZ0djQ3aGUxbkIxengxaXVFeGdMODU?oc=5",
+      "url_resolved": false,
+      "publisher": "\"\"visa policy\" OR \"immigration policy\" changes when:14d\" - Google News",
+      "published_at": "2026-12-16",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "9a4a5c1a5dcb86472e325fd0c0ca71b8f9603bff62a59dfb2dc6bf1c2996b606",
+      "topic_queries": [
+        "\"visa policy\" OR \"immigration policy\" changes when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u9e9bbb03db",
+      "title": "Portland's independent live entertainment sector generates nearly $1 billion in economic output - Portland.gov",
+      "headline_orig": "Portland's independent live entertainment sector generates nearly $1 billion in economic output - Portland.gov",
+      "excerpt": "Portland's independent live entertainment sector generates nearly $1 billion in economic output Portland.gov",
+      "excerpt_len": 108,
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQQUMwMUMyaG54U3RJSHVNUXJ2ci1NWHN0dDJXS3Q4Qi02MEVkX1ZhejlIT0dpbTlZZ2ppZUszWk81NllIZmV6b3FwZlUxRXp1NmoxVlliZzc5Y3FrNkNER0hKenZZdXhpbTViWVpNQU5fb1k2Wjg4dmctS2VETC13MEFIbXZ4bmxYNy1IaFRTU2RsaHNQTGRNR0FDUE1WcllSRjdVMGlHcXZfRGVsS3VMaDlZRWFTbHhyZjRZ?oc=5",
+      "url_resolved": false,
+      "publisher": "\"\"visa policy\" OR \"immigration policy\" changes when:14d\" - Google News",
+      "published_at": "2026-12-08",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "f77a2a177d298e78f5ac99578de890e054124dd1bf1e51d98a1a82b529c26dd3",
+      "topic_queries": [
+        "\"visa policy\" OR \"immigration policy\" changes when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u0ff4915ce0",
+      "title": "Immigration policy shouldn’t stop at the border - VTDigger",
+      "headline_orig": "Immigration policy shouldn’t stop at the border - VTDigger",
+      "excerpt": "Immigration policy shouldn’t stop at the border VTDigger",
+      "excerpt_len": 56,
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPaVpHcVRocmFxN2kxSkEwMDNfZjdUUjFBR19teUMwV0RLalVjS0VyQ01XUVVPN0dlSTB3OEZ3UzUwX0NwaUlSUGpuR05NeUZOZXBCbzRlMWVSTlhWdEdHZmNYV19aTU1HOFlpSklESGRROHVJTnEzcWRaZmtHSGotYnZYWDNLaTNKdTFMUkprSFI?oc=5",
+      "url_resolved": false,
+      "publisher": "\"\"visa policy\" OR \"immigration policy\" changes when:14d\" - Google News",
+      "published_at": "2026-12-18",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "2cd333f5a8a7f056ce566164d480acd0ad438dbf768c3beabf8d7312b209cdef",
+      "topic_queries": [
+        "\"visa policy\" OR \"immigration policy\" changes when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u4f0e430e95",
+      "title": "New panel of Mass. marijuana regulators advance slate of rule changes - WBUR",
+      "headline_orig": "New panel of Mass. marijuana regulators advance slate of rule changes - WBUR",
+      "excerpt": "New panel of Mass. marijuana regulators advance slate of rule changes WBUR",
+      "excerpt_len": 74,
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOc1I3NlNPTDVCaVJfSTRnUlRfdXBoMmd3MzFyd255RzlJbXZEdENza0J0TXZFVUpHZmEzUHM1akZmNTZrUkFqcXR3c0NPY1MwM2RPMV9nRnBhbjRvbFl2azB3WU1NUFYxSU1CSEJsUGRMSFRjclBFZzQxSm1HS1hYNGxVYzh1Y0VTOW5sQnVGNTl2RjQ2VUdaYzJzamZKVkV6U3c?oc=5",
+      "url_resolved": false,
+      "publisher": "\"\"visa policy\" OR \"immigration policy\" changes when:14d\" - Google News",
+      "published_at": "2026-12-17",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "44f982be919f3675960ceeb10a74da6e6f45bee5dc851e859fe1636b2a1d6345",
+      "topic_queries": [
+        "\"visa policy\" OR \"immigration policy\" changes when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u62fc89d572",
+      "title": "Unlawful acts - American Physical Society",
+      "headline_orig": "Unlawful acts - American Physical Society",
+      "excerpt": "Unlawful acts American Physical Society",
+      "excerpt_len": 39,
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1MLUFuTlVodEZndGthYlVMZFdGSWc1eVpseHU0M2hvc3c3bzVTdUNkUk1sbXo5VWJQQXE0eVAxUmI3ckRqX1g0aGk3OUtnRmxxT0VYRTI5ZUZ0OHhkcEtpd3hHNFA?oc=5",
+      "url_resolved": false,
+      "publisher": "\"\"visa policy\" OR \"immigration policy\" changes when:14d\" - Google News",
+      "published_at": "2026-12-11",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "554e22302b682aacee987efeeb31c7df511405253edfebce55335574e5191af5",
+      "topic_queries": [
+        "\"visa policy\" OR \"immigration policy\" changes when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u9f2d77ed8e",
+      "title": "50 Years in America, one month in detention and then deportation - Spectrum News",
+      "headline_orig": "50 Years in America, one month in detention and then deportation - Spectrum News",
+      "excerpt": "50 Years in America, one month in detention and then deportation Spectrum News",
+      "excerpt_len": 78,
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQZ3pLY3BqQkoxeDhkM1VKdmhySEhRaEFzOHByODBISk8yR0hZLUFIZnBJLWwwdzZaVmpFSmI0SXZpQWdoTlBwLUNKM25BaTExdkQ1dFlzMzdmOWdCNnRTaFBTVkl6RFVsRDFBcVcwelBfbjY3R2tZVE01QUtNSHI4dm84NlB1V0l1OHdiTUoxRmFkOXBocmhlQUdFSkw3aUU1TndYOUdqVVM2dWlIWnRvZlc4RE1uUQ?oc=5",
+      "url_resolved": false,
+      "publisher": "\"\"visa policy\" OR \"immigration policy\" changes when:14d\" - Google News",
+      "published_at": "2026-12-17",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "8d14b485819b5ca270f99fa275896b75b86f5178355a3951f33dc474c4f2b9b1",
+      "topic_queries": [
+        "\"visa policy\" OR \"immigration policy\" changes when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u51ae1b8226",
+      "title": "The most and least affordable countries to live and work abroad | lovemoney.com - lovemoney.com",
+      "headline_orig": "The most and least affordable countries to live and work abroad | lovemoney.com - lovemoney.com",
+      "excerpt": "The most and least affordable countries to live and work abroad | lovemoney.com lovemoney.com",
+      "excerpt_len": 93,
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUTZhOWRCZnpDMW1uZW4xTlFIV3daN2xlNEVybUdfb3BzaW82bk5CeWJpY29CODl2enFUZkgwNFJ6OV9BSXVNQ2NqX0ZxZjRta0dPWWl1Zm95eFUtR3F4TWFJcElOYXFuZXhsY0RENWgxQWVGQkZhT2JBeklqdmRXOE1Fbl8yck13YlBEb3ROTXQwZTB1bVpOUVQxR055RTJDYTVlNWRXd05nQzluODlsVDNn0gGvAUFVX3lxTE40MS05QlJ1bUw0bkR6N1RERXlId01PREtxQWRaLVlPUjN6dlEzWlRXU2IydmJueGZFVEt2cFNrM2tiZ2hJWTRpNDZrOHY1c0oxWENKZ2lEWDVrdUhTRnFaWThqdGpqZGJPVzFNZHN6RWNWTWN1U3Nob1RDUV91Tk1VenQ2RzJZSXZXSGswQ0h1cXBrSktTZGpFX1NZdGk5SmNuZjNreFJkdjNpdEU0Qzg?oc=5",
+      "url_resolved": false,
+      "publisher": "\"\"cost of living\" expat policy OR rule when:14d\" - Google News",
+      "published_at": "2026-12-18",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "2a9d8e3ab68f91fd8275c080f9f2654e527dbfee587dcba70f93e21f1eb8bdf7",
+      "topic_queries": [
+        "\"cost of living\" expat policy OR rule when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u5c77391668",
+      "title": "Expat Aussie Tim Kentley Klay’s latest robotics startup is having a crack at food delivery - Startup Daily",
+      "headline_orig": "Expat Aussie Tim Kentley Klay’s latest robotics startup is having a crack at food delivery - Startup Daily",
+      "excerpt": "Expat Aussie Tim Kentley Klay’s latest robotics startup is having a crack at food delivery Startup Daily",
+      "excerpt_len": 104,
+      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNbWJDbnhuREhPcWdkWXJCd0l1MVAzNElGVnN1VDdXbmtScVVZUHRnMUJsREQ4WHlxdGgzQ0htWUV6WXJVVmgxeW02OXNESmE0RWZqc0MySExEQXlJTXZlUUdUOTRpRjFkc0toYW5zVVR5OVIxcFk0NDh5VWpKWFJxTW5OZEV6Z05fVHJEc3lKTmpMUkViZjVKVXZxWjJDWXhEVndGX0pLamVTcWstRlpDQS1MVDhianlBeGdseWdNdjJlcVlkRmQzVnJaaVBVR2pya1JvY3luWUNzTHhlUllEcndXVURXR3R5cWRYMkhPci1qblk1TUMzeU1B?oc=5",
+      "url_resolved": false,
+      "publisher": "\"\"cost of living\" expat policy OR rule when:14d\" - Google News",
+      "published_at": "2026-12-14",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "a309a0df36e83d03e132be835deab622cf7fe94f212c8856a39127dc42dd6a44",
+      "topic_queries": [
+        "\"cost of living\" expat policy OR rule when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "udd973d6dfb",
+      "title": "The Pros & Cons Of Living in the Azores - Portugalist",
+      "headline_orig": "The Pros & Cons Of Living in the Azores - Portugalist",
+      "excerpt": "The Pros & Cons Of Living in the Azores Portugalist",
+      "excerpt_len": 51,
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9CN1NuYU5TcE1FSFQ1a0Y2R0JydnN0MnJRNVdXV3AxcnlDQ01ORm5SMTFWa2Y1OGlUWENDaU9qbEdGcGdETTJBXzdiNGRHRk9abmhmWl95MFA?oc=5",
+      "url_resolved": false,
+      "publisher": "\"\"cost of living\" expat policy OR rule when:14d\" - Google News",
+      "published_at": "2026-12-11",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "e464eb206f7abf50d81b0e1538e5c80d40bc1e93136d4b55f62697a0575333d4",
+      "topic_queries": [
+        "\"cost of living\" expat policy OR rule when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "udaea128f57",
+      "title": "I moved to New York from the UK – it’s a far better place to raise a family - The i Paper",
+      "headline_orig": "I moved to New York from the UK – it’s a far better place to raise a family - The i Paper",
+      "excerpt": "I moved to New York from the UK – it’s a far better place to raise a family The i Paper",
+      "excerpt_len": 87,
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNNFhSZFA0UXprOVZkWHpLQWFxWWZ5Uy1LVkNSWUwtT3hvRWpENGl6bGZKWTIyYkVOQ1duQ25XNU9OQVk4amMxc0FWNjZIRTR6d21nMDZOYUx0clpNdkZmeVVtSXBScjBCaFpNY3h5WHFLdjRRQ3VyTExnay1jX05iaG5rendfS2dKdkZINkJLX04?oc=5",
+      "url_resolved": false,
+      "publisher": "\"\"cost of living\" expat policy OR rule when:14d\" - Google News",
+      "published_at": "2026-12-15",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "4679ca547b2817268b9b19cac2e46c8343208112c0a86a3f545c95dae55009c9",
+      "topic_queries": [
+        "\"cost of living\" expat policy OR rule when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "ufa44ba29ba",
+      "title": "Moving to the UK from Spain in 2026 - Expatica",
+      "headline_orig": "Moving to the UK from Spain in 2026 - Expatica",
+      "excerpt": "Moving to the UK from Spain in 2026 Expatica",
+      "excerpt_len": 44,
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNX0ZOcHhwR2N1TGNYX29udWp5elQwWTY4UXhWdUtidGRLYm1EWm5XT1dtZ2N4RU9lNTdSdW8xQ1NvN0lzcjFyMkV0a1hVT0ZBODJVaXlzNUp6c3g0a1hjc0REVmdsdy02UVJ4VHZQV3pPODBIVlJpd1U1cEhNbDJQeThOclRyVnhPTUE?oc=5",
+      "url_resolved": false,
+      "publisher": "\"\"cost of living\" expat policy OR rule when:14d\" - Google News",
+      "published_at": "2026-12-15",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "9f2e69613a0ad89269b7845ccd8c78382845329b7f590bec84a8f8856cfe5406",
+      "topic_queries": [
+        "\"cost of living\" expat policy OR rule when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u9036a82227",
+      "title": "Siam Legal International Addresses Thailand Elite Visa Transfers After Passport Renewal - The Courier-Journal",
+      "headline_orig": "Siam Legal International Addresses Thailand Elite Visa Transfers After Passport Renewal - The Courier-Journal",
+      "excerpt": "Siam Legal International Addresses Thailand Elite Visa Transfers After Passport Renewal The Courier-Journal",
+      "excerpt_len": 107,
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPODdkbDd3azJtQ0RaYV9LZ09HSlVybGFBaU15QU1LWGt3WDNUcVVveXd6M1FwTVVETlRWSHBLTjY0NUZ0MDl2a3hjenRwV3BraDVWTVFrOS1KYmZSMXl4UGpQV09WQVB1WC1lM19zWG4zODhYeGRlWFN5OW4tTjFNSmlvdXgwQjQ0UFdYdkxxdW91ZE1iOWVLSDRsV19Va1FLcGRZQVF1eWMtQmd4RkNYa0hyZmRsUnNrS0VZOG55blN3dVlmRG4yT3J4MS13aW9neXF6cU1BT2FTRU41Z0ZIbQ?oc=5",
+      "url_resolved": false,
+      "publisher": "\"Thailand OR Malaysia OR \"United Arab Emirates\" visa rule when:14d\" - Google News",
+      "published_at": "2026-12-18",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "34a69f3c496a0a1f9e5b85e870e9d3b1dfc57c14eb034f29858b95a1c3b368c3",
+      "topic_queries": [
+        "Thailand OR Malaysia OR \"United Arab Emirates\" visa rule when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u43ae237a1e",
+      "title": "Thailand’s government approves 450-baht tourist entry fee - VisasNews",
+      "headline_orig": "Thailand’s government approves 450-baht tourist entry fee - VisasNews",
+      "excerpt": "Thailand’s government approves 450-baht tourist entry fee VisasNews",
+      "excerpt_len": 67,
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOTENqdmZEQy0wVkx5d3hkTEFybTlXWEMtSXhfbFhVSHhER1IzOF9QQXIzdHVyMUxCRnZsTDFseURYZ29ZZlMtN0Y3UC1xMEdEbU9lUmVTNVVVMVFEWTExaG9hWU9OdGJTdVVvejRfdTNLWEZCUmtFSmVPaHlmN0t4aUNtUjI3OWh1bmc?oc=5",
+      "url_resolved": false,
+      "publisher": "\"Thailand OR Malaysia OR \"United Arab Emirates\" visa rule when:14d\" - Google News",
+      "published_at": "2026-12-15",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "0b8e1e21fadeeec3a52c386d1b73620171beca32f01b9e34bbdcfb724c964878",
+      "topic_queries": [
+        "Thailand OR Malaysia OR \"United Arab Emirates\" visa rule when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u9612723772",
+      "title": "Year-in-Review: US, Thailand, 2 Other Countries That Updated Visa Rules For Foreigners in 2026 - Legit.ng",
+      "headline_orig": "Year-in-Review: US, Thailand, 2 Other Countries That Updated Visa Rules For Foreigners in 2026 - Legit.ng",
+      "excerpt": "Year-in-Review: US, Thailand, 2 Other Countries That Updated Visa Rules For Foreigners in 2026 Legit.ng",
+      "excerpt_len": 103,
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPb1Z5WUdNRDNfVVNlR1RMdEl1NkNiSk9sT196a0RRZ3ZRSHFJSmlXZmRqTGtyV2s1TmpQNS11SkFTZFB1dlZsR25NeldFcmYyeW9tQUpMMDYteEtHWmNQOGdNNWxlemhWbTJSX2oxaXpPNDV1d3kyYUJoQTVpUDEzdGQtWnFhVmNNUnJN?oc=5",
+      "url_resolved": false,
+      "publisher": "\"Thailand OR Malaysia OR \"United Arab Emirates\" visa rule when:14d\" - Google News",
+      "published_at": "2026-12-11",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "3e1edb47912118c6f758d3b3b1cfb8cc0e8defafef3bcb5353aeb43ea731aeef",
+      "topic_queries": [
+        "Thailand OR Malaysia OR \"United Arab Emirates\" visa rule when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "ub2b394fcb9",
+      "title": "Your Nordic passport in Southeast Asia: where it still opens the door, and what to sort out before you fly - Scandasia",
+      "headline_orig": "Your Nordic passport in Southeast Asia: where it still opens the door, and what to sort out before you fly - Scandasia",
+      "excerpt": "Your Nordic passport in Southeast Asia: where it still opens the door, and what to sort out before you fly Scandasia",
+      "excerpt_len": 116,
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPeWNIaG9tcXQwRmVPU25IbHdVT2Z3WkZNNnFPMDhXNE1uTC1lUTc1ZXE5dVJsMUtlSS1zWTd4bEc4ODl2WXhibWNyZXdJV1NXS0NOSGQ2OUhyNHZadTNyZkh1bVg2X0o5NW5TWWpGb1Z3bVk4N2VxWFMyN2xvZjhUeHd4ZnBxMDl0Uk0zRXdDNzdOMDFxWl9KZ2dPbE5fTkZvOTNiQkJHUDhrVTYyREpJOFRqdnl2QnRtcjh3WW9xWldyWXhRLUE?oc=5",
+      "url_resolved": false,
+      "publisher": "\"Thailand OR Malaysia OR \"United Arab Emirates\" visa rule when:14d\" - Google News",
+      "published_at": "2026-12-21",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "466b94212c389eb7e66e995d932fe28335dc0d42a921ef74f39019e87be150ea",
+      "topic_queries": [
+        "Thailand OR Malaysia OR \"United Arab Emirates\" visa rule when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u7b8649a19d",
+      "title": "Malaysia Visa Rules For Indians From January 2027: Fees, Documents And Process - NDTV",
+      "headline_orig": "Malaysia Visa Rules For Indians From January 2027: Fees, Documents And Process - NDTV",
+      "excerpt": "Malaysia Visa Rules For Indians From January 2027: Fees, Documents And Process NDTV",
+      "excerpt_len": 83,
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNd3EtS2YtVGp0VHhhLXh2Q1J4ZHJqX0lJTFFRazlHX2lfZ0UwUkhoYTlpQ0pobWxFdTVOZlI3UEJjRC0teWNneWVlYXI5MEVGR2tldF82Ni1BVnBVNWpqTTJJeVplR25fUGtMMnRGeGtMUVpqd3VxNVFqVlJjSE5nZ2pkMEhQWmtBZm9LWkNkWElIemVqalY5Qy1xQm03cFpjbW1yN0dUdnNZeVlvOU5SN3VOd9IBuwFBVV95cUxQckdzeWxhZzQ0YXlwcUtpSl8tM21Uc3FiRUt5X0Q3dzRLazZOcVBZZHlJdTBrcHlvSWhacUc4bUJCc1pfRUpBRTAwcXk1OVJ1UUMyRFdlQl9waUY0MGVxaGZ0WjhWNTdxNm9BYVpPYzBjQ3VJa0x1TEVjc2cxT1htaWJISWRXeGEydUlrUEZWdUNlcDBCMHBXNVZvSW44bkVlNVQ2eV9WY0l2WlJWaFZqVEJxX3JmNWZSMmVR?oc=5",
+      "url_resolved": false,
+      "publisher": "\"Thailand OR Malaysia OR \"United Arab Emirates\" visa rule when:14d\" - Google News",
+      "published_at": "2026-12-13",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "7af781d192de7a365fb7711a738faf34ba16dfe4ed37199adee5b4d19ff0d741",
+      "topic_queries": [
+        "Thailand OR Malaysia OR \"United Arab Emirates\" visa rule when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u833c1af3d4",
+      "title": "IRCTC’s six-day Singapore-Malaysia New Year tour: Check fares, full itinerary and visa rules for Indian travellers today - Livemint",
+      "headline_orig": "IRCTC’s six-day Singapore-Malaysia New Year tour: Check fares, full itinerary and visa rules for Indian travellers today - Livemint",
+      "excerpt": "IRCTC’s six-day Singapore-Malaysia New Year tour: Check fares, full itinerary and visa rules for Indian travellers today Livemint",
+      "excerpt_len": 129,
+      "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPNTR6R08zV28wYXFvZmVsank0UnE2SFhiOUFpX3RlZTNOVXFMUGpJLWs0N0N5LW1fRDFkcUhWZkJxWUhyeXM5T3dvOXJYbTc0WEkwa1lPX3E3VXFkYzRWS3BmTTd0UWlRUGlMNlNncktPVjdhbEF3enVzT0JRTmU1dm9fRGRzS3NsTlJIa2pHMFpmQmNNcEtiSTJqby1RWnJsTndfZllIa2lrYy1MdU9JRzZ4Vi05SXhhbzdiX1NLdTBnV1hzOGF4M3RqYS1fZExSV043NGJjdmJPLW80WEZNWjkxMzhocnJsSGlqSWt6S3NzOURYaC1uWFVNeEppYkEwVkdN0gGIAkFVX3lxTE1zUThZQjE3TGc3Wlh2cDNVLUp6YmlSaWZfeDUxLW5VcUJHTWRRSl9ONVlCMjdidzlYRnlwTkRSRVl4aEtJanZNV1c2SWd6aTYtMEhxUzB3SHlydzlnWmFYOUV5ZTRTOWNTUmFudzJneHZ2aFJOa1dzbEliWVNUQ1NGSDR1UmVyQW10bk1QWnMwQ001S192aTFmYVNfeWJ1dlFIZGRPQVZ4X1I2WXV3aG0tU0FzRndYTG0tX3ZtNFZpUEdRNVBOSm4wak5iQ0dXOFMyREVfYXIteHB5VmlZQW1oR2hvY2lzRmJGUFRZRktaTUxuRkJISVBreXdxY20yODRKcTg2WDlmeA?oc=5",
+      "url_resolved": false,
+      "publisher": "\"Thailand OR Malaysia OR \"United Arab Emirates\" visa rule when:14d\" - Google News",
+      "published_at": "2026-12-12",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "78575b7ce3cc121e9f54454a15a9fd0075f667563aabf2c7edc95e384fc9136a",
+      "topic_queries": [
+        "Thailand OR Malaysia OR \"United Arab Emirates\" visa rule when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "uff99be77c5",
+      "title": "Malaysia ends visa-free entry for Indians from January 1: What changes for travellers - Firstpost",
+      "headline_orig": "Malaysia ends visa-free entry for Indians from January 1: What changes for travellers - Firstpost",
+      "excerpt": "Malaysia ends visa-free entry for Indians from January 1: What changes for travellers Firstpost",
+      "excerpt_len": 95,
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOQnJXdjBLSU5vMFI0MURGVmpuSm55dTFmTTc5bW5aY2t3d0tCS1NyUWNUcVByUUlIdjNKWl84XzJqREJ0NVM4ZV9SR3gxQ0k4dW1GS09QYjNoSGxVM2JsOGkwenpFeDBaNjZGNjE5TlVOYTd3RmhyR3VRTkMtRzFkTU1vaGFhU19vTGNmWTBNQXBUdXRp0gGaAUFVX3lxTFBkbjNfN0h4RlBFc001anNHOHV5c2xQTTh1ZVpJd09QLXhGSi1zVEtmY0M2a1lIc1lNUnVTNjdjMUVSbFZCdlBqSFViQ3ZqMWhsM21TOWx6YURzZGFodWY0T0gzTmNWSEluczRTZjY0bEhmbjkzSHA2VXRHbTlaX2x4dGNzYVpYS19FcWh6eGVpLUtBdWZYZGR1LUE?oc=5",
+      "url_resolved": false,
+      "publisher": "\"Thailand OR Malaysia OR \"United Arab Emirates\" visa rule when:14d\" - Google News",
+      "published_at": "2026-12-16",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "1f44a620f218207730f9e8a4729b141bd324228694e24c4b7e0ea544ee722b40",
+      "topic_queries": [
+        "Thailand OR Malaysia OR \"United Arab Emirates\" visa rule when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u57d0e227ba",
+      "title": "Taiwan Requires Polio Vaccination for Certain Visa Applicants - Erickson Immigration Group",
+      "headline_orig": "Taiwan Requires Polio Vaccination for Certain Visa Applicants - Erickson Immigration Group",
+      "excerpt": "Taiwan Requires Polio Vaccination for Certain Visa Applicants Erickson Immigration Group",
+      "excerpt_len": 88,
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQTnFQRlBGdTlMZW9Hb3dEdU40U25jbm9WSXQwZHY1dWV1TURCM2pWRkprNEVQTWZBS0EtUVRQQWxFUkRJU3V6M0JKUmd4bmEwd3hhcElOajNYbVozM2ZsSkVhaGtSUklPdWhYeUFsek1JcmpiRzlDX2FyQWZJX2d3YUpldUoyUUdN?oc=5",
+      "url_resolved": false,
+      "publisher": "\"Japan OR Korea OR Taiwan OR Singapore visa OR residence when:14d\" - Google News",
+      "published_at": "2026-12-17",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "9cdd4b089e87b5694d18886693e18f587b145cf58152cd765348eacd09b854c6",
+      "topic_queries": [
+        "Japan OR Korea OR Taiwan OR Singapore visa OR residence when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u7213f838ca",
+      "title": "Why E-visa holders in Korea need permission to change jobs - The Korea Herald",
+      "headline_orig": "Why E-visa holders in Korea need permission to change jobs - The Korea Herald",
+      "excerpt": "Why E-visa holders in Korea need permission to change jobs The Korea Herald",
+      "excerpt_len": 75,
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5EMXd6THBaVzdJX040Wk9NUWFrZmpyYTBJMlUyQTFpTGlqNjlkZDRuZ2prSlp5NjU0R3RNVDlIa01EZTBEUHZuY0YwNU5makJSYkYyYkJUaw?oc=5",
+      "url_resolved": false,
+      "publisher": "\"Japan OR Korea OR Taiwan OR Singapore visa OR residence when:14d\" - Google News",
+      "published_at": "2026-12-15",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "d926e9e9073c65dd77acafb30408cbc997ad1fd8e7fdeebb444107e83c00dcf0",
+      "topic_queries": [
+        "Japan OR Korea OR Taiwan OR Singapore visa OR residence when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u50555ac6ca",
+      "title": "South Korea to allow visa-free entry for Filipino group tourists in 2027 - Inquirer.net",
+      "headline_orig": "South Korea to allow visa-free entry for Filipino group tourists in 2027 - Inquirer.net",
+      "excerpt": "South Korea to allow visa-free entry for Filipino group tourists in 2027 Inquirer.net",
+      "excerpt_len": 85,
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPVTlFTkpiTlg2SUNkNkhYZkRZdjRDbml6UkNnWVd0aXJNM0xIYjNDelBrQjNfTm9oR0dRQ3ZIZ0xoem82cHpoT0xIRVZoZWJhV0FtNVVFTVgyWDZCeTVrS3lLSF9JcmlldHdzVDlNUXBPZGtQVWdRTkdqdm16S18zS094bjIyQV9QTWRjbGU2TmVIQk92QXk1Zm5CUjNRekdzVjJPdzREUl9mSDRiOFZMWElZY9IBuAFBVV95cUxNcU1NX1dEQTZRTlFhRkp2YkJTUngyeEtwbTU3NmxLejNLVm04dmxYZWY4b3hkUmpWZXQ3OWM3UkRDOW1JaWN4MUZ1bHlOV09Oc1lSLXBYdllxdU0zR0NYcWpsQVJMcHBkdHoyU1hWR3U3cElVcS1Mc0VHUXBtVDgtNWNMbnZQQnVlMWUyT3R6eDJTb0l6eExINVVOUXZwcExHcV81M0dTM0dibExocnhKVzk2Q2Rqd0Fu?oc=5",
+      "url_resolved": false,
+      "publisher": "\"Japan OR Korea OR Taiwan OR Singapore visa OR residence when:14d\" - Google News",
+      "published_at": "2026-12-08",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "822a0984e2d5243fda0d58926aa113b13c593d23996eae4bffcb4009c62f6c09",
+      "topic_queries": [
+        "Japan OR Korea OR Taiwan OR Singapore visa OR residence when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "uc97d441aaf",
+      "title": "Singapore EP to PR and Korea E-7 to F-2 Visa Pathways: Residency Requirements and Employment Regulations - The National Law Review",
+      "headline_orig": "Singapore EP to PR and Korea E-7 to F-2 Visa Pathways: Residency Requirements and Employment Regulations - The National Law Review",
+      "excerpt": "Singapore EP to PR and Korea E-7 to F-2 Visa Pathways: Residency Requirements and Employment Regulations The National Law Review",
+      "excerpt_len": 128,
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQNnp2TUg0WFhUUWZ2T21ta2lUb2t5OXd3VFQ3MXdrMDBGWGwxUEdSc1FHRjc5cTVIN2FaazQ1azZCUVpxZ2d2SGtVY2NkTTNTUU5vZXFpdnZlVjA0eExoemxkVnhCQU1yaUdNVXVHeGM5blh6azBDUERxd3ppV1ZHQ0hiSEtQNzBaMlg5clpHbWwxenRnWXFMeEhyNTFWd1hacW92RHVUNTZIZFJqR18zN3plR0c?oc=5",
+      "url_resolved": false,
+      "publisher": "\"Japan OR Korea OR Taiwan OR Singapore visa OR residence when:14d\" - Google News",
+      "published_at": "2026-12-10",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "b036bf7e6f2b44cd4302c004d2f17ca0601d5f6d33bb6949eaded68d0ca919e7",
+      "topic_queries": [
+        "Japan OR Korea OR Taiwan OR Singapore visa OR residence when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "ucf72396185",
+      "title": "The 5 New Rules For Americans Visiting Japan In 2027 - TheTravel",
+      "headline_orig": "The 5 New Rules For Americans Visiting Japan In 2027 - TheTravel",
+      "excerpt": "The 5 New Rules For Americans Visiting Japan In 2027 TheTravel",
+      "excerpt_len": 62,
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBsVGZmS3E3Z1FSd2FHNHNCVTlTSXQ0bHJCV1E4bEtOWjdUaEg5NWtLQllSNExPd2ttbDMxMi1NS3dYNnlheEdPUlE4WlVTOU1nNVo3MGljNG5jSTEwZ20zWi05S0VWcWFITzdkdnp3VmZVaTVWME9nVXBLY2J4QQ?oc=5",
+      "url_resolved": false,
+      "publisher": "\"Japan OR Korea OR Taiwan OR Singapore visa OR residence when:14d\" - Google News",
+      "published_at": "2026-12-08",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "fc8d0894891637f71ba448bb0bda729bbbd0c526850b42f6b0044998684b753c",
+      "topic_queries": [
+        "Japan OR Korea OR Taiwan OR Singapore visa OR residence when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u466c592be1",
+      "title": "Key moments in Japan's historic military buildup - Reuters",
+      "headline_orig": "Key moments in Japan's historic military buildup - Reuters",
+      "excerpt": "Key moments in Japan's historic military buildup Reuters",
+      "excerpt_len": 56,
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNT0lKeFVWdHhuNmt4NkhmcTlUN1FoSUsxVWJzajFuTzdhaHJOSjl2Z0JET2pnV2VtT0NUaVdIUm1LX2U5cGw0dkRkNjZ4RjREVGRzZjFaM292V25LRjhxS1VGSFhKWlFvYjhSZ1RSeUY0UUp0bnJhR1lzT2ljamlFNlh4ZG9NeFJyRE9sbG1NR0txREVFTzllcXZpbzlJTUVkQjlYY0Y4bVRweHc?oc=5",
+      "url_resolved": false,
+      "publisher": "\"Japan OR Korea OR Taiwan OR Singapore visa OR residence when:14d\" - Google News",
+      "published_at": "2026-12-18",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "ce8e28a9dbc98acb8f355c5f77e23429816b3475238ac7ad5da8cd0f933fe5c1",
+      "topic_queries": [
+        "Japan OR Korea OR Taiwan OR Singapore visa OR residence when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u617bd3c7ca",
+      "title": "Where the Average Social Security Check Buys a Retirement Visa - IMI Daily",
+      "headline_orig": "Where the Average Social Security Check Buys a Retirement Visa - IMI Daily",
+      "excerpt": "Where the Average Social Security Check Buys a Retirement Visa IMI Daily",
+      "excerpt_len": 72,
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4tWE9Ca3EyLVJ2VXl1QWd5aXJqc1Q2SWVWVG9ORlpHc2d2bFBLOVYyTm8waDhDSndUem1FOHRtenl1ZXpmc2RwbUhOS2tvOGF0QmxlRU0tZUdlOUJXTWNFY1FZSGMySnJVWEM1ZWRaTzlWbW02U2c?oc=5",
+      "url_resolved": false,
+      "publisher": "\"Mexico OR Panama OR Georgia OR Serbia \"residence permit\" when:14d\" - Google News",
+      "published_at": "2026-12-18",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "5df7c150d549335629c8667fb22d6553c0efc293c507bbb4fa86b29d8140000e",
+      "topic_queries": [
+        "Mexico OR Panama OR Georgia OR Serbia \"residence permit\" when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "ufc8cdc6026",
+      "title": "How To Get Montenegro Residency: An Up-to-Date Guide for 2026 - Nomad Capitalist",
+      "headline_orig": "How To Get Montenegro Residency: An Up-to-Date Guide for 2026 - Nomad Capitalist",
+      "excerpt": "How To Get Montenegro Residency: An Up-to-Date Guide for 2026 Nomad Capitalist",
+      "excerpt_len": 78,
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQYmIxUGtzRW9TY1VoS25ZNnZfeWpHdFpFTTREb0g1Tk1tbzZIMVdRNGs0cHZyb0lBeXdBRmZqM2xoWHc2TDB6RGZQZmNXWnIyVl9PaXhFaWFLQ1hucmFMaS0xRkMzdDNkd2IwVUFORWllVkF5empPdVhsU3NjXzhSaw?oc=5",
+      "url_resolved": false,
+      "publisher": "\"Mexico OR Panama OR Georgia OR Serbia \"residence permit\" when:14d\" - Google News",
+      "published_at": "2026-12-17",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "9fd41375aebfc1a55080e993bc1365ff8381fcd781ad499afcdc18cfc8bf39a6",
+      "topic_queries": [
+        "Mexico OR Panama OR Georgia OR Serbia \"residence permit\" when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "uccc04fe9a2",
+      "title": "Germany Moves to Deport Journalist for Covering Pro-Palestine Protests - Drop Site News",
+      "headline_orig": "Germany Moves to Deport Journalist for Covering Pro-Palestine Protests - Drop Site News",
+      "excerpt": "Germany Moves to Deport Journalist for Covering Pro-Palestine Protests Drop Site News",
+      "excerpt_len": 85,
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9hejJVLS1BV0FaZ05VVGNsR05nOUpteWRERzZpN1RtMHV3dDFVbk5MNTg0cTVuNFlZVXFUYUU2ZTBsRzl4Y1FudmhfMlhQSGpyRTBvVGkxek9RTlg3SGhGdTZCZHFzXzVYc1lyWkhlQXJhUEk?oc=5",
+      "url_resolved": false,
+      "publisher": "\"Mexico OR Panama OR Georgia OR Serbia \"residence permit\" when:14d\" - Google News",
+      "published_at": "2026-12-07",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "d8b4788e412244dcd0da47a01af0f7e204a4a5fca589e864420c6679839075f0",
+      "topic_queries": [
+        "Mexico OR Panama OR Georgia OR Serbia \"residence permit\" when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "ua3d87279c2",
+      "title": "Full List: Georgia Approves 1 Year Visa-Free Entry For 94 Countries - Legit.ng",
+      "headline_orig": "Full List: Georgia Approves 1 Year Visa-Free Entry For 94 Countries - Legit.ng",
+      "excerpt": "Full List: Georgia Approves 1 Year Visa-Free Entry For 94 Countries Legit.ng",
+      "excerpt_len": 76,
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxObnNZSURsSjViUDdJb3pNaWFTNXhQYVJrRTFwWi1icTEzRk9fMHgwY1ZNaUFrU0tucEFxMC1ybGVPNXZQT2pMZ3B0VXZnQnJfMVprb245T2puM1B5d2N0cTNJTGx4M2w2Rnc1SXVxcEhkYlVEYTFuS2w1ZVM1ek5SYV9zZ3dNSGRfZUVoRFBtNG5adkJWbUxiMUxnMWJmeUU?oc=5",
+      "url_resolved": false,
+      "publisher": "\"Mexico OR Panama OR Georgia OR Serbia \"residence permit\" when:14d\" - Google News",
+      "published_at": "2026-12-12",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "c4332c16e402df5156676ec75997fc9fda03302e2b8bd11b5074fa79c4458c55",
+      "topic_queries": [
+        "Mexico OR Panama OR Georgia OR Serbia \"residence permit\" when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u42d05a9315",
+      "title": "Georgian universities to be allowed to open branches abroad - Georgia Today",
+      "headline_orig": "Georgian universities to be allowed to open branches abroad - Georgia Today",
+      "excerpt": "Georgian universities to be allowed to open branches abroad Georgia Today",
+      "excerpt_len": 73,
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNQVR1NmZJUFVVclk0ZDQxSDBMM3dtSFFLTG5lQk5iZnR4WE5hOVdKR1Q3Z2FlZ0JHTVh0V0s0UXhrUUlEQXB1NUdSVDlNYzBhWXJVU1ZVanpiWWVTRnlvY1lsRFc3ZmplNVpQWVhaejVBZEp5WmJpazQ0WHlzNERUNWRoWFBGMFM1Sndtcg?oc=5",
+      "url_resolved": false,
+      "publisher": "\"Mexico OR Panama OR Georgia OR Serbia \"residence permit\" when:14d\" - Google News",
+      "published_at": "2026-12-07",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "85d0282cca8b67c8bc0c06335618a83cb902411938379c7e345704ab9bfd7f3f",
+      "topic_queries": [
+        "Mexico OR Panama OR Georgia OR Serbia \"residence permit\" when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u0767caf67a",
+      "title": "Employment Agencies Warn of Deportation Risk as Residence Permit Renewals Go Online - POLITIS - To the point",
+      "headline_orig": "Employment Agencies Warn of Deportation Risk as Residence Permit Renewals Go Online - POLITIS - To the point",
+      "excerpt": "Employment Agencies Warn of Deportation Risk as Residence Permit Renewals Go Online POLITIS - To the point",
+      "excerpt_len": 106,
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQYWVpZW5oYWI1NjVsUmdyMURnZFNQT1RvTVRCM0J6SFVKUGcyZlhncTM4SDBkY0lZU1c5akQweVNlaXA0U215S3NjdUp2SGtseE9URnNoM1pfVlhDTk5yX1dYTnBuWHh2UlRMU3hOazRRM3JjUUVPV1dVb0tlRXV4YzVnV2J1TGRTT3dJaHJmay1VV3BqNk90elFSVVJmRUhZRFh4WXVMS2p2ZTFHVVkyT3AzUUdwUVB2bTlOTS1Tbmd6WFVjTlNjeUFn?oc=5",
+      "url_resolved": false,
+      "publisher": "\"Mexico OR Panama OR Georgia OR Serbia \"residence permit\" when:14d\" - Google News",
+      "published_at": "2026-12-20",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "b364949cafcdc86ccddc5d094f0f31a6931ba24cecf067f5427cd4dd63e34621",
+      "topic_queries": [
+        "Mexico OR Panama OR Georgia OR Serbia \"residence permit\" when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u9b4cad0a3c",
+      "title": "Denmark and Italy clash over visa ban for Russian tourists - Euronews",
+      "headline_orig": "Denmark and Italy clash over visa ban for Russian tourists - Euronews",
+      "excerpt": "Denmark and Italy clash over visa ban for Russian tourists Euronews",
+      "excerpt_len": 67,
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNS0RTNG12UzF0cl8xUmdTMG54eHhRV1BXRlNMRTBFemFYN1czQjk2MWVTa1NGeGZPVHl3RVhoYUUzN1dPbUN0ZG4xU0hsRFFjTUk1Mks1cGwxeVR4dFN0dmcyaFVRV1FYNEFYY2ZQN1NCaWVFbmQ1NkhOS19PUTc5MGVDcDZ6dkdSRVRILU5Va1AzN3J4LWdqeUFnOHh1X01Z?oc=5",
+      "url_resolved": false,
+      "publisher": "\"Italy OR Spain OR Greece OR Hungary \"digital nomad\" OR visa when:14d\" - Google News",
+      "published_at": "2026-12-14",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "d6795aa4a2de2bee1fb31a450b31b759d91af192f26e05ab793218737209258f",
+      "topic_queries": [
+        "Italy OR Spain OR Greece OR Hungary \"digital nomad\" OR visa when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u6314a39783",
+      "title": "Fastest Golden Visa in Southern Europe: Italy in 3.3 Months - IMI Daily",
+      "headline_orig": "Fastest Golden Visa in Southern Europe: Italy in 3.3 Months - IMI Daily",
+      "excerpt": "Fastest Golden Visa in Southern Europe: Italy in 3.3 Months IMI Daily",
+      "excerpt_len": 69,
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOdk10bVRncXJXX1B4THdXNTJOc05rMllFVHJfbVVwdUQtVF9hNzgzRGkweC1TV3RuZldYZld3d3pFdzJ6eTltWnlHblVkSGl0dWRWNTkxNm5hQllaVm5qQWprdDNtYWlUdS0tSi1tMWMzU09MUnl6cmhaSjJ4WTRjUm14NEx4Y2ptYkhRcHJ1MUg0OEtzX2hRUzdUQTdRN2pGdkFVNFVXam9vWjd6V2lRMW5GMEQ?oc=5",
+      "url_resolved": false,
+      "publisher": "\"Italy OR Spain OR Greece OR Hungary \"digital nomad\" OR visa when:14d\" - Google News",
+      "published_at": "2026-12-17",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "b8857cc42ec54a3afc8ff84c50e4dd161da4ad6350c660824468a781442f3b82",
+      "topic_queries": [
+        "Italy OR Spain OR Greece OR Hungary \"digital nomad\" OR visa when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "uc233db80b0",
+      "title": "Retiring in Spain as an American: 2026 guide - Expatica",
+      "headline_orig": "Retiring in Spain as an American: 2026 guide - Expatica",
+      "excerpt": "Retiring in Spain as an American: 2026 guide Expatica",
+      "excerpt_len": 53,
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOZmxMQjh4cmtmMDd4NEFKMnFXZFNKcmZiUU83bkxjYkptZ1hnNFhfSVVveXhtSTdRNmZZRkV5c0xvUkt2dzNnNnpndmh5VjdmZXo2TUpmdExaSEpUdlZuaHhLYjRGQmFWTWp3ZnUzMXV5ZzhrRktjekNvMXdvbkxOY1lXQ21GMUo1SlFtS2lxcHZGdw?oc=5",
+      "url_resolved": false,
+      "publisher": "\"Italy OR Spain OR Greece OR Hungary \"digital nomad\" OR visa when:14d\" - Google News",
+      "published_at": "2026-12-16",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "d795b14671673c2783f159b13afccf08d9a3054bb1ffe0e64a43d9601a69dd5b",
+      "topic_queries": [
+        "Italy OR Spain OR Greece OR Hungary \"digital nomad\" OR visa when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "u2a7dfcfc5c",
+      "title": "AI agents steal Visa and Mastercard details for $230 - Computing UK",
+      "headline_orig": "AI agents steal Visa and Mastercard details for $230 - Computing UK",
+      "excerpt": "AI agents steal Visa and Mastercard details for $230 Computing UK",
+      "excerpt_len": 65,
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQS3R5OTFVanNqQ3QxampxYnJJZ2REYUFBczlXS1ZqTk9iclg3U21VSExjV0Y3RzdkX3JNaUNyb2hTNUN4MEhjcGo3ZzU1aFF2Z1lkRGZxMHZNZV9MVE05TjB5WGZVUjhPWXluREtLNzlqUnJ3MFlVcm5fZmJyNWNzaFZTZ1VSbENG?oc=5",
+      "url_resolved": false,
+      "publisher": "\"Italy OR Spain OR Greece OR Hungary \"digital nomad\" OR visa when:14d\" - Google News",
+      "published_at": "2026-12-07",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "debd61ed0a7cb3d9bec1efcdfe0abc8d9188e2d5242f9f38a3ec1700b1f8adcb",
+      "topic_queries": [
+        "Italy OR Spain OR Greece OR Hungary \"digital nomad\" OR visa when:14d"
+      ],
+      "origin": "live"
+    },
+    {
+      "id": "ud11f109239",
+      "title": "Italy visa seekers stage sit-in to press home four-point demand - New Age BD",
+      "headline_orig": "Italy visa seekers stage sit-in to press home four-point demand - New Age BD",
+      "excerpt": "Italy visa seekers stage sit-in to press home four-point demand New Age BD",
+      "excerpt_len": 74,
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBWMnAxdzlnaDhGVl9GRnZpdzZfM1NNTXhjdW1iTkxFbmV6NGxjNmczcFBkR29JUm1EaVBYS2hzWnh2SmtMeENBWXZrTXR1bko1UmlKZVNfWEEtejREVkp4dnNxXy14VFRyeTlkVVFYT000eV9fd3QtcEFndDM?oc=5",
+      "url_resolved": false,
+      "publisher": "\"Italy OR Spain OR Greece OR Hungary \"digital nomad\" OR visa when:14d\" - Google News",
+      "published_at": "2026-12-17",
+      "retrieved_at": "2026-12-21T06:34:23Z",
+      "source_id": "",
+      "source_tier": "none",
+      "fetched_via": "google_news",
+      "content_hash": "f94e42f53a9310578b0828750596fa1321e7d5f2a4175501ed28f8c4510c37a3",
       "topic_queries": [
         "Italy OR Spain OR Greece OR Hungary \"digital nomad\" OR visa when:14d"
       ],
