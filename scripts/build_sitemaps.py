@@ -36,6 +36,22 @@ def shard_of(rel):
     return "core"
 
 
+EXCLUDE_FILE = os.path.join(OUT_DIR, "exclude-urls.txt")
+
+
+def load_exclude():
+    """读取 sitemap 排除清单（P0 精简）：被移出 sitemap 但页面仍在线，重跑时不得回流。"""
+    if not os.path.exists(EXCLUDE_FILE):
+        return set()
+    out = set()
+    with open(EXCLUDE_FILE, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if line and not line.startswith("#"):
+                out.add(line.rstrip("/"))
+    return out
+
+
 def parse_source():
     if not os.path.exists(SRC):
         raise SystemExit(
@@ -98,6 +114,16 @@ def fix_legacy(remap):
 
 def build():
     entries = parse_source()
+
+    # 应用排除清单（页面保留在线，仅不进入 sitemap）
+    excluded = load_exclude()
+    if excluded:
+        before = len(entries)
+        entries = [
+            e for e in entries
+            if (e["loc"][len(SITE):] if e["loc"].startswith(SITE) else e["loc"]).rstrip("/") not in excluded
+        ]
+        print(f"排除清单过滤: {before - len(entries)} 条（{EXCLUDE_FILE}）")
 
     # 去重：同一物理文件被多个 URL 收录时（如 /ai/ 与 /ai/index.html），
     # 按页面 canonical 保留规范变体，其余剔除；被剔除 URL 的 hreflang 引用重写到保留变体。
