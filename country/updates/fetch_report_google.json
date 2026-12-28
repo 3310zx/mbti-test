@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T06:34:23Z",
+  "generated_at": "2026-12-28T07:33:14Z",
   "branch": "drafts",
   "channel": "google",
   "cache_enabled": true,
@@ -9,13 +9,13 @@
       "query": "\"digital nomad visa\" OR \"residence permit\" when:14d",
       "http_status": 200,
       "transport": "curl",
-      "attempts": 1,
-      "items": 69,
-      "excerpt_ok": 7,
+      "attempts": 2,
+      "items": 76,
+      "excerpt_ok": 8,
       "url_resolved": 0,
       "error": "",
-      "noise_dropped": 0,
-      "kept": 7
+      "noise_dropped": 1,
+      "kept": 8
     },
     {
       "channel": "google",
@@ -23,12 +23,12 @@
       "http_status": 200,
       "transport": "curl",
       "attempts": 1,
-      "items": 100,
-      "excerpt_ok": 6,
+      "items": 82,
+      "excerpt_ok": 5,
       "url_resolved": 0,
       "error": "",
       "noise_dropped": 1,
-      "kept": 6
+      "kept": 5
     },
     {
       "channel": "google",
@@ -36,12 +36,12 @@
       "http_status": 200,
       "transport": "curl",
       "attempts": 1,
-      "items": 50,
-      "excerpt_ok": 6,
+      "items": 57,
+      "excerpt_ok": 8,
       "url_resolved": 0,
       "error": "",
       "noise_dropped": 0,
-      "kept": 6
+      "kept": 8
     },
     {
       "channel": "google",
@@ -49,7 +49,7 @@
       "http_status": 200,
       "transport": "curl",
       "attempts": 1,
-      "items": 19,
+      "items": 26,
       "excerpt_ok": 5,
       "url_resolved": 0,
       "error": "",
@@ -62,12 +62,12 @@
       "http_status": 200,
       "transport": "curl",
       "attempts": 1,
-      "items": 27,
-      "excerpt_ok": 7,
+      "items": 37,
+      "excerpt_ok": 5,
       "url_resolved": 0,
       "error": "",
-      "noise_dropped": 0,
-      "kept": 7
+      "noise_dropped": 1,
+      "kept": 5
     },
     {
       "channel": "google",
@@ -75,11 +75,11 @@
       "http_status": 200,
       "transport": "curl",
       "attempts": 1,
-      "items": 100,
+      "items": 99,
       "excerpt_ok": 6,
       "url_resolved": 0,
       "error": "",
-      "noise_dropped": 0,
+      "noise_dropped": 1,
       "kept": 6
     },
     {
@@ -88,7 +88,7 @@
       "http_status": 200,
       "transport": "curl",
       "attempts": 1,
-      "items": 20,
+      "items": 27,
       "excerpt_ok": 6,
       "url_resolved": 0,
       "error": "",
@@ -101,16 +101,17 @@
       "http_status": 200,
       "transport": "curl",
       "attempts": 1,
-      "items": 62,
-      "excerpt_ok": 5,
+      "items": 64,
+      "excerpt_ok": 3,
       "url_resolved": 0,
       "error": "",
-      "noise_dropped": 0,
-      "kept": 5
+      "noise_dropped": 1,
+      "kept": 3
     }
   ],
   "logs": [
     "  [google] \"digital nomad visa\" OR \"residence permit\" when:14d",
+    "    重试 1/2：https://news.google.com/rss/search?q=%22digital%20nomad%20visa%22%20OR%20%22residence%20permit%22%20when%3A14d&hl=en-US&gl=US&ceid=US:en（HTTP 429）→ 等 1s",
     "  [google] \"golden visa\" OR \"citizenship by investment\" when:14d",
     "  [google] \"visa policy\" OR \"immigration policy\" changes when:14d",
     "  [google] \"cost of living\" expat policy OR rule when:14d",
@@ -118,16 +119,36 @@
     "  [google] Japan OR Korea OR Taiwan OR Singapore visa OR residence when:14d",
     "  [google] Mexico OR Panama OR Georgia OR Serbia \"residence permit\" when:14d",
     "  [google] Italy OR Spain OR Greece OR Hungary \"digital nomad\" OR visa when:14d",
-    "写入 country/updates/raw_candidates.json（池内 534 条，本次新增 48 条）"
+    "写入 country/updates/raw_candidates.json（池内 580 条，本次新增 46 条）"
   ],
   "google": {
     "queries": 8,
-    "raw_total": 447,
-    "added": 48,
-    "duplicate_dropped": 23
+    "raw_total": 468,
+    "added": 46,
+    "duplicate_dropped": 18
   },
-  "added": 48,
+  "added": 46,
   "pool": {
+    "total": 580,
+    "with_excerpt": 249,
+    "url_resolved": 154,
+    "by_source_tier": {
+      "none": 399,
+      "media": 10,
+      "aggregator": 17,
+      "official": 154
+    },
+    "by_fetched_via": {
+      "google_news": 426,
+      "html": 125,
+      "rss": 29
+    },
+    "by_origin": {
+      "live": 351,
+      "legacy": 229
+    }
+  },
+  "pool_before": {
     "total": 534,
     "with_excerpt": 203,
     "url_resolved": 154,
@@ -143,28 +164,8 @@
       "rss": 29
     },
     "by_origin": {
-      "legacy": 229,
-      "live": 305
-    }
-  },
-  "pool_before": {
-    "total": 486,
-    "with_excerpt": 155,
-    "url_resolved": 154,
-    "by_source_tier": {
-      "none": 305,
-      "media": 10,
-      "aggregator": 17,
-      "official": 154
-    },
-    "by_fetched_via": {
-      "google_news": 332,
-      "html": 125,
-      "rss": 29
-    },
-    "by_origin": {
-      "legacy": 229,
-      "live": 257
+      "live": 305,
+      "legacy": 229
     }
   }
 }
